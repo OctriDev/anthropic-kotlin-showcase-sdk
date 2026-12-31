@@ -12,27 +12,19 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `APIError` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `APIError` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class APIError(
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
+    /** Required `string` value serialized in the `message` wire field. */
     val message: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: APIErrorTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: APIErrorTypeEnum,
 ) : SdkResource(), ErrorResponseError
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class APIErrorTypeEnum(@JsonValue val value: String) {
     API_ERROR("api_error");
 
@@ -41,29 +33,23 @@ enum class APIErrorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `AuthenticationError` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `AuthenticationError` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AuthenticationError(
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
+    /** Required `string` value serialized in the `message` wire field. */
     val message: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: AuthenticationErrorTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: AuthenticationErrorTypeEnum,
 ) : SdkResource(), ErrorResponseError
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class AuthenticationErrorTypeEnum(@JsonValue val value: String) {
     AUTHENTICATION_ERROR("authentication_error");
 
@@ -72,29 +58,23 @@ enum class AuthenticationErrorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BillingError` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BillingError` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BillingError(
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
+    /** Required `string` value serialized in the `message` wire field. */
     val message: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: BillingErrorTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: BillingErrorTypeEnum,
 ) : SdkResource(), ErrorResponseError
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BillingErrorTypeEnum(@JsonValue val value: String) {
     BILLING_ERROR("billing_error");
 
@@ -103,32 +83,23 @@ enum class BillingErrorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `ErrorResponse` API schema.
- */
+/** Typed representation of the `ErrorResponse` API schema. */
 data class ErrorResponse(
-    /**
-     * Required API value serialized in the `error` wire field.
-     */
+    /** Required API value serialized in the `error` wire field. */
     val error: ErrorResponseError,
-    /**
-     * Required `string` value serialized in the `request_id` wire field.
-     */
+    /** Required `string` value serialized in the `request_id` wire field. */
     @get:JsonInclude @JsonProperty("request_id") val requestId: String?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: ErrorResponseTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: ErrorResponseTypeEnum,
 ) : SdkResource(), dev.octri.showcase.anthropic.ErrorBody
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ErrorResponseTypeEnum(@JsonValue val value: String) {
     ERROR("error");
 
@@ -137,19 +108,18 @@ enum class ErrorResponseTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Required API value serialized in the `error` wire field.
- */
+/** Required API value serialized in the `error` wire field. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ErrorResponseError.Unknown::class
+    defaultImpl = ErrorResponseError.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = InvalidRequestError::class, name = "invalid_request_error"),
@@ -160,37 +130,32 @@ enum class ErrorResponseTypeEnum(@JsonValue val value: String) {
     JsonSubTypes.Type(value = RateLimitError::class, name = "rate_limit_error"),
     JsonSubTypes.Type(value = GatewayTimeoutError::class, name = "timeout_error"),
     JsonSubTypes.Type(value = APIError::class, name = "api_error"),
-    JsonSubTypes.Type(value = OverloadedError::class, name = "overloaded_error")
+    JsonSubTypes.Type(value = OverloadedError::class, name = "overloaded_error"),
 )
 sealed interface ErrorResponseError {
     /** A [ErrorResponseError] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ErrorResponseError {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ErrorResponseError {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Typed representation of the `GatewayTimeoutError` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `GatewayTimeoutError` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class GatewayTimeoutError(
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
+    /** Required `string` value serialized in the `message` wire field. */
     val message: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: GatewayTimeoutErrorTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: GatewayTimeoutErrorTypeEnum,
 ) : SdkResource(), ErrorResponseError
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class GatewayTimeoutErrorTypeEnum(@JsonValue val value: String) {
     TIMEOUT_ERROR("timeout_error");
 
@@ -199,29 +164,23 @@ enum class GatewayTimeoutErrorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `InvalidRequestError` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `InvalidRequestError` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class InvalidRequestError(
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
+    /** Required `string` value serialized in the `message` wire field. */
     val message: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: InvalidRequestErrorTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: InvalidRequestErrorTypeEnum,
 ) : SdkResource(), ErrorResponseError
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class InvalidRequestErrorTypeEnum(@JsonValue val value: String) {
     INVALID_REQUEST_ERROR("invalid_request_error");
 
@@ -230,29 +189,23 @@ enum class InvalidRequestErrorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `NotFoundError` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `NotFoundError` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class NotFoundError(
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
+    /** Required `string` value serialized in the `message` wire field. */
     val message: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: NotFoundErrorTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: NotFoundErrorTypeEnum,
 ) : SdkResource(), ErrorResponseError
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class NotFoundErrorTypeEnum(@JsonValue val value: String) {
     NOT_FOUND_ERROR("not_found_error");
 
@@ -261,29 +214,23 @@ enum class NotFoundErrorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `OverloadedError` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `OverloadedError` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class OverloadedError(
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
+    /** Required `string` value serialized in the `message` wire field. */
     val message: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: OverloadedErrorTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: OverloadedErrorTypeEnum,
 ) : SdkResource(), ErrorResponseError
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class OverloadedErrorTypeEnum(@JsonValue val value: String) {
     OVERLOADED_ERROR("overloaded_error");
 
@@ -292,29 +239,23 @@ enum class OverloadedErrorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `PermissionError` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `PermissionError` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PermissionError(
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
+    /** Required `string` value serialized in the `message` wire field. */
     val message: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: PermissionErrorTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: PermissionErrorTypeEnum,
 ) : SdkResource(), ErrorResponseError
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class PermissionErrorTypeEnum(@JsonValue val value: String) {
     PERMISSION_ERROR("permission_error");
 
@@ -323,29 +264,23 @@ enum class PermissionErrorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `RateLimitError` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `RateLimitError` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RateLimitError(
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
+    /** Required `string` value serialized in the `message` wire field. */
     val message: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: RateLimitErrorTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: RateLimitErrorTypeEnum,
 ) : SdkResource(), ErrorResponseError
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class RateLimitErrorTypeEnum(@JsonValue val value: String) {
     RATE_LIMIT_ERROR("rate_limit_error");
 
@@ -354,7 +289,8 @@ enum class RateLimitErrorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

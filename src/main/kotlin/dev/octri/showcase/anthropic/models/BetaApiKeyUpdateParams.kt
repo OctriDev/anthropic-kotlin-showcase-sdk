@@ -7,39 +7,32 @@ import com.fasterxml.jackson.annotation.JsonAnyGetter
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonValue
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaApiKeyUpdateParams` API schema.
- */
+/** Typed representation of the `BetaApiKeyUpdateParams` API schema. */
 data class BetaApiKeyUpdateParams(
-    /**
-     * Name of the API key.
-     */
+    /** Name of the API key. */
     val name: String? = null,
-    /**
-     * Status of the API key.
-     */
+    /** Status of the API key. */
     val status: BetaApiKeyUpdateParamsStatusPresetEnum? = null,
-    /** The fields to send as null, such as `BetaApiKeyUpdateParams::name`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaApiKeyUpdateParams, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaApiKeyUpdateParams::name`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaApiKeyUpdateParams, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Optional enumerated value serialized in the `status` wire field.
- */
-class BetaApiKeyUpdateParamsStatusPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaApiKeyUpdateParamsStatusPresetEnum && value == other.value
+/** Optional enumerated value serialized in the `status` wire field. */
+class BetaApiKeyUpdateParamsStatusPresetEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaApiKeyUpdateParamsStatusPresetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -49,6 +42,7 @@ class BetaApiKeyUpdateParamsStatusPresetEnum private constructor(
         @JvmField val INACTIVE = BetaApiKeyUpdateParamsStatusPresetEnum("inactive")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaApiKeyUpdateParamsStatusPresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaApiKeyUpdateParamsStatusPresetEnum(value)
     }
 }

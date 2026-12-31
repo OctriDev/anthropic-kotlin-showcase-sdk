@@ -7,55 +7,44 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Typed representation of the `BetaRbacGroup` API schema.
- */
+/** Typed representation of the `BetaRbacGroup` API schema. */
 data class BetaRbacGroup(
-    /**
-     * RFC 3339 timestamp of when the RBAC Group was created.
-     */
+    /** RFC 3339 timestamp of when the RBAC Group was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * ID of the RBAC Group.
-     */
+    /** ID of the RBAC Group. */
     val id: String,
-    /**
-     * Name of the RBAC Group. Not uniqueness-enforced.
-     */
+    /** Name of the RBAC Group. Not uniqueness-enforced. */
     val name: String,
     /**
-     * RBAC Role IDs attached to this RBAC Group. Role attachment is managed in the admin settings and is read-only on
-     * this API. `null` means role data was temporarily unavailable — retry to distinguish from an empty list.
+     * RBAC Role IDs attached to this RBAC Group. Role attachment is managed in the admin settings
+     * and is read-only on this API. `null` means role data was temporarily unavailable — retry to
+     * distinguish from an empty list.
      */
     @get:JsonInclude val roles: List<String>?,
     /**
-     * How the RBAC Group was created: `"direct"` for groups created directly (for example, in the organization's admin
-     * settings), `"scim"` for groups provisioned by the identity provider.
+     * How the RBAC Group was created: `"direct"` for groups created directly (for example, in the
+     * organization's admin settings), `"scim"` for groups provisioned by the identity provider.
      */
     @JsonProperty("source_type") val sourceType: BetaRbacGroupSourceTypeEnum,
-    /**
-     * Object type. For RBAC Groups, this is always `"rbac_group"`.
-     */
+    /** Object type. For RBAC Groups, this is always `"rbac_group"`. */
     val type: BetaRbacGroupTypeEnum,
-    /**
-     * RFC 3339 timestamp of when the RBAC Group was last updated.
-     */
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime
+    /** RFC 3339 timestamp of when the RBAC Group was last updated. */
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
 ) : SdkResource()
 
 /**
- * How the RBAC Group was created: `"direct"` for groups created directly (for example, in the organization's admin
- * settings), `"scim"` for groups provisioned by the identity provider.
+ * How the RBAC Group was created: `"direct"` for groups created directly (for example, in the
+ * organization's admin settings), `"scim"` for groups provisioned by the identity provider.
  */
-class BetaRbacGroupSourceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaRbacGroupSourceTypeEnum && value == other.value
+class BetaRbacGroupSourceTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaRbacGroupSourceTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -64,13 +53,12 @@ class BetaRbacGroupSourceTypeEnum private constructor(
         @JvmField val SCIM = BetaRbacGroupSourceTypeEnum("scim")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaRbacGroupSourceTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaRbacGroupSourceTypeEnum(value)
     }
 }
 
-/**
- * Object type. For RBAC Groups, this is always `"rbac_group"`.
- */
+/** Object type. For RBAC Groups, this is always `"rbac_group"`. */
 enum class BetaRbacGroupTypeEnum(@JsonValue val value: String) {
     RBAC_GROUP("rbac_group");
 
@@ -79,40 +67,27 @@ enum class BetaRbacGroupTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaRbacRole` API schema.
- */
+/** Typed representation of the `BetaRbacRole` API schema. */
 data class BetaRbacRole(
-    /**
-     * RFC 3339 datetime string indicating when the RBAC Role was created.
-     */
+    /** RFC 3339 datetime string indicating when the RBAC Role was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * ID of the RBAC Role.
-     */
+    /** ID of the RBAC Role. */
     val id: String,
-    /**
-     * Name of the RBAC Role.
-     */
+    /** Name of the RBAC Role. */
     val name: String,
-    /**
-     * Object type. For RBAC Roles, this is always `"rbac_role"`.
-     */
+    /** Object type. For RBAC Roles, this is always `"rbac_role"`. */
     val type: BetaRbacRoleTypeEnum,
-    /**
-     * RFC 3339 datetime string indicating when the RBAC Role was last updated.
-     */
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime
+    /** RFC 3339 datetime string indicating when the RBAC Role was last updated. */
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
 ) : SdkResource()
 
-/**
- * Object type. For RBAC Roles, this is always `"rbac_role"`.
- */
+/** Object type. For RBAC Roles, this is always `"rbac_role"`. */
 enum class BetaRbacRoleTypeEnum(@JsonValue val value: String) {
     RBAC_ROLE("rbac_role");
 
@@ -121,7 +96,8 @@ enum class BetaRbacRoleTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

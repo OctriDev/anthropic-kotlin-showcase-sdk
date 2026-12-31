@@ -6,15 +6,13 @@ package dev.octri.showcase.anthropic.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
+/** Typed representation of the `BetaAnalyticsCostUsersOrderBy` API schema. */
+class BetaAnalyticsCostUsersOrderBy private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaAnalyticsCostUsersOrderBy && value == other.value
 
-/**
- * Typed representation of the `BetaAnalyticsCostUsersOrderBy` API schema.
- */
-class BetaAnalyticsCostUsersOrderBy private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaAnalyticsCostUsersOrderBy && value == other.value
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -23,19 +21,20 @@ class BetaAnalyticsCostUsersOrderBy private constructor(
         @JvmField val LIST_AMOUNT = BetaAnalyticsCostUsersOrderBy("list_amount")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaAnalyticsCostUsersOrderBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaAnalyticsCostUsersOrderBy(value)
     }
 }
-
 
 /**
  * Publicly documented product surfaces. `claude-tag` is Claude Tag, the Claude product in Slack.
  */
-class BetaAnalyticsProductFilter private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaAnalyticsProductFilter && value == other.value
+class BetaAnalyticsProductFilter private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaAnalyticsProductFilter && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -49,19 +48,18 @@ class BetaAnalyticsProductFilter private constructor(
         @JvmField val OFFICE_AGENT = BetaAnalyticsProductFilter("office_agent")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaAnalyticsProductFilter(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaAnalyticsProductFilter(value)
     }
 }
 
+/** Typed representation of the `BetaAnalyticsSortOrder` API schema. */
+class BetaAnalyticsSortOrder private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaAnalyticsSortOrder && value == other.value
 
-/**
- * Typed representation of the `BetaAnalyticsSortOrder` API schema.
- */
-class BetaAnalyticsSortOrder private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaAnalyticsSortOrder && value == other.value
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -70,19 +68,18 @@ class BetaAnalyticsSortOrder private constructor(
         @JvmField val DESC = BetaAnalyticsSortOrder("desc")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaAnalyticsSortOrder(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaAnalyticsSortOrder(value)
     }
 }
 
+/** Typed representation of the `BetaAnalyticsUsageUsersOrderBy` API schema. */
+class BetaAnalyticsUsageUsersOrderBy private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaAnalyticsUsageUsersOrderBy && value == other.value
 
-/**
- * Typed representation of the `BetaAnalyticsUsageUsersOrderBy` API schema.
- */
-class BetaAnalyticsUsageUsersOrderBy private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaAnalyticsUsageUsersOrderBy && value == other.value
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -90,22 +87,22 @@ class BetaAnalyticsUsageUsersOrderBy private constructor(
         @JvmField val OUTPUT_TOKENS = BetaAnalyticsUsageUsersOrderBy("output_tokens")
         @JvmField val REQUESTS = BetaAnalyticsUsageUsersOrderBy("requests")
         @JvmField val TOTAL_TOKENS = BetaAnalyticsUsageUsersOrderBy("total_tokens")
-        @JvmField val UNCACHED_INPUT_TOKENS = BetaAnalyticsUsageUsersOrderBy("uncached_input_tokens")
+        @JvmField
+        val UNCACHED_INPUT_TOKENS = BetaAnalyticsUsageUsersOrderBy("uncached_input_tokens")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaAnalyticsUsageUsersOrderBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaAnalyticsUsageUsersOrderBy(value)
     }
 }
 
+/** Organization role values for Claude Enterprise organizations. */
+class BetaClaudeEnterpriseOrganizationRole private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaClaudeEnterpriseOrganizationRole && value == other.value
 
-/**
- * Organization role values for Claude Enterprise organizations.
- */
-class BetaClaudeEnterpriseOrganizationRole private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaClaudeEnterpriseOrganizationRole && value == other.value
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -117,19 +114,18 @@ class BetaClaudeEnterpriseOrganizationRole private constructor(
         @JvmField val USER = BetaClaudeEnterpriseOrganizationRole("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaClaudeEnterpriseOrganizationRole(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaClaudeEnterpriseOrganizationRole(value)
     }
 }
 
+/** Typed representation of the `BetaCostReportGroupBy` API schema. */
+class BetaCostReportGroupBy private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaCostReportGroupBy && value == other.value
 
-/**
- * Typed representation of the `BetaCostReportGroupBy` API schema.
- */
-class BetaCostReportGroupBy private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaCostReportGroupBy && value == other.value
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -138,19 +134,18 @@ class BetaCostReportGroupBy private constructor(
         @JvmField val WORKSPACE_ID = BetaCostReportGroupBy("workspace_id")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaCostReportGroupBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaCostReportGroupBy(value)
     }
 }
 
+/** Typed representation of the `BetaCostReportTimeBucketWidth` API schema. */
+class BetaCostReportTimeBucketWidth private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaCostReportTimeBucketWidth && value == other.value
 
-/**
- * Typed representation of the `BetaCostReportTimeBucketWidth` API schema.
- */
-class BetaCostReportTimeBucketWidth private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaCostReportTimeBucketWidth && value == other.value
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -158,19 +153,17 @@ class BetaCostReportTimeBucketWidth private constructor(
         @JvmField val V1D = BetaCostReportTimeBucketWidth("1d")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaCostReportTimeBucketWidth(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaCostReportTimeBucketWidth(value)
     }
 }
 
-
-/**
- * Typed representation of the `BetaErrorType` API schema.
- */
-class BetaErrorType private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Typed representation of the `BetaErrorType` API schema. */
+class BetaErrorType private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is BetaErrorType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -186,19 +179,18 @@ class BetaErrorType private constructor(
         @JvmField val BILLING_ERROR = BetaErrorType("billing_error")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaErrorType(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaErrorType(value)
     }
 }
 
+/** Built-in agent tool identifier. */
+class BetaManagedAgentsAgentToolName private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaManagedAgentsAgentToolName && value == other.value
 
-/**
- * Built-in agent tool identifier.
- */
-class BetaManagedAgentsAgentToolName private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaManagedAgentsAgentToolName && value == other.value
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -213,19 +205,18 @@ class BetaManagedAgentsAgentToolName private constructor(
         @JvmField val WEB_SEARCH = BetaManagedAgentsAgentToolName("web_search")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaManagedAgentsAgentToolName(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaManagedAgentsAgentToolName(value)
     }
 }
 
+/** EventDeltaType enum */
+class BetaManagedAgentsEventDeltaType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaManagedAgentsEventDeltaType && value == other.value
 
-/**
- * EventDeltaType enum
- */
-class BetaManagedAgentsEventDeltaType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaManagedAgentsEventDeltaType && value == other.value
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -234,19 +225,18 @@ class BetaManagedAgentsEventDeltaType private constructor(
         @JvmField val AGENT_THINKING = BetaManagedAgentsEventDeltaType("agent.thinking")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaManagedAgentsEventDeltaType(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaManagedAgentsEventDeltaType(value)
     }
 }
 
+/** ListOrder enum */
+class BetaManagedAgentsListOrder private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaManagedAgentsListOrder && value == other.value
 
-/**
- * ListOrder enum
- */
-class BetaManagedAgentsListOrder private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaManagedAgentsListOrder && value == other.value
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -255,22 +245,23 @@ class BetaManagedAgentsListOrder private constructor(
         @JvmField val DESC = BetaManagedAgentsListOrder("desc")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaManagedAgentsListOrder(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaManagedAgentsListOrder(value)
     }
 }
 
-
 /**
- * Selects which projection of a `memory` or `memory_version` the server returns. `basic` returns the object with
- * `content` set to `null`; `full` populates `content`. When omitted, the default is endpoint-specific: retrieve
- * operations default to `full`; list, create, and update operations default to `basic`. Listing with `view=full` caps
- * `limit` at 20.
+ * Selects which projection of a `memory` or `memory_version` the server returns. `basic` returns
+ * the object with `content` set to `null`; `full` populates `content`. When omitted, the default is
+ * endpoint-specific: retrieve operations default to `full`; list, create, and update operations
+ * default to `basic`. Listing with `view=full` caps `limit` at 20.
  */
-class BetaManagedAgentsMemoryView private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaManagedAgentsMemoryView && value == other.value
+class BetaManagedAgentsMemoryView private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaManagedAgentsMemoryView && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -279,19 +270,18 @@ class BetaManagedAgentsMemoryView private constructor(
         @JvmField val FULL = BetaManagedAgentsMemoryView("full")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaManagedAgentsMemoryView(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaManagedAgentsMemoryView(value)
     }
 }
 
+/** What triggered a deployment run. */
+class BetaManagedAgentsTriggerType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaManagedAgentsTriggerType && value == other.value
 
-/**
- * What triggered a deployment run.
- */
-class BetaManagedAgentsTriggerType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaManagedAgentsTriggerType && value == other.value
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -300,19 +290,18 @@ class BetaManagedAgentsTriggerType private constructor(
         @JvmField val MANUAL = BetaManagedAgentsTriggerType("manual")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaManagedAgentsTriggerType(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaManagedAgentsTriggerType(value)
     }
 }
 
+/** Typed representation of the `BetaMessagesUsageReportGroupBy` API schema. */
+class BetaMessagesUsageReportGroupBy private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaMessagesUsageReportGroupBy && value == other.value
 
-/**
- * Typed representation of the `BetaMessagesUsageReportGroupBy` API schema.
- */
-class BetaMessagesUsageReportGroupBy private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaMessagesUsageReportGroupBy && value == other.value
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -328,19 +317,18 @@ class BetaMessagesUsageReportGroupBy private constructor(
         @JvmField val WORKSPACE_ID = BetaMessagesUsageReportGroupBy("workspace_id")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaMessagesUsageReportGroupBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaMessagesUsageReportGroupBy(value)
     }
 }
 
+/** Typed representation of the `BetaMessagesUsageReportTimeBucketWidth` API schema. */
+class BetaMessagesUsageReportTimeBucketWidth private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaMessagesUsageReportTimeBucketWidth && value == other.value
 
-/**
- * Typed representation of the `BetaMessagesUsageReportTimeBucketWidth` API schema.
- */
-class BetaMessagesUsageReportTimeBucketWidth private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaMessagesUsageReportTimeBucketWidth && value == other.value
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -350,19 +338,17 @@ class BetaMessagesUsageReportTimeBucketWidth private constructor(
         @JvmField val V1M = BetaMessagesUsageReportTimeBucketWidth("1m")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaMessagesUsageReportTimeBucketWidth(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaMessagesUsageReportTimeBucketWidth(value)
     }
 }
 
-
-/**
- * Typed representation of the `BetaRoleSchema` API schema.
- */
-class BetaRoleSchema private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Typed representation of the `BetaRoleSchema` API schema. */
+class BetaRoleSchema private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is BetaRoleSchema && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -374,19 +360,18 @@ class BetaRoleSchema private constructor(
         @JvmField val USER = BetaRoleSchema("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaRoleSchema(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaRoleSchema(value)
     }
 }
 
+/** ListOrder enum */
+class BetaUserProfileListOrder private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaUserProfileListOrder && value == other.value
 
-/**
- * ListOrder enum
- */
-class BetaUserProfileListOrder private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaUserProfileListOrder && value == other.value
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -395,20 +380,21 @@ class BetaUserProfileListOrder private constructor(
         @JvmField val DESC = BetaUserProfileListOrder("desc")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaUserProfileListOrder(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaUserProfileListOrder(value)
     }
 }
 
-
 /**
- * Sort field for listing user profiles: `created_at` (default) or `name` (case-insensitive; profiles without a name
- * sort last).
+ * Sort field for listing user profiles: `created_at` (default) or `name` (case-insensitive;
+ * profiles without a name sort last).
  */
-class BetaUserProfileListOrderBy private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaUserProfileListOrderBy && value == other.value
+class BetaUserProfileListOrderBy private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaUserProfileListOrderBy && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -417,19 +403,17 @@ class BetaUserProfileListOrderBy private constructor(
         @JvmField val NAME = BetaUserProfileListOrderBy("name")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaUserProfileListOrderBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaUserProfileListOrderBy(value)
     }
 }
 
-
-/**
- * Typed representation of the `ErrorType` API schema.
- */
-class ErrorType private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Typed representation of the `ErrorType` API schema. */
+class ErrorType private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ErrorType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -445,17 +429,18 @@ class ErrorType private constructor(
         @JvmField val BILLING_ERROR = ErrorType("billing_error")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ErrorType(value)
+        @JvmStatic
+        fun fromValue(value: String) = ErrorType(value)
     }
 }
 
-
-class ListBetaOrganizationAnalyticsPluginsGroupBy private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListBetaOrganizationAnalyticsPluginsGroupBy
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListBetaOrganizationAnalyticsPluginsGroupBy && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -465,76 +450,83 @@ class ListBetaOrganizationAnalyticsPluginsGroupBy private constructor(
         @JvmField val USER_ID = ListBetaOrganizationAnalyticsPluginsGroupBy("user_id")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListBetaOrganizationAnalyticsPluginsGroupBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListBetaOrganizationAnalyticsPluginsGroupBy(value)
     }
 }
 
-
-class ListBetaOrganizationsAnalyticsAppsChatProjectsGroupBy private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListBetaOrganizationsAnalyticsAppsChatProjectsGroupBy
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListBetaOrganizationsAnalyticsAppsChatProjectsGroupBy && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val RBAC_GROUP_ID = ListBetaOrganizationsAnalyticsAppsChatProjectsGroupBy("rbac_group_id")
+        @JvmField
+        val RBAC_GROUP_ID = ListBetaOrganizationsAnalyticsAppsChatProjectsGroupBy("rbac_group_id")
         @JvmField val USER_ID = ListBetaOrganizationsAnalyticsAppsChatProjectsGroupBy("user_id")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListBetaOrganizationsAnalyticsAppsChatProjectsGroupBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListBetaOrganizationsAnalyticsAppsChatProjectsGroupBy(value)
     }
 }
 
-
-class ListBetaOrganizationsAnalyticsArtifactsGroupBy private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListBetaOrganizationsAnalyticsArtifactsGroupBy
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListBetaOrganizationsAnalyticsArtifactsGroupBy && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val PRODUCT = ListBetaOrganizationsAnalyticsArtifactsGroupBy("product")
-        @JvmField val RBAC_GROUP_ID = ListBetaOrganizationsAnalyticsArtifactsGroupBy("rbac_group_id")
+        @JvmField
+        val RBAC_GROUP_ID = ListBetaOrganizationsAnalyticsArtifactsGroupBy("rbac_group_id")
         @JvmField val USER_ID = ListBetaOrganizationsAnalyticsArtifactsGroupBy("user_id")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListBetaOrganizationsAnalyticsArtifactsGroupBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListBetaOrganizationsAnalyticsArtifactsGroupBy(value)
     }
 }
 
-
-class ListBetaOrganizationsAnalyticsConnectorsGroupBy private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListBetaOrganizationsAnalyticsConnectorsGroupBy
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListBetaOrganizationsAnalyticsConnectorsGroupBy && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val PRODUCT = ListBetaOrganizationsAnalyticsConnectorsGroupBy("product")
-        @JvmField val RBAC_GROUP_ID = ListBetaOrganizationsAnalyticsConnectorsGroupBy("rbac_group_id")
+        @JvmField
+        val RBAC_GROUP_ID = ListBetaOrganizationsAnalyticsConnectorsGroupBy("rbac_group_id")
         @JvmField val USER_ID = ListBetaOrganizationsAnalyticsConnectorsGroupBy("user_id")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListBetaOrganizationsAnalyticsConnectorsGroupBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListBetaOrganizationsAnalyticsConnectorsGroupBy(value)
     }
 }
 
-
-class ListBetaOrganizationsAnalyticsSkillsGroupBy private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListBetaOrganizationsAnalyticsSkillsGroupBy
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListBetaOrganizationsAnalyticsSkillsGroupBy && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -544,17 +536,18 @@ class ListBetaOrganizationsAnalyticsSkillsGroupBy private constructor(
         @JvmField val USER_ID = ListBetaOrganizationsAnalyticsSkillsGroupBy("user_id")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListBetaOrganizationsAnalyticsSkillsGroupBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListBetaOrganizationsAnalyticsSkillsGroupBy(value)
     }
 }
 
-
-class ListBetaOrganizationsAnalyticsUsersGroupBy private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListBetaOrganizationsAnalyticsUsersGroupBy
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListBetaOrganizationsAnalyticsUsersGroupBy && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -562,16 +555,17 @@ class ListBetaOrganizationsAnalyticsUsersGroupBy private constructor(
         @JvmField val RBAC_GROUP_ID = ListBetaOrganizationsAnalyticsUsersGroupBy("rbac_group_id")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListBetaOrganizationsAnalyticsUsersGroupBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListBetaOrganizationsAnalyticsUsersGroupBy(value)
     }
 }
 
+class ListBetaOrganizationsInvitesStatuses private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListBetaOrganizationsInvitesStatuses && value == other.value
 
-class ListBetaOrganizationsInvitesStatuses private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ListBetaOrganizationsInvitesStatuses && value == other.value
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -581,17 +575,18 @@ class ListBetaOrganizationsInvitesStatuses private constructor(
         @JvmField val PENDING = ListBetaOrganizationsInvitesStatuses("pending")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListBetaOrganizationsInvitesStatuses(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListBetaOrganizationsInvitesStatuses(value)
     }
 }
 
-
-class ListBetaOrganizationsSpendLimitIncreaseRequestsStatus private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListBetaOrganizationsSpendLimitIncreaseRequestsStatus
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListBetaOrganizationsSpendLimitIncreaseRequestsStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -601,20 +596,19 @@ class ListBetaOrganizationsSpendLimitIncreaseRequestsStatus private constructor(
         @JvmField val PENDING = ListBetaOrganizationsSpendLimitIncreaseRequestsStatus("pending")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListBetaOrganizationsSpendLimitIncreaseRequestsStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListBetaOrganizationsSpendLimitIncreaseRequestsStatus(value)
     }
 }
 
-
-/**
- * Time bucket granularity.
- */
-class RetrieveBetaOrganizationsAnalyticsCostReportBucketWidth private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Time bucket granularity. */
+class RetrieveBetaOrganizationsAnalyticsCostReportBucketWidth
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RetrieveBetaOrganizationsAnalyticsCostReportBucketWidth && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -624,6 +618,8 @@ class RetrieveBetaOrganizationsAnalyticsCostReportBucketWidth private constructo
         @JvmField val V1M = RetrieveBetaOrganizationsAnalyticsCostReportBucketWidth("1m")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RetrieveBetaOrganizationsAnalyticsCostReportBucketWidth(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            RetrieveBetaOrganizationsAnalyticsCostReportBucketWidth(value)
     }
 }

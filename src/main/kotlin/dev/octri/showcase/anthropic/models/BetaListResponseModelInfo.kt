@@ -5,27 +5,16 @@ package dev.octri.showcase.anthropic.models
 
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaListResponse_ModelInfo_` API schema.
- */
+/** Typed representation of the `BetaListResponse_ModelInfo_` API schema. */
 data class BetaListResponseModelInfo(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
+    /** Required array value serialized in the `data` wire field. */
     val data: List<BetaModelInfo>,
-    /**
-     * First ID in the `data` list. Can be used as the `before_id` for the previous page.
-     */
+    /** First ID in the `data` list. Can be used as the `before_id` for the previous page. */
     @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
-    /**
-     * Indicates if there are more results in the requested page direction.
-     */
+    /** Indicates if there are more results in the requested page direction. */
     @JsonProperty("has_more") val hasMore: Boolean,
-    /**
-     * Last ID in the `data` list. Can be used as the `after_id` for the next page.
-     */
-    @get:JsonInclude @JsonProperty("last_id") val lastId: String?
+    /** Last ID in the `data` list. Can be used as the `after_id` for the next page. */
+    @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
 ) : SdkResource()

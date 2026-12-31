@@ -9,57 +9,42 @@ import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 typealias AnthropicBeta = String
 
-/**
- * Typed representation of the `Metadata` API schema.
- */
+/** Typed representation of the `Metadata` API schema. */
 data class Metadata(
     /**
-     * An external identifier for the user who is associated with the request. This should be a uuid, hash value, or
-     * other opaque identifier. Anthropic may use this id to help detect abuse. Do not include any identifying
-     * information such as name, email address, or phone number.
+     * An external identifier for the user who is associated with the request. This should be a
+     * uuid, hash value, or other opaque identifier. Anthropic may use this id to help detect abuse.
+     * Do not include any identifying information such as name, email address, or phone number.
      */
     @JsonProperty("user_id") val userId: String? = null,
     /** The fields to send as null, such as `Metadata::userId`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<Metadata, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<Metadata, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Specification for a skill to be loaded in a container (request model).
- */
+/** Specification for a skill to be loaded in a container (request model). */
 data class SkillParams(
-    /**
-     * Skill ID
-     */
+    /** Skill ID */
     @JsonProperty("skill_id") val skillId: String,
-    /**
-     * Type of skill - either 'anthropic' (built-in) or 'custom' (user-defined)
-     */
+    /** Type of skill - either 'anthropic' (built-in) or 'custom' (user-defined) */
     val type: SkillParamsTypeEnum,
-    /**
-     * Skill version or 'latest' for most recent version
-     */
-    val version: String? = null
+    /** Skill version or 'latest' for most recent version */
+    val version: String? = null,
 ) : SdkResource()
 
-/**
- * Type of skill - either 'anthropic' (built-in) or 'custom' (user-defined)
- */
-class SkillParamsTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Type of skill - either 'anthropic' (built-in) or 'custom' (user-defined) */
+class SkillParamsTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is SkillParamsTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -68,62 +53,49 @@ class SkillParamsTypeEnum private constructor(
         @JvmField val CUSTOM = SkillParamsTypeEnum("custom")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SkillParamsTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SkillParamsTypeEnum(value)
     }
 }
 
-/**
- * Typed representation of the `Usage` API schema.
- */
+/** Typed representation of the `Usage` API schema. */
 data class Usage(
-    /**
-     * Breakdown of cached tokens by TTL
-     */
+    /** Breakdown of cached tokens by TTL */
     @get:JsonInclude @JsonProperty("cache_creation") val cacheCreation: CacheCreation?,
-    /**
-     * The number of input tokens used to create the cache entry.
-     */
-    @get:JsonInclude @JsonProperty("cache_creation_input_tokens") val cacheCreationInputTokens: Long?,
-    /**
-     * The number of input tokens read from the cache.
-     */
+    /** The number of input tokens used to create the cache entry. */
+    @get:JsonInclude
+    @JsonProperty("cache_creation_input_tokens")
+    val cacheCreationInputTokens: Long?,
+    /** The number of input tokens read from the cache. */
     @get:JsonInclude @JsonProperty("cache_read_input_tokens") val cacheReadInputTokens: Long?,
-    /**
-     * The geographic region where inference was performed for this request.
-     */
+    /** The geographic region where inference was performed for this request. */
     @get:JsonInclude @JsonProperty("inference_geo") val inferenceGeo: String?,
-    /**
-     * The number of input tokens which were used.
-     */
+    /** The number of input tokens which were used. */
     @JsonProperty("input_tokens") val inputTokens: Long,
-    /**
-     * The number of output tokens which were used.
-     */
+    /** The number of output tokens which were used. */
     @JsonProperty("output_tokens") val outputTokens: Long,
     /**
-     * Breakdown of output tokens by category. `output_tokens` remains the inclusive, authoritative total used for
-     * billing. This object provides a read-only decomposition for observability — for example, how many of the billed
-     * output tokens were spent on internal reasoning that may have been summarized before being returned to you.
+     * Breakdown of output tokens by category. `output_tokens` remains the inclusive, authoritative
+     * total used for billing. This object provides a read-only decomposition for observability —
+     * for example, how many of the billed output tokens were spent on internal reasoning that may
+     * have been summarized before being returned to you.
      */
-    @get:JsonInclude @JsonProperty("output_tokens_details") val outputTokensDetails: OutputTokensDetails?,
-    /**
-     * The number of server tool requests.
-     */
+    @get:JsonInclude
+    @JsonProperty("output_tokens_details")
+    val outputTokensDetails: OutputTokensDetails?,
+    /** The number of server tool requests. */
     @get:JsonInclude @JsonProperty("server_tool_use") val serverToolUse: ServerToolUsage?,
-    /**
-     * If the request used the priority, standard, or batch tier.
-     */
-    @get:JsonInclude @JsonProperty("service_tier") val serviceTier: UsageServiceTierPresetEnum?
+    /** If the request used the priority, standard, or batch tier. */
+    @get:JsonInclude @JsonProperty("service_tier") val serviceTier: UsageServiceTierPresetEnum?,
 ) : SdkResource()
 
-/**
- * Required enumerated value serialized in the `service_tier` wire field.
- */
-class UsageServiceTierPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UsageServiceTierPresetEnum && value == other.value
+/** Required enumerated value serialized in the `service_tier` wire field. */
+class UsageServiceTierPresetEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UsageServiceTierPresetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -133,45 +105,30 @@ class UsageServiceTierPresetEnum private constructor(
         @JvmField val BATCH = UsageServiceTierPresetEnum("batch")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsageServiceTierPresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsageServiceTierPresetEnum(value)
     }
 }
 
-/**
- * Typed representation of the `UserLocation` API schema.
- */
+/** Typed representation of the `UserLocation` API schema. */
 data class UserLocation(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: UserLocationTypeEnum,
-    /**
-     * The city of the user.
-     */
+    /** The city of the user. */
     val city: String? = null,
-    /**
-     * The two letter ISO country code of the user.
-     */
+    /** The two letter ISO country code of the user. */
     val country: String? = null,
-    /**
-     * The region of the user.
-     */
+    /** The region of the user. */
     val region: String? = null,
-    /**
-     * The IANA timezone of the user.
-     */
+    /** The IANA timezone of the user. */
     val timezone: String? = null,
     /** The fields to send as null, such as `UserLocation::city`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<UserLocation, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<UserLocation, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class UserLocationTypeEnum(@JsonValue val value: String) {
     APPROXIMATE("approximate");
 
@@ -180,7 +137,8 @@ enum class UserLocationTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -10,12 +10,9 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo
 import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ResponseWebFetchToolResultBlockTypeEnum(@JsonValue val value: String) {
     WEB_FETCH_TOOL_RESULT("web_fetch_tool_result");
 
@@ -24,41 +21,29 @@ enum class ResponseWebFetchToolResultBlockTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `ResponseWebSearchResultLocationCitation` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `ResponseWebSearchResultLocationCitation` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseWebSearchResultLocationCitation(
-    /**
-     * Required `string` value serialized in the `cited_text` wire field.
-     */
+    /** Required `string` value serialized in the `cited_text` wire field. */
     @JsonProperty("cited_text") val citedText: String,
-    /**
-     * Required `string` value serialized in the `encrypted_index` wire field.
-     */
+    /** Required `string` value serialized in the `encrypted_index` wire field. */
     @JsonProperty("encrypted_index") val encryptedIndex: String,
-    /**
-     * Required API value serialized in the `title` wire field.
-     */
+    /** Required API value serialized in the `title` wire field. */
     @get:JsonInclude val title: String?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: ResponseWebSearchResultLocationCitationTypeEnum,
-    /**
-     * Required `string` value serialized in the `url` wire field.
-     */
-    val url: String
+    /** Required `string` value serialized in the `url` wire field. */
+    val url: String,
 ) : SdkResource(), CitationsDeltaCitation, ResponseTextBlockCitationsItem
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ResponseWebSearchResultLocationCitationTypeEnum(@JsonValue val value: String) {
     WEB_SEARCH_RESULT_LOCATION("web_search_result_location");
 
@@ -67,37 +52,27 @@ enum class ResponseWebSearchResultLocationCitationTypeEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `ResponseWebSearchToolResultBlock` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `ResponseWebSearchToolResultBlock` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseWebSearchToolResultBlock(
-    /**
-     * Required API value serialized in the `caller` wire field.
-     */
+    /** Required API value serialized in the `caller` wire field. */
     val caller: ResponseWebSearchToolResultBlockCaller,
-    /**
-     * Required API value serialized in the `content` wire field.
-     */
+    /** Required API value serialized in the `content` wire field. */
     val content: ResponseWebSearchToolResultBlockContent,
-    /**
-     * Required `string` value serialized in the `tool_use_id` wire field.
-     */
+    /** Required `string` value serialized in the `tool_use_id` wire field. */
     @JsonProperty("tool_use_id") val toolUseId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: ResponseWebSearchToolResultBlockTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: ResponseWebSearchToolResultBlockTypeEnum,
 ) : SdkResource(), ContentBlock, ContentBlockStartEventContentBlock
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ResponseWebSearchToolResultBlockTypeEnum(@JsonValue val value: String) {
     WEB_SEARCH_TOOL_RESULT("web_search_tool_result");
 
@@ -106,7 +81,8 @@ enum class ResponseWebSearchToolResultBlockTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

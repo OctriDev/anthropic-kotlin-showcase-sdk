@@ -5,95 +5,96 @@ package dev.octri.showcase.anthropic.models
 
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Per-connector activity data for a given day.
- */
+/** Per-connector activity data for a given day. */
 data class BetaAnalyticsConnectorActivity(
-    /**
-     * Claude.ai activity metrics for a single connector on a given day.
-     */
+    /** Claude.ai activity metrics for a single connector on a given day. */
     @JsonProperty("chat_metrics") val chatMetrics: BetaAnalyticsConnectorChatMetrics,
+    /** Claude Code activity metrics for a single connector on a given day. */
+    @JsonProperty("claude_code_metrics")
+    val claudeCodeMetrics: BetaAnalyticsConnectorClaudeCodeMetrics,
     /**
-     * Claude Code activity metrics for a single connector on a given day.
-     */
-    @JsonProperty("claude_code_metrics") val claudeCodeMetrics: BetaAnalyticsConnectorClaudeCodeMetrics,
-    /**
-     * Name of the connector. Some rows carry an opaque connector id here instead of a readable name;
-     * `connector_display_name` holds the resolved name for those rows.
+     * Name of the connector. Some rows carry an opaque connector id here instead of a readable
+     * name; `connector_display_name` holds the resolved name for those rows.
      */
     @JsonProperty("connector_name") val connectorName: String,
-    /**
-     * Cowork activity metrics for a single connector on a given day.
-     */
+    /** Cowork activity metrics for a single connector on a given day. */
     @JsonProperty("cowork_metrics") val coworkMetrics: BetaAnalyticsConnectorCoworkMetrics,
     /**
-     * Number of distinct users who used the connector on the requested day, or, in date-range mode, over the requested
-     * window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day
-     * values.
+     * Number of distinct users who used the connector on the requested day, or, in date-range mode,
+     * over the requested window — recomputed as an exact distinct count over the window's
+     * per-member daily rows, never a sum of per-day values.
      */
     @JsonProperty("distinct_user_count") val distinctUserCount: Long,
     /**
-     * Office Agent activity metrics for a single connector on a given day, broken out by Office product.
+     * Office Agent activity metrics for a single connector on a given day, broken out by Office
+     * product.
      */
     @JsonProperty("office_metrics") val officeMetrics: BetaAnalyticsConnectorOfficeMetrics,
     /**
-     * Human-readable display name for rows whose `connector_name` is an opaque connector id rather than a readable
-     * name, resolved at request time from the organization's connectors (including connectors that have since been
-     * removed). `connector_name` remains the row's stable key for sorting and pagination, and
-     * `filter[]=connector_name:{value}` also matches these rows by display name. Display names are not unique, and the
-     * same connector's claude.ai usage can appear under a separate…
+     * Human-readable display name for rows whose `connector_name` is an opaque connector id rather
+     * than a readable name, resolved at request time from the organization's connectors (including
+     * connectors that have since been removed). `connector_name` remains the row's stable key for
+     * sorting and pagination, and `filter[]=connector_name:{value}` also matches these rows by
+     * display name. Display names are not unique, and the same connector's claude.ai usage can
+     * appear under a separate…
      */
     @JsonProperty("connector_display_name") val connectorDisplayName: String? = null,
     /**
-     * Number of distinct users whose use of this connector on the requested day ran on their own individual credential,
-     * connected through their own consent flow. Companion bucket to `managed_auth_distinct_user_count`, which carries
-     * the measurement, attribution, and null rules. Users whose requests used no stored credential count in neither
-     * bucket.
+     * Number of distinct users whose use of this connector on the requested day ran on their own
+     * individual credential, connected through their own consent flow. Companion bucket to
+     * `managed_auth_distinct_user_count`, which carries the measurement, attribution, and null
+     * rules. Users whose requests used no stored credential count in neither bucket.
      */
-    @JsonProperty("individual_auth_distinct_user_count") val individualAuthDistinctUserCount: Long? = null,
+    @JsonProperty("individual_auth_distinct_user_count")
+    val individualAuthDistinctUserCount: Long? = null,
     /**
-     * Number of distinct users whose use of this connector on the requested day ran on Enterprise Managed Auth (an
-     * organization-managed credential provisioned through the organization's identity provider), read from the token
-     * record each request used. Null, never 0, when managed-auth reporting is not enabled for the organization, the
-     * value cannot be attributed to the row, no credentialed requests and no managed-token mint events (a managed
-     * credential being provisioned for a user's…
+     * Number of distinct users whose use of this connector on the requested day ran on Enterprise
+     * Managed Auth (an organization-managed credential provisioned through the organization's
+     * identity provider), read from the token record each request used. Null, never 0, when
+     * managed-auth reporting is not enabled for the organization, the value cannot be attributed to
+     * the row, no credentialed requests and no managed-token mint events (a managed credential
+     * being provisioned for a user's…
      */
-    @JsonProperty("managed_auth_distinct_user_count") val managedAuthDistinctUserCount: Long? = null,
+    @JsonProperty("managed_auth_distinct_user_count")
+    val managedAuthDistinctUserCount: Long? = null,
     /**
-     * Product that produced this row's activity: one of `chat`, `claude_code`, `cowork`, or `office_agent` (the
-     * canonical Cost & Usage product naming; an `office_agent` row's per-surface breakdown is in its `office_metrics`).
-     * On `/plugins` only `cowork` and `claude_code` occur (the only surfaces with plugin attribution); on `/artifacts`
-     * only `chat`, `claude_code`, and `cowork` occur (the surfaces that create artifacts); `/apps/chat/projects` does
-     * not support the product dimension…
+     * Product that produced this row's activity: one of `chat`, `claude_code`, `cowork`, or
+     * `office_agent` (the canonical Cost & Usage product naming; an `office_agent` row's
+     * per-surface breakdown is in its `office_metrics`). On `/plugins` only `cowork` and
+     * `claude_code` occur (the only surfaces with plugin attribution); on `/artifacts` only `chat`,
+     * `claude_code`, and `cowork` occur (the surfaces that create artifacts); `/apps/chat/projects`
+     * does not support the product dimension…
      */
     val product: String? = null,
     /**
-     * Tagged RBAC group identifier (`rbac_group_...`), matching the spend-limits API spelling. Present only when the
-     * request grouped by `rbac_group_id`.
+     * Tagged RBAC group identifier (`rbac_group_...`), matching the spend-limits API spelling.
+     * Present only when the request grouped by `rbac_group_id`.
      */
     @JsonProperty("rbac_group_id") val rbacGroupId: String? = null,
     /**
-     * Resolved RBAC group display name, alongside `rbac_group_id` when name resolution is available. Null if the group
-     * has been deleted or its name could not be resolved; `rbac_group_id` remains the stable key.
+     * Resolved RBAC group display name, alongside `rbac_group_id` when name resolution is
+     * available. Null if the group has been deleted or its name could not be resolved;
+     * `rbac_group_id` remains the stable key.
      */
     @JsonProperty("rbac_group_name") val rbacGroupName: String? = null,
     /**
-     * Number of connector tool calls on the requested day whose trusted read-only annotation marked them read-only.
-     * Call count, not distinct users. Every call recorded on a classified surface lands in exactly one of
-     * `read_call_count`, `write_call_count`, or `unclassified_call_count`, so the three sum to the day's classified
-     * calls. Classification is forward-only per surface: claude.ai from 2026-06-01, Claude Code from 2026-05-30, Claude
-     * in Office from 2026-05-29, Cowork from…
+     * Number of connector tool calls on the requested day whose trusted read-only annotation marked
+     * them read-only. Call count, not distinct users. Every call recorded on a classified surface
+     * lands in exactly one of `read_call_count`, `write_call_count`, or `unclassified_call_count`,
+     * so the three sum to the day's classified calls. Classification is forward-only per surface:
+     * claude.ai from 2026-06-01, Claude Code from 2026-05-30, Claude in Office from 2026-05-29,
+     * Cowork from…
      */
     @JsonProperty("read_call_count") val readCallCount: Long? = null,
     /**
-     * Number of connector tool calls on the requested day with no trusted read-only annotation — the annotation is
-     * optional in the MCP spec and is discarded when connector access controls are active, so unclassified calls are
-     * common. This field shows how much of the day's classified activity the read/write split actually covers. Call
-     * count, not distinct users. One of the three call-classification buckets; see `read_call_count` for the
-     * per-surface data-start dates, null conditions,…
+     * Number of connector tool calls on the requested day with no trusted read-only annotation —
+     * the annotation is optional in the MCP spec and is discarded when connector access controls
+     * are active, so unclassified calls are common. This field shows how much of the day's
+     * classified activity the read/write split actually covers. Call count, not distinct users. One
+     * of the three call-classification buckets; see `read_call_count` for the per-surface
+     * data-start dates, null conditions,…
      */
     @JsonProperty("unclassified_call_count") val unclassifiedCallCount: Long? = null,
     /**
@@ -101,67 +102,75 @@ data class BetaAnalyticsConnectorActivity(
      */
     @JsonProperty("user_id") val userId: String? = null,
     /**
-     * Number of connector tool calls on the requested day whose trusted read-only annotation marked them not read-only.
-     * Call count, not distinct users. One of the three call-classification buckets; see `read_call_count` for the
-     * per-surface data-start dates, null conditions, and date-range guidance.
+     * Number of connector tool calls on the requested day whose trusted read-only annotation marked
+     * them not read-only. Call count, not distinct users. One of the three call-classification
+     * buckets; see `read_call_count` for the per-surface data-start dates, null conditions, and
+     * date-range guidance.
      */
-    @JsonProperty("write_call_count") val writeCallCount: Long? = null
+    @JsonProperty("write_call_count") val writeCallCount: Long? = null,
 ) : SdkResource()
 
-/**
- * Claude.ai activity metrics for a single connector on a given day.
- */
+/** Claude.ai activity metrics for a single connector on a given day. */
 data class BetaAnalyticsConnectorChatMetrics(
     /**
-     * Number of distinct conversations in which the connector was used. Approximate (HLL, typical error <2%) in
-     * date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+     * Number of distinct conversations in which the connector was used. Approximate (HLL, typical
+     * error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be
+     * computed.
      */
     @get:JsonInclude
-    @JsonProperty("distinct_conversation_connector_used_count") val distinctConversationConnectorUsedCount: Long?
+    @JsonProperty("distinct_conversation_connector_used_count")
+    val distinctConversationConnectorUsedCount: Long?
 ) : SdkResource()
 
-/**
- * Claude Code activity metrics for a single connector on a given day.
- */
+/** Claude Code activity metrics for a single connector on a given day. */
 data class BetaAnalyticsConnectorClaudeCodeMetrics(
     /**
-     * Number of distinct Claude Code sessions in which the connector was used. Approximate (HLL, typical error <2%) in
-     * date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+     * Number of distinct Claude Code sessions in which the connector was used. Approximate (HLL,
+     * typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot
+     * be computed.
      */
-    @get:JsonInclude @JsonProperty("distinct_session_connector_used_count") val distinctSessionConnectorUsedCount: Long?
+    @get:JsonInclude
+    @JsonProperty("distinct_session_connector_used_count")
+    val distinctSessionConnectorUsedCount: Long?
 ) : SdkResource()
 
-/**
- * Cowork activity metrics for a single connector on a given day.
- */
+/** Cowork activity metrics for a single connector on a given day. */
 data class BetaAnalyticsConnectorCoworkMetrics(
     /**
-     * Number of distinct Cowork sessions in which the connector was used. Approximate (HLL, typical error <2%) in
-     * date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+     * Number of distinct Cowork sessions in which the connector was used. Approximate (HLL, typical
+     * error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be
+     * computed.
      */
-    @get:JsonInclude @JsonProperty("distinct_session_connector_used_count") val distinctSessionConnectorUsedCount: Long?
+    @get:JsonInclude
+    @JsonProperty("distinct_session_connector_used_count")
+    val distinctSessionConnectorUsedCount: Long?
 ) : SdkResource()
 
 /**
- * Office Agent activity metrics for a single connector on a given day, broken out by Office product.
+ * Office Agent activity metrics for a single connector on a given day, broken out by Office
+ * product.
  */
 data class BetaAnalyticsConnectorOfficeMetrics(
     /**
-     * Office Agent activity metrics for a single connector on a given day within one Office product.
+     * Office Agent activity metrics for a single connector on a given day within one Office
+     * product.
      */
     val excel: BetaAnalyticsConnectorOfficeProductMetrics,
     /**
-     * Office Agent activity metrics for a single connector on a given day within one Office product.
+     * Office Agent activity metrics for a single connector on a given day within one Office
+     * product.
      */
     val outlook: BetaAnalyticsConnectorOfficeProductMetrics,
     /**
-     * Office Agent activity metrics for a single connector on a given day within one Office product.
+     * Office Agent activity metrics for a single connector on a given day within one Office
+     * product.
      */
     val powerpoint: BetaAnalyticsConnectorOfficeProductMetrics,
     /**
-     * Office Agent activity metrics for a single connector on a given day within one Office product.
+     * Office Agent activity metrics for a single connector on a given day within one Office
+     * product.
      */
-    val word: BetaAnalyticsConnectorOfficeProductMetrics
+    val word: BetaAnalyticsConnectorOfficeProductMetrics,
 ) : SdkResource()
 
 /**
@@ -169,22 +178,19 @@ data class BetaAnalyticsConnectorOfficeMetrics(
  */
 data class BetaAnalyticsConnectorOfficeProductMetrics(
     /**
-     * Number of distinct Office Agent sessions in which the connector was used. Approximate (HLL, typical error <2%) in
-     * date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+     * Number of distinct Office Agent sessions in which the connector was used. Approximate (HLL,
+     * typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot
+     * be computed.
      */
-    @get:JsonInclude @JsonProperty("distinct_session_connector_used_count") val distinctSessionConnectorUsedCount: Long?
+    @get:JsonInclude
+    @JsonProperty("distinct_session_connector_used_count")
+    val distinctSessionConnectorUsedCount: Long?
 ) : SdkResource()
 
-/**
- * Response for GET /v1/organizations/analytics/connectors.
- */
+/** Response for GET /v1/organizations/analytics/connectors. */
 data class BetaAnalyticsConnectorsResponse(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
+    /** Required array value serialized in the `data` wire field. */
     val data: List<BetaAnalyticsConnectorActivity>,
-    /**
-     * Opaque cursor for the next page, or null if no more results
-     */
-    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
+    /** Opaque cursor for the next page, or null if no more results */
+    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
 ) : SdkResource()

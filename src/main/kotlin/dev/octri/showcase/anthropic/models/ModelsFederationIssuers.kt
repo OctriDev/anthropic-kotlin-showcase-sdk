@@ -13,111 +13,107 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
- * Partial update. Set fields are applied; omitted fields are unchanged. Setting `jwks` replaces the whole JWKS
- * configuration at once.
+ * Partial update. Set fields are applied; omitted fields are unchanged. Setting `jwks` replaces the
+ * whole JWKS configuration at once.
  */
 data class BetaFederationIssuerUpdateParams(
     /**
-     * Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer. Applies
-     * only to assertions carrying a `jti` claim; tokens without one are accepted without single-use enforcement.
+     * Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from
+     * this issuer. Applies only to assertions carrying a `jti` claim; tokens without one are
+     * accepted without single-use enforcement.
      */
     @JsonProperty("check_jti") val checkJti: Boolean? = null,
     /**
-     * Replaces the `iss` claim value to match against. For discovery-mode issuers without a `discovery_base`, this is
-     * also the URL Anthropic fetches the OIDC discovery document and signing keys from, so changing it repoints the
-     * JWKS source. Changing the issuer URL to a well-known shared platform is rejected while any live rule under this
-     * issuer would not constrain tenant identity.
+     * Replaces the `iss` claim value to match against. For discovery-mode issuers without a
+     * `discovery_base`, this is also the URL Anthropic fetches the OIDC discovery document and
+     * signing keys from, so changing it repoints the JWKS source. Changing the issuer URL to a
+     * well-known shared platform is rejected while any live rule under this issuer would not
+     * constrain tenant identity.
      */
     @JsonProperty("issuer_url") val issuerUrl: String? = null,
-    /**
-     * Replaces the entire JWKS configuration.
-     */
+    /** Replaces the entire JWKS configuration. */
     val jwks: BetaFederationIssuerUpdateParamsJwks? = null,
     /**
-     * Only `false` is accepted, to re-enable polling after the system pauses it. Polling is paused automatically;
-     * sending `true` is rejected.
+     * Only `false` is accepted, to re-enable polling after the system pauses it. Polling is paused
+     * automatically; sending `true` is rejected.
      */
     @JsonProperty("jwks_polling_disabled") val jwksPollingDisabled: Boolean? = null,
     /**
-     * Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds, i.e. up to 49h). Assertions
-     * must carry both `iat` and `exp`; a missing `iat` is rejected.
+     * Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds, i.e. up to
+     * 49h). Assertions must carry both `iat` and `exp`; a missing `iat` is rejected.
      */
     @JsonProperty("max_jwt_lifetime_seconds") val maxJwtLifetimeSeconds: Long? = null,
     /**
-     * Replaces the slug identifier (lowercase, digits, hyphens). Unique within the organization; a duplicate name
-     * returns 409.
+     * Replaces the slug identifier (lowercase, digits, hyphens). Unique within the organization; a
+     * duplicate name returns 409.
      */
     val name: String? = null,
-    /** The fields to send as null, such as `BetaFederationIssuerUpdateParams::checkJti`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaFederationIssuerUpdateParams, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaFederationIssuerUpdateParams::checkJti`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaFederationIssuerUpdateParams, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Replaces the entire JWKS configuration.
- */
+/** Replaces the entire JWKS configuration. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaFederationIssuerUpdateParamsJwks.Unknown::class
+    defaultImpl = BetaFederationIssuerUpdateParamsJwks.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaJwksDiscovery::class, name = "discovery"),
     JsonSubTypes.Type(value = BetaJwksExplicitUrl::class, name = "explicit_url"),
-    JsonSubTypes.Type(value = BetaJwksInline::class, name = "inline")
+    JsonSubTypes.Type(value = BetaJwksInline::class, name = "inline"),
 )
 sealed interface BetaFederationIssuerUpdateParamsJwks {
-    /** A [BetaFederationIssuerUpdateParamsJwks] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaFederationIssuerUpdateParamsJwks {
+    /**
+     * A [BetaFederationIssuerUpdateParamsJwks] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaFederationIssuerUpdateParamsJwks {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * JWKS via the issuer's OIDC discovery document.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** JWKS via the issuer's OIDC discovery document. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaJwksDiscovery(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: BetaJwksDiscoveryTypeEnum,
-    /**
-     * Optional custom CA (PEM) for TLS verification of the JWKS fetch.
-     */
+    /** Optional custom CA (PEM) for TLS verification of the JWKS fetch. */
     @JsonProperty("ca_cert_pem") val caCertPem: String? = null,
-    /**
-     * Set when the discovery URL differs from `issuer_url`.
-     */
+    /** Set when the discovery URL differs from `issuer_url`. */
     @JsonProperty("discovery_base") val discoveryBase: String? = null,
-    /** The fields to send as null, such as `BetaJwksDiscovery::caCertPem`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaJwksDiscovery, Any?>> = emptySet()
-) : SdkResource(),
-BetaFederationIssuerJwks,
-BetaFederationIssuerCreateParamsJwks,
-BetaFederationIssuerUpdateParamsJwks {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `BetaJwksDiscovery::caCertPem`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaJwksDiscovery, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    BetaFederationIssuerJwks,
+    BetaFederationIssuerCreateParamsJwks,
+    BetaFederationIssuerUpdateParamsJwks {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaJwksDiscoveryTypeEnum(@JsonValue val value: String) {
     DISCOVERY("discovery");
 
@@ -126,42 +122,36 @@ enum class BetaJwksDiscoveryTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * JWKS fetched from a fixed endpoint.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** JWKS fetched from a fixed endpoint. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaJwksExplicitUrl(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: BetaJwksExplicitUrlTypeEnum,
-    /**
-     * JWKS endpoint.
-     */
+    /** JWKS endpoint. */
     val url: String,
-    /**
-     * Optional custom CA (PEM) for TLS verification of the JWKS fetch.
-     */
+    /** Optional custom CA (PEM) for TLS verification of the JWKS fetch. */
     @JsonProperty("ca_cert_pem") val caCertPem: String? = null,
-    /** The fields to send as null, such as `BetaJwksExplicitUrl::caCertPem`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaJwksExplicitUrl, Any?>> = emptySet()
-) : SdkResource(),
-BetaFederationIssuerJwks,
-BetaFederationIssuerCreateParamsJwks,
-BetaFederationIssuerUpdateParamsJwks {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `BetaJwksExplicitUrl::caCertPem`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaJwksExplicitUrl, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    BetaFederationIssuerJwks,
+    BetaFederationIssuerCreateParamsJwks,
+    BetaFederationIssuerUpdateParamsJwks {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaJwksExplicitUrlTypeEnum(@JsonValue val value: String) {
     EXPLICIT_URL("explicit_url");
 
@@ -170,29 +160,27 @@ enum class BetaJwksExplicitUrlTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * JWKS supplied directly; no network fetch.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** JWKS supplied directly; no network fetch. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaJwksInline(
-    /**
-     * Inline JWK objects.
-     */
+    /** Inline JWK objects. */
     val keys: List<Map<String, Any>>,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: BetaJwksInlineTypeEnum
-) : SdkResource(), BetaFederationIssuerJwks, BetaFederationIssuerCreateParamsJwks, BetaFederationIssuerUpdateParamsJwks
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: BetaJwksInlineTypeEnum,
+) :
+    SdkResource(),
+    BetaFederationIssuerJwks,
+    BetaFederationIssuerCreateParamsJwks,
+    BetaFederationIssuerUpdateParamsJwks
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaJwksInlineTypeEnum(@JsonValue val value: String) {
     INLINE("inline");
 
@@ -201,7 +189,8 @@ enum class BetaJwksInlineTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

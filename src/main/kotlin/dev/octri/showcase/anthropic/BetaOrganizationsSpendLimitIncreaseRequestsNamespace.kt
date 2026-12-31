@@ -11,236 +11,273 @@ import dev.octri.showcase.anthropic.models.ListBetaOrganizationsSpendLimitIncrea
 
 class BetaOrganizationsSpendLimitIncreaseRequestsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieve a spend limit increase request. While `pending`, the response includes a live `spend_summary` for the
-     * requester at the request's period.
+     * Retrieve a spend limit increase request. While `pending`, the response includes a live
+     * `spend_summary` for the requester at the request's period.
      */
     fun retrieve(
         spendLimitIncreaseRequestId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaSpendLimitIncreaseRequestSchema {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsSpendLimitIncreaseRequests.retrieveBetaOrganizationsSpendLimitIncreaseRequests(
-            clientConfig,
-            spendLimitIncreaseRequestId,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations
+            .BetaOrganizationsSpendLimitIncreaseRequests
+            .retrieveBetaOrganizationsSpendLimitIncreaseRequests(
+                clientConfig,
+                spendLimitIncreaseRequestId,
+                options,
+            )
     }
 
     /**
-     * Denies a pending spend limit increase request and records the request as denied. Denying an already-denied
-     * request is idempotent, while denying an approved request is rejected; the requester is emailed unless
-     * `suppress_notification` is set.
+     * Denies a pending spend limit increase request and records the request as denied. Denying an
+     * already-denied request is idempotent, while denying an approved request is rejected; the
+     * requester is emailed unless `suppress_notification` is set.
      *
-     * Deny a pending spend limit increase request. Idempotent on `denied`; denying an already-`approved` request
-     * returns 400. Anthropic emails the requester unless `suppress_notification` is set.
+     * Deny a pending spend limit increase request. Idempotent on `denied`; denying an
+     * already-`approved` request returns 400. Anthropic emails the requester unless
+     * `suppress_notification` is set.
      */
     fun deny(
         spendLimitIncreaseRequestId: String,
         suppressNotification: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaSpendLimitIncreaseRequestSchema {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsSpendLimitIncreaseRequests.denyBetaOrganizationsSpendLimitIncreaseRequests(
-            clientConfig,
-            spendLimitIncreaseRequestId,
-            suppressNotification,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations
+            .BetaOrganizationsSpendLimitIncreaseRequests
+            .denyBetaOrganizationsSpendLimitIncreaseRequests(
+                clientConfig,
+                spendLimitIncreaseRequestId,
+                suppressNotification,
+                options,
+            )
     }
 
     /**
-     * Approves a pending spend limit increase request and creates a per-user spend limit for the requester. Supply
-     * `amount` as a non-negative integer decimal string in minor units; `period` defaults to the period the member was
-     * blocked on, and the requester is emailed unless `suppress_notification` is set.
+     * Approves a pending spend limit increase request and creates a per-user spend limit for the
+     * requester. Supply `amount` as a non-negative integer decimal string in minor units; `period`
+     * defaults to the period the member was blocked on, and the requester is emailed unless
+     * `suppress_notification` is set.
      *
-     * Approve a pending spend limit increase request. Writes a per-user spend limit at `amount` for the requester and
-     * transitions the request to `approved`. `period` defaults to the period the member was blocked on. Anthropic
-     * emails the requester unless `suppress_notification` is set.
+     * Approve a pending spend limit increase request. Writes a per-user spend limit at `amount` for
+     * the requester and transitions the request to `approved`. `period` defaults to the period the
+     * member was blocked on. Anthropic emails the requester unless `suppress_notification` is set.
      */
     fun approve(
         spendLimitIncreaseRequestId: String,
         amount: String,
         period: BetaApproveSpendLimitIncreaseRequestParamsPeriodPresetEnum? = null,
         suppressNotification: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaApproveSpendLimitIncreaseRequestResponse {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsSpendLimitIncreaseRequests.approveBetaOrganizationsSpendLimitIncreaseRequests(
-            clientConfig,
-            spendLimitIncreaseRequestId,
-            amount,
-            period,
-            suppressNotification,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations
+            .BetaOrganizationsSpendLimitIncreaseRequests
+            .approveBetaOrganizationsSpendLimitIncreaseRequests(
+                clientConfig,
+                spendLimitIncreaseRequestId,
+                amount,
+                period,
+                suppressNotification,
+                options,
+            )
     }
 
     /**
-     * Lists spend limit increase requests, ordered from most recent to oldest. Filter by request status or requester,
-     * and use the `page` cursor from a previous response to continue through the results; pending requests include a
-     * live `spend_summary`, while requests from former members are excluded.
+     * Lists spend limit increase requests, ordered from most recent to oldest. Filter by request
+     * status or requester, and use the `page` cursor from a previous response to continue through
+     * the results; pending requests include a live `spend_summary`, while requests from former
+     * members are excluded.
      *
-     * List spend limit increase requests, most recent first. Pending requests include a live `spend_summary` for the
-     * requester. Requests whose requester is no longer a member are excluded.
+     * List spend limit increase requests, most recent first. Pending requests include a live
+     * `spend_summary` for the requester. Requests whose requester is no longer a member are
+     * excluded.
      */
     fun list(
         status: List<ListBetaOrganizationsSpendLimitIncreaseRequestsStatus>? = null,
         actorIds: List<String>? = null,
         page: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaSpendLimitIncreaseRequestListResponse {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsSpendLimitIncreaseRequests.listBetaOrganizationsSpendLimitIncreaseRequests(
-            clientConfig,
-            status,
-            actorIds,
-            page,
-            limit,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations
+            .BetaOrganizationsSpendLimitIncreaseRequests
+            .listBetaOrganizationsSpendLimitIncreaseRequests(
+                clientConfig,
+                status,
+                actorIds,
+                page,
+                limit,
+                options,
+            )
     }
 
     /**
-     * Lists spend limit increase requests, ordered from most recent to oldest. Filter by request status or requester,
-     * and use the `page` cursor from a previous response to continue through the results; pending requests include a
-     * live `spend_summary`, while requests from former members are excluded.
+     * Lists spend limit increase requests, ordered from most recent to oldest. Filter by request
+     * status or requester, and use the `page` cursor from a previous response to continue through
+     * the results; pending requests include a live `spend_summary`, while requests from former
+     * members are excluded.
      *
-     * List spend limit increase requests, most recent first. Pending requests include a live `spend_summary` for the
-     * requester. Requests whose requester is no longer a member are excluded.
+     * List spend limit increase requests, most recent first. Pending requests include a live
+     * `spend_summary` for the requester. Requests whose requester is no longer a member are
+     * excluded.
      */
     fun listPaginated(
         status: List<ListBetaOrganizationsSpendLimitIncreaseRequestsStatus>? = null,
         actorIds: List<String>? = null,
         page: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaSpendLimitIncreaseRequestSchema> {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsSpendLimitIncreaseRequests.listBetaOrganizationsSpendLimitIncreaseRequestsPaginated(
-            clientConfig,
-            status,
-            actorIds,
-            page,
-            limit,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations
+            .BetaOrganizationsSpendLimitIncreaseRequests
+            .listBetaOrganizationsSpendLimitIncreaseRequestsPaginated(
+                clientConfig,
+                status,
+                actorIds,
+                page,
+                limit,
+                options,
+            )
     }
 
     /**
-     * Lists spend limit increase requests, ordered from most recent to oldest. Filter by request status or requester,
-     * and use the `page` cursor from a previous response to continue through the results; pending requests include a
-     * live `spend_summary`, while requests from former members are excluded.
+     * Lists spend limit increase requests, ordered from most recent to oldest. Filter by request
+     * status or requester, and use the `page` cursor from a previous response to continue through
+     * the results; pending requests include a live `spend_summary`, while requests from former
+     * members are excluded.
      *
-     * List spend limit increase requests, most recent first. Pending requests include a live `spend_summary` for the
-     * requester. Requests whose requester is no longer a member are excluded.
+     * List spend limit increase requests, most recent first. Pending requests include a live
+     * `spend_summary` for the requester. Requests whose requester is no longer a member are
+     * excluded.
      */
     fun listPages(
         status: List<ListBetaOrganizationsSpendLimitIncreaseRequestsStatus>? = null,
         actorIds: List<String>? = null,
         page: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
-    ): Sequence<SdkPage<BetaSpendLimitIncreaseRequestListResponse, BetaSpendLimitIncreaseRequestSchema>> {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsSpendLimitIncreaseRequests.listBetaOrganizationsSpendLimitIncreaseRequestsPages(
-            clientConfig,
-            status,
-            actorIds,
-            page,
-            limit,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Sequence<
+        SdkPage<BetaSpendLimitIncreaseRequestListResponse, BetaSpendLimitIncreaseRequestSchema>
+    > {
+        return dev.octri.showcase.anthropic.methods.beta.organizations
+            .BetaOrganizationsSpendLimitIncreaseRequests
+            .listBetaOrganizationsSpendLimitIncreaseRequestsPages(
+                clientConfig,
+                status,
+                actorIds,
+                page,
+                limit,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
     /**
-     * The operations of [BetaOrganizationsSpendLimitIncreaseRequestsNamespace], returning the [SdkResponse] envelope
-     * around each result.
+     * The operations of [BetaOrganizationsSpendLimitIncreaseRequestsNamespace], returning the
+     * [SdkResponse] envelope around each result.
      */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieve a spend limit increase request. While `pending`, the response includes a live `spend_summary` for
-         * the requester at the request's period.
+         * Retrieve a spend limit increase request. While `pending`, the response includes a live
+         * `spend_summary` for the requester at the request's period.
          */
         fun retrieve(
             spendLimitIncreaseRequestId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaSpendLimitIncreaseRequestSchema> {
-            return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsSpendLimitIncreaseRequests.retrieveBetaOrganizationsSpendLimitIncreaseRequestsWithRawResponse(
-                clientConfig,
-                spendLimitIncreaseRequestId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.organizations
+                .BetaOrganizationsSpendLimitIncreaseRequests
+                .retrieveBetaOrganizationsSpendLimitIncreaseRequestsWithRawResponse(
+                    clientConfig,
+                    spendLimitIncreaseRequestId,
+                    options,
+                )
         }
 
         /**
-         * Denies a pending spend limit increase request and records the request as denied. Denying an already-denied
-         * request is idempotent, while denying an approved request is rejected; the requester is emailed unless
-         * `suppress_notification` is set.
+         * Denies a pending spend limit increase request and records the request as denied. Denying
+         * an already-denied request is idempotent, while denying an approved request is rejected;
+         * the requester is emailed unless `suppress_notification` is set.
          *
-         * Deny a pending spend limit increase request. Idempotent on `denied`; denying an already-`approved` request
-         * returns 400. Anthropic emails the requester unless `suppress_notification` is set.
+         * Deny a pending spend limit increase request. Idempotent on `denied`; denying an
+         * already-`approved` request returns 400. Anthropic emails the requester unless
+         * `suppress_notification` is set.
          */
         fun deny(
             spendLimitIncreaseRequestId: String,
             suppressNotification: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaSpendLimitIncreaseRequestSchema> {
-            return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsSpendLimitIncreaseRequests.denyBetaOrganizationsSpendLimitIncreaseRequestsWithRawResponse(
-                clientConfig,
-                spendLimitIncreaseRequestId,
-                suppressNotification,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.organizations
+                .BetaOrganizationsSpendLimitIncreaseRequests
+                .denyBetaOrganizationsSpendLimitIncreaseRequestsWithRawResponse(
+                    clientConfig,
+                    spendLimitIncreaseRequestId,
+                    suppressNotification,
+                    options,
+                )
         }
 
         /**
-         * Approves a pending spend limit increase request and creates a per-user spend limit for the requester. Supply
-         * `amount` as a non-negative integer decimal string in minor units; `period` defaults to the period the member
-         * was blocked on, and the requester is emailed unless `suppress_notification` is set.
+         * Approves a pending spend limit increase request and creates a per-user spend limit for
+         * the requester. Supply `amount` as a non-negative integer decimal string in minor units;
+         * `period` defaults to the period the member was blocked on, and the requester is emailed
+         * unless `suppress_notification` is set.
          *
-         * Approve a pending spend limit increase request. Writes a per-user spend limit at `amount` for the requester
-         * and transitions the request to `approved`. `period` defaults to the period the member was blocked on.
-         * Anthropic emails the requester unless `suppress_notification` is set.
+         * Approve a pending spend limit increase request. Writes a per-user spend limit at `amount`
+         * for the requester and transitions the request to `approved`. `period` defaults to the
+         * period the member was blocked on. Anthropic emails the requester unless
+         * `suppress_notification` is set.
          */
         fun approve(
             spendLimitIncreaseRequestId: String,
             amount: String,
             period: BetaApproveSpendLimitIncreaseRequestParamsPeriodPresetEnum? = null,
             suppressNotification: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaApproveSpendLimitIncreaseRequestResponse> {
-            return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsSpendLimitIncreaseRequests.approveBetaOrganizationsSpendLimitIncreaseRequestsWithRawResponse(
-                clientConfig,
-                spendLimitIncreaseRequestId,
-                amount,
-                period,
-                suppressNotification,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.organizations
+                .BetaOrganizationsSpendLimitIncreaseRequests
+                .approveBetaOrganizationsSpendLimitIncreaseRequestsWithRawResponse(
+                    clientConfig,
+                    spendLimitIncreaseRequestId,
+                    amount,
+                    period,
+                    suppressNotification,
+                    options,
+                )
         }
 
         /**
-         * Lists spend limit increase requests, ordered from most recent to oldest. Filter by request status or
-         * requester, and use the `page` cursor from a previous response to continue through the results; pending
-         * requests include a live `spend_summary`, while requests from former members are excluded.
+         * Lists spend limit increase requests, ordered from most recent to oldest. Filter by
+         * request status or requester, and use the `page` cursor from a previous response to
+         * continue through the results; pending requests include a live `spend_summary`, while
+         * requests from former members are excluded.
          *
-         * List spend limit increase requests, most recent first. Pending requests include a live `spend_summary` for
-         * the requester. Requests whose requester is no longer a member are excluded.
+         * List spend limit increase requests, most recent first. Pending requests include a live
+         * `spend_summary` for the requester. Requests whose requester is no longer a member are
+         * excluded.
          */
         fun list(
             status: List<ListBetaOrganizationsSpendLimitIncreaseRequestsStatus>? = null,
             actorIds: List<String>? = null,
             page: String? = null,
             limit: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaSpendLimitIncreaseRequestListResponse> {
-            return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsSpendLimitIncreaseRequests.listBetaOrganizationsSpendLimitIncreaseRequestsWithRawResponse(
-                clientConfig,
-                status,
-                actorIds,
-                page,
-                limit,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.organizations
+                .BetaOrganizationsSpendLimitIncreaseRequests
+                .listBetaOrganizationsSpendLimitIncreaseRequestsWithRawResponse(
+                    clientConfig,
+                    status,
+                    actorIds,
+                    page,
+                    limit,
+                    options,
+                )
         }
-
     }
 }

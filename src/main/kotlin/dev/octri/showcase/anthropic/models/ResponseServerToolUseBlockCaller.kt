@@ -11,27 +11,30 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 
-/**
- * Required API value serialized in the `caller` wire field.
- */
+/** Required API value serialized in the `caller` wire field. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ResponseServerToolUseBlockCaller.Unknown::class
+    defaultImpl = ResponseServerToolUseBlockCaller.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = DirectCaller::class, name = "direct"),
     JsonSubTypes.Type(value = ServerToolCaller::class, name = "code_execution_20250825"),
-    JsonSubTypes.Type(value = ServerToolCaller20260120::class, name = "code_execution_20260120")
+    JsonSubTypes.Type(value = ServerToolCaller20260120::class, name = "code_execution_20260120"),
 )
 sealed interface ResponseServerToolUseBlockCaller {
-    /** A [ResponseServerToolUseBlockCaller] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ResponseServerToolUseBlockCaller {
+    /**
+     * A [ResponseServerToolUseBlockCaller] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ResponseServerToolUseBlockCaller {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

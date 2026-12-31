@@ -6,25 +6,34 @@ package dev.octri.showcase.anthropic.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-
-class ListBetaOrganizationsWorkspacesRateLimitsGroupTypePresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListBetaOrganizationsWorkspacesRateLimitsGroupTypePresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is ListBetaOrganizationsWorkspacesRateLimitsGroupTypePresetEnum && value == other.value
+        other is ListBetaOrganizationsWorkspacesRateLimitsGroupTypePresetEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BATCH = ListBetaOrganizationsWorkspacesRateLimitsGroupTypePresetEnum("batch")
         @JvmField val FILES = ListBetaOrganizationsWorkspacesRateLimitsGroupTypePresetEnum("files")
-        @JvmField val MODEL_GROUP = ListBetaOrganizationsWorkspacesRateLimitsGroupTypePresetEnum("model_group")
-        @JvmField val SKILLS = ListBetaOrganizationsWorkspacesRateLimitsGroupTypePresetEnum("skills")
-        @JvmField val TOKEN_COUNT = ListBetaOrganizationsWorkspacesRateLimitsGroupTypePresetEnum("token_count")
-        @JvmField val WEB_SEARCH = ListBetaOrganizationsWorkspacesRateLimitsGroupTypePresetEnum("web_search")
+        @JvmField
+        val MODEL_GROUP =
+            ListBetaOrganizationsWorkspacesRateLimitsGroupTypePresetEnum("model_group")
+        @JvmField
+        val SKILLS = ListBetaOrganizationsWorkspacesRateLimitsGroupTypePresetEnum("skills")
+        @JvmField
+        val TOKEN_COUNT =
+            ListBetaOrganizationsWorkspacesRateLimitsGroupTypePresetEnum("token_count")
+        @JvmField
+        val WEB_SEARCH = ListBetaOrganizationsWorkspacesRateLimitsGroupTypePresetEnum("web_search")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListBetaOrganizationsWorkspacesRateLimitsGroupTypePresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            ListBetaOrganizationsWorkspacesRateLimitsGroupTypePresetEnum(value)
     }
 }

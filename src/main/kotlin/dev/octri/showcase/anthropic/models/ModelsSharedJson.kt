@@ -4,26 +4,17 @@
 package dev.octri.showcase.anthropic.models
 
 import com.fasterxml.jackson.annotation.JsonCreator
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `JsonOutputFormat` API schema.
- */
+/** Typed representation of the `JsonOutputFormat` API schema. */
 data class JsonOutputFormat(
-    /**
-     * The JSON schema of the format
-     */
+    /** The JSON schema of the format */
     val schema: Map<String, Any>,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: JsonOutputFormatTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: JsonOutputFormatTypeEnum,
 ) : SdkResource()
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class JsonOutputFormatTypeEnum(@com.fasterxml.jackson.annotation.JsonValue val value: String) {
     JSON_SCHEMA("json_schema");
 
@@ -32,12 +23,11 @@ enum class JsonOutputFormatTypeEnum(@com.fasterxml.jackson.annotation.JsonValue 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `JsonValue` API schema.
- */
+/** Typed representation of the `JsonValue` API schema. */
 class JsonValue : SdkResource()

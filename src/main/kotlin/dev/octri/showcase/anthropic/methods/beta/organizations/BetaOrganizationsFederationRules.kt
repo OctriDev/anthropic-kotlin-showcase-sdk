@@ -3,56 +3,56 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaFederationRule
 import dev.octri.showcase.anthropic.models.BetaFederationRuleListResponse
 import dev.octri.showcase.anthropic.models.BetaRuleMatch
 import dev.octri.showcase.anthropic.models.BetaServiceAccountTarget
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object BetaOrganizationsFederationRules {
 
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Create a
-     * federation rule owned by your organization. The referenced issuer and the target service account must already
-     * exist in the same organization; invalid references are rejected with a 400 error. The workspace reference is
-     * validated. Membership is not checked at…
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. Create a federation rule owned by your organization. The
+     * referenced issuer and the target service account must already exist in the same organization;
+     * invalid references are rejected with a 400 error. The workspace reference is validated.
+     * Membership is not checked at…
      *
      * @param issuerId Tagged ID of the federation issuer.
-     * @param match Conditions the verified JWT must satisfy for this rule to apply.
-     *   At least one of `subject_prefix` (other than a wildcard-only value like `*`),
-     *   `claims`, or `condition` is required; `audience` alone is not sufficient.
-     * @param name Slug identifier (lowercase, digits, hyphens). Unique within the
-     *   organization; a duplicate name returns 409.
+     * @param match Conditions the verified JWT must satisfy for this rule to apply. At least one of
+     *   `subject_prefix` (other than a wildcard-only value like `*`), `claims`, or `condition` is
+     *   required; `audience` alone is not sufficient.
+     * @param name Slug identifier (lowercase, digits, hyphens). Unique within the organization; a
+     *   duplicate name returns 409.
      * @param oauthScope Space-separated OAuth scopes. OAuth callers may only set
-     *   `workspace:developer` or `workspace:inference`; other scopes (such as
-     *   `org:admin`) require a Console session.
-     * @param target Identity that tokens minted via this rule act as. Currently
-     *   always a `service_account` target.
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
-     * @param appliesToAllWorkspaces When true, enable this rule for every workspace
-     *   in the org (including workspaces created later).
-     * @param attributes CEL expressions `{name: expr}` extracting named values from
-     *   claims. Not yet supported; any non-empty value is rejected with 400.
+     *   `workspace:developer` or `workspace:inference`; other scopes (such as `org:admin`) require
+     *   a Console session.
+     * @param target Identity that tokens minted via this rule act as. Currently always a
+     *   `service_account` target.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
+     * @param appliesToAllWorkspaces When true, enable this rule for every workspace in the org
+     *   (including workspaces created later).
+     * @param attributes CEL expressions `{name: expr}` extracting named values from claims. Not yet
+     *   supported; any non-empty value is rejected with 400.
      * @param description Optional free-text description.
-     * @param tokenLifetimeSeconds Lifetime in seconds for access tokens minted via
-     *   this rule (60-86400). Defaults to 3600 (1h). Minted tokens are capped at
-     *   `max(60, min(this value, 2 × remaining assertion validity))` seconds.
-     * @param workspaceId Tagged ID of the workspace to enable this rule for.
-     *   Required unless `applies_to_all_workspaces` is true. Additional workspaces can
-     *   be added via the `/federation_rules/{federation_rule_id}/workspaces`
-     *   sub-resource.
+     * @param tokenLifetimeSeconds Lifetime in seconds for access tokens minted via this rule
+     *   (60-86400). Defaults to 3600 (1h). Minted tokens are capped at `max(60, min(this value, 2 ×
+     *   remaining assertion validity))` seconds.
+     * @param workspaceId Tagged ID of the workspace to enable this rule for. Required unless
+     *   `applies_to_all_workspaces` is true. Additional workspaces can be added via the
+     *   `/federation_rules/{federation_rule_id}/workspaces` sub-resource.
      */
     fun createBetaOrganizationsFederationRules(
         clientConfig: ClientConfig,
@@ -67,29 +67,29 @@ object BetaOrganizationsFederationRules {
         description: String? = null,
         tokenLifetimeSeconds: Long? = null,
         workspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaFederationRule {
         return createBetaOrganizationsFederationRulesWithRawResponse(
-            clientConfig,
-            issuerId,
-            match,
-            name,
-            oauthScope,
-            target,
-            anthropicBeta,
-            appliesToAllWorkspaces,
-            attributes,
-            description,
-            tokenLifetimeSeconds,
-            workspaceId,
-            options
-        ).data
+                clientConfig,
+                issuerId,
+                match,
+                name,
+                oauthScope,
+                target,
+                anthropicBeta,
+                appliesToAllWorkspaces,
+                attributes,
+                description,
+                tokenLifetimeSeconds,
+                workspaceId,
+                options,
+            )
+            .data
     }
 
-
     /**
-     * [createBetaOrganizationsFederationRules], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [createBetaOrganizationsFederationRules], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     fun createBetaOrganizationsFederationRulesWithRawResponse(
         clientConfig: ClientConfig,
@@ -104,7 +104,7 @@ object BetaOrganizationsFederationRules {
         description: String? = null,
         tokenLifetimeSeconds: Long? = null,
         workspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaFederationRule> {
         Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 255))
 
@@ -114,68 +114,70 @@ object BetaOrganizationsFederationRules {
             Validation.validateRange(
                 "token_lifetime_seconds",
                 tokenLifetimeSeconds,
-                Validation.RangeOpts(min = 60.0, max = 86400.0)
+                Validation.RangeOpts(min = 60.0, max = 86400.0),
             )
-}
+        }
 
-        return SdkClient.request<BetaFederationRule>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/organizations/federation_rules?beta=true",
-            config = clientConfig,
-            body = SdkClient.bodyMap(
-                "issuer_id" to issuerId,
-                "match" to match,
-                "name" to name,
-                "oauth_scope" to oauthScope,
-                "target" to target,
-                "applies_to_all_workspaces" to
-            SdkClient.omitIfNull(appliesToAllWorkspaces),
-            "attributes" to SdkClient.omitIfNull(attributes),
-            "description" to SdkClient.omitIfNull(description),
-            "token_lifetime_seconds" to
-            SdkClient.omitIfNull(tokenLifetimeSeconds),
-            "workspace_id" to SdkClient.omitIfNull(workspaceId)),
-            operationId = "createBetaOrganizationsFederationRules",
-            extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
-            options = options,
-            errors = mapOf(
-                "400" to BetaErrorResponse::class.java,
-                "401" to BetaErrorResponse::class.java,
-                "403" to BetaErrorResponse::class.java,
-                "404" to BetaErrorResponse::class.java,
-                "408" to BetaErrorResponse::class.java,
-                "409" to BetaErrorResponse::class.java,
-                "412" to BetaErrorResponse::class.java,
-                "413" to BetaErrorResponse::class.java,
-                "429" to BetaErrorResponse::class.java,
-                "431" to BetaErrorResponse::class.java,
-                "499" to BetaErrorResponse::class.java,
-                "500" to BetaErrorResponse::class.java,
-                "501" to BetaErrorResponse::class.java,
-                "503" to BetaErrorResponse::class.java,
-                "504" to BetaErrorResponse::class.java,
-                "529" to BetaErrorResponse::class.java
-            )))
+        return SdkClient.request<BetaFederationRule>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/organizations/federation_rules?beta=true",
+                config = clientConfig,
+                body =
+                    SdkClient.bodyMap(
+                        "issuer_id" to issuerId,
+                        "match" to match,
+                        "name" to name,
+                        "oauth_scope" to oauthScope,
+                        "target" to target,
+                        "applies_to_all_workspaces" to SdkClient.omitIfNull(appliesToAllWorkspaces),
+                        "attributes" to SdkClient.omitIfNull(attributes),
+                        "description" to SdkClient.omitIfNull(description),
+                        "token_lifetime_seconds" to SdkClient.omitIfNull(tokenLifetimeSeconds),
+                        "workspace_id" to SdkClient.omitIfNull(workspaceId),
+                    ),
+                operationId = "createBetaOrganizationsFederationRules",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
+            )
+        )
     }
 
-
-
-
-
-
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List
-     * federation rules in your organization. Optionally filter by issuer with `issuer_id`. Archived rules are excluded
-     * unless `include_archived=true`.
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. List federation rules in your organization. Optionally filter
+     * by issuer with `issuer_id`. Archived rules are excluded unless `include_archived=true`.
      *
      * @param limit Number of results per page.
      * @param page Opaque cursor from a previous response's `next_page`.
      * @param issuerId Filter to rules referencing this federation issuer.
      * @param includeArchived Include archived resources. Defaults to false.
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
      */
     fun listBetaOrganizationsFederationRules(
         clientConfig: ClientConfig,
@@ -184,23 +186,23 @@ object BetaOrganizationsFederationRules {
         issuerId: String? = null,
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaFederationRuleListResponse {
         return listBetaOrganizationsFederationRulesWithRawResponse(
-            clientConfig,
-            limit,
-            page,
-            issuerId,
-            includeArchived,
-            anthropicBeta,
-            options
-        ).data
+                clientConfig,
+                limit,
+                page,
+                issuerId,
+                includeArchived,
+                anthropicBeta,
+                options,
+            )
+            .data
     }
 
-
     /**
-     * [listBetaOrganizationsFederationRules], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [listBetaOrganizationsFederationRules], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     fun listBetaOrganizationsFederationRulesWithRawResponse(
         clientConfig: ClientConfig,
@@ -209,66 +211,66 @@ object BetaOrganizationsFederationRules {
         issuerId: String? = null,
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaFederationRuleListResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
-}
+        }
 
         return SdkClient.request<BetaFederationRuleListResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v1/organizations/federation_rules?beta=true",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "page" to SdkClient.queryValue(page),
-                    "issuer_id" to SdkClient.queryValue(issuerId),
-                    "include_archived" to SdkClient.queryValue(includeArchived)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                        "issuer_id" to SdkClient.queryValue(issuerId),
+                        "include_archived" to SdkClient.queryValue(includeArchived),
+                    ),
                 operationId = "listBetaOrganizationsFederationRules",
-                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
-
-
-
-
-
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List
-     * federation rules in your organization. Optionally filter by issuer with `issuer_id`. Archived rules are excluded
-     * unless `include_archived=true`.
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. List federation rules in your organization. Optionally filter
+     * by issuer with `issuer_id`. Archived rules are excluded unless `include_archived=true`.
      *
      * @param limit Number of results per page.
      * @param page Opaque cursor from a previous response's `next_page`.
      * @param issuerId Filter to rules referencing this federation issuer.
      * @param includeArchived Include archived resources. Defaults to false.
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
      */
     fun listBetaOrganizationsFederationRulesPaginated(
         clientConfig: ClientConfig,
@@ -277,7 +279,7 @@ object BetaOrganizationsFederationRules {
         issuerId: String? = null,
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaFederationRule> =
         sdkItems(
             listBetaOrganizationsFederationRulesPages(
@@ -287,11 +289,14 @@ object BetaOrganizationsFederationRules {
                 issuerId,
                 includeArchived,
                 anthropicBeta,
-                options
+                options,
             )
         )
 
-    /** The pages of [listBetaOrganizationsFederationRulesPaginated], each with the answer it came in. */
+    /**
+     * The pages of [listBetaOrganizationsFederationRulesPaginated], each with the answer it came
+     * in.
+     */
     fun listBetaOrganizationsFederationRulesPages(
         clientConfig: ClientConfig,
         limit: Long? = null,
@@ -299,127 +304,127 @@ object BetaOrganizationsFederationRules {
         issuerId: String? = null,
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
-    ): Sequence<SdkPage<BetaFederationRuleListResponse, BetaFederationRule>> = sdkPages(page) { position ->
-        val answer = listBetaOrganizationsFederationRules(
-            clientConfig,
-            limit,
-            position,
-            issuerId,
-            includeArchived,
-            anthropicBeta,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPage?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
-
-
+        options: RequestOptions? = null,
+    ): Sequence<SdkPage<BetaFederationRuleListResponse, BetaFederationRule>> =
+        sdkPages(page) { position ->
+            val answer =
+                listBetaOrganizationsFederationRules(
+                    clientConfig,
+                    limit,
+                    position,
+                    issuerId,
+                    includeArchived,
+                    anthropicBeta,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPage?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Retrieve a
-     * federation rule by its ID (`fdrl_...`).
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. Retrieve a federation rule by its ID (`fdrl_...`).
      *
      * @param federationRuleId ID of the federation rule.
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
      */
     fun retrieveBetaOrganizationsFederationRules(
         clientConfig: ClientConfig,
         federationRuleId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaFederationRule {
         return retrieveBetaOrganizationsFederationRulesWithRawResponse(
-            clientConfig,
-            federationRuleId,
-            anthropicBeta,
-            options
-        ).data
+                clientConfig,
+                federationRuleId,
+                anthropicBeta,
+                options,
+            )
+            .data
     }
 
-
     /**
-     * [retrieveBetaOrganizationsFederationRules], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [retrieveBetaOrganizationsFederationRules], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     fun retrieveBetaOrganizationsFederationRulesWithRawResponse(
         clientConfig: ClientConfig,
         federationRuleId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaFederationRule> {
-        return SdkClient.request<BetaFederationRule>(SdkClient.RequestSpec("GET", "/v1/organizations/federation_rules" +
-"/${SdkClient.encodePathSegment(federationRuleId, name = "federation_rule_id")}?beta=true",
-config = clientConfig,
-operationId = "retrieveBetaOrganizationsFederationRules",
-extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaFederationRule>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/organizations/federation_rules" +
+                    "/${SdkClient.encodePathSegment(federationRuleId, name = "federation_rule_id")}?beta=true",
+                config = clientConfig,
+                operationId = "retrieveBetaOrganizationsFederationRules",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
+            )
+        )
     }
 
-
-
-
-
-
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Partially
-     * update a federation rule. `issuer_id` is immutable. `match` and `target` are replaced as whole objects when set.
-     * Referenced service accounts and workspaces must exist in your organization; invalid references are rejected with
-     * a 400 error. Archived rules…
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. Partially update a federation rule. `issuer_id` is immutable.
+     * `match` and `target` are replaced as whole objects when set. Referenced service accounts and
+     * workspaces must exist in your organization; invalid references are rejected with a 400 error.
+     * Archived rules…
      *
      * @param federationRuleId ID of the federation rule to update.
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
-     * @param appliesToAllWorkspaces When true, enables this rule for every workspace
-     *   in the org (including workspaces created later). Setting `false` is rejected
-     *   with 400 if no workspace would remain enabled; a rule with only a legacy
-     *   `workspace_id` binding continues to mint.
-     * @param attributes Replaces the CEL expressions `{name: expr}` extracting named
-     *   values from claims. Send null to clear them. Not yet supported; any non-empty
-     *   value is rejected with 400.
-     * @param description Replaces the description. Omit to leave unchanged; send
-     *   `null` to clear (the field is stored as an empty string).
-     * @param match Replaces the entire match object. All populated matcher fields
-     *   must pass.
-     * @param name Replaces the slug identifier (lowercase, digits, hyphens). Unique
-     *   within the organization; a duplicate name returns 409.
-     * @param oauthScope Replaces the space-separated OAuth scopes granted on minted
-     *   tokens. OAuth callers may only set `workspace:developer` or
-     *   `workspace:inference`; other scopes (such as `org:admin`) require a Console
-     *   session.
-     * @param target Replaces the entire target object. Currently always a
-     *   `service_account` target.
-     * @param tokenLifetimeSeconds Replaces the lifetime in seconds for access tokens
-     *   minted via this rule (60-86400). Minted tokens are capped at `max(60, min(this
-     *   value, 2 × remaining assertion validity))` seconds.
-     * @param workspaceId Replaces the existing single workspace enablement (the
-     *   previous one is removed). Rejected with 400 if the rule is enabled for more
-     *   than one workspace; use the
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
+     * @param appliesToAllWorkspaces When true, enables this rule for every workspace in the org
+     *   (including workspaces created later). Setting `false` is rejected with 400 if no workspace
+     *   would remain enabled; a rule with only a legacy `workspace_id` binding continues to mint.
+     * @param attributes Replaces the CEL expressions `{name: expr}` extracting named values from
+     *   claims. Send null to clear them. Not yet supported; any non-empty value is rejected
+     *   with 400.
+     * @param description Replaces the description. Omit to leave unchanged; send `null` to clear
+     *   (the field is stored as an empty string).
+     * @param match Replaces the entire match object. All populated matcher fields must pass.
+     * @param name Replaces the slug identifier (lowercase, digits, hyphens). Unique within the
+     *   organization; a duplicate name returns 409.
+     * @param oauthScope Replaces the space-separated OAuth scopes granted on minted tokens. OAuth
+     *   callers may only set `workspace:developer` or `workspace:inference`; other scopes (such as
+     *   `org:admin`) require a Console session.
+     * @param target Replaces the entire target object. Currently always a `service_account` target.
+     * @param tokenLifetimeSeconds Replaces the lifetime in seconds for access tokens minted via
+     *   this rule (60-86400). Minted tokens are capped at `max(60, min(this value, 2 × remaining
+     *   assertion validity))` seconds.
+     * @param workspaceId Replaces the existing single workspace enablement (the previous one is
+     *   removed). Rejected with 400 if the rule is enabled for more than one workspace; use the
      *   `/federation_rules/{federation_rule_id}/workspaces` sub-resource instead.
      */
     fun updateBetaOrganizationsFederationRules(
@@ -435,29 +440,29 @@ errors = mapOf(
         target: BetaServiceAccountTarget? = null,
         tokenLifetimeSeconds: Long? = null,
         workspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaFederationRule {
         return updateBetaOrganizationsFederationRulesWithRawResponse(
-            clientConfig,
-            federationRuleId,
-            anthropicBeta,
-            appliesToAllWorkspaces,
-            attributes,
-            description,
-            match,
-            name,
-            oauthScope,
-            target,
-            tokenLifetimeSeconds,
-            workspaceId,
-            options
-        ).data
+                clientConfig,
+                federationRuleId,
+                anthropicBeta,
+                appliesToAllWorkspaces,
+                attributes,
+                description,
+                match,
+                name,
+                oauthScope,
+                target,
+                tokenLifetimeSeconds,
+                workspaceId,
+                options,
+            )
+            .data
     }
 
-
     /**
-     * [updateBetaOrganizationsFederationRules], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [updateBetaOrganizationsFederationRules], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     fun updateBetaOrganizationsFederationRulesWithRawResponse(
         clientConfig: ClientConfig,
@@ -472,122 +477,126 @@ errors = mapOf(
         target: BetaServiceAccountTarget? = null,
         tokenLifetimeSeconds: Long? = null,
         workspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaFederationRule> {
-        return SdkClient.request<BetaFederationRule>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/organizations/federation_rules" +
-    "/${SdkClient.encodePathSegment(federationRuleId, name = "federation_rule_id")}?beta=true",
-    config = clientConfig,
-    body = SdkClient.bodyMap("applies_to_all_workspaces" to
-        SdkClient.omitIfNull(appliesToAllWorkspaces),
-        "attributes" to SdkClient.omitIfNull(attributes),
-        "description" to SdkClient.omitIfNull(description),
-        "match" to SdkClient.omitIfNull(match),
-        "name" to SdkClient.omitIfNull(name),
-        "oauth_scope" to SdkClient.omitIfNull(oauthScope),
-        "target" to SdkClient.omitIfNull(target),
-        "token_lifetime_seconds" to
-        SdkClient.omitIfNull(tokenLifetimeSeconds),
-        "workspace_id" to SdkClient.omitIfNull(workspaceId)),
-        operationId = "updateBetaOrganizationsFederationRules",
-        extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
-        options = options,
-        errors = mapOf(
-            "400" to BetaErrorResponse::class.java,
-            "401" to BetaErrorResponse::class.java,
-            "403" to BetaErrorResponse::class.java,
-            "404" to BetaErrorResponse::class.java,
-            "408" to BetaErrorResponse::class.java,
-            "409" to BetaErrorResponse::class.java,
-            "412" to BetaErrorResponse::class.java,
-            "413" to BetaErrorResponse::class.java,
-            "429" to BetaErrorResponse::class.java,
-            "431" to BetaErrorResponse::class.java,
-            "499" to BetaErrorResponse::class.java,
-            "500" to BetaErrorResponse::class.java,
-            "501" to BetaErrorResponse::class.java,
-            "503" to BetaErrorResponse::class.java,
-            "504" to BetaErrorResponse::class.java,
-            "529" to BetaErrorResponse::class.java
-        )))
+        return SdkClient.request<BetaFederationRule>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/organizations/federation_rules" +
+                    "/${SdkClient.encodePathSegment(federationRuleId, name = "federation_rule_id")}?beta=true",
+                config = clientConfig,
+                body =
+                    SdkClient.bodyMap(
+                        "applies_to_all_workspaces" to SdkClient.omitIfNull(appliesToAllWorkspaces),
+                        "attributes" to SdkClient.omitIfNull(attributes),
+                        "description" to SdkClient.omitIfNull(description),
+                        "match" to SdkClient.omitIfNull(match),
+                        "name" to SdkClient.omitIfNull(name),
+                        "oauth_scope" to SdkClient.omitIfNull(oauthScope),
+                        "target" to SdkClient.omitIfNull(target),
+                        "token_lifetime_seconds" to SdkClient.omitIfNull(tokenLifetimeSeconds),
+                        "workspace_id" to SdkClient.omitIfNull(workspaceId),
+                    ),
+                operationId = "updateBetaOrganizationsFederationRules",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
+            )
+        )
     }
 
-
-
-
-
-
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Archive a
-     * federation rule. Token exchange through this rule stops immediately. Idempotent; re-archiving returns the rule
-     * with its original `archived_at`. Archiving clears the rule's workspace targeting (`workspace_id` and
-     * `workspace_ids` are emptied). Tokens already…
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. Archive a federation rule. Token exchange through this rule
+     * stops immediately. Idempotent; re-archiving returns the rule with its original `archived_at`.
+     * Archiving clears the rule's workspace targeting (`workspace_id` and `workspace_ids` are
+     * emptied). Tokens already…
      *
      * @param federationRuleId ID of the federation rule to archive.
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
      */
     fun archiveBetaOrganizationsFederationRules(
         clientConfig: ClientConfig,
         federationRuleId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaFederationRule {
         return archiveBetaOrganizationsFederationRulesWithRawResponse(
-            clientConfig,
-            federationRuleId,
-            anthropicBeta,
-            options
-        ).data
+                clientConfig,
+                federationRuleId,
+                anthropicBeta,
+                options,
+            )
+            .data
     }
 
-
     /**
-     * [archiveBetaOrganizationsFederationRules], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [archiveBetaOrganizationsFederationRules], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     fun archiveBetaOrganizationsFederationRulesWithRawResponse(
         clientConfig: ClientConfig,
         federationRuleId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaFederationRule> {
-        return SdkClient.request<BetaFederationRule>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/organizations/federation_rules" +
-    "/${SdkClient.encodePathSegment(federationRuleId, name = "federation_rule_id")}" +
-    "/archive?beta=true",
-    config = clientConfig,
-    operationId = "archiveBetaOrganizationsFederationRules",
-    extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java,
-        "529" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaFederationRule>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/organizations/federation_rules" +
+                    "/${SdkClient.encodePathSegment(federationRuleId, name = "federation_rule_id")}" +
+                    "/archive?beta=true",
+                config = clientConfig,
+                operationId = "archiveBetaOrganizationsFederationRules",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
+            )
+        )
     }
-
-
-
-
-
-
-
 }

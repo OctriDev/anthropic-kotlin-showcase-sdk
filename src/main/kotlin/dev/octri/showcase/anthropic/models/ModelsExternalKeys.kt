@@ -13,48 +13,44 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaAwsExternalKeyConfig` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaAwsExternalKeyConfig` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaAwsExternalKeyConfig(
     /**
-     * Full ARN of the AWS KMS key. On Claude Platform on AWS the key must be a single-Region key in your organization's
-     * own AWS account; cross-account keys, multi-Region keys, and alias ARNs are rejected.
+     * Full ARN of the AWS KMS key. On Claude Platform on AWS the key must be a single-Region key in
+     * your organization's own AWS account; cross-account keys, multi-Region keys, and alias ARNs
+     * are rejected.
      */
     @JsonProperty("kms_arn") val kmsArn: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: BetaAwsExternalKeyConfigTypeEnum,
-    /**
-     * AWS region. Derived from `kms_arn` if omitted.
-     */
+    /** AWS region. Derived from `kms_arn` if omitted. */
     val region: String? = null,
     /**
-     * IAM role ARN. Deprecated — Anthropic reaches the KMS key through its own intermediate role (or, on Claude
-     * Platform on AWS, with credentials AWS issues for the Workspace); this field is ignored.
+     * IAM role ARN. Deprecated — Anthropic reaches the KMS key through its own intermediate role
+     * (or, on Claude Platform on AWS, with credentials AWS issues for the Workspace); this field is
+     * ignored.
      */
     @JsonProperty("role_arn") val roleArn: String? = null,
-    /** The fields to send as null, such as `BetaAwsExternalKeyConfig::region`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaAwsExternalKeyConfig, Any?>> = emptySet()
-) : SdkResource(),
-BetaExternalKeyProviderConfig,
-BetaExternalKeyCreateParamsProviderConfig,
-BetaExternalKeyUpdateParamsProviderConfig {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `BetaAwsExternalKeyConfig::region`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaAwsExternalKeyConfig, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    BetaExternalKeyProviderConfig,
+    BetaExternalKeyCreateParamsProviderConfig,
+    BetaExternalKeyUpdateParamsProviderConfig {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaAwsExternalKeyConfigTypeEnum(@JsonValue val value: String) {
     AWS("aws");
 
@@ -63,48 +59,45 @@ enum class BetaAwsExternalKeyConfigTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Azure Key Vault provider configuration.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Azure Key Vault provider configuration. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaAzureExternalKeyConfigParams(
-    /**
-     * Name of the key within the vault.
-     */
+    /** Name of the key within the vault. */
     @JsonProperty("key_name") val keyName: String,
-    /**
-     * Azure AD tenant ID.
-     */
+    /** Azure AD tenant ID. */
     @JsonProperty("tenant_id") val tenantId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: BetaAzureExternalKeyConfigParamsTypeEnum,
     /**
-     * Key Vault data-plane URI — `{vault-name}.vault.azure.net` or `{hsm-name}.managedhsm.azure.net`.
+     * Key Vault data-plane URI — `{vault-name}.vault.azure.net` or
+     * `{hsm-name}.managedhsm.azure.net`.
      */
     @JsonProperty("vault_uri") val vaultUri: String,
     /**
-     * Azure AD application (client) ID. Omit to use Anthropic's multitenant app. Provide only if using a single-tenant
-     * app registration in the customer's directory.
+     * Azure AD application (client) ID. Omit to use Anthropic's multitenant app. Provide only if
+     * using a single-tenant app registration in the customer's directory.
      */
     @JsonProperty("client_id") val clientId: String? = null,
-    /** The fields to send as null, such as `BetaAzureExternalKeyConfigParams::clientId`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaAzureExternalKeyConfigParams, Any?>> = emptySet()
-) : SdkResource(), BetaExternalKeyCreateParamsProviderConfig, BetaExternalKeyUpdateParamsProviderConfig {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `BetaAzureExternalKeyConfigParams::clientId`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaAzureExternalKeyConfigParams, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    BetaExternalKeyCreateParamsProviderConfig,
+    BetaExternalKeyUpdateParamsProviderConfig {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaAzureExternalKeyConfigParamsTypeEnum(@JsonValue val value: String) {
     AZURE("azure");
 
@@ -113,28 +106,21 @@ enum class BetaAzureExternalKeyConfigParamsTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaDeleteExternalKeyResponse` API schema.
- */
+/** Typed representation of the `BetaDeleteExternalKeyResponse` API schema. */
 data class BetaDeleteExternalKeyResponse(
-    /**
-     * ID of the deleted External Key.
-     */
+    /** ID of the deleted External Key. */
     val id: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: BetaDeleteExternalKeyResponseTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: BetaDeleteExternalKeyResponseTypeEnum,
 ) : SdkResource()
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaDeleteExternalKeyResponseTypeEnum(@JsonValue val value: String) {
     EXTERNAL_KEY_DELETED("external_key_deleted");
 
@@ -143,39 +129,34 @@ enum class BetaDeleteExternalKeyResponseTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Partial update — omitted fields are unchanged. `display_name` is always editable. `geo` and `provider_config` cannot
- * be changed once any workspace references this config.
+ * Partial update — omitted fields are unchanged. `display_name` is always editable. `geo` and
+ * `provider_config` cannot be changed once any workspace references this config.
  */
 data class BetaExternalKeyUpdateParams(
-    /**
-     * Human-friendly display name.
-     */
+    /** Human-friendly display name. */
     @JsonProperty("display_name") val displayName: String? = null,
-    /**
-     * Data residency geo. Only `us` is supported.
-     */
+    /** Data residency geo. Only `us` is supported. */
     val geo: BetaExternalKeyUpdateParamsGeoUsEnum? = null,
+    /** KMS provider identity and auth coordinates. */
+    @JsonProperty("provider_config")
+    val providerConfig: BetaExternalKeyUpdateParamsProviderConfig? = null,
     /**
-     * KMS provider identity and auth coordinates.
+     * The fields to send as null, such as `BetaExternalKeyUpdateParams::displayName`. Any other
+     * null is left out.
      */
-    @JsonProperty("provider_config") val providerConfig: BetaExternalKeyUpdateParamsProviderConfig? = null,
-    /** The fields to send as null, such as `BetaExternalKeyUpdateParams::displayName`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaExternalKeyUpdateParams, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaExternalKeyUpdateParams, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Optional `string` value serialized in the `geo` wire field.
- */
+/** Optional `string` value serialized in the `geo` wire field. */
 enum class BetaExternalKeyUpdateParamsGeoUsEnum(@JsonValue val value: String) {
     US("us");
 
@@ -184,57 +165,55 @@ enum class BetaExternalKeyUpdateParamsGeoUsEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * KMS provider identity and auth coordinates.
- */
+/** KMS provider identity and auth coordinates. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaExternalKeyUpdateParamsProviderConfig.Unknown::class
+    defaultImpl = BetaExternalKeyUpdateParamsProviderConfig.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaAwsExternalKeyConfig::class, name = "aws"),
     JsonSubTypes.Type(value = BetaGcpExternalKeyConfig::class, name = "gcp"),
-    JsonSubTypes.Type(value = BetaAzureExternalKeyConfigParams::class, name = "azure")
+    JsonSubTypes.Type(value = BetaAzureExternalKeyConfigParams::class, name = "azure"),
 )
 sealed interface BetaExternalKeyUpdateParamsProviderConfig {
-    /** A [BetaExternalKeyUpdateParamsProviderConfig] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaExternalKeyUpdateParamsProviderConfig {
+    /**
+     * A [BetaExternalKeyUpdateParamsProviderConfig] whose `type` names no branch this SDK knows,
+     * kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaExternalKeyUpdateParamsProviderConfig {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Typed representation of the `BetaGcpExternalKeyConfig` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaGcpExternalKeyConfig` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaGcpExternalKeyConfig(
-    /**
-     * Full resource name of the Cloud KMS key.
-     */
+    /** Full resource name of the Cloud KMS key. */
     @JsonProperty("key_name") val keyName: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: BetaGcpExternalKeyConfigTypeEnum
-) : SdkResource(),
-BetaExternalKeyProviderConfig,
-BetaExternalKeyCreateParamsProviderConfig,
-BetaExternalKeyUpdateParamsProviderConfig
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: BetaGcpExternalKeyConfigTypeEnum,
+) :
+    SdkResource(),
+    BetaExternalKeyProviderConfig,
+    BetaExternalKeyCreateParamsProviderConfig,
+    BetaExternalKeyUpdateParamsProviderConfig
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaGcpExternalKeyConfigTypeEnum(@JsonValue val value: String) {
     GCP("gcp");
 
@@ -243,7 +222,8 @@ enum class BetaGcpExternalKeyConfigTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -12,30 +12,19 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaErrorResponse` API schema.
- */
+/** Typed representation of the `BetaErrorResponse` API schema. */
 data class BetaErrorResponse(
-    /**
-     * Required API value serialized in the `error` wire field.
-     */
+    /** Required API value serialized in the `error` wire field. */
     val error: BetaErrorResponseError,
-    /**
-     * Required `string` value serialized in the `request_id` wire field.
-     */
+    /** Required `string` value serialized in the `request_id` wire field. */
     @get:JsonInclude @JsonProperty("request_id") val requestId: String?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: BetaErrorResponseTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: BetaErrorResponseTypeEnum,
 ) : SdkResource(), dev.octri.showcase.anthropic.ErrorBody
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaErrorResponseTypeEnum(@JsonValue val value: String) {
     ERROR("error");
 
@@ -44,19 +33,18 @@ enum class BetaErrorResponseTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Required API value serialized in the `error` wire field.
- */
+/** Required API value serialized in the `error` wire field. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaErrorResponseError.Unknown::class
+    defaultImpl = BetaErrorResponseError.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaInvalidRequestError::class, name = "invalid_request_error"),
@@ -67,15 +55,17 @@ enum class BetaErrorResponseTypeEnum(@JsonValue val value: String) {
     JsonSubTypes.Type(value = BetaRateLimitError::class, name = "rate_limit_error"),
     JsonSubTypes.Type(value = BetaGatewayTimeoutError::class, name = "timeout_error"),
     JsonSubTypes.Type(value = BetaAPIError::class, name = "api_error"),
-    JsonSubTypes.Type(value = BetaOverloadedError::class, name = "overloaded_error")
+    JsonSubTypes.Type(value = BetaOverloadedError::class, name = "overloaded_error"),
 )
 sealed interface BetaErrorResponseError {
     /** A [BetaErrorResponseError] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaErrorResponseError {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaErrorResponseError {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

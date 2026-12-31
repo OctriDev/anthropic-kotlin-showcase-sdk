@@ -10,31 +10,21 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo
 import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `ResponseBashCodeExecutionToolResultBlock` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `ResponseBashCodeExecutionToolResultBlock` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseBashCodeExecutionToolResultBlock(
-    /**
-     * Required API value serialized in the `content` wire field.
-     */
+    /** Required API value serialized in the `content` wire field. */
     val content: ResponseBashCodeExecutionToolResultBlockContent,
-    /**
-     * Required `string` value serialized in the `tool_use_id` wire field.
-     */
+    /** Required `string` value serialized in the `tool_use_id` wire field. */
     @JsonProperty("tool_use_id") val toolUseId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: ResponseBashCodeExecutionToolResultBlockTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: ResponseBashCodeExecutionToolResultBlockTypeEnum,
 ) : SdkResource(), ContentBlock, ContentBlockStartEventContentBlock
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ResponseBashCodeExecutionToolResultBlockTypeEnum(@JsonValue val value: String) {
     BASH_CODE_EXECUTION_TOOL_RESULT("bash_code_execution_tool_result");
 
@@ -43,49 +33,33 @@ enum class ResponseBashCodeExecutionToolResultBlockTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `ResponseCharLocationCitation` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `ResponseCharLocationCitation` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseCharLocationCitation(
-    /**
-     * Required `string` value serialized in the `cited_text` wire field.
-     */
+    /** Required `string` value serialized in the `cited_text` wire field. */
     @JsonProperty("cited_text") val citedText: String,
-    /**
-     * Required `integer` value serialized in the `document_index` wire field.
-     */
+    /** Required `integer` value serialized in the `document_index` wire field. */
     @JsonProperty("document_index") val documentIndex: Long,
-    /**
-     * Required `string` value serialized in the `document_title` wire field.
-     */
+    /** Required `string` value serialized in the `document_title` wire field. */
     @get:JsonInclude @JsonProperty("document_title") val documentTitle: String?,
-    /**
-     * Required `integer` value serialized in the `end_char_index` wire field.
-     */
+    /** Required `integer` value serialized in the `end_char_index` wire field. */
     @JsonProperty("end_char_index") val endCharIndex: Long,
-    /**
-     * Required `string` value serialized in the `file_id` wire field.
-     */
+    /** Required `string` value serialized in the `file_id` wire field. */
     @get:JsonInclude @JsonProperty("file_id") val fileId: String?,
-    /**
-     * Required `integer` value serialized in the `start_char_index` wire field.
-     */
+    /** Required `integer` value serialized in the `start_char_index` wire field. */
     @JsonProperty("start_char_index") val startCharIndex: Long,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: ResponseCharLocationCitationTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: ResponseCharLocationCitationTypeEnum,
 ) : SdkResource(), CitationsDeltaCitation, ResponseTextBlockCitationsItem
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ResponseCharLocationCitationTypeEnum(@JsonValue val value: String) {
     CHAR_LOCATION("char_location");
 
@@ -94,33 +68,25 @@ enum class ResponseCharLocationCitationTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `ResponseCodeExecutionToolResultBlock` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `ResponseCodeExecutionToolResultBlock` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseCodeExecutionToolResultBlock(
-    /**
-     * Required API value serialized in the `content` wire field.
-     */
+    /** Required API value serialized in the `content` wire field. */
     val content: ResponseCodeExecutionToolResultBlockContent,
-    /**
-     * Required `string` value serialized in the `tool_use_id` wire field.
-     */
+    /** Required `string` value serialized in the `tool_use_id` wire field. */
     @JsonProperty("tool_use_id") val toolUseId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: ResponseCodeExecutionToolResultBlockTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: ResponseCodeExecutionToolResultBlockTypeEnum,
 ) : SdkResource(), ContentBlock, ContentBlockStartEventContentBlock
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ResponseCodeExecutionToolResultBlockTypeEnum(@JsonValue val value: String) {
     CODE_EXECUTION_TOOL_RESULT("code_execution_tool_result");
 
@@ -129,29 +95,23 @@ enum class ResponseCodeExecutionToolResultBlockTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Response model for a file uploaded to the container.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Response model for a file uploaded to the container. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseContainerUploadBlock(
-    /**
-     * Required `string` value serialized in the `file_id` wire field.
-     */
+    /** Required `string` value serialized in the `file_id` wire field. */
     @JsonProperty("file_id") val fileId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: ResponseContainerUploadBlockTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: ResponseContainerUploadBlockTypeEnum,
 ) : SdkResource(), ContentBlock, ContentBlockStartEventContentBlock
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ResponseContainerUploadBlockTypeEnum(@JsonValue val value: String) {
     CONTAINER_UPLOAD("container_upload");
 
@@ -160,53 +120,42 @@ enum class ResponseContainerUploadBlockTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `ResponseContentBlockLocationCitation` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `ResponseContentBlockLocationCitation` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseContentBlockLocationCitation(
     /**
      * The full text of the cited block range, concatenated. Always equals the contents of
-     * `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this
-     * field is never a substring of a single block. Not counted toward output tokens, and not counted toward input
-     * tokens when sent back in subsequent turns.
+     * `content[start_block_index:end_block_index]` joined together. The text block is the minimal
+     * citable unit; this field is never a substring of a single block. Not counted toward output
+     * tokens, and not counted toward input tokens when sent back in subsequent turns.
      */
     @JsonProperty("cited_text") val citedText: String,
-    /**
-     * Required `integer` value serialized in the `document_index` wire field.
-     */
+    /** Required `integer` value serialized in the `document_index` wire field. */
     @JsonProperty("document_index") val documentIndex: Long,
-    /**
-     * Required `string` value serialized in the `document_title` wire field.
-     */
+    /** Required `string` value serialized in the `document_title` wire field. */
     @get:JsonInclude @JsonProperty("document_title") val documentTitle: String?,
     /**
-     * Exclusive 0-based end index of the cited block range in the source's `content` array. Always greater than
-     * `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+     * Exclusive 0-based end index of the cited block range in the source's `content` array. Always
+     * greater than `start_block_index`; a single-block citation has `end_block_index =
+     * start_block_index + 1`.
      */
     @JsonProperty("end_block_index") val endBlockIndex: Long,
-    /**
-     * Required `string` value serialized in the `file_id` wire field.
-     */
+    /** Required `string` value serialized in the `file_id` wire field. */
     @get:JsonInclude @JsonProperty("file_id") val fileId: String?,
-    /**
-     * 0-based index of the first cited block in the source's `content` array.
-     */
+    /** 0-based index of the first cited block in the source's `content` array. */
     @JsonProperty("start_block_index") val startBlockIndex: Long,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: ResponseContentBlockLocationCitationTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: ResponseContentBlockLocationCitationTypeEnum,
 ) : SdkResource(), CitationsDeltaCitation, ResponseTextBlockCitationsItem
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ResponseContentBlockLocationCitationTypeEnum(@JsonValue val value: String) {
     CONTENT_BLOCK_LOCATION("content_block_location");
 
@@ -215,49 +164,33 @@ enum class ResponseContentBlockLocationCitationTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `ResponsePageLocationCitation` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `ResponsePageLocationCitation` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponsePageLocationCitation(
-    /**
-     * Required `string` value serialized in the `cited_text` wire field.
-     */
+    /** Required `string` value serialized in the `cited_text` wire field. */
     @JsonProperty("cited_text") val citedText: String,
-    /**
-     * Required `integer` value serialized in the `document_index` wire field.
-     */
+    /** Required `integer` value serialized in the `document_index` wire field. */
     @JsonProperty("document_index") val documentIndex: Long,
-    /**
-     * Required `string` value serialized in the `document_title` wire field.
-     */
+    /** Required `string` value serialized in the `document_title` wire field. */
     @get:JsonInclude @JsonProperty("document_title") val documentTitle: String?,
-    /**
-     * Required `integer` value serialized in the `end_page_number` wire field.
-     */
+    /** Required `integer` value serialized in the `end_page_number` wire field. */
     @JsonProperty("end_page_number") val endPageNumber: Long,
-    /**
-     * Required `string` value serialized in the `file_id` wire field.
-     */
+    /** Required `string` value serialized in the `file_id` wire field. */
     @get:JsonInclude @JsonProperty("file_id") val fileId: String?,
-    /**
-     * Required `integer` value serialized in the `start_page_number` wire field.
-     */
+    /** Required `integer` value serialized in the `start_page_number` wire field. */
     @JsonProperty("start_page_number") val startPageNumber: Long,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: ResponsePageLocationCitationTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: ResponsePageLocationCitationTypeEnum,
 ) : SdkResource(), CitationsDeltaCitation, ResponseTextBlockCitationsItem
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ResponsePageLocationCitationTypeEnum(@JsonValue val value: String) {
     PAGE_LOCATION("page_location");
 
@@ -266,31 +199,28 @@ enum class ResponsePageLocationCitationTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `ResponseRedactedThinkingBlock` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `ResponseRedactedThinkingBlock` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseRedactedThinkingBlock(
     /**
-     * The contents of this redacted thinking block, returned when portions of the model's thinking were
-     * safety-redacted. This field is opaque and encrypted, with no readable content. Pass `redacted_thinking` blocks
-     * back to the API unchanged when continuing a multi-turn conversation. See extended thinking for details.
+     * The contents of this redacted thinking block, returned when portions of the model's thinking
+     * were safety-redacted. This field is opaque and encrypted, with no readable content. Pass
+     * `redacted_thinking` blocks back to the API unchanged when continuing a multi-turn
+     * conversation. See extended thinking for details.
      */
     val data: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: ResponseRedactedThinkingBlockTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: ResponseRedactedThinkingBlockTypeEnum,
 ) : SdkResource(), ContentBlock, ContentBlockStartEventContentBlock
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ResponseRedactedThinkingBlockTypeEnum(@JsonValue val value: String) {
     REDACTED_THINKING("redacted_thinking");
 
@@ -299,55 +229,46 @@ enum class ResponseRedactedThinkingBlockTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `ResponseSearchResultLocationCitation` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `ResponseSearchResultLocationCitation` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseSearchResultLocationCitation(
     /**
      * The full text of the cited block range, concatenated. Always equals the contents of
-     * `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this
-     * field is never a substring of a single block. Not counted toward output tokens, and not counted toward input
-     * tokens when sent back in subsequent turns.
+     * `content[start_block_index:end_block_index]` joined together. The text block is the minimal
+     * citable unit; this field is never a substring of a single block. Not counted toward output
+     * tokens, and not counted toward input tokens when sent back in subsequent turns.
      */
     @JsonProperty("cited_text") val citedText: String,
     /**
-     * Exclusive 0-based end index of the cited block range in the source's `content` array. Always greater than
-     * `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+     * Exclusive 0-based end index of the cited block range in the source's `content` array. Always
+     * greater than `start_block_index`; a single-block citation has `end_block_index =
+     * start_block_index + 1`.
      */
     @JsonProperty("end_block_index") val endBlockIndex: Long,
     /**
-     * 0-based index of the cited search result among all `search_result` content blocks in the request, in the order
-     * they appear across messages and tool results. Counted separately from `document_index`; server-side web search
-     * results are not included in this count.
+     * 0-based index of the cited search result among all `search_result` content blocks in the
+     * request, in the order they appear across messages and tool results. Counted separately from
+     * `document_index`; server-side web search results are not included in this count.
      */
     @JsonProperty("search_result_index") val searchResultIndex: Long,
-    /**
-     * Required `string` value serialized in the `source` wire field.
-     */
+    /** Required `string` value serialized in the `source` wire field. */
     val source: String,
-    /**
-     * 0-based index of the first cited block in the source's `content` array.
-     */
+    /** 0-based index of the first cited block in the source's `content` array. */
     @JsonProperty("start_block_index") val startBlockIndex: Long,
-    /**
-     * Required `string` value serialized in the `title` wire field.
-     */
+    /** Required `string` value serialized in the `title` wire field. */
     @get:JsonInclude val title: String?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: ResponseSearchResultLocationCitationTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: ResponseSearchResultLocationCitationTypeEnum,
 ) : SdkResource(), CitationsDeltaCitation, ResponseTextBlockCitationsItem
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ResponseSearchResultLocationCitationTypeEnum(@JsonValue val value: String) {
     SEARCH_RESULT_LOCATION("search_result_location");
 
@@ -356,46 +277,35 @@ enum class ResponseSearchResultLocationCitationTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `ResponseServerToolUseBlock` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `ResponseServerToolUseBlock` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseServerToolUseBlock(
-    /**
-     * Required API value serialized in the `caller` wire field.
-     */
+    /** Required API value serialized in the `caller` wire field. */
     val caller: ResponseServerToolUseBlockCaller,
-    /**
-     * Required `string` value serialized in the `id` wire field.
-     */
+    /** Required `string` value serialized in the `id` wire field. */
     val id: String,
-    /**
-     * Required object value serialized in the `input` wire field.
-     */
+    /** Required object value serialized in the `input` wire field. */
     val input: Map<String, Any>,
-    /**
-     * Required enumerated value serialized in the `name` wire field.
-     */
+    /** Required enumerated value serialized in the `name` wire field. */
     val name: ResponseServerToolUseBlockNameEnum,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: ResponseServerToolUseBlockTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: ResponseServerToolUseBlockTypeEnum,
 ) : SdkResource(), ContentBlock, ContentBlockStartEventContentBlock
 
-/**
- * Required enumerated value serialized in the `name` wire field.
- */
-class ResponseServerToolUseBlockNameEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ResponseServerToolUseBlockNameEnum && value == other.value
+/** Required enumerated value serialized in the `name` wire field. */
+class ResponseServerToolUseBlockNameEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ResponseServerToolUseBlockNameEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -403,19 +313,23 @@ class ResponseServerToolUseBlockNameEnum private constructor(
         @JvmField val WEB_SEARCH = ResponseServerToolUseBlockNameEnum("web_search")
         @JvmField val WEB_FETCH = ResponseServerToolUseBlockNameEnum("web_fetch")
         @JvmField val CODE_EXECUTION = ResponseServerToolUseBlockNameEnum("code_execution")
-        @JvmField val BASH_CODE_EXECUTION = ResponseServerToolUseBlockNameEnum("bash_code_execution")
-        @JvmField val TEXT_EDITOR_CODE_EXECUTION = ResponseServerToolUseBlockNameEnum("text_editor_code_execution")
-        @JvmField val TOOL_SEARCH_TOOL_REGEX = ResponseServerToolUseBlockNameEnum("tool_search_tool_regex")
-        @JvmField val TOOL_SEARCH_TOOL_BM25 = ResponseServerToolUseBlockNameEnum("tool_search_tool_bm25")
+        @JvmField
+        val BASH_CODE_EXECUTION = ResponseServerToolUseBlockNameEnum("bash_code_execution")
+        @JvmField
+        val TEXT_EDITOR_CODE_EXECUTION =
+            ResponseServerToolUseBlockNameEnum("text_editor_code_execution")
+        @JvmField
+        val TOOL_SEARCH_TOOL_REGEX = ResponseServerToolUseBlockNameEnum("tool_search_tool_regex")
+        @JvmField
+        val TOOL_SEARCH_TOOL_BM25 = ResponseServerToolUseBlockNameEnum("tool_search_tool_bm25")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ResponseServerToolUseBlockNameEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ResponseServerToolUseBlockNameEnum(value)
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ResponseServerToolUseBlockTypeEnum(@JsonValue val value: String) {
     SERVER_TOOL_USE("server_tool_use");
 
@@ -424,35 +338,29 @@ enum class ResponseServerToolUseBlockTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `ResponseTextBlock` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `ResponseTextBlock` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseTextBlock(
     /**
-     * Citations supporting the text block. The type of citation returned will depend on the type of document being
-     * cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document
-     * results in `content_block_location`.
+     * Citations supporting the text block. The type of citation returned will depend on the type of
+     * document being cited. Citing a PDF results in `page_location`, plain text results in
+     * `char_location`, and content document results in `content_block_location`.
      */
     @get:JsonInclude val citations: List<ResponseTextBlockCitationsItem>?,
-    /**
-     * Required `string` value serialized in the `text` wire field.
-     */
+    /** Required `string` value serialized in the `text` wire field. */
     val text: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: ResponseTextBlockTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: ResponseTextBlockTypeEnum,
 ) : SdkResource(), ContentBlock, ContentBlockStartEventContentBlock
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ResponseTextBlockTypeEnum(@JsonValue val value: String) {
     TEXT("text");
 
@@ -461,33 +369,25 @@ enum class ResponseTextBlockTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `ResponseTextEditorCodeExecutionToolResultBlock` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `ResponseTextEditorCodeExecutionToolResultBlock` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseTextEditorCodeExecutionToolResultBlock(
-    /**
-     * Required API value serialized in the `content` wire field.
-     */
+    /** Required API value serialized in the `content` wire field. */
     val content: ResponseTextEditorCodeExecutionToolResultBlockContent,
-    /**
-     * Required `string` value serialized in the `tool_use_id` wire field.
-     */
+    /** Required `string` value serialized in the `tool_use_id` wire field. */
     @JsonProperty("tool_use_id") val toolUseId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: ResponseTextEditorCodeExecutionToolResultBlockTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: ResponseTextEditorCodeExecutionToolResultBlockTypeEnum,
 ) : SdkResource(), ContentBlock, ContentBlockStartEventContentBlock
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ResponseTextEditorCodeExecutionToolResultBlockTypeEnum(@JsonValue val value: String) {
     TEXT_EDITOR_CODE_EXECUTION_TOOL_RESULT("text_editor_code_execution_tool_result");
 
@@ -496,36 +396,31 @@ enum class ResponseTextEditorCodeExecutionToolResultBlockTypeEnum(@JsonValue val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `ResponseThinkingBlock` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `ResponseThinkingBlock` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseThinkingBlock(
     /**
-     * A value used to verify that this thinking block was generated by Claude when it is passed back to the API. This
-     * is an opaque field and should not be interpreted or parsed. When passing thinking blocks back to the API
-     * (required when using tools with extended thinking), pass them back exactly as received, with this field intact.
-     * See extended thinking for details.
+     * A value used to verify that this thinking block was generated by Claude when it is passed
+     * back to the API. This is an opaque field and should not be interpreted or parsed. When
+     * passing thinking blocks back to the API (required when using tools with extended thinking),
+     * pass them back exactly as received, with this field intact. See extended thinking for
+     * details.
      */
     val signature: String,
-    /**
-     * The text of Claude's thinking process for this block.
-     */
+    /** The text of Claude's thinking process for this block. */
     val thinking: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: ResponseThinkingBlockTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: ResponseThinkingBlockTypeEnum,
 ) : SdkResource(), ContentBlock, ContentBlockStartEventContentBlock
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ResponseThinkingBlockTypeEnum(@JsonValue val value: String) {
     THINKING("thinking");
 
@@ -534,33 +429,25 @@ enum class ResponseThinkingBlockTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `ResponseToolSearchToolResultBlock` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `ResponseToolSearchToolResultBlock` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseToolSearchToolResultBlock(
-    /**
-     * Required API value serialized in the `content` wire field.
-     */
+    /** Required API value serialized in the `content` wire field. */
     val content: ResponseToolSearchToolResultBlockContent,
-    /**
-     * Required `string` value serialized in the `tool_use_id` wire field.
-     */
+    /** Required `string` value serialized in the `tool_use_id` wire field. */
     @JsonProperty("tool_use_id") val toolUseId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: ResponseToolSearchToolResultBlockTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: ResponseToolSearchToolResultBlockTypeEnum,
 ) : SdkResource(), ContentBlock, ContentBlockStartEventContentBlock
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ResponseToolSearchToolResultBlockTypeEnum(@JsonValue val value: String) {
     TOOL_SEARCH_TOOL_RESULT("tool_search_tool_result");
 
@@ -569,45 +456,31 @@ enum class ResponseToolSearchToolResultBlockTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `ResponseToolUseBlock` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `ResponseToolUseBlock` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseToolUseBlock(
-    /**
-     * Required API value serialized in the `caller` wire field.
-     */
+    /** Required API value serialized in the `caller` wire field. */
     val caller: ResponseToolUseBlockCaller,
-    /**
-     * Required `string` value serialized in the `id` wire field.
-     */
+    /** Required `string` value serialized in the `id` wire field. */
     val id: String,
-    /**
-     * Required object value serialized in the `input` wire field.
-     */
+    /** Required object value serialized in the `input` wire field. */
     val input: Map<String, Any>,
-    /**
-     * Required `string` value serialized in the `name` wire field.
-     */
+    /** Required `string` value serialized in the `name` wire field. */
     val name: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: ResponseToolUseBlockTypeEnum,
-    /**
-     * For a toolset member tool_use, the toolset family.
-     */
-    @JsonProperty("toolset_name") val toolsetName: String? = null
+    /** For a toolset member tool_use, the toolset family. */
+    @JsonProperty("toolset_name") val toolsetName: String? = null,
 ) : SdkResource(), ContentBlock, ContentBlockStartEventContentBlock
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ResponseToolUseBlockTypeEnum(@JsonValue val value: String) {
     TOOL_USE("tool_use");
 
@@ -616,30 +489,22 @@ enum class ResponseToolUseBlockTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `ResponseWebFetchToolResultBlock` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `ResponseWebFetchToolResultBlock` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseWebFetchToolResultBlock(
-    /**
-     * Required API value serialized in the `caller` wire field.
-     */
+    /** Required API value serialized in the `caller` wire field. */
     val caller: ResponseWebFetchToolResultBlockCaller,
-    /**
-     * Required API value serialized in the `content` wire field.
-     */
+    /** Required API value serialized in the `content` wire field. */
     val content: ResponseWebFetchToolResultBlockContent,
-    /**
-     * Required `string` value serialized in the `tool_use_id` wire field.
-     */
+    /** Required `string` value serialized in the `tool_use_id` wire field. */
     @JsonProperty("tool_use_id") val toolUseId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: ResponseWebFetchToolResultBlockTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: ResponseWebFetchToolResultBlockTypeEnum,
 ) : SdkResource(), ContentBlock, ContentBlockStartEventContentBlock

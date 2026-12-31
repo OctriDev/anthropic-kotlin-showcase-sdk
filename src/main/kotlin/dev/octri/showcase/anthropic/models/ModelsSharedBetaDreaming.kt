@@ -10,27 +10,19 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaAPIError` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaAPIError` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaAPIError(
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
+    /** Required `string` value serialized in the `message` wire field. */
     val message: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: BetaAPIErrorTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: BetaAPIErrorTypeEnum,
 ) : SdkResource(), BetaManagedAgentsError, BetaDreamingError, BetaErrorResponseError
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaAPIErrorTypeEnum(@JsonValue val value: String) {
     API_ERROR("api_error");
 
@@ -39,29 +31,23 @@ enum class BetaAPIErrorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaAuthenticationError` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaAuthenticationError` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaAuthenticationError(
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
+    /** Required `string` value serialized in the `message` wire field. */
     val message: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: BetaAuthenticationErrorTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: BetaAuthenticationErrorTypeEnum,
 ) : SdkResource(), BetaManagedAgentsError, BetaDreamingError, BetaErrorResponseError
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaAuthenticationErrorTypeEnum(@JsonValue val value: String) {
     AUTHENTICATION_ERROR("authentication_error");
 
@@ -70,29 +56,23 @@ enum class BetaAuthenticationErrorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaBillingError` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaBillingError` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaBillingError(
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
+    /** Required `string` value serialized in the `message` wire field. */
     val message: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: BetaBillingErrorTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: BetaBillingErrorTypeEnum,
 ) : SdkResource(), BetaManagedAgentsError, BetaDreamingError, BetaErrorResponseError
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaBillingErrorTypeEnum(@JsonValue val value: String) {
     BILLING_ERROR("billing_error");
 
@@ -101,19 +81,18 @@ enum class BetaBillingErrorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaDreamingError` API schema.
- */
+/** Typed representation of the `BetaDreamingError` API schema. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaDreamingError.Unknown::class
+    defaultImpl = BetaDreamingError.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaInvalidRequestError::class, name = "invalid_request_error"),
@@ -125,36 +104,30 @@ enum class BetaBillingErrorTypeEnum(@JsonValue val value: String) {
     JsonSubTypes.Type(value = BetaGatewayTimeoutError::class, name = "timeout_error"),
     JsonSubTypes.Type(value = BetaAPIError::class, name = "api_error"),
     JsonSubTypes.Type(value = BetaOverloadedError::class, name = "overloaded_error"),
-    JsonSubTypes.Type(value = BetaTargetStoreHeldError::class, name = "conflict_error")
+    JsonSubTypes.Type(value = BetaTargetStoreHeldError::class, name = "conflict_error"),
 )
 sealed interface BetaDreamingError {
     /** A [BetaDreamingError] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaDreamingError {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaDreamingError {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Typed representation of the `BetaDreamingErrorResponse` API schema.
- */
+/** Typed representation of the `BetaDreamingErrorResponse` API schema. */
 data class BetaDreamingErrorResponse(
-    /**
-     * Always "error" for error responses
-     */
+    /** Always "error" for error responses */
     val type: BetaDreamingErrorResponseTypeEnum,
-    /**
-     * Required API value serialized in the `error` wire field.
-     */
-    val error: BetaDreamingError
+    /** Required API value serialized in the `error` wire field. */
+    val error: BetaDreamingError,
 ) : SdkResource(), dev.octri.showcase.anthropic.ErrorBody
 
-/**
- * Always "error" for error responses
- */
+/** Always "error" for error responses */
 enum class BetaDreamingErrorResponseTypeEnum(@JsonValue val value: String) {
     ERROR("error");
 
@@ -163,29 +136,23 @@ enum class BetaDreamingErrorResponseTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaGatewayTimeoutError` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaGatewayTimeoutError` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaGatewayTimeoutError(
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
+    /** Required `string` value serialized in the `message` wire field. */
     val message: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: BetaGatewayTimeoutErrorTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: BetaGatewayTimeoutErrorTypeEnum,
 ) : SdkResource(), BetaManagedAgentsError, BetaDreamingError, BetaErrorResponseError
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaGatewayTimeoutErrorTypeEnum(@JsonValue val value: String) {
     TIMEOUT_ERROR("timeout_error");
 
@@ -194,29 +161,23 @@ enum class BetaGatewayTimeoutErrorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaInvalidRequestError` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaInvalidRequestError` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaInvalidRequestError(
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
+    /** Required `string` value serialized in the `message` wire field. */
     val message: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: BetaInvalidRequestErrorTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: BetaInvalidRequestErrorTypeEnum,
 ) : SdkResource(), BetaManagedAgentsError, BetaDreamingError, BetaErrorResponseError
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaInvalidRequestErrorTypeEnum(@JsonValue val value: String) {
     INVALID_REQUEST_ERROR("invalid_request_error");
 
@@ -225,29 +186,23 @@ enum class BetaInvalidRequestErrorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaNotFoundError` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaNotFoundError` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaNotFoundError(
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
+    /** Required `string` value serialized in the `message` wire field. */
     val message: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: BetaNotFoundErrorTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: BetaNotFoundErrorTypeEnum,
 ) : SdkResource(), BetaManagedAgentsError, BetaDreamingError, BetaErrorResponseError
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaNotFoundErrorTypeEnum(@JsonValue val value: String) {
     NOT_FOUND_ERROR("not_found_error");
 
@@ -256,29 +211,23 @@ enum class BetaNotFoundErrorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaOverloadedError` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaOverloadedError` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaOverloadedError(
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
+    /** Required `string` value serialized in the `message` wire field. */
     val message: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: BetaOverloadedErrorTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: BetaOverloadedErrorTypeEnum,
 ) : SdkResource(), BetaManagedAgentsError, BetaDreamingError, BetaErrorResponseError
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaOverloadedErrorTypeEnum(@JsonValue val value: String) {
     OVERLOADED_ERROR("overloaded_error");
 
@@ -287,29 +236,23 @@ enum class BetaOverloadedErrorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaPermissionError` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaPermissionError` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaPermissionError(
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
+    /** Required `string` value serialized in the `message` wire field. */
     val message: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: BetaPermissionErrorTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: BetaPermissionErrorTypeEnum,
 ) : SdkResource(), BetaManagedAgentsError, BetaDreamingError, BetaErrorResponseError
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaPermissionErrorTypeEnum(@JsonValue val value: String) {
     PERMISSION_ERROR("permission_error");
 
@@ -318,29 +261,23 @@ enum class BetaPermissionErrorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaRateLimitError` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaRateLimitError` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRateLimitError(
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
+    /** Required `string` value serialized in the `message` wire field. */
     val message: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: BetaRateLimitErrorTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: BetaRateLimitErrorTypeEnum,
 ) : SdkResource(), BetaManagedAgentsError, BetaDreamingError, BetaErrorResponseError
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaRateLimitErrorTypeEnum(@JsonValue val value: String) {
     RATE_LIMIT_ERROR("rate_limit_error");
 
@@ -349,34 +286,32 @@ enum class BetaRateLimitErrorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The `output_behavior.memory_store_id` target is still held by a prior `{type: "update_existing"}` dream — one that is
- * `pending` or `running`, or was canceled with its final writes still landing. Rarely the named dream has just finished
- * (`completed`/`failed`) and its execution is still closing; an immediate retry then almost always succeeds. The
- * message names the holding dream when the server can identify it (rarely omitted); poll it to a terminal state or
- * cancel it, then…
+ * The `output_behavior.memory_store_id` target is still held by a prior `{type: "update_existing"}`
+ * dream — one that is `pending` or `running`, or was canceled with its final writes still landing.
+ * Rarely the named dream has just finished (`completed`/`failed`) and its execution is still
+ * closing; an immediate retry then almost always succeeds. The message names the holding dream when
+ * the server can identify it (rarely omitted); poll it to a terminal state or cancel it, then…
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaTargetStoreHeldError(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: BetaTargetStoreHeldErrorTypeEnum,
     /**
-     * Human-readable description of the conflict, naming the dream that holds the target store when the server can
-     * identify it.
+     * Human-readable description of the conflict, naming the dream that holds the target store when
+     * the server can identify it.
      */
-    val message: String? = null
+    val message: String? = null,
 ) : SdkResource(), BetaDreamingError
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaTargetStoreHeldErrorTypeEnum(@JsonValue val value: String) {
     CONFLICT_ERROR("conflict_error");
 
@@ -385,7 +320,8 @@ enum class BetaTargetStoreHeldErrorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

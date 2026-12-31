@@ -7,53 +7,51 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Structured information about a refusal.
- */
+/** Structured information about a refusal. */
 data class BetaRefusalStopDetails(
     /**
-     * The policy category that triggered the refusal. `null` when the refusal doesn't map to a named category.
+     * The policy category that triggered the refusal. `null` when the refusal doesn't map to a
+     * named category.
      */
     @get:JsonInclude val category: BetaRefusalCategory?,
     /**
-     * Human-readable explanation of the refusal. This text is not guaranteed to be stable. `null` when no explanation
-     * is available for the category.
+     * Human-readable explanation of the refusal. This text is not guaranteed to be stable. `null`
+     * when no explanation is available for the category.
      */
     @get:JsonInclude val explanation: String?,
     /**
-     * Opaque code that refunds the cache-miss cost when retrying this refused request on the fallback model. Pass it as
-     * `fallback_credit_token` on the retry request. Expires 5 minutes after the refusal. The retry is sent either with
-     * the same request body (`system`, `messages`, `tools`, and other render-shaping fields), or with the same body
-     * plus one appended `assistant` message whose content is the partial text (with any trailing whitespace stripped
+     * Opaque code that refunds the cache-miss cost when retrying this refused request on the
+     * fallback model. Pass it as `fallback_credit_token` on the retry request. Expires 5 minutes
+     * after the refusal. The retry is sent either with the same request body (`system`, `messages`,
+     * `tools`, and other render-shaping fields), or with the same body plus one appended
+     * `assistant` message whose content is the partial text (with any trailing whitespace stripped
      * from the final text block) and…
      */
     @get:JsonInclude @JsonProperty("fallback_credit_token") val fallbackCreditToken: String?,
     /**
-     * Whether the accompanying `fallback_credit_token` may be redeemed with the appended-assistant retry form. Only set
-     * when `fallback_credit_token` is present. `true`: retry by resending the same request body plus one appended
-     * `assistant` message whose content is this response's `content` with any trailing whitespace stripped from the
-     * final text block and unpaired `tool_use` blocks omitted (the same appended-turn shape described on
+     * Whether the accompanying `fallback_credit_token` may be redeemed with the appended-assistant
+     * retry form. Only set when `fallback_credit_token` is present. `true`: retry by resending the
+     * same request body plus one appended `assistant` message whose content is this response's
+     * `content` with any trailing whitespace stripped from the final text block and unpaired
+     * `tool_use` blocks omitted (the same appended-turn shape described on
      * `fallback_credit_token`), with the token…
      */
-    @get:JsonInclude @JsonProperty("fallback_has_prefill_claim") val fallbackHasPrefillClaim: Boolean?,
+    @get:JsonInclude
+    @JsonProperty("fallback_has_prefill_claim")
+    val fallbackHasPrefillClaim: Boolean?,
     /**
-     * The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the
-     * fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry
-     * directly. Null otherwise.
+     * The server's suggested retry target for this refusal. Populated when a fallback attempt could
+     * not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the
+     * fallback model the caller can retry directly. Null otherwise.
      */
     @get:JsonInclude @JsonProperty("recommended_model") val recommendedModel: String?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: BetaRefusalStopDetailsTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: BetaRefusalStopDetailsTypeEnum,
 ) : SdkResource()
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaRefusalStopDetailsTypeEnum(@JsonValue val value: String) {
     REFUSAL("refusal");
 
@@ -62,7 +60,8 @@ enum class BetaRefusalStopDetailsTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

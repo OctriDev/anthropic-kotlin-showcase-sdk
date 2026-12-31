@@ -11,15 +11,18 @@ import dev.octri.showcase.anthropic.models.BetaServiceAccountTarget
 
 class BetaOrganizationsFederationRulesNamespace(private val clientConfig: ClientConfig) {
     val workspaces: BetaOrganizationsFederationRulesWorkspacesNamespace
+
     init {
         workspaces = BetaOrganizationsFederationRulesWorkspacesNamespace(clientConfig)
     }
+
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Create a
-     * federation rule owned by your organization. The referenced issuer and the target service account must already
-     * exist in the same organization; invalid references are rejected with a 400 error. The workspace reference is
-     * validated. Membership is not checked at…
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. Create a federation rule owned by your organization. The
+     * referenced issuer and the target service account must already exist in the same organization;
+     * invalid references are rejected with a 400 error. The workspace reference is validated.
+     * Membership is not checked at…
      */
     fun create(
         issuerId: String,
@@ -33,30 +36,32 @@ class BetaOrganizationsFederationRulesNamespace(private val clientConfig: Client
         description: String? = null,
         tokenLifetimeSeconds: Long? = null,
         workspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaFederationRule {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsFederationRules.createBetaOrganizationsFederationRules(
-            clientConfig,
-            issuerId,
-            match,
-            name,
-            oauthScope,
-            target,
-            anthropicBeta,
-            appliesToAllWorkspaces,
-            attributes,
-            description,
-            tokenLifetimeSeconds,
-            workspaceId,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations
+            .BetaOrganizationsFederationRules
+            .createBetaOrganizationsFederationRules(
+                clientConfig,
+                issuerId,
+                match,
+                name,
+                oauthScope,
+                target,
+                anthropicBeta,
+                appliesToAllWorkspaces,
+                attributes,
+                description,
+                tokenLifetimeSeconds,
+                workspaceId,
+                options,
+            )
     }
 
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List
-     * federation rules in your organization. Optionally filter by issuer with `issuer_id`. Archived rules are excluded
-     * unless `include_archived=true`.
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. List federation rules in your organization. Optionally filter
+     * by issuer with `issuer_id`. Archived rules are excluded unless `include_archived=true`.
      */
     fun list(
         limit: Long? = null,
@@ -64,24 +69,26 @@ class BetaOrganizationsFederationRulesNamespace(private val clientConfig: Client
         issuerId: String? = null,
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaFederationRuleListResponse {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsFederationRules.listBetaOrganizationsFederationRules(
-            clientConfig,
-            limit,
-            page,
-            issuerId,
-            includeArchived,
-            anthropicBeta,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations
+            .BetaOrganizationsFederationRules
+            .listBetaOrganizationsFederationRules(
+                clientConfig,
+                limit,
+                page,
+                issuerId,
+                includeArchived,
+                anthropicBeta,
+                options,
+            )
     }
 
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List
-     * federation rules in your organization. Optionally filter by issuer with `issuer_id`. Archived rules are excluded
-     * unless `include_archived=true`.
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. List federation rules in your organization. Optionally filter
+     * by issuer with `issuer_id`. Archived rules are excluded unless `include_archived=true`.
      */
     fun listPaginated(
         limit: Long? = null,
@@ -89,24 +96,26 @@ class BetaOrganizationsFederationRulesNamespace(private val clientConfig: Client
         issuerId: String? = null,
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaFederationRule> {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsFederationRules.listBetaOrganizationsFederationRulesPaginated(
-            clientConfig,
-            limit,
-            page,
-            issuerId,
-            includeArchived,
-            anthropicBeta,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations
+            .BetaOrganizationsFederationRules
+            .listBetaOrganizationsFederationRulesPaginated(
+                clientConfig,
+                limit,
+                page,
+                issuerId,
+                includeArchived,
+                anthropicBeta,
+                options,
+            )
     }
 
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List
-     * federation rules in your organization. Optionally filter by issuer with `issuer_id`. Archived rules are excluded
-     * unless `include_archived=true`.
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. List federation rules in your organization. Optionally filter
+     * by issuer with `issuer_id`. Archived rules are excluded unless `include_archived=true`.
      */
     fun listPages(
         limit: Long? = null,
@@ -114,43 +123,48 @@ class BetaOrganizationsFederationRulesNamespace(private val clientConfig: Client
         issuerId: String? = null,
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<BetaFederationRuleListResponse, BetaFederationRule>> {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsFederationRules.listBetaOrganizationsFederationRulesPages(
-            clientConfig,
-            limit,
-            page,
-            issuerId,
-            includeArchived,
-            anthropicBeta,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations
+            .BetaOrganizationsFederationRules
+            .listBetaOrganizationsFederationRulesPages(
+                clientConfig,
+                limit,
+                page,
+                issuerId,
+                includeArchived,
+                anthropicBeta,
+                options,
+            )
     }
 
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Retrieve a
-     * federation rule by its ID (`fdrl_...`).
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. Retrieve a federation rule by its ID (`fdrl_...`).
      */
     fun retrieve(
         federationRuleId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaFederationRule {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsFederationRules.retrieveBetaOrganizationsFederationRules(
-            clientConfig,
-            federationRuleId,
-            anthropicBeta,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations
+            .BetaOrganizationsFederationRules
+            .retrieveBetaOrganizationsFederationRules(
+                clientConfig,
+                federationRuleId,
+                anthropicBeta,
+                options,
+            )
     }
 
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Partially
-     * update a federation rule. `issuer_id` is immutable. `match` and `target` are replaced as whole objects when set.
-     * Referenced service accounts and workspaces must exist in your organization; invalid references are rejected with
-     * a 400 error. Archived rules…
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. Partially update a federation rule. `issuer_id` is immutable.
+     * `match` and `target` are replaced as whole objects when set. Referenced service accounts and
+     * workspaces must exist in your organization; invalid references are rejected with a 400 error.
+     * Archived rules…
      */
     fun update(
         federationRuleId: String,
@@ -164,58 +178,67 @@ class BetaOrganizationsFederationRulesNamespace(private val clientConfig: Client
         target: BetaServiceAccountTarget? = null,
         tokenLifetimeSeconds: Long? = null,
         workspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaFederationRule {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsFederationRules.updateBetaOrganizationsFederationRules(
-            clientConfig,
-            federationRuleId,
-            anthropicBeta,
-            appliesToAllWorkspaces,
-            attributes,
-            description,
-            match,
-            name,
-            oauthScope,
-            target,
-            tokenLifetimeSeconds,
-            workspaceId,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations
+            .BetaOrganizationsFederationRules
+            .updateBetaOrganizationsFederationRules(
+                clientConfig,
+                federationRuleId,
+                anthropicBeta,
+                appliesToAllWorkspaces,
+                attributes,
+                description,
+                match,
+                name,
+                oauthScope,
+                target,
+                tokenLifetimeSeconds,
+                workspaceId,
+                options,
+            )
     }
 
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Archive a
-     * federation rule. Token exchange through this rule stops immediately. Idempotent; re-archiving returns the rule
-     * with its original `archived_at`. Archiving clears the rule's workspace targeting (`workspace_id` and
-     * `workspace_ids` are emptied). Tokens already…
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. Archive a federation rule. Token exchange through this rule
+     * stops immediately. Idempotent; re-archiving returns the rule with its original `archived_at`.
+     * Archiving clears the rule's workspace targeting (`workspace_id` and `workspace_ids` are
+     * emptied). Tokens already…
      */
     fun archive(
         federationRuleId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaFederationRule {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsFederationRules.archiveBetaOrganizationsFederationRules(
-            clientConfig,
-            federationRuleId,
-            anthropicBeta,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations
+            .BetaOrganizationsFederationRules
+            .archiveBetaOrganizationsFederationRules(
+                clientConfig,
+                federationRuleId,
+                anthropicBeta,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
     /**
-     * The operations of [BetaOrganizationsFederationRulesNamespace], returning the [SdkResponse] envelope around each
-     * result.
+     * The operations of [BetaOrganizationsFederationRulesNamespace], returning the [SdkResponse]
+     * envelope around each result.
      */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-         * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Create
-         * a federation rule owned by your organization. The referenced issuer and the target service account must
-         * already exist in the same organization; invalid references are rejected with a 400 error. The workspace
+         * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login
+         * --scope org:admin` or a workload identity federation rule; Admin API keys are not
+         * accepted. See Manage WIF with the Admin API. Create a federation rule owned by your
+         * organization. The referenced issuer and the target service account must already exist in
+         * the same organization; invalid references are rejected with a 400 error. The workspace
          * reference is validated. Membership is not checked at…
          */
         fun create(
@@ -230,30 +253,33 @@ class BetaOrganizationsFederationRulesNamespace(private val clientConfig: Client
             description: String? = null,
             tokenLifetimeSeconds: Long? = null,
             workspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaFederationRule> {
-            return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsFederationRules.createBetaOrganizationsFederationRulesWithRawResponse(
-                clientConfig,
-                issuerId,
-                match,
-                name,
-                oauthScope,
-                target,
-                anthropicBeta,
-                appliesToAllWorkspaces,
-                attributes,
-                description,
-                tokenLifetimeSeconds,
-                workspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.organizations
+                .BetaOrganizationsFederationRules
+                .createBetaOrganizationsFederationRulesWithRawResponse(
+                    clientConfig,
+                    issuerId,
+                    match,
+                    name,
+                    oauthScope,
+                    target,
+                    anthropicBeta,
+                    appliesToAllWorkspaces,
+                    attributes,
+                    description,
+                    tokenLifetimeSeconds,
+                    workspaceId,
+                    options,
+                )
         }
 
         /**
-         * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-         * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List
-         * federation rules in your organization. Optionally filter by issuer with `issuer_id`. Archived rules are
-         * excluded unless `include_archived=true`.
+         * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login
+         * --scope org:admin` or a workload identity federation rule; Admin API keys are not
+         * accepted. See Manage WIF with the Admin API. List federation rules in your organization.
+         * Optionally filter by issuer with `issuer_id`. Archived rules are excluded unless
+         * `include_archived=true`.
          */
         fun list(
             limit: Long? = null,
@@ -261,42 +287,48 @@ class BetaOrganizationsFederationRulesNamespace(private val clientConfig: Client
             issuerId: String? = null,
             includeArchived: Boolean? = null,
             anthropicBeta: List<AnthropicBeta>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaFederationRuleListResponse> {
-            return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsFederationRules.listBetaOrganizationsFederationRulesWithRawResponse(
-                clientConfig,
-                limit,
-                page,
-                issuerId,
-                includeArchived,
-                anthropicBeta,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.organizations
+                .BetaOrganizationsFederationRules
+                .listBetaOrganizationsFederationRulesWithRawResponse(
+                    clientConfig,
+                    limit,
+                    page,
+                    issuerId,
+                    includeArchived,
+                    anthropicBeta,
+                    options,
+                )
         }
 
         /**
-         * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-         * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API.
-         * Retrieve a federation rule by its ID (`fdrl_...`).
+         * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login
+         * --scope org:admin` or a workload identity federation rule; Admin API keys are not
+         * accepted. See Manage WIF with the Admin API. Retrieve a federation rule by its ID
+         * (`fdrl_...`).
          */
         fun retrieve(
             federationRuleId: String,
             anthropicBeta: List<AnthropicBeta>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaFederationRule> {
-            return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsFederationRules.retrieveBetaOrganizationsFederationRulesWithRawResponse(
-                clientConfig,
-                federationRuleId,
-                anthropicBeta,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.organizations
+                .BetaOrganizationsFederationRules
+                .retrieveBetaOrganizationsFederationRulesWithRawResponse(
+                    clientConfig,
+                    federationRuleId,
+                    anthropicBeta,
+                    options,
+                )
         }
 
         /**
-         * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-         * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API.
-         * Partially update a federation rule. `issuer_id` is immutable. `match` and `target` are replaced as whole
-         * objects when set. Referenced service accounts and workspaces must exist in your organization; invalid
+         * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login
+         * --scope org:admin` or a workload identity federation rule; Admin API keys are not
+         * accepted. See Manage WIF with the Admin API. Partially update a federation rule.
+         * `issuer_id` is immutable. `match` and `target` are replaced as whole objects when set.
+         * Referenced service accounts and workspaces must exist in your organization; invalid
          * references are rejected with a 400 error. Archived rules…
          */
         fun update(
@@ -311,44 +343,48 @@ class BetaOrganizationsFederationRulesNamespace(private val clientConfig: Client
             target: BetaServiceAccountTarget? = null,
             tokenLifetimeSeconds: Long? = null,
             workspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaFederationRule> {
-            return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsFederationRules.updateBetaOrganizationsFederationRulesWithRawResponse(
-                clientConfig,
-                federationRuleId,
-                anthropicBeta,
-                appliesToAllWorkspaces,
-                attributes,
-                description,
-                match,
-                name,
-                oauthScope,
-                target,
-                tokenLifetimeSeconds,
-                workspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.organizations
+                .BetaOrganizationsFederationRules
+                .updateBetaOrganizationsFederationRulesWithRawResponse(
+                    clientConfig,
+                    federationRuleId,
+                    anthropicBeta,
+                    appliesToAllWorkspaces,
+                    attributes,
+                    description,
+                    match,
+                    name,
+                    oauthScope,
+                    target,
+                    tokenLifetimeSeconds,
+                    workspaceId,
+                    options,
+                )
         }
 
         /**
-         * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-         * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API.
-         * Archive a federation rule. Token exchange through this rule stops immediately. Idempotent; re-archiving
-         * returns the rule with its original `archived_at`. Archiving clears the rule's workspace targeting
-         * (`workspace_id` and `workspace_ids` are emptied). Tokens already…
+         * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login
+         * --scope org:admin` or a workload identity federation rule; Admin API keys are not
+         * accepted. See Manage WIF with the Admin API. Archive a federation rule. Token exchange
+         * through this rule stops immediately. Idempotent; re-archiving returns the rule with its
+         * original `archived_at`. Archiving clears the rule's workspace targeting (`workspace_id`
+         * and `workspace_ids` are emptied). Tokens already…
          */
         fun archive(
             federationRuleId: String,
             anthropicBeta: List<AnthropicBeta>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaFederationRule> {
-            return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsFederationRules.archiveBetaOrganizationsFederationRulesWithRawResponse(
-                clientConfig,
-                federationRuleId,
-                anthropicBeta,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.organizations
+                .BetaOrganizationsFederationRules
+                .archiveBetaOrganizationsFederationRulesWithRawResponse(
+                    clientConfig,
+                    federationRuleId,
+                    anthropicBeta,
+                    options,
+                )
         }
-
     }
 }

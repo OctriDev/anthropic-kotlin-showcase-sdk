@@ -8,81 +8,70 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Request parameters for updating an `agent`. Omit a field to preserve its current value.
- */
+/** Request parameters for updating an `agent`. Omit a field to preserve its current value. */
 data class BetaManagedAgentsUpdateAgentParams(
     /**
-     * The agent's current version, used to prevent concurrent overwrites. Obtain this value from a create or retrieve
-     * response. Must be at least 1 if specified. When supplied, the request fails if it does not match the server's
-     * current version; omit to apply the update unconditionally.
+     * The agent's current version, used to prevent concurrent overwrites. Obtain this value from a
+     * create or retrieve response. Must be at least 1 if specified. When supplied, the request
+     * fails if it does not match the server's current version; omit to apply the update
+     * unconditionally.
      */
     val version: Int? = null,
-    /**
-     * Human-readable name. Must be non-empty. Omit to preserve. Cannot be cleared.
-     */
+    /** Human-readable name. Must be non-empty. Omit to preserve. Cannot be cleared. */
     val name: String? = null,
-    /**
-     * Description. Omit to preserve; send empty string or null to clear.
-     */
+    /** Description. Omit to preserve; send empty string or null to clear. */
     val description: String? = null,
     /**
-     * Model identifier. Accepts the model string, e.g. `claude-opus-5`, or a `model_config` object for additional
-     * configuration control. Omit to preserve. Cannot be cleared.
+     * Model identifier. Accepts the model string, e.g. `claude-opus-5`, or a `model_config` object
+     * for additional configuration control. Omit to preserve. Cannot be cleared.
      */
     val model: BetaManagedAgentsModelParams? = null,
-    /**
-     * System prompt. Omit to preserve; send empty string or null to clear.
-     */
+    /** System prompt. Omit to preserve; send empty string or null to clear. */
     val system: String? = null,
     /**
-     * Tool configurations available to the agent. Full replacement. Omit to preserve; send empty array or null to
-     * clear. Maximum of 128 tools across all toolsets allowed.
+     * Tool configurations available to the agent. Full replacement. Omit to preserve; send empty
+     * array or null to clear. Maximum of 128 tools across all toolsets allowed.
      */
     val tools: List<BetaManagedAgentsAgentToolParams>? = null,
     /**
-     * MCP servers. Full replacement. Omit to preserve; send empty array or `null` to clear. Names must be unique.
-     * Maximum 20. Every server must be referenced by an `mcp_toolset` in the agent's resulting `tools`; unreferenced
-     * servers are rejected. See the MCP connector guide.
+     * MCP servers. Full replacement. Omit to preserve; send empty array or `null` to clear. Names
+     * must be unique. Maximum 20. Every server must be referenced by an `mcp_toolset` in the
+     * agent's resulting `tools`; unreferenced servers are rejected. See the MCP connector guide.
      */
     @JsonProperty("mcp_servers") val mcpServers: List<BetaManagedAgentsMCPServerParams>? = null,
-    /**
-     * Skills. Full replacement. Omit to preserve; send empty array or null to clear.
-     */
+    /** Skills. Full replacement. Omit to preserve; send empty array or null to clear. */
     val skills: List<BetaManagedAgentsSkillParams>? = null,
     /**
-     * Metadata patch. Set a key to a string to upsert it, or to null to delete it. Omit the field to preserve. The
-     * stored bag is limited to 16 keys (up to 64 chars each) with values up to 512 chars.
+     * Metadata patch. Set a key to a string to upsert it, or to null to delete it. Omit the field
+     * to preserve. The stored bag is limited to 16 keys (up to 64 chars each) with values up to 512
+     * chars.
      */
     val metadata: Map<String, String?>? = null,
     /**
-     * Multiagent orchestration configuration. Full replacement. Omit to preserve; send null to clear.
+     * Multiagent orchestration configuration. Full replacement. Omit to preserve; send null to
+     * clear.
      */
     val multiagent: BetaManagedAgentsMultiagentParams? = null,
     /**
-     * The fields to send as null, such as `BetaManagedAgentsUpdateAgentParams::description`. Any other null is left
-     * out.
+     * The fields to send as null, such as `BetaManagedAgentsUpdateAgentParams::description`. Any
+     * other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaManagedAgentsUpdateAgentParams, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaManagedAgentsUpdateAgentParams, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The model that will complete your prompt. See models for additional details and options.
- */
-class Model private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The model that will complete your prompt. See models for additional details and options. */
+class Model private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is Model && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -96,7 +85,8 @@ class Model private constructor(
         @JvmField val CLAUDE_OPUS_4_8 = Model("claude-opus-4-8")
         @JvmField val CLAUDE_OPUS_4_7 = Model("claude-opus-4-7")
         @Deprecated("This value is deprecated.")
-        @JvmField val CLAUDE_MYTHOS_PREVIEW = Model("claude-mythos-preview")
+        @JvmField
+        val CLAUDE_MYTHOS_PREVIEW = Model("claude-mythos-preview")
         @JvmField val CLAUDE_OPUS_4_6 = Model("claude-opus-4-6")
         @JvmField val CLAUDE_SONNET_4_6 = Model("claude-sonnet-4-6")
         @JvmField val CLAUDE_HAIKU_4_5 = Model("claude-haiku-4-5")
@@ -107,6 +97,7 @@ class Model private constructor(
         @JvmField val CLAUDE_SONNET_4_5_20250929 = Model("claude-sonnet-4-5-20250929")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = Model(value)
+        @JvmStatic
+        fun fromValue(value: String) = Model(value)
     }
 }

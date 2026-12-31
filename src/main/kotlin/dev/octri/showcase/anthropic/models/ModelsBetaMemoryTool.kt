@@ -11,17 +11,14 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaMemoryTool_20250818_Command` API schema.
- */
+/** Typed representation of the `BetaMemoryTool_20250818_Command` API schema. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "command",
     visible = true,
-    defaultImpl = BetaMemoryTool20250818Command.Unknown::class
+    defaultImpl = BetaMemoryTool20250818Command.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaMemoryTool20250818ViewCommand::class, name = "view"),
@@ -29,41 +26,37 @@ import dev.octri.showcase.anthropic.SdkResource
     JsonSubTypes.Type(value = BetaMemoryTool20250818StrReplaceCommand::class, name = "str_replace"),
     JsonSubTypes.Type(value = BetaMemoryTool20250818InsertCommand::class, name = "insert"),
     JsonSubTypes.Type(value = BetaMemoryTool20250818DeleteCommand::class, name = "delete"),
-    JsonSubTypes.Type(value = BetaMemoryTool20250818RenameCommand::class, name = "rename")
+    JsonSubTypes.Type(value = BetaMemoryTool20250818RenameCommand::class, name = "rename"),
 )
 sealed interface BetaMemoryTool20250818Command {
-    /** A [BetaMemoryTool20250818Command] whose `command` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaMemoryTool20250818Command {
+    /**
+     * A [BetaMemoryTool20250818Command] whose `command` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaMemoryTool20250818Command {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("command").asText()
+        val tag: String
+            get() = raw.path("command").asText()
     }
 }
 
-/**
- * Typed representation of the `BetaMemoryTool_20250818_CreateCommand` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaMemoryTool_20250818_CreateCommand` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaMemoryTool20250818CreateCommand(
-    /**
-     * Command type identifier
-     */
+    /** Command type identifier */
     val command: BetaMemoryTool20250818CreateCommandCommandEnum,
-    /**
-     * Path where the file should be created
-     */
+    /** Path where the file should be created */
     val path: String,
-    /**
-     * Content to write to the file
-     */
-    @JsonProperty("file_text") val fileText: String
+    /** Content to write to the file */
+    @JsonProperty("file_text") val fileText: String,
 ) : SdkResource(), BetaMemoryTool20250818Command
 
-/**
- * Command type identifier
- */
+/** Command type identifier */
 enum class BetaMemoryTool20250818CreateCommandCommandEnum(@JsonValue val value: String) {
     CREATE("create");
 
@@ -72,29 +65,23 @@ enum class BetaMemoryTool20250818CreateCommandCommandEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaMemoryTool_20250818_DeleteCommand` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaMemoryTool_20250818_DeleteCommand` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaMemoryTool20250818DeleteCommand(
-    /**
-     * Command type identifier
-     */
+    /** Command type identifier */
     val command: BetaMemoryTool20250818DeleteCommandCommandEnum,
-    /**
-     * Path to the file or directory to delete
-     */
-    val path: String
+    /** Path to the file or directory to delete */
+    val path: String,
 ) : SdkResource(), BetaMemoryTool20250818Command
 
-/**
- * Command type identifier
- */
+/** Command type identifier */
 enum class BetaMemoryTool20250818DeleteCommandCommandEnum(@JsonValue val value: String) {
     DELETE("delete");
 
@@ -103,37 +90,27 @@ enum class BetaMemoryTool20250818DeleteCommandCommandEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaMemoryTool_20250818_InsertCommand` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaMemoryTool_20250818_InsertCommand` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaMemoryTool20250818InsertCommand(
-    /**
-     * Command type identifier
-     */
+    /** Command type identifier */
     val command: BetaMemoryTool20250818InsertCommandCommandEnum,
-    /**
-     * Path to the file where text should be inserted
-     */
+    /** Path to the file where text should be inserted */
     val path: String,
-    /**
-     * Line number where text should be inserted
-     */
+    /** Line number where text should be inserted */
     @JsonProperty("insert_line") val insertLine: Long,
-    /**
-     * Text to insert at the specified line
-     */
-    @JsonProperty("insert_text") val insertText: String
+    /** Text to insert at the specified line */
+    @JsonProperty("insert_text") val insertText: String,
 ) : SdkResource(), BetaMemoryTool20250818Command
 
-/**
- * Command type identifier
- */
+/** Command type identifier */
 enum class BetaMemoryTool20250818InsertCommandCommandEnum(@JsonValue val value: String) {
     INSERT("insert");
 
@@ -142,33 +119,25 @@ enum class BetaMemoryTool20250818InsertCommandCommandEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaMemoryTool_20250818_RenameCommand` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaMemoryTool_20250818_RenameCommand` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaMemoryTool20250818RenameCommand(
-    /**
-     * Command type identifier
-     */
+    /** Command type identifier */
     val command: BetaMemoryTool20250818RenameCommandCommandEnum,
-    /**
-     * Current path of the file or directory
-     */
+    /** Current path of the file or directory */
     @JsonProperty("old_path") val oldPath: String,
-    /**
-     * New path for the file or directory
-     */
-    @JsonProperty("new_path") val newPath: String
+    /** New path for the file or directory */
+    @JsonProperty("new_path") val newPath: String,
 ) : SdkResource(), BetaMemoryTool20250818Command
 
-/**
- * Command type identifier
- */
+/** Command type identifier */
 enum class BetaMemoryTool20250818RenameCommandCommandEnum(@JsonValue val value: String) {
     RENAME("rename");
 
@@ -177,37 +146,27 @@ enum class BetaMemoryTool20250818RenameCommandCommandEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaMemoryTool_20250818_StrReplaceCommand` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaMemoryTool_20250818_StrReplaceCommand` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaMemoryTool20250818StrReplaceCommand(
-    /**
-     * Command type identifier
-     */
+    /** Command type identifier */
     val command: BetaMemoryTool20250818StrReplaceCommandCommandEnum,
-    /**
-     * Path to the file where text should be replaced
-     */
+    /** Path to the file where text should be replaced */
     val path: String,
-    /**
-     * Text to search for and replace
-     */
+    /** Text to search for and replace */
     @JsonProperty("old_str") val oldStr: String,
-    /**
-     * Text to replace with
-     */
-    @JsonProperty("new_str") val newStr: String
+    /** Text to replace with */
+    @JsonProperty("new_str") val newStr: String,
 ) : SdkResource(), BetaMemoryTool20250818Command
 
-/**
- * Command type identifier
- */
+/** Command type identifier */
 enum class BetaMemoryTool20250818StrReplaceCommandCommandEnum(@JsonValue val value: String) {
     STR_REPLACE("str_replace");
 
@@ -216,33 +175,25 @@ enum class BetaMemoryTool20250818StrReplaceCommandCommandEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaMemoryTool_20250818_ViewCommand` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaMemoryTool_20250818_ViewCommand` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaMemoryTool20250818ViewCommand(
-    /**
-     * Command type identifier
-     */
+    /** Command type identifier */
     val command: BetaMemoryTool20250818ViewCommandCommandEnum,
-    /**
-     * Path to directory or file to view
-     */
+    /** Path to directory or file to view */
     val path: String,
-    /**
-     * Optional line range for viewing specific lines
-     */
-    @JsonProperty("view_range") val viewRange: List<Long>? = null
+    /** Optional line range for viewing specific lines */
+    @JsonProperty("view_range") val viewRange: List<Long>? = null,
 ) : SdkResource(), BetaMemoryTool20250818Command
 
-/**
- * Command type identifier
- */
+/** Command type identifier */
 enum class BetaMemoryTool20250818ViewCommandCommandEnum(@JsonValue val value: String) {
     VIEW("view");
 
@@ -251,7 +202,8 @@ enum class BetaMemoryTool20250818ViewCommandCommandEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

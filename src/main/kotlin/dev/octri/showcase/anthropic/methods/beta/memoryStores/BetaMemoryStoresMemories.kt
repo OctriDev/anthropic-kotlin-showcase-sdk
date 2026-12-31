@@ -3,6 +3,12 @@
 
 package dev.octri.showcase.anthropic.methods.beta.memoryStores
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.models.BetaManagedAgentsDeletedMemory
 import dev.octri.showcase.anthropic.models.BetaManagedAgentsErrorResponse
@@ -11,37 +17,29 @@ import dev.octri.showcase.anthropic.models.BetaManagedAgentsMemory
 import dev.octri.showcase.anthropic.models.BetaManagedAgentsMemoryListItem
 import dev.octri.showcase.anthropic.models.BetaManagedAgentsMemoryView
 import dev.octri.showcase.anthropic.models.BetaManagedAgentsPrecondition
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object BetaMemoryStoresMemories {
 
     /**
-     * Creates a memory at a hierarchical path in a memory store. Supply `path` and `content`; the path must be
-     * unoccupied, and content can be an empty string. Use `view` to choose whether the response includes the memory
-     * content.
+     * Creates a memory at a hierarchical path in a memory store. Supply `path` and `content`; the
+     * path must be unoccupied, and content can be an empty string. Use `view` to choose whether the
+     * response includes the memory content.
      *
      * @param memoryStoreId Path parameter memory_store_id
-     * @param path Hierarchical path for the new memory, e.g.
-     *   `/projects/foo/notes.md`. Must start with `/`, contain at least one non-empty
-     *   segment, and be at most 1,024 bytes. Must not contain empty segments, `.` or
-     *   `..` segments, control or format characters, or the Unicode line and paragraph
-     *   separators (U+2028, U+2029), and must be NFC-normalized. Paths are
+     * @param path Hierarchical path for the new memory, e.g. `/projects/foo/notes.md`. Must start
+     *   with `/`, contain at least one non-empty segment, and be at most 1,024 bytes. Must not
+     *   contain empty segments, `.` or `..` segments, control or format characters, or the Unicode
+     *   line and paragraph separators (U+2028, U+2029), and must be NFC-normalized. Paths are
      *   case-sensitive.
-     * @param content UTF-8 text content for the new memory. Maximum 100 kB (102,400
-     *   bytes). Required; pass `""` explicitly to create an empty memory.
+     * @param content UTF-8 text content for the new memory. Maximum 100 kB (102,400 bytes).
+     *   Required; pass `""` explicitly to create an empty memory.
      * @param view Query parameter for view
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun createBetaMemoryStoresMemories(
         clientConfig: ClientConfig,
@@ -51,24 +49,24 @@ object BetaMemoryStoresMemories {
         view: BetaManagedAgentsMemoryView? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsMemory {
         return createBetaMemoryStoresMemoriesWithRawResponse(
-            clientConfig,
-            memoryStoreId,
-            path,
-            content,
-            view,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                memoryStoreId,
+                path,
+                content,
+                view,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
-
     /**
-     * [createBetaMemoryStoresMemories], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [createBetaMemoryStoresMemories], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun createBetaMemoryStoresMemoriesWithRawResponse(
         clientConfig: ClientConfig,
@@ -78,73 +76,75 @@ object BetaMemoryStoresMemories {
         view: BetaManagedAgentsMemoryView? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaManagedAgentsMemory> {
         Validation.validateLength("path", path, Validation.LengthOpts(min = 2, max = 1024))
 
-        return SdkClient.request<BetaManagedAgentsMemory>(SdkClient.RequestSpec("POST", "/v1/memory_stores" +
-"/${SdkClient.encodePathSegment(memoryStoreId, name = "memory_store_id")}" +
-"/memories?beta=true",
-config = clientConfig,
-query = mapOf("view" to SdkClient.queryValue(view)),
-body = SdkClient.bodyMap("path" to path, "content" to content),
-operationId = "createBetaMemoryStoresMemories",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaManagedAgentsErrorResponse::class.java,
-    "401" to BetaManagedAgentsErrorResponse::class.java,
-    "403" to BetaManagedAgentsErrorResponse::class.java,
-    "404" to BetaManagedAgentsErrorResponse::class.java,
-    "408" to BetaManagedAgentsErrorResponse::class.java,
-    "409" to BetaManagedAgentsErrorResponse::class.java,
-    "412" to BetaManagedAgentsErrorResponse::class.java,
-    "413" to BetaManagedAgentsErrorResponse::class.java,
-    "429" to BetaManagedAgentsErrorResponse::class.java,
-    "431" to BetaManagedAgentsErrorResponse::class.java,
-    "499" to BetaManagedAgentsErrorResponse::class.java,
-    "500" to BetaManagedAgentsErrorResponse::class.java,
-    "501" to BetaManagedAgentsErrorResponse::class.java,
-    "503" to BetaManagedAgentsErrorResponse::class.java,
-    "504" to BetaManagedAgentsErrorResponse::class.java
-)))
+        return SdkClient.request<BetaManagedAgentsMemory>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/memory_stores" +
+                    "/${SdkClient.encodePathSegment(memoryStoreId, name = "memory_store_id")}" +
+                    "/memories?beta=true",
+                config = clientConfig,
+                query = mapOf("view" to SdkClient.queryValue(view)),
+                body = SdkClient.bodyMap("path" to path, "content" to content),
+                operationId = "createBetaMemoryStoresMemories",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaManagedAgentsErrorResponse::class.java,
+                        "401" to BetaManagedAgentsErrorResponse::class.java,
+                        "403" to BetaManagedAgentsErrorResponse::class.java,
+                        "404" to BetaManagedAgentsErrorResponse::class.java,
+                        "408" to BetaManagedAgentsErrorResponse::class.java,
+                        "409" to BetaManagedAgentsErrorResponse::class.java,
+                        "412" to BetaManagedAgentsErrorResponse::class.java,
+                        "413" to BetaManagedAgentsErrorResponse::class.java,
+                        "429" to BetaManagedAgentsErrorResponse::class.java,
+                        "431" to BetaManagedAgentsErrorResponse::class.java,
+                        "499" to BetaManagedAgentsErrorResponse::class.java,
+                        "500" to BetaManagedAgentsErrorResponse::class.java,
+                        "501" to BetaManagedAgentsErrorResponse::class.java,
+                        "503" to BetaManagedAgentsErrorResponse::class.java,
+                        "504" to BetaManagedAgentsErrorResponse::class.java,
+                    ),
+            )
+        )
     }
 
-
-
-
-
-
     /**
-     * Lists memories in a memory store, with optional path filtering and hierarchical depth control. Use `path_prefix`
-     * to scope results and `depth` to choose recursive results or immediate children; `view` controls whether item
-     * content is populated. Pass the response's `next_page` value as `page` to fetch another page.
+     * Lists memories in a memory store, with optional path filtering and hierarchical depth
+     * control. Use `path_prefix` to scope results and `depth` to choose recursive results or
+     * immediate children; `view` controls whether item content is populated. Pass the response's
+     * `next_page` value as `page` to fetch another page.
      *
      * @param memoryStoreId Path parameter memory_store_id
-     * @param pathPrefix Optional path prefix filter. Must end with `/`
-     *   (segment-aligned), e.g., `/notes/`. This value appears in request URLs. Do not
-     *   include secrets or personally identifiable information.
-     * @param depth `0` (or omitted) returns all descendants below `path_prefix`
-     *   (recursive). `1` returns immediate children only; deeper entries roll up as
-     *   `memory_prefix` items. `depth=1` behaves like `ls`; omitting `depth` behaves
-     *   like `find`.
+     * @param pathPrefix Optional path prefix filter. Must end with `/` (segment-aligned), e.g.,
+     *   `/notes/`. This value appears in request URLs. Do not include secrets or personally
+     *   identifiable information.
+     * @param depth `0` (or omitted) returns all descendants below `path_prefix` (recursive). `1`
+     *   returns immediate children only; deeper entries roll up as `memory_prefix` items. `depth=1`
+     *   behaves like `ls`; omitting `depth` behaves like `find`.
      * @param limit Maximum number of items to return per page. Must be between 1 and
-     *   100. Defaults to 20 when omitted. Capped at 20 when `view=full`. Both `memory`
-     *   and `memory_prefix` items count toward the limit.
-     * @param page Opaque pagination cursor (a `page_...` value). Pass the
-     *   `next_page` value from a previous response to fetch the next page; omit for
-     *   the first page.
-     * @param view Which projection of each `memory` to return. Defaults to `basic`
-     *   (content omitted). `full` populates `content` on each item and caps `limit` at
-     *   20; use this as the bulk-read path for export and sync.
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     *     100. Defaults to 20 when omitted. Capped at 20 when `view=full`. Both `memory` and
+     *          `memory_prefix` items count toward the limit.
+     *
+     * @param page Opaque pagination cursor (a `page_...` value). Pass the `next_page` value from a
+     *   previous response to fetch the next page; omit for the first page.
+     * @param view Which projection of each `memory` to return. Defaults to `basic` (content
+     *   omitted). `full` populates `content` on each item and caps `limit` at 20; use this as the
+     *   bulk-read path for export and sync.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun listBetaMemoryStoresMemories(
         clientConfig: ClientConfig,
@@ -156,26 +156,26 @@ errors = mapOf(
         view: BetaManagedAgentsMemoryView? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsListMemoriesResult {
         return listBetaMemoryStoresMemoriesWithRawResponse(
-            clientConfig,
-            memoryStoreId,
-            pathPrefix,
-            depth,
-            limit,
-            page,
-            view,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                memoryStoreId,
+                pathPrefix,
+                depth,
+                limit,
+                page,
+                view,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
-
     /**
-     * [listBetaMemoryStoresMemories], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listBetaMemoryStoresMemories], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun listBetaMemoryStoresMemoriesWithRawResponse(
         clientConfig: ClientConfig,
@@ -187,76 +187,79 @@ errors = mapOf(
         view: BetaManagedAgentsMemoryView? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaManagedAgentsListMemoriesResult> {
-        return SdkClient.request<BetaManagedAgentsListMemoriesResult>(SdkClient.RequestSpec("GET", "/v1/memory_stores" +
-"/${SdkClient.encodePathSegment(memoryStoreId, name = "memory_store_id")}" +
-"/memories?beta=true",
-config = clientConfig,
-query = mapOf(
-    "path_prefix" to SdkClient.queryValue(pathPrefix),
-    "depth" to SdkClient.queryValue(depth),
-    "limit" to SdkClient.queryValue(limit),
-    "page" to SdkClient.queryValue(page),
-    "view" to SdkClient.queryValue(view)
-),
-operationId = "listBetaMemoryStoresMemories",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaManagedAgentsErrorResponse::class.java,
-    "401" to BetaManagedAgentsErrorResponse::class.java,
-    "403" to BetaManagedAgentsErrorResponse::class.java,
-    "404" to BetaManagedAgentsErrorResponse::class.java,
-    "408" to BetaManagedAgentsErrorResponse::class.java,
-    "409" to BetaManagedAgentsErrorResponse::class.java,
-    "412" to BetaManagedAgentsErrorResponse::class.java,
-    "413" to BetaManagedAgentsErrorResponse::class.java,
-    "429" to BetaManagedAgentsErrorResponse::class.java,
-    "431" to BetaManagedAgentsErrorResponse::class.java,
-    "499" to BetaManagedAgentsErrorResponse::class.java,
-    "500" to BetaManagedAgentsErrorResponse::class.java,
-    "501" to BetaManagedAgentsErrorResponse::class.java,
-    "503" to BetaManagedAgentsErrorResponse::class.java,
-    "504" to BetaManagedAgentsErrorResponse::class.java
-)))
+        return SdkClient.request<BetaManagedAgentsListMemoriesResult>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/memory_stores" +
+                    "/${SdkClient.encodePathSegment(memoryStoreId, name = "memory_store_id")}" +
+                    "/memories?beta=true",
+                config = clientConfig,
+                query =
+                    mapOf(
+                        "path_prefix" to SdkClient.queryValue(pathPrefix),
+                        "depth" to SdkClient.queryValue(depth),
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                        "view" to SdkClient.queryValue(view),
+                    ),
+                operationId = "listBetaMemoryStoresMemories",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaManagedAgentsErrorResponse::class.java,
+                        "401" to BetaManagedAgentsErrorResponse::class.java,
+                        "403" to BetaManagedAgentsErrorResponse::class.java,
+                        "404" to BetaManagedAgentsErrorResponse::class.java,
+                        "408" to BetaManagedAgentsErrorResponse::class.java,
+                        "409" to BetaManagedAgentsErrorResponse::class.java,
+                        "412" to BetaManagedAgentsErrorResponse::class.java,
+                        "413" to BetaManagedAgentsErrorResponse::class.java,
+                        "429" to BetaManagedAgentsErrorResponse::class.java,
+                        "431" to BetaManagedAgentsErrorResponse::class.java,
+                        "499" to BetaManagedAgentsErrorResponse::class.java,
+                        "500" to BetaManagedAgentsErrorResponse::class.java,
+                        "501" to BetaManagedAgentsErrorResponse::class.java,
+                        "503" to BetaManagedAgentsErrorResponse::class.java,
+                        "504" to BetaManagedAgentsErrorResponse::class.java,
+                    ),
+            )
+        )
     }
 
-
-
-
-
-
     /**
-     * Lists memories in a memory store, with optional path filtering and hierarchical depth control. Use `path_prefix`
-     * to scope results and `depth` to choose recursive results or immediate children; `view` controls whether item
-     * content is populated. Pass the response's `next_page` value as `page` to fetch another page.
+     * Lists memories in a memory store, with optional path filtering and hierarchical depth
+     * control. Use `path_prefix` to scope results and `depth` to choose recursive results or
+     * immediate children; `view` controls whether item content is populated. Pass the response's
+     * `next_page` value as `page` to fetch another page.
      *
      * @param memoryStoreId Path parameter memory_store_id
-     * @param pathPrefix Optional path prefix filter. Must end with `/`
-     *   (segment-aligned), e.g., `/notes/`. This value appears in request URLs. Do not
-     *   include secrets or personally identifiable information.
-     * @param depth `0` (or omitted) returns all descendants below `path_prefix`
-     *   (recursive). `1` returns immediate children only; deeper entries roll up as
-     *   `memory_prefix` items. `depth=1` behaves like `ls`; omitting `depth` behaves
-     *   like `find`.
+     * @param pathPrefix Optional path prefix filter. Must end with `/` (segment-aligned), e.g.,
+     *   `/notes/`. This value appears in request URLs. Do not include secrets or personally
+     *   identifiable information.
+     * @param depth `0` (or omitted) returns all descendants below `path_prefix` (recursive). `1`
+     *   returns immediate children only; deeper entries roll up as `memory_prefix` items. `depth=1`
+     *   behaves like `ls`; omitting `depth` behaves like `find`.
      * @param limit Maximum number of items to return per page. Must be between 1 and
-     *   100. Defaults to 20 when omitted. Capped at 20 when `view=full`. Both `memory`
-     *   and `memory_prefix` items count toward the limit.
-     * @param page Opaque pagination cursor (a `page_...` value). Pass the
-     *   `next_page` value from a previous response to fetch the next page; omit for
-     *   the first page.
-     * @param view Which projection of each `memory` to return. Defaults to `basic`
-     *   (content omitted). `full` populates `content` on each item and caps `limit` at
-     *   20; use this as the bulk-read path for export and sync.
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     *     100. Defaults to 20 when omitted. Capped at 20 when `view=full`. Both `memory` and
+     *          `memory_prefix` items count toward the limit.
+     *
+     * @param page Opaque pagination cursor (a `page_...` value). Pass the `next_page` value from a
+     *   previous response to fetch the next page; omit for the first page.
+     * @param view Which projection of each `memory` to return. Defaults to `basic` (content
+     *   omitted). `full` populates `content` on each item and caps `limit` at 20; use this as the
+     *   bulk-read path for export and sync.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun listBetaMemoryStoresMemoriesPaginated(
         clientConfig: ClientConfig,
@@ -268,7 +271,7 @@ errors = mapOf(
         view: BetaManagedAgentsMemoryView? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaManagedAgentsMemoryListItem> =
         sdkItems(
             listBetaMemoryStoresMemoriesPages(
@@ -281,7 +284,7 @@ errors = mapOf(
                 view,
                 anthropicBeta,
                 anthropicWorkspaceId,
-                options
+                options,
             )
         )
 
@@ -296,41 +299,40 @@ errors = mapOf(
         view: BetaManagedAgentsMemoryView? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<BetaManagedAgentsListMemoriesResult, BetaManagedAgentsMemoryListItem>> =
         sdkPages(page) { position ->
-        val answer = listBetaMemoryStoresMemories(
-            clientConfig,
-            memoryStoreId,
-            pathPrefix,
-            depth,
-            limit,
-            position,
-            view,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPage?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
-
-
+            val answer =
+                listBetaMemoryStoresMemories(
+                    clientConfig,
+                    memoryStoreId,
+                    pathPrefix,
+                    depth,
+                    limit,
+                    position,
+                    view,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPage?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves a specific memory from a memory store by its ID. Use `view` to choose whether the response includes the
-     * memory content; the response also includes content size and hash values regardless of that choice.
+     * Retrieves a specific memory from a memory store by its ID. Use `view` to choose whether the
+     * response includes the memory content; the response also includes content size and hash values
+     * regardless of that choice.
      *
      * @param memoryStoreId Path parameter memory_store_id
      * @param memoryId Path parameter memory_id
      * @param view Query parameter for view
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun retrieveBetaMemoryStoresMemories(
         clientConfig: ClientConfig,
@@ -339,23 +341,23 @@ errors = mapOf(
         view: BetaManagedAgentsMemoryView? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsMemory {
         return retrieveBetaMemoryStoresMemoriesWithRawResponse(
-            clientConfig,
-            memoryStoreId,
-            memoryId,
-            view,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                memoryStoreId,
+                memoryId,
+                view,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
-
     /**
-     * [retrieveBetaMemoryStoresMemories], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [retrieveBetaMemoryStoresMemories], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     fun retrieveBetaMemoryStoresMemoriesWithRawResponse(
         clientConfig: ClientConfig,
@@ -364,68 +366,69 @@ errors = mapOf(
         view: BetaManagedAgentsMemoryView? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaManagedAgentsMemory> {
-        return SdkClient.request<BetaManagedAgentsMemory>(SdkClient.RequestSpec("GET", "/v1/memory_stores" +
-"/${SdkClient.encodePathSegment(memoryStoreId, name = "memory_store_id")}" +
-"/memories/${SdkClient.encodePathSegment(memoryId, name = "memory_id")}?beta=true",
-config = clientConfig,
-query = mapOf("view" to SdkClient.queryValue(view)),
-operationId = "retrieveBetaMemoryStoresMemories",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaManagedAgentsErrorResponse::class.java,
-    "401" to BetaManagedAgentsErrorResponse::class.java,
-    "403" to BetaManagedAgentsErrorResponse::class.java,
-    "404" to BetaManagedAgentsErrorResponse::class.java,
-    "408" to BetaManagedAgentsErrorResponse::class.java,
-    "409" to BetaManagedAgentsErrorResponse::class.java,
-    "412" to BetaManagedAgentsErrorResponse::class.java,
-    "413" to BetaManagedAgentsErrorResponse::class.java,
-    "429" to BetaManagedAgentsErrorResponse::class.java,
-    "431" to BetaManagedAgentsErrorResponse::class.java,
-    "499" to BetaManagedAgentsErrorResponse::class.java,
-    "500" to BetaManagedAgentsErrorResponse::class.java,
-    "501" to BetaManagedAgentsErrorResponse::class.java,
-    "503" to BetaManagedAgentsErrorResponse::class.java,
-    "504" to BetaManagedAgentsErrorResponse::class.java
-)))
+        return SdkClient.request<BetaManagedAgentsMemory>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/memory_stores" +
+                    "/${SdkClient.encodePathSegment(memoryStoreId, name = "memory_store_id")}" +
+                    "/memories/${SdkClient.encodePathSegment(memoryId, name = "memory_id")}?beta=true",
+                config = clientConfig,
+                query = mapOf("view" to SdkClient.queryValue(view)),
+                operationId = "retrieveBetaMemoryStoresMemories",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaManagedAgentsErrorResponse::class.java,
+                        "401" to BetaManagedAgentsErrorResponse::class.java,
+                        "403" to BetaManagedAgentsErrorResponse::class.java,
+                        "404" to BetaManagedAgentsErrorResponse::class.java,
+                        "408" to BetaManagedAgentsErrorResponse::class.java,
+                        "409" to BetaManagedAgentsErrorResponse::class.java,
+                        "412" to BetaManagedAgentsErrorResponse::class.java,
+                        "413" to BetaManagedAgentsErrorResponse::class.java,
+                        "429" to BetaManagedAgentsErrorResponse::class.java,
+                        "431" to BetaManagedAgentsErrorResponse::class.java,
+                        "499" to BetaManagedAgentsErrorResponse::class.java,
+                        "500" to BetaManagedAgentsErrorResponse::class.java,
+                        "501" to BetaManagedAgentsErrorResponse::class.java,
+                        "503" to BetaManagedAgentsErrorResponse::class.java,
+                        "504" to BetaManagedAgentsErrorResponse::class.java,
+                    ),
+            )
+        )
     }
 
-
-
-
-
-
     /**
-     * Updates a memory's content, path, or both within a memory store. Provide at least one of `content` or `path`; a
-     * path change renames the memory and does not overwrite another memory. Use `precondition` when you want the update
-     * to apply only if the memory's current state matches.
+     * Updates a memory's content, path, or both within a memory store. Provide at least one of
+     * `content` or `path`; a path change renames the memory and does not overwrite another memory.
+     * Use `precondition` when you want the update to apply only if the memory's current state
+     * matches.
      *
      * @param memoryStoreId Path parameter memory_store_id
      * @param memoryId Path parameter memory_id
      * @param view Query parameter for view
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
-     * @param content New UTF-8 text content for the memory. Maximum 100 kB (102,400
-     *   bytes). Omit to leave the content unchanged (e.g., for a rename-only update).
-     * @param path New path for the memory (a rename). Must start with `/`, contain
-     *   at least one non-empty segment, and be at most 1,024 bytes. Must not contain
-     *   empty segments, `.` or `..` segments, control or format characters, or the
-     *   Unicode line and paragraph separators (U+2028, U+2029), and must be
-     *   NFC-normalized. Paths are case-sensitive. The memory's `id` is preserved
-     *   across renames. Omit to leave the path unchanged.
-     * @param precondition Optional optimistic-concurrency precondition. When
-     *   supplied, the update applies only if the memory's current state matches; on
-     *   mismatch the request returns `memory_precondition_failed_error` (HTTP 409).
-     *   When omitted, the update is unconditional.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
+     * @param content New UTF-8 text content for the memory. Maximum 100 kB (102,400 bytes). Omit to
+     *   leave the content unchanged (e.g., for a rename-only update).
+     * @param path New path for the memory (a rename). Must start with `/`, contain at least one
+     *   non-empty segment, and be at most 1,024 bytes. Must not contain empty segments, `.` or `..`
+     *   segments, control or format characters, or the Unicode line and paragraph separators
+     *   (U+2028, U+2029), and must be NFC-normalized. Paths are case-sensitive. The memory's `id`
+     *   is preserved across renames. Omit to leave the path unchanged.
+     * @param precondition Optional optimistic-concurrency precondition. When supplied, the update
+     *   applies only if the memory's current state matches; on mismatch the request returns
+     *   `memory_precondition_failed_error` (HTTP 409). When omitted, the update is unconditional.
      */
     fun updateBetaMemoryStoresMemories(
         clientConfig: ClientConfig,
@@ -437,26 +440,26 @@ errors = mapOf(
         content: String? = null,
         path: String? = null,
         precondition: BetaManagedAgentsPrecondition? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsMemory {
         return updateBetaMemoryStoresMemoriesWithRawResponse(
-            clientConfig,
-            memoryStoreId,
-            memoryId,
-            view,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            content,
-            path,
-            precondition,
-            options
-        ).data
+                clientConfig,
+                memoryStoreId,
+                memoryId,
+                view,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                content,
+                path,
+                precondition,
+                options,
+            )
+            .data
     }
 
-
     /**
-     * [updateBetaMemoryStoresMemories], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateBetaMemoryStoresMemories], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun updateBetaMemoryStoresMemoriesWithRawResponse(
         clientConfig: ClientConfig,
@@ -468,61 +471,65 @@ errors = mapOf(
         content: String? = null,
         path: String? = null,
         precondition: BetaManagedAgentsPrecondition? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaManagedAgentsMemory> {
-        return SdkClient.request<BetaManagedAgentsMemory>(SdkClient.RequestSpec("POST", "/v1/memory_stores" +
-"/${SdkClient.encodePathSegment(memoryStoreId, name = "memory_store_id")}" +
-"/memories/${SdkClient.encodePathSegment(memoryId, name = "memory_id")}?beta=true",
-config = clientConfig,
-query = mapOf("view" to SdkClient.queryValue(view)),
-body = SdkClient.bodyMap(
-    "content" to SdkClient.omitIfNull(content),
-    "path" to SdkClient.omitIfNull(path),
-    "precondition" to SdkClient.omitIfNull(precondition)
-),
-operationId = "updateBetaMemoryStoresMemories",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaManagedAgentsErrorResponse::class.java,
-    "401" to BetaManagedAgentsErrorResponse::class.java,
-    "403" to BetaManagedAgentsErrorResponse::class.java,
-    "404" to BetaManagedAgentsErrorResponse::class.java,
-    "408" to BetaManagedAgentsErrorResponse::class.java,
-    "409" to BetaManagedAgentsErrorResponse::class.java,
-    "412" to BetaManagedAgentsErrorResponse::class.java,
-    "413" to BetaManagedAgentsErrorResponse::class.java,
-    "429" to BetaManagedAgentsErrorResponse::class.java,
-    "431" to BetaManagedAgentsErrorResponse::class.java,
-    "499" to BetaManagedAgentsErrorResponse::class.java,
-    "500" to BetaManagedAgentsErrorResponse::class.java,
-    "501" to BetaManagedAgentsErrorResponse::class.java,
-    "503" to BetaManagedAgentsErrorResponse::class.java,
-    "504" to BetaManagedAgentsErrorResponse::class.java
-)))
+        return SdkClient.request<BetaManagedAgentsMemory>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/memory_stores" +
+                    "/${SdkClient.encodePathSegment(memoryStoreId, name = "memory_store_id")}" +
+                    "/memories/${SdkClient.encodePathSegment(memoryId, name = "memory_id")}?beta=true",
+                config = clientConfig,
+                query = mapOf("view" to SdkClient.queryValue(view)),
+                body =
+                    SdkClient.bodyMap(
+                        "content" to SdkClient.omitIfNull(content),
+                        "path" to SdkClient.omitIfNull(path),
+                        "precondition" to SdkClient.omitIfNull(precondition),
+                    ),
+                operationId = "updateBetaMemoryStoresMemories",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaManagedAgentsErrorResponse::class.java,
+                        "401" to BetaManagedAgentsErrorResponse::class.java,
+                        "403" to BetaManagedAgentsErrorResponse::class.java,
+                        "404" to BetaManagedAgentsErrorResponse::class.java,
+                        "408" to BetaManagedAgentsErrorResponse::class.java,
+                        "409" to BetaManagedAgentsErrorResponse::class.java,
+                        "412" to BetaManagedAgentsErrorResponse::class.java,
+                        "413" to BetaManagedAgentsErrorResponse::class.java,
+                        "429" to BetaManagedAgentsErrorResponse::class.java,
+                        "431" to BetaManagedAgentsErrorResponse::class.java,
+                        "499" to BetaManagedAgentsErrorResponse::class.java,
+                        "500" to BetaManagedAgentsErrorResponse::class.java,
+                        "501" to BetaManagedAgentsErrorResponse::class.java,
+                        "503" to BetaManagedAgentsErrorResponse::class.java,
+                        "504" to BetaManagedAgentsErrorResponse::class.java,
+                    ),
+            )
+        )
     }
 
-
-
-
-
-
     /**
-     * Deletes a memory from a memory store and returns a tombstone identifying the deleted memory. Supply
-     * `expected_content_sha256` when you want to guard against deleting content that has changed since you last read
-     * it; deleting the memory does not erase its retained version history.
+     * Deletes a memory from a memory store and returns a tombstone identifying the deleted memory.
+     * Supply `expected_content_sha256` when you want to guard against deleting content that has
+     * changed since you last read it; deleting the memory does not erase its retained version
+     * history.
      *
      * @param memoryStoreId Path parameter memory_store_id
      * @param memoryId Path parameter memory_id
      * @param expectedContentSha256 Query parameter for expected_content_sha256
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun deleteBetaMemoryStoresMemories(
         clientConfig: ClientConfig,
@@ -531,23 +538,23 @@ errors = mapOf(
         expectedContentSha256: String? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsDeletedMemory {
         return deleteBetaMemoryStoresMemoriesWithRawResponse(
-            clientConfig,
-            memoryStoreId,
-            memoryId,
-            expectedContentSha256,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                memoryStoreId,
+                memoryId,
+                expectedContentSha256,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
-
     /**
-     * [deleteBetaMemoryStoresMemories], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [deleteBetaMemoryStoresMemories], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun deleteBetaMemoryStoresMemoriesWithRawResponse(
         clientConfig: ClientConfig,
@@ -556,43 +563,44 @@ errors = mapOf(
         expectedContentSha256: String? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaManagedAgentsDeletedMemory> {
-        return SdkClient.request<BetaManagedAgentsDeletedMemory>(SdkClient.RequestSpec("DELETE", "/v1/memory_stores" +
-"/${SdkClient.encodePathSegment(memoryStoreId, name = "memory_store_id")}" +
-"/memories/${SdkClient.encodePathSegment(memoryId, name = "memory_id")}?beta=true",
-config = clientConfig,
-query = mapOf("expected_content_sha256" to
-    SdkClient.queryValue(expectedContentSha256)),
-    operationId = "deleteBetaMemoryStoresMemories",
-    extraHeaders = SdkClient.headers(
-        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-        "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-    ),
-    options = options,
-    errors = mapOf(
-        "400" to BetaManagedAgentsErrorResponse::class.java,
-        "401" to BetaManagedAgentsErrorResponse::class.java,
-        "403" to BetaManagedAgentsErrorResponse::class.java,
-        "404" to BetaManagedAgentsErrorResponse::class.java,
-        "408" to BetaManagedAgentsErrorResponse::class.java,
-        "409" to BetaManagedAgentsErrorResponse::class.java,
-        "412" to BetaManagedAgentsErrorResponse::class.java,
-        "413" to BetaManagedAgentsErrorResponse::class.java,
-        "429" to BetaManagedAgentsErrorResponse::class.java,
-        "431" to BetaManagedAgentsErrorResponse::class.java,
-        "499" to BetaManagedAgentsErrorResponse::class.java,
-        "500" to BetaManagedAgentsErrorResponse::class.java,
-        "501" to BetaManagedAgentsErrorResponse::class.java,
-        "503" to BetaManagedAgentsErrorResponse::class.java,
-        "504" to BetaManagedAgentsErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaManagedAgentsDeletedMemory>(
+            SdkClient.RequestSpec(
+                "DELETE",
+                "/v1/memory_stores" +
+                    "/${SdkClient.encodePathSegment(memoryStoreId, name = "memory_store_id")}" +
+                    "/memories/${SdkClient.encodePathSegment(memoryId, name = "memory_id")}?beta=true",
+                config = clientConfig,
+                query =
+                    mapOf("expected_content_sha256" to SdkClient.queryValue(expectedContentSha256)),
+                operationId = "deleteBetaMemoryStoresMemories",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaManagedAgentsErrorResponse::class.java,
+                        "401" to BetaManagedAgentsErrorResponse::class.java,
+                        "403" to BetaManagedAgentsErrorResponse::class.java,
+                        "404" to BetaManagedAgentsErrorResponse::class.java,
+                        "408" to BetaManagedAgentsErrorResponse::class.java,
+                        "409" to BetaManagedAgentsErrorResponse::class.java,
+                        "412" to BetaManagedAgentsErrorResponse::class.java,
+                        "413" to BetaManagedAgentsErrorResponse::class.java,
+                        "429" to BetaManagedAgentsErrorResponse::class.java,
+                        "431" to BetaManagedAgentsErrorResponse::class.java,
+                        "499" to BetaManagedAgentsErrorResponse::class.java,
+                        "500" to BetaManagedAgentsErrorResponse::class.java,
+                        "501" to BetaManagedAgentsErrorResponse::class.java,
+                        "503" to BetaManagedAgentsErrorResponse::class.java,
+                        "504" to BetaManagedAgentsErrorResponse::class.java,
+                    ),
+            )
+        )
     }
-
-
-
-
-
-
-
 }

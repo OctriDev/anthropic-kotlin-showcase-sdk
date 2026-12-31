@@ -3,37 +3,37 @@
 
 package dev.octri.showcase.anthropic.methods.beta.environments
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaSelfHostedWork
 import dev.octri.showcase.anthropic.models.BetaSelfHostedWorkHeartbeatResponse
 import dev.octri.showcase.anthropic.models.BetaSelfHostedWorkListResponse
 import dev.octri.showcase.anthropic.models.BetaSelfHostedWorkQueueStats
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object BetaEnvironmentsWork {
 
     /**
-     * Retrieves queue statistics for an environment's work queue. Use the metrics to inspect queued and pending work
-     * and, when workers send `Anthropic-Worker-ID` with poll requests, the number of workers polling recently.
+     * Retrieves queue statistics for an environment's work queue. Use the metrics to inspect queued
+     * and pending work and, when workers send `Anthropic-Worker-ID` with poll requests, the number
+     * of workers polling recently.
      *
      * Get statistics about the work queue for an environment.
      *
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun retrieveBetaEnvironmentsWorkStats(
         clientConfig: ClientConfig,
@@ -41,22 +41,22 @@ object BetaEnvironmentsWork {
         anthropicBeta: List<AnthropicBeta>? = null,
         authorization: String? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaSelfHostedWorkQueueStats {
         return retrieveBetaEnvironmentsWorkStatsWithRawResponse(
-            clientConfig,
-            environmentId,
-            anthropicBeta,
-            authorization,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                environmentId,
+                anthropicBeta,
+                authorization,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
-
     /**
-     * [retrieveBetaEnvironmentsWorkStats], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [retrieveBetaEnvironmentsWorkStats], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     fun retrieveBetaEnvironmentsWorkStatsWithRawResponse(
         clientConfig: ClientConfig,
@@ -64,63 +64,66 @@ object BetaEnvironmentsWork {
         anthropicBeta: List<AnthropicBeta>? = null,
         authorization: String? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaSelfHostedWorkQueueStats> {
-        return SdkClient.request<BetaSelfHostedWorkQueueStats>(SdkClient.RequestSpec("GET", "/v1/environments" +
-"/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}/work" +
-"/stats?beta=true",
-config = clientConfig,
-operationId = "retrieveBetaEnvironmentsWorkStats",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "authorization" to SdkClient.headerValue(authorization, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaSelfHostedWorkQueueStats>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/environments" +
+                    "/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}/work" +
+                    "/stats?beta=true",
+                config = clientConfig,
+                operationId = "retrieveBetaEnvironmentsWorkStats",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "authorization" to SdkClient.headerValue(authorization, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
+            )
+        )
     }
 
-
-
-
-
-
     /**
-     * Retrieves the next available work item from an environment's queue, optionally waiting for work to arrive. The
-     * SDK and CLI environment workers call this operation automatically; you generally do not need to invoke it
-     * directly.
+     * Retrieves the next available work item from an environment's queue, optionally waiting for
+     * work to arrive. The SDK and CLI environment workers call this operation automatically; you
+     * generally do not need to invoke it directly.
      *
-     * Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI,
-     * for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do
-     * not need to invoke them directly. Long poll for work items in the queue.
+     * Note: these endpoints are called automatically by the pre-built environment worker provided
+     * in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They
+     * are included here as a reference; you do not need to invoke them directly. Long poll for work
+     * items in the queue.
      *
-     * @param blockMs How long to wait for work to arrive before returning. Must be
-     *   1-999 in milliseconds. Defaults to non-blocking (returns immediately if no
-     *   work is available).
-     * @param reclaimOlderThanMs Reclaim unacknowledged work items older than this
-     *   many milliseconds. If omitted, uses the default (5000ms).
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
-     * @param anthropicWorkerId Unique identifier for the specific worker polling,
-     *   used to track aggregated environment-level work metrics in Console
+     * @param blockMs How long to wait for work to arrive before returning. Must be 1-999 in
+     *   milliseconds. Defaults to non-blocking (returns immediately if no work is available).
+     * @param reclaimOlderThanMs Reclaim unacknowledged work items older than this many
+     *   milliseconds. If omitted, uses the default (5000ms).
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
+     * @param anthropicWorkerId Unique identifier for the specific worker polling, used to track
+     *   aggregated environment-level work metrics in Console
      */
     fun pollBetaEnvironmentsWork(
         clientConfig: ClientConfig,
@@ -130,23 +133,24 @@ errors = mapOf(
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkerId: String? = null,
         authorization: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaSelfHostedWork {
         return pollBetaEnvironmentsWorkWithRawResponse(
-            clientConfig,
-            environmentId,
-            blockMs,
-            reclaimOlderThanMs,
-            anthropicBeta,
-            anthropicWorkerId,
-            authorization,
-            options
-        ).data
+                clientConfig,
+                environmentId,
+                blockMs,
+                reclaimOlderThanMs,
+                anthropicBeta,
+                anthropicWorkerId,
+                authorization,
+                options,
+            )
+            .data
     }
 
-
     /**
-     * [pollBetaEnvironmentsWork], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [pollBetaEnvironmentsWork], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun pollBetaEnvironmentsWorkWithRawResponse(
         clientConfig: ClientConfig,
@@ -156,58 +160,65 @@ errors = mapOf(
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkerId: String? = null,
         authorization: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaSelfHostedWork> {
-        return SdkClient.request<BetaSelfHostedWork>(SdkClient.RequestSpec("GET", "/v1/environments" +
-"/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}/work" +
-"/poll?beta=true", config = clientConfig, query = mapOf(
-    "block_ms" to SdkClient.queryValue(blockMs),
-    "reclaim_older_than_ms" to
-        SdkClient.queryValue(reclaimOlderThanMs)),
-        operationId = "pollBetaEnvironmentsWork",
-        extraHeaders = SdkClient.headers(
-            "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-            "Anthropic-Worker-ID" to SdkClient.headerValue(anthropicWorkerId, false),
-            "authorization" to SdkClient.headerValue(authorization, false)
-        ),
-        options = options,
-        errors = mapOf(
-            "400" to BetaErrorResponse::class.java,
-            "401" to BetaErrorResponse::class.java,
-            "403" to BetaErrorResponse::class.java,
-            "404" to BetaErrorResponse::class.java,
-            "408" to BetaErrorResponse::class.java,
-            "409" to BetaErrorResponse::class.java,
-            "412" to BetaErrorResponse::class.java,
-            "413" to BetaErrorResponse::class.java,
-            "429" to BetaErrorResponse::class.java,
-            "431" to BetaErrorResponse::class.java,
-            "499" to BetaErrorResponse::class.java,
-            "500" to BetaErrorResponse::class.java,
-            "501" to BetaErrorResponse::class.java,
-            "503" to BetaErrorResponse::class.java,
-            "504" to BetaErrorResponse::class.java,
-            "529" to BetaErrorResponse::class.java
-        )))
+        return SdkClient.request<BetaSelfHostedWork>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/environments" +
+                    "/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}/work" +
+                    "/poll?beta=true",
+                config = clientConfig,
+                query =
+                    mapOf(
+                        "block_ms" to SdkClient.queryValue(blockMs),
+                        "reclaim_older_than_ms" to SdkClient.queryValue(reclaimOlderThanMs),
+                    ),
+                operationId = "pollBetaEnvironmentsWork",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "Anthropic-Worker-ID" to SdkClient.headerValue(anthropicWorkerId, false),
+                        "authorization" to SdkClient.headerValue(authorization, false),
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
+            )
+        )
     }
 
-
-
-
-
-
     /**
-     * Acknowledges receipt of a work item, moving it from the queue into the starting state. The SDK and CLI
-     * environment workers call this operation automatically as part of handling work in self-hosted environments.
+     * Acknowledges receipt of a work item, moving it from the queue into the starting state. The
+     * SDK and CLI environment workers call this operation automatically as part of handling work in
+     * self-hosted environments.
      *
-     * Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI,
-     * for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do
-     * not need to invoke them directly. Acknowledge receipt of a work item, transitioning it from 'queued' to
-     * 'starting' and removing it from the queue.
+     * Note: these endpoints are called automatically by the pre-built environment worker provided
+     * in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They
+     * are included here as a reference; you do not need to invoke them directly. Acknowledge
+     * receipt of a work item, transitioning it from 'queued' to 'starting' and removing it from the
+     * queue.
      *
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
      */
     fun ackBetaEnvironmentsWork(
         clientConfig: ClientConfig,
@@ -215,21 +226,22 @@ errors = mapOf(
         workId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         authorization: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaSelfHostedWork {
         return ackBetaEnvironmentsWorkWithRawResponse(
-            clientConfig,
-            environmentId,
-            workId,
-            anthropicBeta,
-            authorization,
-            options
-        ).data
+                clientConfig,
+                environmentId,
+                workId,
+                anthropicBeta,
+                authorization,
+                options,
+            )
+            .data
     }
 
-
     /**
-     * [ackBetaEnvironmentsWork], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [ackBetaEnvironmentsWork], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun ackBetaEnvironmentsWorkWithRawResponse(
         clientConfig: ClientConfig,
@@ -237,60 +249,63 @@ errors = mapOf(
         workId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         authorization: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaSelfHostedWork> {
-        return SdkClient.request<BetaSelfHostedWork>(SdkClient.RequestSpec("POST", "/v1/environments" +
-"/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}/work" +
-"/${SdkClient.encodePathSegment(workId, name = "work_id")}/ack?beta=true",
-config = clientConfig,
-operationId = "ackBetaEnvironmentsWork",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "authorization" to SdkClient.headerValue(authorization, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaSelfHostedWork>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/environments" +
+                    "/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}/work" +
+                    "/${SdkClient.encodePathSegment(workId, name = "work_id")}/ack?beta=true",
+                config = clientConfig,
+                operationId = "ackBetaEnvironmentsWork",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "authorization" to SdkClient.headerValue(authorization, false),
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
+            )
+        )
     }
 
-
-
-
-
-
     /**
-     * Records a heartbeat for a work item to maintain its lease in a self-hosted environment. The SDK and CLI
-     * environment workers call this operation automatically; send the previous heartbeat value for conditional updates.
+     * Records a heartbeat for a work item to maintain its lease in a self-hosted environment. The
+     * SDK and CLI environment workers call this operation automatically; send the previous
+     * heartbeat value for conditional updates.
      *
-     * Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI,
-     * for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do
-     * not need to invoke them directly. Record a heartbeat for a work item to maintain the lease.
+     * Note: these endpoints are called automatically by the pre-built environment worker provided
+     * in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They
+     * are included here as a reference; you do not need to invoke them directly. Record a heartbeat
+     * for a work item to maintain the lease.
      *
      * @param desiredTtlSeconds Desired TTL in seconds
-     * @param expectedLastHeartbeat Expected last_heartbeat for conditional update
-     *   (optimistic concurrency). Use literal 'NO_HEARTBEAT' to claim an unclaimed
-     *   lease (first heartbeat). For subsequent heartbeats, echo the server's previous
-     *   last_heartbeat value exactly. Returns 412 Precondition Failed if the actual
-     *   value doesn't match.
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
+     * @param expectedLastHeartbeat Expected last_heartbeat for conditional update (optimistic
+     *   concurrency). Use literal 'NO_HEARTBEAT' to claim an unclaimed lease (first heartbeat). For
+     *   subsequent heartbeats, echo the server's previous last_heartbeat value exactly. Returns 412
+     *   Precondition Failed if the actual value doesn't match.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
      */
     fun heartbeatBetaEnvironmentsWork(
         clientConfig: ClientConfig,
@@ -300,24 +315,24 @@ errors = mapOf(
         expectedLastHeartbeat: String? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         authorization: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaSelfHostedWorkHeartbeatResponse {
         return heartbeatBetaEnvironmentsWorkWithRawResponse(
-            clientConfig,
-            environmentId,
-            workId,
-            desiredTtlSeconds,
-            expectedLastHeartbeat,
-            anthropicBeta,
-            authorization,
-            options
-        ).data
+                clientConfig,
+                environmentId,
+                workId,
+                desiredTtlSeconds,
+                expectedLastHeartbeat,
+                anthropicBeta,
+                authorization,
+                options,
+            )
+            .data
     }
 
-
     /**
-     * [heartbeatBetaEnvironmentsWork], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [heartbeatBetaEnvironmentsWork], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun heartbeatBetaEnvironmentsWorkWithRawResponse(
         clientConfig: ClientConfig,
@@ -327,63 +342,67 @@ errors = mapOf(
         expectedLastHeartbeat: String? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         authorization: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaSelfHostedWorkHeartbeatResponse> {
-        return SdkClient.request<BetaSelfHostedWorkHeartbeatResponse>(SdkClient.RequestSpec("POST", "/v1/environments" +
-"/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}/work" +
-"/${SdkClient.encodePathSegment(workId, name = "work_id")}/heartbeat?beta=true",
-config = clientConfig,
-query = mapOf("desired_ttl_seconds" to
-    SdkClient.queryValue(desiredTtlSeconds), "expected_last_heartbeat" to
-    SdkClient.queryValue(expectedLastHeartbeat)),
-    operationId = "heartbeatBetaEnvironmentsWork",
-    extraHeaders = SdkClient.headers(
-        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-        "authorization" to SdkClient.headerValue(authorization, false)
-    ),
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java,
-        "529" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaSelfHostedWorkHeartbeatResponse>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/environments" +
+                    "/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}/work" +
+                    "/${SdkClient.encodePathSegment(workId, name = "work_id")}/heartbeat?beta=true",
+                config = clientConfig,
+                query =
+                    mapOf(
+                        "desired_ttl_seconds" to SdkClient.queryValue(desiredTtlSeconds),
+                        "expected_last_heartbeat" to SdkClient.queryValue(expectedLastHeartbeat),
+                    ),
+                operationId = "heartbeatBetaEnvironmentsWork",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "authorization" to SdkClient.headerValue(authorization, false),
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
+            )
+        )
     }
 
-
-
-
-
-
     /**
-     * Stops a work item in a self-hosted environment, initiating a graceful shutdown or an immediate stop. The SDK and
-     * CLI environment workers call this operation automatically; set `force` to true only when you want to skip
-     * graceful shutdown.
+     * Stops a work item in a self-hosted environment, initiating a graceful shutdown or an
+     * immediate stop. The SDK and CLI environment workers call this operation automatically; set
+     * `force` to true only when you want to skip graceful shutdown.
      *
-     * Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI,
-     * for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do
-     * not need to invoke them directly. Stop a work item, initiating graceful or forced shutdown.
+     * Note: these endpoints are called automatically by the pre-built environment worker provided
+     * in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They
+     * are included here as a reference; you do not need to invoke them directly. Stop a work item,
+     * initiating graceful or forced shutdown.
      *
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      * @param force If true, immediately stop work without graceful shutdown
      */
     fun stopBetaEnvironmentsWork(
@@ -394,23 +413,24 @@ query = mapOf("desired_ttl_seconds" to
         authorization: String? = null,
         anthropicWorkspaceId: String? = null,
         force: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaSelfHostedWork {
         return stopBetaEnvironmentsWorkWithRawResponse(
-            clientConfig,
-            environmentId,
-            workId,
-            anthropicBeta,
-            authorization,
-            anthropicWorkspaceId,
-            force,
-            options
-        ).data
+                clientConfig,
+                environmentId,
+                workId,
+                anthropicBeta,
+                authorization,
+                anthropicWorkspaceId,
+                force,
+                options,
+            )
+            .data
     }
 
-
     /**
-     * [stopBetaEnvironmentsWork], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [stopBetaEnvironmentsWork], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun stopBetaEnvironmentsWorkWithRawResponse(
         clientConfig: ClientConfig,
@@ -420,61 +440,65 @@ query = mapOf("desired_ttl_seconds" to
         authorization: String? = null,
         anthropicWorkspaceId: String? = null,
         force: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaSelfHostedWork> {
-        return SdkClient.request<BetaSelfHostedWork>(SdkClient.RequestSpec("POST", "/v1/environments" +
-"/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}/work" +
-"/${SdkClient.encodePathSegment(workId, name = "work_id")}/stop?beta=true",
-config = clientConfig,
-body = SdkClient.bodyMap("force" to SdkClient.omitIfNull(force)),
-operationId = "stopBetaEnvironmentsWork",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "authorization" to SdkClient.headerValue(authorization, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaSelfHostedWork>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/environments" +
+                    "/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}/work" +
+                    "/${SdkClient.encodePathSegment(workId, name = "work_id")}/stop?beta=true",
+                config = clientConfig,
+                body = SdkClient.bodyMap("force" to SdkClient.omitIfNull(force)),
+                operationId = "stopBetaEnvironmentsWork",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "authorization" to SdkClient.headerValue(authorization, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
+            )
+        )
     }
 
-
-
-
-
-
     /**
-     * Retrieves detailed information about a specific work item in an environment. The SDK and CLI environment workers
-     * call this operation automatically as part of managing work in self-hosted environments.
+     * Retrieves detailed information about a specific work item in an environment. The SDK and CLI
+     * environment workers call this operation automatically as part of managing work in self-hosted
+     * environments.
      *
-     * Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI,
-     * for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do
-     * not need to invoke them directly. Retrieve detailed information about a specific work item.
+     * Note: these endpoints are called automatically by the pre-built environment worker provided
+     * in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They
+     * are included here as a reference; you do not need to invoke them directly. Retrieve detailed
+     * information about a specific work item.
      *
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun retrieveBetaEnvironmentsWork(
         clientConfig: ClientConfig,
@@ -482,22 +506,22 @@ errors = mapOf(
         workId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaSelfHostedWork {
         return retrieveBetaEnvironmentsWorkWithRawResponse(
-            clientConfig,
-            environmentId,
-            workId,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                environmentId,
+                workId,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
-
     /**
-     * [retrieveBetaEnvironmentsWork], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [retrieveBetaEnvironmentsWork], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun retrieveBetaEnvironmentsWorkWithRawResponse(
         clientConfig: ClientConfig,
@@ -505,62 +529,66 @@ errors = mapOf(
         workId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaSelfHostedWork> {
-        return SdkClient.request<BetaSelfHostedWork>(SdkClient.RequestSpec("GET", "/v1/environments" +
-"/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}/work" +
-"/${SdkClient.encodePathSegment(workId, name = "work_id")}?beta=true",
-config = clientConfig,
-operationId = "retrieveBetaEnvironmentsWork",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaSelfHostedWork>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/environments" +
+                    "/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}/work" +
+                    "/${SdkClient.encodePathSegment(workId, name = "work_id")}?beta=true",
+                config = clientConfig,
+                operationId = "retrieveBetaEnvironmentsWork",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
+            )
+        )
     }
 
-
-
-
-
-
     /**
-     * Updates metadata on a work item in a self-hosted environment using merge semantics. Set metadata keys to strings
-     * to add or replace values, or to null to delete them; omitting the `metadata` field is not supported. The SDK and
-     * CLI environment workers call this operation automatically, so you do not need to invoke it directly.
+     * Updates metadata on a work item in a self-hosted environment using merge semantics. Set
+     * metadata keys to strings to add or replace values, or to null to delete them; omitting the
+     * `metadata` field is not supported. The SDK and CLI environment workers call this operation
+     * automatically, so you do not need to invoke it directly.
      *
-     * Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI,
-     * for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do
-     * not need to invoke them directly. Update work item metadata with merge semantics.
+     * Note: these endpoints are called automatically by the pre-built environment worker provided
+     * in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They
+     * are included here as a reference; you do not need to invoke them directly. Update work item
+     * metadata with merge semantics.
      *
-     * @param metadata Metadata patch. Set a key to a string to upsert it, or to null
-     *   to delete it. Omit the field to preserve existing metadata.
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param metadata Metadata patch. Set a key to a string to upsert it, or to null to delete it.
+     *   Omit the field to preserve existing metadata.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun updateBetaEnvironmentsWork(
         clientConfig: ClientConfig,
@@ -569,22 +597,23 @@ errors = mapOf(
         metadata: Map<String, String?>,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaSelfHostedWork {
         return updateBetaEnvironmentsWorkWithRawResponse(
-            clientConfig,
-            environmentId,
-            workId,
-            metadata,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                environmentId,
+                workId,
+                metadata,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
-
     /**
-     * [updateBetaEnvironmentsWork], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updateBetaEnvironmentsWork], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun updateBetaEnvironmentsWorkWithRawResponse(
         clientConfig: ClientConfig,
@@ -593,58 +622,63 @@ errors = mapOf(
         metadata: Map<String, String?>,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaSelfHostedWork> {
-        return SdkClient.request<BetaSelfHostedWork>(SdkClient.RequestSpec("POST", "/v1/environments" +
-"/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}/work" +
-"/${SdkClient.encodePathSegment(workId, name = "work_id")}?beta=true",
-config = clientConfig,
-body = SdkClient.bodyMap("metadata" to metadata),
-operationId = "updateBetaEnvironmentsWork",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaSelfHostedWork>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/environments" +
+                    "/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}/work" +
+                    "/${SdkClient.encodePathSegment(workId, name = "work_id")}?beta=true",
+                config = clientConfig,
+                body = SdkClient.bodyMap("metadata" to metadata),
+                operationId = "updateBetaEnvironmentsWork",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
+            )
+        )
     }
 
-
-
-
-
-
     /**
-     * Lists work items in a self-hosted environment for the environment worker to execute. Use `limit` to set the page
-     * size and pass the opaque `page` cursor from a previous response to continue through results. The SDK and CLI
-     * environment workers call this operation automatically, so you do not need to invoke it directly.
+     * Lists work items in a self-hosted environment for the environment worker to execute. Use
+     * `limit` to set the page size and pass the opaque `page` cursor from a previous response to
+     * continue through results. The SDK and CLI environment workers call this operation
+     * automatically, so you do not need to invoke it directly.
      *
-     * Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI,
-     * for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do
-     * not need to invoke them directly. List work items in an environment.
+     * Note: these endpoints are called automatically by the pre-built environment worker provided
+     * in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They
+     * are included here as a reference; you do not need to invoke them directly. List work items in
+     * an environment.
      *
      * @param limit Maximum number of work items to return
      * @param page Opaque cursor from previous response for pagination
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
      */
     fun listBetaEnvironmentsWork(
         clientConfig: ClientConfig,
@@ -653,22 +687,23 @@ errors = mapOf(
         page: String? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         authorization: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaSelfHostedWorkListResponse {
         return listBetaEnvironmentsWorkWithRawResponse(
-            clientConfig,
-            environmentId,
-            limit,
-            page,
-            anthropicBeta,
-            authorization,
-            options
-        ).data
+                clientConfig,
+                environmentId,
+                limit,
+                page,
+                anthropicBeta,
+                authorization,
+                options,
+            )
+            .data
     }
 
-
     /**
-     * [listBetaEnvironmentsWork], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listBetaEnvironmentsWork], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun listBetaEnvironmentsWorkWithRawResponse(
         clientConfig: ClientConfig,
@@ -677,62 +712,70 @@ errors = mapOf(
         page: String? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         authorization: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaSelfHostedWorkListResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
-}
+        }
 
-        return SdkClient.request<BetaSelfHostedWorkListResponse>(SdkClient.RequestSpec("GET", "/v1/environments" +
-"/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}" +
-"/work?beta=true",
-config = clientConfig,
-query = mapOf("limit" to SdkClient.queryValue(limit), "page" to SdkClient.queryValue(page)),
-operationId = "listBetaEnvironmentsWork",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "authorization" to SdkClient.headerValue(authorization, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaSelfHostedWorkListResponse>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/environments" +
+                    "/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}" +
+                    "/work?beta=true",
+                config = clientConfig,
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                    ),
+                operationId = "listBetaEnvironmentsWork",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "authorization" to SdkClient.headerValue(authorization, false),
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
+            )
+        )
     }
 
-
-
-
-
-
     /**
-     * Lists work items in a self-hosted environment for the environment worker to execute. Use `limit` to set the page
-     * size and pass the opaque `page` cursor from a previous response to continue through results. The SDK and CLI
-     * environment workers call this operation automatically, so you do not need to invoke it directly.
+     * Lists work items in a self-hosted environment for the environment worker to execute. Use
+     * `limit` to set the page size and pass the opaque `page` cursor from a previous response to
+     * continue through results. The SDK and CLI environment workers call this operation
+     * automatically, so you do not need to invoke it directly.
      *
-     * Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI,
-     * for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do
-     * not need to invoke them directly. List work items in an environment.
+     * Note: these endpoints are called automatically by the pre-built environment worker provided
+     * in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They
+     * are included here as a reference; you do not need to invoke them directly. List work items in
+     * an environment.
      *
      * @param limit Maximum number of work items to return
      * @param page Opaque cursor from previous response for pagination
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
      */
     fun listBetaEnvironmentsWorkPaginated(
         clientConfig: ClientConfig,
@@ -741,7 +784,7 @@ errors = mapOf(
         page: String? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         authorization: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaSelfHostedWork> =
         sdkItems(
             listBetaEnvironmentsWorkPages(
@@ -751,7 +794,7 @@ errors = mapOf(
                 page,
                 anthropicBeta,
                 authorization,
-                options
+                options,
             )
         )
 
@@ -763,24 +806,22 @@ errors = mapOf(
         page: String? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         authorization: String? = null,
-        options: RequestOptions? = null
-    ): Sequence<SdkPage<BetaSelfHostedWorkListResponse, BetaSelfHostedWork>> = sdkPages(page) { position ->
-        val answer = listBetaEnvironmentsWork(
-            clientConfig,
-            environmentId,
-            limit,
-            position,
-            anthropicBeta,
-            authorization,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPage?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
-
-
-
-
+        options: RequestOptions? = null,
+    ): Sequence<SdkPage<BetaSelfHostedWorkListResponse, BetaSelfHostedWork>> =
+        sdkPages(page) { position ->
+            val answer =
+                listBetaEnvironmentsWork(
+                    clientConfig,
+                    environmentId,
+                    limit,
+                    position,
+                    anthropicBeta,
+                    authorization,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPage?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }

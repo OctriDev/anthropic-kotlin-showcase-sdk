@@ -12,13 +12,11 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaResponseAdvisorRedactedResultBlock` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaResponseAdvisorRedactedResultBlock` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseAdvisorRedactedResultBlock(
     /**
      * Opaque blob containing the advisor's output. Round-trip verbatim; do not inspect or modify.
@@ -28,15 +26,11 @@ data class BetaResponseAdvisorRedactedResultBlock(
      * The advisor sub-inference's stop reason (same values as the top-level message `stop_reason`).
      */
     @get:JsonInclude @JsonProperty("stop_reason") val stopReason: String?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: BetaResponseAdvisorRedactedResultBlockTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: BetaResponseAdvisorRedactedResultBlockTypeEnum,
 ) : SdkResource(), BetaResponseAdvisorToolResultBlockContent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaResponseAdvisorRedactedResultBlockTypeEnum(@JsonValue val value: String) {
     ADVISOR_REDACTED_RESULT("advisor_redacted_result");
 
@@ -45,34 +39,29 @@ enum class BetaResponseAdvisorRedactedResultBlockTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaResponseAdvisorResultBlock` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaResponseAdvisorResultBlock` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseAdvisorResultBlock(
     /**
-     * The advisor sub-inference's stop reason (same values as the top-level message `stop_reason`). `max_tokens`
-     * indicates the advisor's output was truncated at the tool's `max_tokens` value or the advisor model's policy cap.
+     * The advisor sub-inference's stop reason (same values as the top-level message `stop_reason`).
+     * `max_tokens` indicates the advisor's output was truncated at the tool's `max_tokens` value or
+     * the advisor model's policy cap.
      */
     @get:JsonInclude @JsonProperty("stop_reason") val stopReason: String?,
-    /**
-     * Required `string` value serialized in the `text` wire field.
-     */
+    /** Required `string` value serialized in the `text` wire field. */
     val text: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: BetaResponseAdvisorResultBlockTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: BetaResponseAdvisorResultBlockTypeEnum,
 ) : SdkResource(), BetaResponseAdvisorToolResultBlockContent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaResponseAdvisorResultBlockTypeEnum(@JsonValue val value: String) {
     ADVISOR_RESULT("advisor_result");
 
@@ -81,54 +70,57 @@ enum class BetaResponseAdvisorResultBlockTypeEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Required API value serialized in the `content` wire field.
- */
+/** Required API value serialized in the `content` wire field. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaResponseAdvisorToolResultBlockContent.Unknown::class
+    defaultImpl = BetaResponseAdvisorToolResultBlockContent.Unknown::class,
 )
 @JsonSubTypes(
-    JsonSubTypes.Type(value = BetaResponseAdvisorToolResultError::class, name = "advisor_tool_result_error"),
+    JsonSubTypes.Type(
+        value = BetaResponseAdvisorToolResultError::class,
+        name = "advisor_tool_result_error",
+    ),
     JsonSubTypes.Type(value = BetaResponseAdvisorResultBlock::class, name = "advisor_result"),
-    JsonSubTypes.Type(value = BetaResponseAdvisorRedactedResultBlock::class, name = "advisor_redacted_result")
+    JsonSubTypes.Type(
+        value = BetaResponseAdvisorRedactedResultBlock::class,
+        name = "advisor_redacted_result",
+    ),
 )
 sealed interface BetaResponseAdvisorToolResultBlockContent {
-    /** A [BetaResponseAdvisorToolResultBlockContent] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaResponseAdvisorToolResultBlockContent {
+    /**
+     * A [BetaResponseAdvisorToolResultBlockContent] whose `type` names no branch this SDK knows,
+     * kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaResponseAdvisorToolResultBlockContent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Typed representation of the `BetaResponseAdvisorToolResultError` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaResponseAdvisorToolResultError` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseAdvisorToolResultError(
-    /**
-     * Required enumerated value serialized in the `error_code` wire field.
-     */
+    /** Required enumerated value serialized in the `error_code` wire field. */
     @JsonProperty("error_code") val errorCode: BetaAdvisorToolResultErrorCode,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: BetaResponseAdvisorToolResultErrorTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: BetaResponseAdvisorToolResultErrorTypeEnum,
 ) : SdkResource(), BetaResponseAdvisorToolResultBlockContent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaResponseAdvisorToolResultErrorTypeEnum(@JsonValue val value: String) {
     ADVISOR_TOOL_RESULT_ERROR("advisor_tool_result_error");
 
@@ -137,7 +129,8 @@ enum class BetaResponseAdvisorToolResultErrorTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

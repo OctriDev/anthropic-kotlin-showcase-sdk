@@ -13,50 +13,46 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaOutputBehavior` API schema.
- */
+/** Typed representation of the `BetaOutputBehavior` API schema. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaOutputBehavior.Unknown::class
+    defaultImpl = BetaOutputBehavior.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaOutputBehaviorCreateNew::class, name = "create_new"),
-    JsonSubTypes.Type(value = BetaOutputBehaviorUpdateExisting::class, name = "update_existing")
+    JsonSubTypes.Type(value = BetaOutputBehaviorUpdateExisting::class, name = "update_existing"),
 )
 sealed interface BetaOutputBehavior {
     /** A [BetaOutputBehavior] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaOutputBehavior {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaOutputBehavior {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * The default destination: the job creates a new output memory store as a clone of the memory_store input and writes
- * the consolidated memories into it. The input store is never mutated.
+ * The default destination: the job creates a new output memory store as a clone of the memory_store
+ * input and writes the consolidated memories into it. The input store is never mutated.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaOutputBehaviorCreateNew(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
+    /** Required enumerated value serialized in the `type` wire field. */
     val type: BetaOutputBehaviorCreateNewTypeEnum
 ) : SdkResource(), BetaOutputBehavior
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
+/** Required enumerated value serialized in the `type` wire field. */
 enum class BetaOutputBehaviorCreateNewTypeEnum(@JsonValue val value: String) {
     CREATE_NEW("create_new");
 
@@ -65,30 +61,27 @@ enum class BetaOutputBehaviorCreateNewTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The job writes the consolidated memories into this existing memory store instead of creating one. In EAP the store
- * must be the job's own memory_store input, so the job consolidates the store in place.
+ * The job writes the consolidated memories into this existing memory store instead of creating one.
+ * In EAP the store must be the job's own memory_store input, so the job consolidates the store in
+ * place.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaOutputBehaviorUpdateExisting(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
+    /** Required enumerated value serialized in the `type` wire field. */
     val type: BetaOutputBehaviorUpdateExistingTypeEnum,
-    /**
-     * Required `string` value serialized in the `memory_store_id` wire field.
-     */
-    @JsonProperty("memory_store_id") val memoryStoreId: String
+    /** Required `string` value serialized in the `memory_store_id` wire field. */
+    @JsonProperty("memory_store_id") val memoryStoreId: String,
 ) : SdkResource(), BetaOutputBehavior
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
+/** Required enumerated value serialized in the `type` wire field. */
 enum class BetaOutputBehaviorUpdateExistingTypeEnum(@JsonValue val value: String) {
     UPDATE_EXISTING("update_existing");
 
@@ -97,46 +90,41 @@ enum class BetaOutputBehaviorUpdateExistingTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaOutputConfig` API schema.
- */
+/** Typed representation of the `BetaOutputConfig` API schema. */
 data class BetaOutputConfig(
     /**
-     * How much effort the model should put into its response. Higher effort levels may result in more thorough analysis
-     * but take longer. Valid values are `low`, `medium`, `high`, `xhigh`, or `max`.
+     * How much effort the model should put into its response. Higher effort levels may result in
+     * more thorough analysis but take longer. Valid values are `low`, `medium`, `high`, `xhigh`, or
+     * `max`.
      */
     val effort: BetaEffortLevel? = null,
-    /**
-     * A schema to specify Claude's output format in responses. See structured outputs
-     */
+    /** A schema to specify Claude's output format in responses. See structured outputs */
     val format: BetaJsonOutputFormat? = null,
-    /**
-     * Configuration for token budget tracking across contexts.
-     */
+    /** Configuration for token budget tracking across contexts. */
     @JsonProperty("task_budget") val taskBudget: BetaTokenTaskBudget? = null,
-    /** The fields to send as null, such as `BetaOutputConfig::effort`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaOutputConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaOutputConfig::effort`. Any other null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaOutputConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Typed representation of the `BetaOutputTokensDetails` API schema.
- */
+/** Typed representation of the `BetaOutputTokensDetails` API schema. */
 data class BetaOutputTokensDetails(
     /**
-     * Number of output tokens the model generated as internal reasoning, including the thinking-block delimiter tokens.
-     * Reflects the raw reasoning the model produced, not the (possibly shorter) summarized thinking text returned in
-     * the response body. Computed by re-tokenizing the raw reasoning text, so it may differ from the model's exact
-     * generation count by a small number of tokens. Always ≤ `output_tokens`; `output_tokens - thinking_tokens`
-     * approximates the non-reasoning output.
+     * Number of output tokens the model generated as internal reasoning, including the
+     * thinking-block delimiter tokens. Reflects the raw reasoning the model produced, not the
+     * (possibly shorter) summarized thinking text returned in the response body. Computed by
+     * re-tokenizing the raw reasoning text, so it may differ from the model's exact generation
+     * count by a small number of tokens. Always ≤ `output_tokens`; `output_tokens -
+     * thinking_tokens` approximates the non-reasoning output.
      */
     @JsonProperty("thinking_tokens") val thinkingTokens: Long
 ) : SdkResource()

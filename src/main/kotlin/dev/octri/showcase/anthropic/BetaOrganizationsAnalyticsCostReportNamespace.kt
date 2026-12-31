@@ -15,9 +15,10 @@ import java.time.OffsetDateTime
 
 class BetaOrganizationsAnalyticsCostReportNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Get cost in USD over time across a date range. Returns cost bucketed by minute, hour, or day, optionally broken
-     * down by product, model, context window, inference region, speed, cost type, or token type. Available to
-     * organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
+     * Get cost in USD over time across a date range. Returns cost bucketed by minute, hour, or day,
+     * optionally broken down by product, model, context window, inference region, speed, cost type,
+     * or token type. Available to organizations on a Claude Enterprise plan. Requires an API key
+     * with the `read:analytics` scope.
      */
     fun retrieve(
         startingAt: OffsetDateTime,
@@ -34,32 +35,35 @@ class BetaOrganizationsAnalyticsCostReportNamespace(private val clientConfig: Cl
         limit: Long? = null,
         page: String? = null,
         groupBy: List<RetrieveBetaOrganizationsAnalyticsCostReportGroupBy>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaAnalyticsCostBucketedResponse {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.BetaOrganizationsAnalyticsCostReport.retrieveBetaOrganizationsAnalyticsCostReport(
-            clientConfig,
-            startingAt,
-            endingAt,
-            bucketWidth,
-            products,
-            models,
-            contextWindows,
-            inferenceGeos,
-            speeds,
-            slackChannelIds,
-            rbacGroupIds,
-            userIds,
-            limit,
-            page,
-            groupBy,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics
+            .BetaOrganizationsAnalyticsCostReport
+            .retrieveBetaOrganizationsAnalyticsCostReport(
+                clientConfig,
+                startingAt,
+                endingAt,
+                bucketWidth,
+                products,
+                models,
+                contextWindows,
+                inferenceGeos,
+                speeds,
+                slackChannelIds,
+                rbacGroupIds,
+                userIds,
+                limit,
+                page,
+                groupBy,
+                options,
+            )
     }
 
     /**
-     * Get cost in USD over time across a date range. Returns cost bucketed by minute, hour, or day, optionally broken
-     * down by product, model, context window, inference region, speed, cost type, or token type. Available to
-     * organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
+     * Get cost in USD over time across a date range. Returns cost bucketed by minute, hour, or day,
+     * optionally broken down by product, model, context window, inference region, speed, cost type,
+     * or token type. Available to organizations on a Claude Enterprise plan. Requires an API key
+     * with the `read:analytics` scope.
      */
     fun retrievePaginated(
         startingAt: OffsetDateTime,
@@ -76,32 +80,35 @@ class BetaOrganizationsAnalyticsCostReportNamespace(private val clientConfig: Cl
         limit: Long? = null,
         page: String? = null,
         groupBy: List<RetrieveBetaOrganizationsAnalyticsCostReportGroupBy>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaAnalyticsCostReportTimeBucket> {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.BetaOrganizationsAnalyticsCostReport.retrieveBetaOrganizationsAnalyticsCostReportPaginated(
-            clientConfig,
-            startingAt,
-            endingAt,
-            bucketWidth,
-            products,
-            models,
-            contextWindows,
-            inferenceGeos,
-            speeds,
-            slackChannelIds,
-            rbacGroupIds,
-            userIds,
-            limit,
-            page,
-            groupBy,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics
+            .BetaOrganizationsAnalyticsCostReport
+            .retrieveBetaOrganizationsAnalyticsCostReportPaginated(
+                clientConfig,
+                startingAt,
+                endingAt,
+                bucketWidth,
+                products,
+                models,
+                contextWindows,
+                inferenceGeos,
+                speeds,
+                slackChannelIds,
+                rbacGroupIds,
+                userIds,
+                limit,
+                page,
+                groupBy,
+                options,
+            )
     }
 
     /**
-     * Get cost in USD over time across a date range. Returns cost bucketed by minute, hour, or day, optionally broken
-     * down by product, model, context window, inference region, speed, cost type, or token type. Available to
-     * organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
+     * Get cost in USD over time across a date range. Returns cost bucketed by minute, hour, or day,
+     * optionally broken down by product, model, context window, inference region, speed, cost type,
+     * or token type. Available to organizations on a Claude Enterprise plan. Requires an API key
+     * with the `read:analytics` scope.
      */
     fun retrievePages(
         startingAt: OffsetDateTime,
@@ -118,40 +125,46 @@ class BetaOrganizationsAnalyticsCostReportNamespace(private val clientConfig: Cl
         limit: Long? = null,
         page: String? = null,
         groupBy: List<RetrieveBetaOrganizationsAnalyticsCostReportGroupBy>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<BetaAnalyticsCostBucketedResponse, BetaAnalyticsCostReportTimeBucket>> {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.BetaOrganizationsAnalyticsCostReport.retrieveBetaOrganizationsAnalyticsCostReportPages(
-            clientConfig,
-            startingAt,
-            endingAt,
-            bucketWidth,
-            products,
-            models,
-            contextWindows,
-            inferenceGeos,
-            speeds,
-            slackChannelIds,
-            rbacGroupIds,
-            userIds,
-            limit,
-            page,
-            groupBy,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics
+            .BetaOrganizationsAnalyticsCostReport
+            .retrieveBetaOrganizationsAnalyticsCostReportPages(
+                clientConfig,
+                startingAt,
+                endingAt,
+                bucketWidth,
+                products,
+                models,
+                contextWindows,
+                inferenceGeos,
+                speeds,
+                slackChannelIds,
+                rbacGroupIds,
+                userIds,
+                limit,
+                page,
+                groupBy,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
     /**
-     * The operations of [BetaOrganizationsAnalyticsCostReportNamespace], returning the [SdkResponse] envelope around
-     * each result.
+     * The operations of [BetaOrganizationsAnalyticsCostReportNamespace], returning the
+     * [SdkResponse] envelope around each result.
      */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Get cost in USD over time across a date range. Returns cost bucketed by minute, hour, or day, optionally
-         * broken down by product, model, context window, inference region, speed, cost type, or token type. Available
-         * to organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
+         * Get cost in USD over time across a date range. Returns cost bucketed by minute, hour, or
+         * day, optionally broken down by product, model, context window, inference region, speed,
+         * cost type, or token type. Available to organizations on a Claude Enterprise plan.
+         * Requires an API key with the `read:analytics` scope.
          */
         fun retrieve(
             startingAt: OffsetDateTime,
@@ -168,27 +181,28 @@ class BetaOrganizationsAnalyticsCostReportNamespace(private val clientConfig: Cl
             limit: Long? = null,
             page: String? = null,
             groupBy: List<RetrieveBetaOrganizationsAnalyticsCostReportGroupBy>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaAnalyticsCostBucketedResponse> {
-            return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.BetaOrganizationsAnalyticsCostReport.retrieveBetaOrganizationsAnalyticsCostReportWithRawResponse(
-                clientConfig,
-                startingAt,
-                endingAt,
-                bucketWidth,
-                products,
-                models,
-                contextWindows,
-                inferenceGeos,
-                speeds,
-                slackChannelIds,
-                rbacGroupIds,
-                userIds,
-                limit,
-                page,
-                groupBy,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.organizations.analytics
+                .BetaOrganizationsAnalyticsCostReport
+                .retrieveBetaOrganizationsAnalyticsCostReportWithRawResponse(
+                    clientConfig,
+                    startingAt,
+                    endingAt,
+                    bucketWidth,
+                    products,
+                    models,
+                    contextWindows,
+                    inferenceGeos,
+                    speeds,
+                    slackChannelIds,
+                    rbacGroupIds,
+                    userIds,
+                    limit,
+                    page,
+                    groupBy,
+                    options,
+                )
         }
-
     }
 }

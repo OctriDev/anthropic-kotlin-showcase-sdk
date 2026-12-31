@@ -11,23 +11,17 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `CanceledResult` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `CanceledResult` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CanceledResult(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: CanceledResultTypeEnum
 ) : SdkResource(), MessageBatchIndividualResponseResult
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class CanceledResultTypeEnum(@JsonValue val value: String) {
     CANCELED("canceled");
 
@@ -36,29 +30,23 @@ enum class CanceledResultTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `ErroredResult` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `ErroredResult` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ErroredResult(
-    /**
-     * Required object value serialized in the `error` wire field.
-     */
+    /** Required object value serialized in the `error` wire field. */
     val error: ErrorResponse,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: ErroredResultTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: ErroredResultTypeEnum,
 ) : SdkResource(), MessageBatchIndividualResponseResult
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ErroredResultTypeEnum(@JsonValue val value: String) {
     ERRORED("errored");
 
@@ -67,25 +55,21 @@ enum class ErroredResultTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `ExpiredResult` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `ExpiredResult` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ExpiredResult(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: ExpiredResultTypeEnum
 ) : SdkResource(), MessageBatchIndividualResponseResult
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ExpiredResultTypeEnum(@JsonValue val value: String) {
     EXPIRED("expired");
 
@@ -94,72 +78,75 @@ enum class ExpiredResultTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * This is a single line in the response `.jsonl` file and does not represent the response as a whole.
+ * This is a single line in the response `.jsonl` file and does not represent the response as a
+ * whole.
  */
 data class MessageBatchIndividualResponse(
     /**
-     * Developer-provided ID created for each request in a Message Batch. Useful for matching results to requests, as
-     * results may be given out of request order. Must be unique for each request within the Message Batch.
+     * Developer-provided ID created for each request in a Message Batch. Useful for matching
+     * results to requests, as results may be given out of request order. Must be unique for each
+     * request within the Message Batch.
      */
     @JsonProperty("custom_id") val customId: String,
     /**
-     * Processing result for this request. Contains a Message output if processing was successful, an error response if
-     * processing failed, or the reason why processing was not attempted, such as cancellation or expiration.
+     * Processing result for this request. Contains a Message output if processing was successful,
+     * an error response if processing failed, or the reason why processing was not attempted, such
+     * as cancellation or expiration.
      */
-    val result: MessageBatchIndividualResponseResult
+    val result: MessageBatchIndividualResponseResult,
 ) : SdkResource()
 
 /**
- * Processing result for this request. Contains a Message output if processing was successful, an error response if
- * processing failed, or the reason why processing was not attempted, such as cancellation or expiration.
+ * Processing result for this request. Contains a Message output if processing was successful, an
+ * error response if processing failed, or the reason why processing was not attempted, such as
+ * cancellation or expiration.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = MessageBatchIndividualResponseResult.Unknown::class
+    defaultImpl = MessageBatchIndividualResponseResult.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = SucceededResult::class, name = "succeeded"),
     JsonSubTypes.Type(value = ErroredResult::class, name = "errored"),
     JsonSubTypes.Type(value = CanceledResult::class, name = "canceled"),
-    JsonSubTypes.Type(value = ExpiredResult::class, name = "expired")
+    JsonSubTypes.Type(value = ExpiredResult::class, name = "expired"),
 )
 sealed interface MessageBatchIndividualResponseResult {
-    /** A [MessageBatchIndividualResponseResult] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : MessageBatchIndividualResponseResult {
+    /**
+     * A [MessageBatchIndividualResponseResult] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : MessageBatchIndividualResponseResult {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Typed representation of the `SucceededResult` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `SucceededResult` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SucceededResult(
-    /**
-     * Required object value serialized in the `message` wire field.
-     */
+    /** Required object value serialized in the `message` wire field. */
     val message: Message,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: SucceededResultTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: SucceededResultTypeEnum,
 ) : SdkResource(), MessageBatchIndividualResponseResult
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class SucceededResultTypeEnum(@JsonValue val value: String) {
     SUCCEEDED("succeeded");
 
@@ -168,7 +155,8 @@ enum class SucceededResultTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

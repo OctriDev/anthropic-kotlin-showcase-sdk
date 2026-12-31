@@ -8,40 +8,32 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `OutputConfig` API schema.
- */
+/** Typed representation of the `OutputConfig` API schema. */
 data class OutputConfig(
     /**
-     * How much effort the model should put into its response. Higher effort levels may result in more thorough analysis
-     * but take longer. Valid values are `low`, `medium`, `high`, `xhigh`, or `max`.
+     * How much effort the model should put into its response. Higher effort levels may result in
+     * more thorough analysis but take longer. Valid values are `low`, `medium`, `high`, `xhigh`, or
+     * `max`.
      */
     val effort: EffortLevel? = null,
-    /**
-     * A schema to specify Claude's output format in responses. See structured outputs
-     */
+    /** A schema to specify Claude's output format in responses. See structured outputs */
     val format: JsonOutputFormat? = null,
     /** The fields to send as null, such as `OutputConfig::effort`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<OutputConfig, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<OutputConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * All possible effort levels.
- */
-class EffortLevel private constructor(
-    @get:JsonValue val value: String,
-) {
+/** All possible effort levels. */
+class EffortLevel private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is EffortLevel && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -53,20 +45,20 @@ class EffortLevel private constructor(
         @JvmField val MAX = EffortLevel("max")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EffortLevel(value)
+        @JvmStatic
+        fun fromValue(value: String) = EffortLevel(value)
     }
 }
 
-/**
- * Typed representation of the `OutputTokensDetails` API schema.
- */
+/** Typed representation of the `OutputTokensDetails` API schema. */
 data class OutputTokensDetails(
     /**
-     * Number of output tokens the model generated as internal reasoning, including the thinking-block delimiter tokens.
-     * Reflects the raw reasoning the model produced, not the (possibly shorter) summarized thinking text returned in
-     * the response body. Computed by re-tokenizing the raw reasoning text, so it may differ from the model's exact
-     * generation count by a small number of tokens. Always ≤ `output_tokens`; `output_tokens - thinking_tokens`
-     * approximates the non-reasoning output.
+     * Number of output tokens the model generated as internal reasoning, including the
+     * thinking-block delimiter tokens. Reflects the raw reasoning the model produced, not the
+     * (possibly shorter) summarized thinking text returned in the response body. Computed by
+     * re-tokenizing the raw reasoning text, so it may differ from the model's exact generation
+     * count by a small number of tokens. Always ≤ `output_tokens`; `output_tokens -
+     * thinking_tokens` approximates the non-reasoning output.
      */
     @JsonProperty("thinking_tokens") val thinkingTokens: Long
 ) : SdkResource()

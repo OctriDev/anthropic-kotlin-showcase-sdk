@@ -6,30 +6,35 @@ package dev.octri.showcase.anthropic
 import dev.octri.showcase.anthropic.models.BetaOrganizationSchema
 
 class BetaOrganizationsMeNamespace(private val clientConfig: ClientConfig) {
-    /**
-     * Retrieve information about the organization associated with the authenticated API key.
-     */
+    /** Retrieve information about the organization associated with the authenticated API key. */
     fun retrieve(options: RequestOptions? = null): BetaOrganizationSchema {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsMe.retrieveBetaOrganizationsMe(
-            clientConfig,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsMe
+            .retrieveBetaOrganizationsMe(
+                clientConfig,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [BetaOrganizationsMeNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [BetaOrganizationsMeNamespace], returning the [SdkResponse] envelope around
+     * each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
          * Retrieve information about the organization associated with the authenticated API key.
          */
         fun retrieve(options: RequestOptions? = null): SdkResponse<BetaOrganizationSchema> {
-            return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsMe.retrieveBetaOrganizationsMeWithRawResponse(
-                clientConfig,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsMe
+                .retrieveBetaOrganizationsMeWithRawResponse(
+                    clientConfig,
+                    options,
+                )
         }
-
     }
 }

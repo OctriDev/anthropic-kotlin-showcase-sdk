@@ -12,42 +12,28 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Typed representation of the `BetaApprovalMetrics` API schema.
- */
+/** Typed representation of the `BetaApprovalMetrics` API schema. */
 data class BetaApprovalMetrics(
-    /**
-     * Number of tool action proposals that the user accepted.
-     */
+    /** Number of tool action proposals that the user accepted. */
     val accepted: Long,
-    /**
-     * Number of tool action proposals that the user rejected.
-     */
-    val rejected: Long
+    /** Number of tool action proposals that the user rejected. */
+    val rejected: Long,
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaClaudeCodeApiActor` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaClaudeCodeApiActor` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaClaudeCodeApiActor(
-    /**
-     * Name of the API key used to perform Claude Code actions.
-     */
+    /** Name of the API key used to perform Claude Code actions. */
     @JsonProperty("api_key_name") val apiKeyName: String,
-    /**
-     * Actor type. Always `"api_actor"` for an API key.
-     */
-    val type: BetaClaudeCodeApiActorTypeEnum
+    /** Actor type. Always `"api_actor"` for an API key. */
+    val type: BetaClaudeCodeApiActorTypeEnum,
 ) : SdkResource(), BetaClaudeCodeUsageReportItemActor
 
-/**
- * Actor type. Always `"api_actor"` for an API key.
- */
+/** Actor type. Always `"api_actor"` for an API key. */
 enum class BetaClaudeCodeApiActorTypeEnum(@JsonValue val value: String) {
     API_ACTOR("api_actor");
 
@@ -56,66 +42,48 @@ enum class BetaClaudeCodeApiActorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaClaudeCodeUsageReportItem` API schema.
- */
+/** Typed representation of the `BetaClaudeCodeUsageReportItem` API schema. */
 data class BetaClaudeCodeUsageReportItem(
-    /**
-     * The user or API key that performed the Claude Code actions.
-     */
+    /** The user or API key that performed the Claude Code actions. */
     val actor: BetaClaudeCodeUsageReportItemActor,
-    /**
-     * Core productivity metrics measuring Claude Code usage and impact.
-     */
+    /** Core productivity metrics measuring Claude Code usage and impact. */
     @JsonProperty("core_metrics") val coreMetrics: BetaCoreMetrics,
-    /**
-     * Type of customer account (api for API customers, subscription for Pro/Team customers).
-     */
+    /** Type of customer account (api for API customers, subscription for Pro/Team customers). */
     @JsonProperty("customer_type") val customerType: BetaCustomerType,
     /**
-     * UTC day the usage metrics cover, as an RFC 3339 timestamp at midnight UTC (for example `2025-08-08T00:00:00Z`).
+     * UTC day the usage metrics cover, as an RFC 3339 timestamp at midnight UTC (for example
+     * `2025-08-08T00:00:00Z`).
      */
     val date: OffsetDateTime,
     /**
-     * Whether the usage came from remote Claude Code sessions, such as Claude Code on the web. Remote and local usage
-     * are reported as separate rows.
+     * Whether the usage came from remote Claude Code sessions, such as Claude Code on the web.
+     * Remote and local usage are reported as separate rows.
      */
     @JsonProperty("is_remote") val isRemote: Boolean,
-    /**
-     * Token usage and cost breakdown by AI model used.
-     */
+    /** Token usage and cost breakdown by AI model used. */
     @JsonProperty("model_breakdown") val modelBreakdown: List<BetaModelBreakdown>,
-    /**
-     * ID of the organization that owns the Claude Code usage.
-     */
+    /** ID of the organization that owns the Claude Code usage. */
     @JsonProperty("organization_id") val organizationId: String,
-    /**
-     * Type of terminal or environment where Claude Code was used.
-     */
+    /** Type of terminal or environment where Claude Code was used. */
     @JsonProperty("terminal_type") val terminalType: String,
-    /**
-     * Breakdown of tool action acceptance and rejection rates by tool type.
-     */
+    /** Breakdown of tool action acceptance and rejection rates by tool type. */
     @JsonProperty("tool_actions") val toolActions: Map<String, BetaApprovalMetrics>,
-    /**
-     * Subscription tier for subscription customers. `null` for API customers.
-     */
-    @JsonProperty("subscription_type") val subscriptionType: BetaSubscriptionType? = null
+    /** Subscription tier for subscription customers. `null` for API customers. */
+    @JsonProperty("subscription_type") val subscriptionType: BetaSubscriptionType? = null,
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaCustomerType` API schema.
- */
-class BetaCustomerType private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Typed representation of the `BetaCustomerType` API schema. */
+class BetaCustomerType private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is BetaCustomerType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -124,18 +92,18 @@ class BetaCustomerType private constructor(
         @JvmField val SUBSCRIPTION = BetaCustomerType("subscription")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaCustomerType(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaCustomerType(value)
     }
 }
 
-/**
- * Typed representation of the `BetaSubscriptionType` API schema.
- */
-class BetaSubscriptionType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaSubscriptionType && value == other.value
+/** Typed representation of the `BetaSubscriptionType` API schema. */
+class BetaSubscriptionType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaSubscriptionType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -144,52 +112,49 @@ class BetaSubscriptionType private constructor(
         @JvmField val TEAM = BetaSubscriptionType("team")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaSubscriptionType(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaSubscriptionType(value)
     }
 }
 
-/**
- * The user or API key that performed the Claude Code actions.
- */
+/** The user or API key that performed the Claude Code actions. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaClaudeCodeUsageReportItemActor.Unknown::class
+    defaultImpl = BetaClaudeCodeUsageReportItemActor.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaClaudeCodeUserActor::class, name = "user_actor"),
-    JsonSubTypes.Type(value = BetaClaudeCodeApiActor::class, name = "api_actor")
+    JsonSubTypes.Type(value = BetaClaudeCodeApiActor::class, name = "api_actor"),
 )
 sealed interface BetaClaudeCodeUsageReportItemActor {
-    /** A [BetaClaudeCodeUsageReportItemActor] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaClaudeCodeUsageReportItemActor {
+    /**
+     * A [BetaClaudeCodeUsageReportItemActor] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaClaudeCodeUsageReportItemActor {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Typed representation of the `BetaClaudeCodeUserActor` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaClaudeCodeUserActor` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaClaudeCodeUserActor(
-    /**
-     * Email address of the user who performed Claude Code actions.
-     */
+    /** Email address of the user who performed Claude Code actions. */
     @JsonProperty("email_address") val emailAddress: String,
-    /**
-     * Actor type. Always `"user_actor"` for a user.
-     */
-    val type: BetaClaudeCodeUserActorTypeEnum
+    /** Actor type. Always `"user_actor"` for a user. */
+    val type: BetaClaudeCodeUserActorTypeEnum,
 ) : SdkResource(), BetaClaudeCodeUsageReportItemActor
 
-/**
- * Actor type. Always `"user_actor"` for a user.
- */
+/** Actor type. Always `"user_actor"` for a user. */
 enum class BetaClaudeCodeUserActorTypeEnum(@JsonValue val value: String) {
     USER_ACTOR("user_actor");
 
@@ -198,115 +163,71 @@ enum class BetaClaudeCodeUserActorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaCoreMetrics` API schema.
- */
+/** Typed representation of the `BetaCoreMetrics` API schema. */
 data class BetaCoreMetrics(
-    /**
-     * Number of git commits created through Claude Code's commit functionality.
-     */
+    /** Number of git commits created through Claude Code's commit functionality. */
     @JsonProperty("commits_by_claude_code") val commitsByClaudeCode: Long,
-    /**
-     * Statistics on code changes made through Claude Code.
-     */
+    /** Statistics on code changes made through Claude Code. */
     @JsonProperty("lines_of_code") val linesOfCode: BetaLinesOfCode,
-    /**
-     * Number of distinct Claude Code sessions initiated by this actor.
-     */
+    /** Number of distinct Claude Code sessions initiated by this actor. */
     @JsonProperty("num_sessions") val numSessions: Long,
-    /**
-     * Number of pull requests created through Claude Code's PR functionality.
-     */
-    @JsonProperty("pull_requests_by_claude_code") val pullRequestsByClaudeCode: Long
+    /** Number of pull requests created through Claude Code's PR functionality. */
+    @JsonProperty("pull_requests_by_claude_code") val pullRequestsByClaudeCode: Long,
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaEstimatedCost` API schema.
- */
+/** Typed representation of the `BetaEstimatedCost` API schema. */
 data class BetaEstimatedCost(
-    /**
-     * Estimated cost amount in minor currency units (e.g., cents for USD).
-     */
+    /** Estimated cost amount in minor currency units (e.g., cents for USD). */
     val amount: Long,
-    /**
-     * Currency code for the estimated cost (e.g., 'USD').
-     */
-    val currency: String
+    /** Currency code for the estimated cost (e.g., 'USD'). */
+    val currency: String,
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaGetClaudeCodeUsageReportResponse` API schema.
- */
+/** Typed representation of the `BetaGetClaudeCodeUsageReportResponse` API schema. */
 data class BetaGetClaudeCodeUsageReportResponse(
-    /**
-     * List of Claude Code usage records for the requested date.
-     */
+    /** List of Claude Code usage records for the requested date. */
     val data: List<BetaClaudeCodeUsageReportItem>,
-    /**
-     * True if there are more records available beyond the current page.
-     */
+    /** True if there are more records available beyond the current page. */
     @JsonProperty("has_more") val hasMore: Boolean,
     /**
-     * Opaque cursor token for fetching the next page of results, or null if no more pages are available.
+     * Opaque cursor token for fetching the next page of results, or null if no more pages are
+     * available.
      */
-    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
+    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaLinesOfCode` API schema.
- */
+/** Typed representation of the `BetaLinesOfCode` API schema. */
 data class BetaLinesOfCode(
-    /**
-     * Total number of lines of code added across all files by Claude Code.
-     */
+    /** Total number of lines of code added across all files by Claude Code. */
     val added: Long,
-    /**
-     * Total number of lines of code removed across all files by Claude Code.
-     */
-    val removed: Long
+    /** Total number of lines of code removed across all files by Claude Code. */
+    val removed: Long,
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaModelBreakdown` API schema.
- */
+/** Typed representation of the `BetaModelBreakdown` API schema. */
 data class BetaModelBreakdown(
-    /**
-     * Estimated cost for using this model
-     */
+    /** Estimated cost for using this model */
     @JsonProperty("estimated_cost") val estimatedCost: BetaEstimatedCost,
-    /**
-     * Name of the AI model used for Claude Code interactions.
-     */
+    /** Name of the AI model used for Claude Code interactions. */
     val model: String,
-    /**
-     * Token usage breakdown for this model
-     */
-    val tokens: BetaTokenUsage
+    /** Token usage breakdown for this model */
+    val tokens: BetaTokenUsage,
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaTokenUsage` API schema.
- */
+/** Typed representation of the `BetaTokenUsage` API schema. */
 data class BetaTokenUsage(
-    /**
-     * Number of cache creation tokens consumed by this model.
-     */
+    /** Number of cache creation tokens consumed by this model. */
     @JsonProperty("cache_creation") val cacheCreation: Long,
-    /**
-     * Number of cache read tokens consumed by this model.
-     */
+    /** Number of cache read tokens consumed by this model. */
     @JsonProperty("cache_read") val cacheRead: Long,
-    /**
-     * Number of input tokens consumed by this model.
-     */
+    /** Number of input tokens consumed by this model. */
     val input: Long,
-    /**
-     * Number of output tokens generated by this model.
-     */
-    val output: Long
+    /** Number of output tokens generated by this model. */
+    val output: Long,
 ) : SdkResource()

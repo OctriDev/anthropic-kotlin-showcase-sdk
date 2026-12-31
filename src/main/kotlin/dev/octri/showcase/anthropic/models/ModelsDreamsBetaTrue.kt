@@ -17,63 +17,47 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaCreateDreamRequest` API schema.
- */
+/** Typed representation of the `BetaCreateDreamRequest` API schema. */
 data class BetaCreateDreamRequest(
-    /**
-     * Required array value serialized in the `inputs` wire field.
-     */
+    /** Required array value serialized in the `inputs` wire field. */
     val inputs: List<BetaDreamInput>,
-    /**
-     * Required API value serialized in the `model` wire field.
-     */
+    /** Required API value serialized in the `model` wire field. */
     val model: BetaDreamModelParams,
-    /**
-     * Optional API value serialized in the `instructions` wire field.
-     */
+    /** Optional API value serialized in the `instructions` wire field. */
     val instructions: String? = null,
-    /**
-     * Optional object value serialized in the `output_behavior` wire field.
-     */
+    /** Optional object value serialized in the `output_behavior` wire field. */
     @JsonProperty("output_behavior") val outputBehavior: BetaOutputBehavior? = null,
-    /** The fields to send as null, such as `BetaCreateDreamRequest::instructions`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaCreateDreamRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaCreateDreamRequest::instructions`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaCreateDreamRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Model identifier and configuration applied to every pipeline stage.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Model identifier and configuration applied to every pipeline stage. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaDreamModelConfigParams(
-    /**
-     * Model identifier, e.g. "claude-opus-5". 1-256 characters.
-     */
+    /** Model identifier, e.g. "claude-opus-5". 1-256 characters. */
     val id: String,
-    /**
-     * Inference speed mode. Defaults to `standard`.
-     */
+    /** Inference speed mode. Defaults to `standard`. */
     val speed: BetaSpeed? = null,
-    /** The fields to send as null, such as `BetaDreamModelConfigParams::speed`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaDreamModelConfigParams, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaDreamModelConfigParams::speed`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaDreamModelConfigParams, Any?>> = emptySet(),
 ) : SdkResource(), BetaDreamModelParams {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Typed representation of the `BetaDreamModelParams` API schema.
- */
+/** Typed representation of the `BetaDreamModelParams` API schema. */
 @JsonDeserialize(using = BetaDreamModelParams.Deserializer::class)
 sealed interface BetaDreamModelParams {
     /** Chooses the branch this payload is shaped like. */
@@ -84,7 +68,8 @@ sealed interface BetaDreamModelParams {
         ): BetaDreamModelParams {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out BetaDreamModelParams>> = listOf(BetaDreamModelConfigParams::class.java)
+            val objectTypes: List<Class<out BetaDreamModelParams>> =
+                listOf(BetaDreamModelConfigParams::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -93,14 +78,20 @@ sealed interface BetaDreamModelParams {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, BetaDreamModelParams::class.java, "no BetaDreamModelParams branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaDreamModelParams::class.java,
+                        "no BetaDreamModelParams branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : BetaDreamModelParams
 
     companion object {
@@ -108,16 +99,10 @@ sealed interface BetaDreamModelParams {
     }
 }
 
-/**
- * Typed representation of the `BetaListDreamsResponse` API schema.
- */
+/** Typed representation of the `BetaListDreamsResponse` API schema. */
 data class BetaListDreamsResponse(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
+    /** Required array value serialized in the `data` wire field. */
     val data: List<BetaDream>,
-    /**
-     * Required `string` value serialized in the `next_page` wire field.
-     */
-    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
+    /** Required `string` value serialized in the `next_page` wire field. */
+    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
 ) : SdkResource()

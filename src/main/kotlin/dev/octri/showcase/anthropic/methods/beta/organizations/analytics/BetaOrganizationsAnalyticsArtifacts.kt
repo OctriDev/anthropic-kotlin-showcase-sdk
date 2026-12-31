@@ -3,51 +3,50 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations.analytics
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.BetaAnalyticsArtifactActivity
 import dev.octri.showcase.anthropic.models.BetaAnalyticsArtifactsResponse
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
-import dev.octri.showcase.anthropic.ClientConfig
 import dev.octri.showcase.anthropic.models.ListBetaOrganizationsAnalyticsArtifactsGroupBy
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 import java.time.LocalDate
 
 object BetaOrganizationsAnalyticsArtifacts {
 
     /**
-     * Get artifact-creation activity for a given day, broken out by MIME type. Returns the full (`artifact_type`,
-     * `is_shared`) cube for the organization; `next_page` is null except for grouped queries, which paginate. The cube
-     * can be broken out per product, per member, or per RBAC group via `group_by[]`, and scoped via `filter[]`.
-     * Requires an API key with the `read:analytics` scope.
+     * Get artifact-creation activity for a given day, broken out by MIME type. Returns the full
+     * (`artifact_type`, `is_shared`) cube for the organization; `next_page` is null except for
+     * grouped queries, which paginate. The cube can be broken out per product, per member, or per
+     * RBAC group via `group_by[]`, and scoped via `filter[]`. Requires an API key with the
+     * `read:analytics` scope.
      *
-     * @param date UTC date in YYYY-MM-DD format. The day to get artifact activity
-     *   for. Data is typically available with a 1-day lag (varies by query; the error
-     *   for a too-recent date names the latest available day) and may be revised by a
-     *   few percent over the following days. No earlier than 2026-01-01.
-     * @param limit Maximum rows to return (1-1000, default 100). The ungrouped
-     *   artifact-type cube is finite and returned in full; `limit` is the page size
-     *   only when `group_by[]` multiplies the cube.
-     * @param page Opaque cursor from a previous response's `next_page` field. Only
-     *   valid with `group_by[]` — the ungrouped cube is never paginated.
+     * @param date UTC date in YYYY-MM-DD format. The day to get artifact activity for. Data is
+     *   typically available with a 1-day lag (varies by query; the error for a too-recent date
+     *   names the latest available day) and may be revised by a few percent over the following
+     *   days. No earlier than 2026-01-01.
+     * @param limit Maximum rows to return (1-1000, default 100). The ungrouped artifact-type cube
+     *   is finite and returned in full; `limit` is the page size only when `group_by[]` multiplies
+     *   the cube.
+     * @param page Opaque cursor from a previous response's `next_page` field. Only valid with
+     *   `group_by[]` — the ungrouped cube is never paginated.
      * @param groupBy Dimensions to break results out by: `product`, `user_id` and/or
-     *   `rbac_group_id`. The ungrouped artifact-type cube is finite and returned in
-     *   full; grouped queries multiply the cube and paginate via `next_page`.
-     *   `product` takes the values `chat`, `claude_code`, or `cowork` (the surfaces
-     *   that create artifacts). `rbac_group_id` attributes a user to every group they
-     *   held at any point during the requested UTC day, so grouped rows are not an
-     *   exclusive partition. At most 100 entries.
-     * @param filter Filters as `dimension:value`, e.g.
-     *   `filter[]=rbac_group_id:{id}`. Repeat the param for OR within a dimension and
-     *   across dimensions for AND. Supported dimensions on this endpoint:
-     *   `artifact_type`, `is_shared`, `product`, `rbac_group_id`, `user_id`. Value
-     *   forms: `artifact_type` is a canonical artifact MIME type (e.g.
-     *   `text/markdown`) or `other`; `is_shared` is `true` or `false`; `product` is
-     *   `chat`, `claude_code`, or `cowork` (the surfaces that create artifacts);…
+     *   `rbac_group_id`. The ungrouped artifact-type cube is finite and returned in full; grouped
+     *   queries multiply the cube and paginate via `next_page`. `product` takes the values `chat`,
+     *   `claude_code`, or `cowork` (the surfaces that create artifacts). `rbac_group_id` attributes
+     *   a user to every group they held at any point during the requested UTC day, so grouped rows
+     *   are not an exclusive partition. At most 100 entries.
+     * @param filter Filters as `dimension:value`, e.g. `filter[]=rbac_group_id:{id}`. Repeat the
+     *   param for OR within a dimension and across dimensions for AND. Supported dimensions on this
+     *   endpoint: `artifact_type`, `is_shared`, `product`, `rbac_group_id`, `user_id`. Value forms:
+     *   `artifact_type` is a canonical artifact MIME type (e.g. `text/markdown`) or `other`;
+     *   `is_shared` is `true` or `false`; `product` is `chat`, `claude_code`, or `cowork` (the
+     *   surfaces that create artifacts);…
      */
     fun listBetaOrganizationsAnalyticsArtifacts(
         clientConfig: ClientConfig,
@@ -56,23 +55,23 @@ object BetaOrganizationsAnalyticsArtifacts {
         page: String? = null,
         groupBy: List<ListBetaOrganizationsAnalyticsArtifactsGroupBy>? = null,
         filter: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaAnalyticsArtifactsResponse {
         return listBetaOrganizationsAnalyticsArtifactsWithRawResponse(
-            clientConfig,
-            date,
-            limit,
-            page,
-            groupBy,
-            filter,
-            options
-        ).data
+                clientConfig,
+                date,
+                limit,
+                page,
+                groupBy,
+                filter,
+                options,
+            )
+            .data
     }
 
-
     /**
-     * [listBetaOrganizationsAnalyticsArtifacts], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [listBetaOrganizationsAnalyticsArtifacts], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     fun listBetaOrganizationsAnalyticsArtifactsWithRawResponse(
         clientConfig: ClientConfig,
@@ -81,88 +80,84 @@ object BetaOrganizationsAnalyticsArtifacts {
         page: String? = null,
         groupBy: List<ListBetaOrganizationsAnalyticsArtifactsGroupBy>? = null,
         filter: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaAnalyticsArtifactsResponse> {
         Validation.validateDate("date", date)
 
         if (groupBy != null) {
             Validation.validateItems("group_by[]", groupBy, Validation.LengthOpts(max = 100))
-}
+        }
 
         if (filter != null) {
             Validation.validateItems("filter[]", filter, Validation.LengthOpts(max = 100))
-}
+        }
 
         return SdkClient.request<BetaAnalyticsArtifactsResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v1/organizations/analytics/artifacts?beta=true",
                 config = clientConfig,
-                query = mapOf(
-                    "date" to SdkClient.queryValue(date, format = "date"),
-                    "limit" to SdkClient.queryValue(limit),
-                    "page" to SdkClient.queryValue(page),
-                    "group_by[]" to SdkClient.queryValue(groupBy),
-                    "filter[]" to SdkClient.queryValue(filter)
-                ),
+                query =
+                    mapOf(
+                        "date" to SdkClient.queryValue(date, format = "date"),
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                        "group_by[]" to SdkClient.queryValue(groupBy),
+                        "filter[]" to SdkClient.queryValue(filter),
+                    ),
                 operationId = "listBetaOrganizationsAnalyticsArtifacts",
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
-
-
-
-
-
     /**
-     * Get artifact-creation activity for a given day, broken out by MIME type. Returns the full (`artifact_type`,
-     * `is_shared`) cube for the organization; `next_page` is null except for grouped queries, which paginate. The cube
-     * can be broken out per product, per member, or per RBAC group via `group_by[]`, and scoped via `filter[]`.
-     * Requires an API key with the `read:analytics` scope.
+     * Get artifact-creation activity for a given day, broken out by MIME type. Returns the full
+     * (`artifact_type`, `is_shared`) cube for the organization; `next_page` is null except for
+     * grouped queries, which paginate. The cube can be broken out per product, per member, or per
+     * RBAC group via `group_by[]`, and scoped via `filter[]`. Requires an API key with the
+     * `read:analytics` scope.
      *
-     * @param date UTC date in YYYY-MM-DD format. The day to get artifact activity
-     *   for. Data is typically available with a 1-day lag (varies by query; the error
-     *   for a too-recent date names the latest available day) and may be revised by a
-     *   few percent over the following days. No earlier than 2026-01-01.
-     * @param limit Maximum rows to return (1-1000, default 100). The ungrouped
-     *   artifact-type cube is finite and returned in full; `limit` is the page size
-     *   only when `group_by[]` multiplies the cube.
-     * @param page Opaque cursor from a previous response's `next_page` field. Only
-     *   valid with `group_by[]` — the ungrouped cube is never paginated.
+     * @param date UTC date in YYYY-MM-DD format. The day to get artifact activity for. Data is
+     *   typically available with a 1-day lag (varies by query; the error for a too-recent date
+     *   names the latest available day) and may be revised by a few percent over the following
+     *   days. No earlier than 2026-01-01.
+     * @param limit Maximum rows to return (1-1000, default 100). The ungrouped artifact-type cube
+     *   is finite and returned in full; `limit` is the page size only when `group_by[]` multiplies
+     *   the cube.
+     * @param page Opaque cursor from a previous response's `next_page` field. Only valid with
+     *   `group_by[]` — the ungrouped cube is never paginated.
      * @param groupBy Dimensions to break results out by: `product`, `user_id` and/or
-     *   `rbac_group_id`. The ungrouped artifact-type cube is finite and returned in
-     *   full; grouped queries multiply the cube and paginate via `next_page`.
-     *   `product` takes the values `chat`, `claude_code`, or `cowork` (the surfaces
-     *   that create artifacts). `rbac_group_id` attributes a user to every group they
-     *   held at any point during the requested UTC day, so grouped rows are not an
-     *   exclusive partition. At most 100 entries.
-     * @param filter Filters as `dimension:value`, e.g.
-     *   `filter[]=rbac_group_id:{id}`. Repeat the param for OR within a dimension and
-     *   across dimensions for AND. Supported dimensions on this endpoint:
-     *   `artifact_type`, `is_shared`, `product`, `rbac_group_id`, `user_id`. Value
-     *   forms: `artifact_type` is a canonical artifact MIME type (e.g.
-     *   `text/markdown`) or `other`; `is_shared` is `true` or `false`; `product` is
-     *   `chat`, `claude_code`, or `cowork` (the surfaces that create artifacts);…
+     *   `rbac_group_id`. The ungrouped artifact-type cube is finite and returned in full; grouped
+     *   queries multiply the cube and paginate via `next_page`. `product` takes the values `chat`,
+     *   `claude_code`, or `cowork` (the surfaces that create artifacts). `rbac_group_id` attributes
+     *   a user to every group they held at any point during the requested UTC day, so grouped rows
+     *   are not an exclusive partition. At most 100 entries.
+     * @param filter Filters as `dimension:value`, e.g. `filter[]=rbac_group_id:{id}`. Repeat the
+     *   param for OR within a dimension and across dimensions for AND. Supported dimensions on this
+     *   endpoint: `artifact_type`, `is_shared`, `product`, `rbac_group_id`, `user_id`. Value forms:
+     *   `artifact_type` is a canonical artifact MIME type (e.g. `text/markdown`) or `other`;
+     *   `is_shared` is `true` or `false`; `product` is `chat`, `claude_code`, or `cowork` (the
+     *   surfaces that create artifacts);…
      */
     fun listBetaOrganizationsAnalyticsArtifactsPaginated(
         clientConfig: ClientConfig,
@@ -171,13 +166,24 @@ object BetaOrganizationsAnalyticsArtifacts {
         page: String? = null,
         groupBy: List<ListBetaOrganizationsAnalyticsArtifactsGroupBy>? = null,
         filter: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaAnalyticsArtifactActivity> =
         sdkItems(
-            listBetaOrganizationsAnalyticsArtifactsPages(clientConfig, date, limit, page, groupBy, filter, options)
+            listBetaOrganizationsAnalyticsArtifactsPages(
+                clientConfig,
+                date,
+                limit,
+                page,
+                groupBy,
+                filter,
+                options,
+            )
         )
 
-    /** The pages of [listBetaOrganizationsAnalyticsArtifactsPaginated], each with the answer it came in. */
+    /**
+     * The pages of [listBetaOrganizationsAnalyticsArtifactsPaginated], each with the answer it came
+     * in.
+     */
     fun listBetaOrganizationsAnalyticsArtifactsPages(
         clientConfig: ClientConfig,
         date: LocalDate,
@@ -185,24 +191,22 @@ object BetaOrganizationsAnalyticsArtifacts {
         page: String? = null,
         groupBy: List<ListBetaOrganizationsAnalyticsArtifactsGroupBy>? = null,
         filter: List<String>? = null,
-        options: RequestOptions? = null
-    ): Sequence<SdkPage<BetaAnalyticsArtifactsResponse, BetaAnalyticsArtifactActivity>> = sdkPages(page) { position ->
-        val answer = listBetaOrganizationsAnalyticsArtifacts(
-            clientConfig,
-            date,
-            limit,
-            position,
-            groupBy,
-            filter,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPage?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
-
-
-
-
+        options: RequestOptions? = null,
+    ): Sequence<SdkPage<BetaAnalyticsArtifactsResponse, BetaAnalyticsArtifactActivity>> =
+        sdkPages(page) { position ->
+            val answer =
+                listBetaOrganizationsAnalyticsArtifacts(
+                    clientConfig,
+                    date,
+                    limit,
+                    position,
+                    groupBy,
+                    filter,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPage?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }

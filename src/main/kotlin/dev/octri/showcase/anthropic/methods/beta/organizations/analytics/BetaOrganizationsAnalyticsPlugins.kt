@@ -3,70 +3,65 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations.analytics
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.BetaAnalyticsPluginActivity
 import dev.octri.showcase.anthropic.models.BetaAnalyticsPluginsResponse
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
-import dev.octri.showcase.anthropic.ClientConfig
 import dev.octri.showcase.anthropic.models.ListBetaOrganizationAnalyticsPluginsGroupBy
 import dev.octri.showcase.anthropic.models.ListBetaOrganizationAnalyticsPluginsOrderPresetEnum
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object BetaOrganizationsAnalyticsPlugins {
 
     /**
-     * Get per-plugin install + invocation usage for a given day, with pagination. Returns plugin usage metrics for the
-     * organization across Cowork and Claude Code, sorted by plugin name. The `plugin_name` value `third-party` is an
-     * aggregate bucket, not a plugin: it collects plugin activity, from either surface, for which the reporting client
-     * did not provide a plugin name — so an organization's own plugins can contribute both to their own named rows and
-     * to this bucket. Use…
+     * Get per-plugin install + invocation usage for a given day, with pagination. Returns plugin
+     * usage metrics for the organization across Cowork and Claude Code, sorted by plugin name. The
+     * `plugin_name` value `third-party` is an aggregate bucket, not a plugin: it collects plugin
+     * activity, from either surface, for which the reporting client did not provide a plugin name —
+     * so an organization's own plugins can contribute both to their own named rows and to this
+     * bucket. Use…
      *
-     * @param date UTC date in YYYY-MM-DD format. The day to get plugin usage for.
-     *   Data is typically available with a 1-day lag (varies by query; the error for a
-     *   too-recent date names the latest available day) and may be revised by a few
-     *   percent over the following days. No earlier than 2026-01-01.
-     * @param startingDate UTC date in YYYY-MM-DD format. Start of a date range
-     *   (inclusive). Enables rollup mode: one row per entity aggregated over the whole
-     *   range — addable counters are summed across days, and a distinct count is never
-     *   summed where summing could double-count (a field's range value is recomputed
-     *   exactly over the window, approximate via HLL with typical error under 2%,
-     *   null, or — for the creation-event counts, whose per-day values cannot overlap
-     *   — a per-day sum that is itself exact;…
-     * @param endingDate UTC date in YYYY-MM-DD format. End of the date range
-     *   (exclusive); only valid with `starting_date`. Data is typically available with
-     *   a 1-day lag (varies by query; the error for a too-recent date names the latest
-     *   available day), so this can be at most today — which is also the default when
-     *   omitted, resolved once when the first page is served and reused for the rest
-     *   of the pagination sequence. At most 366 days after `starting_date`.
+     * @param date UTC date in YYYY-MM-DD format. The day to get plugin usage for. Data is typically
+     *   available with a 1-day lag (varies by query; the error for a too-recent date names the
+     *   latest available day) and may be revised by a few percent over the following days. No
+     *   earlier than 2026-01-01.
+     * @param startingDate UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables
+     *   rollup mode: one row per entity aggregated over the whole range — addable counters are
+     *   summed across days, and a distinct count is never summed where summing could double-count
+     *   (a field's range value is recomputed exactly over the window, approximate via HLL with
+     *   typical error under 2%, null, or — for the creation-event counts, whose per-day values
+     *   cannot overlap — a per-day sum that is itself exact;…
+     * @param endingDate UTC date in YYYY-MM-DD format. End of the date range (exclusive); only
+     *   valid with `starting_date`. Data is typically available with a 1-day lag (varies by query;
+     *   the error for a too-recent date names the latest available day), so this can be at most
+     *   today — which is also the default when omitted, resolved once when the first page is served
+     *   and reused for the rest of the pagination sequence. At most 366 days after `starting_date`.
      * @param limit Number of results per page (1-1000, default 100).
      * @param page Opaque cursor from a previous response's `next_page` field.
-     * @param groupBy Dimensions to break results out by (e.g. `group_by[]=user_id`).
-     *   Supported on this endpoint: `product`, `rbac_group_id`, `user_id`. On this
-     *   endpoint `product` takes the values `claude_code` or `cowork` only (the
-     *   surfaces with plugin attribution). Grouped rows carry the requested dimension
-     *   values as additional fields and paginate like ungrouped responses via
-     *   `next_page`; an unsupported dimension returns 400. `rbac_group_id` attributes
+     * @param groupBy Dimensions to break results out by (e.g. `group_by[]=user_id`). Supported on
+     *   this endpoint: `product`, `rbac_group_id`, `user_id`. On this endpoint `product` takes the
+     *   values `claude_code` or `cowork` only (the surfaces with plugin attribution). Grouped rows
+     *   carry the requested dimension values as additional fields and paginate like ungrouped
+     *   responses via `next_page`; an unsupported dimension returns 400. `rbac_group_id` attributes
      *   a user to every group they held at any…
-     * @param filter Filters as `dimension:value`, e.g.
-     *   `filter[]=rbac_group_id:{id}`. Repeat the param for OR within a dimension and
-     *   across dimensions for AND. Supported dimensions on this endpoint:
-     *   `plugin_name`, `product`, `rbac_group_id`, `user_id`. Value forms:
-     *   `plugin_name` matches case-insensitively; `product` is `claude_code` or
-     *   `cowork` (the only surfaces with plugin attribution); `rbac_group_id` takes
-     *   the tagged id (`rbac_group_...`, as emitted in responses and by the
-     *   spend-limits API)…
-     * @param orderBy Sort field. Restricted to the endpoint's sort column plus its
-     *   rankable metrics (metrics default to descending; a few metrics rank in
-     *   date-range mode only, per the endpoint's documented orderable set).
-     * @param order Sort direction: `asc` or `desc`. Defaults to `asc` for the
-     *   endpoint's sort column and to `desc` when `order_by` names a metric (a top-N
-     *   ranking). Applies to `order_by`, or to the endpoint's default sort field when
-     *   `order_by` is omitted.
+     * @param filter Filters as `dimension:value`, e.g. `filter[]=rbac_group_id:{id}`. Repeat the
+     *   param for OR within a dimension and across dimensions for AND. Supported dimensions on this
+     *   endpoint: `plugin_name`, `product`, `rbac_group_id`, `user_id`. Value forms: `plugin_name`
+     *   matches case-insensitively; `product` is `claude_code` or `cowork` (the only surfaces with
+     *   plugin attribution); `rbac_group_id` takes the tagged id (`rbac_group_...`, as emitted in
+     *   responses and by the spend-limits API)…
+     * @param orderBy Sort field. Restricted to the endpoint's sort column plus its rankable metrics
+     *   (metrics default to descending; a few metrics rank in date-range mode only, per the
+     *   endpoint's documented orderable set).
+     * @param order Sort direction: `asc` or `desc`. Defaults to `asc` for the endpoint's sort
+     *   column and to `desc` when `order_by` names a metric (a top-N ranking). Applies to
+     *   `order_by`, or to the endpoint's default sort field when `order_by` is omitted.
      */
     fun listBetaOrganizationAnalyticsPlugins(
         clientConfig: ClientConfig,
@@ -79,27 +74,27 @@ object BetaOrganizationsAnalyticsPlugins {
         filter: List<String>? = null,
         orderBy: String? = null,
         order: ListBetaOrganizationAnalyticsPluginsOrderPresetEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaAnalyticsPluginsResponse {
         return listBetaOrganizationAnalyticsPluginsWithRawResponse(
-            clientConfig,
-            date,
-            startingDate,
-            endingDate,
-            limit,
-            page,
-            groupBy,
-            filter,
-            orderBy,
-            order,
-            options
-        ).data
+                clientConfig,
+                date,
+                startingDate,
+                endingDate,
+                limit,
+                page,
+                groupBy,
+                filter,
+                orderBy,
+                order,
+                options,
+            )
+            .data
     }
 
-
     /**
-     * [listBetaOrganizationAnalyticsPlugins], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [listBetaOrganizationAnalyticsPlugins], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     fun listBetaOrganizationAnalyticsPluginsWithRawResponse(
         clientConfig: ClientConfig,
@@ -112,109 +107,101 @@ object BetaOrganizationsAnalyticsPlugins {
         filter: List<String>? = null,
         orderBy: String? = null,
         order: ListBetaOrganizationAnalyticsPluginsOrderPresetEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaAnalyticsPluginsResponse> {
         if (groupBy != null) {
             Validation.validateItems("group_by[]", groupBy, Validation.LengthOpts(max = 100))
-}
+        }
 
         if (filter != null) {
             Validation.validateItems("filter[]", filter, Validation.LengthOpts(max = 100))
-}
+        }
 
         return SdkClient.request<BetaAnalyticsPluginsResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v1/organizations/analytics/plugins?beta=true",
                 config = clientConfig,
-                query = mapOf(
-                    "date" to SdkClient.queryValue(date),
-                    "starting_date" to SdkClient.queryValue(startingDate),
-                    "ending_date" to SdkClient.queryValue(endingDate),
-                    "limit" to SdkClient.queryValue(limit),
-                    "page" to SdkClient.queryValue(page),
-                    "group_by[]" to SdkClient.queryValue(groupBy),
-                    "filter[]" to SdkClient.queryValue(filter),
-                    "order_by" to SdkClient.queryValue(orderBy),
-                    "order" to SdkClient.queryValue(order)
-                ),
+                query =
+                    mapOf(
+                        "date" to SdkClient.queryValue(date),
+                        "starting_date" to SdkClient.queryValue(startingDate),
+                        "ending_date" to SdkClient.queryValue(endingDate),
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                        "group_by[]" to SdkClient.queryValue(groupBy),
+                        "filter[]" to SdkClient.queryValue(filter),
+                        "order_by" to SdkClient.queryValue(orderBy),
+                        "order" to SdkClient.queryValue(order),
+                    ),
                 operationId = "listBetaOrganizationAnalyticsPlugins",
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
-
-
-
-
-
     /**
-     * Get per-plugin install + invocation usage for a given day, with pagination. Returns plugin usage metrics for the
-     * organization across Cowork and Claude Code, sorted by plugin name. The `plugin_name` value `third-party` is an
-     * aggregate bucket, not a plugin: it collects plugin activity, from either surface, for which the reporting client
-     * did not provide a plugin name — so an organization's own plugins can contribute both to their own named rows and
-     * to this bucket. Use…
+     * Get per-plugin install + invocation usage for a given day, with pagination. Returns plugin
+     * usage metrics for the organization across Cowork and Claude Code, sorted by plugin name. The
+     * `plugin_name` value `third-party` is an aggregate bucket, not a plugin: it collects plugin
+     * activity, from either surface, for which the reporting client did not provide a plugin name —
+     * so an organization's own plugins can contribute both to their own named rows and to this
+     * bucket. Use…
      *
-     * @param date UTC date in YYYY-MM-DD format. The day to get plugin usage for.
-     *   Data is typically available with a 1-day lag (varies by query; the error for a
-     *   too-recent date names the latest available day) and may be revised by a few
-     *   percent over the following days. No earlier than 2026-01-01.
-     * @param startingDate UTC date in YYYY-MM-DD format. Start of a date range
-     *   (inclusive). Enables rollup mode: one row per entity aggregated over the whole
-     *   range — addable counters are summed across days, and a distinct count is never
-     *   summed where summing could double-count (a field's range value is recomputed
-     *   exactly over the window, approximate via HLL with typical error under 2%,
-     *   null, or — for the creation-event counts, whose per-day values cannot overlap
-     *   — a per-day sum that is itself exact;…
-     * @param endingDate UTC date in YYYY-MM-DD format. End of the date range
-     *   (exclusive); only valid with `starting_date`. Data is typically available with
-     *   a 1-day lag (varies by query; the error for a too-recent date names the latest
-     *   available day), so this can be at most today — which is also the default when
-     *   omitted, resolved once when the first page is served and reused for the rest
-     *   of the pagination sequence. At most 366 days after `starting_date`.
+     * @param date UTC date in YYYY-MM-DD format. The day to get plugin usage for. Data is typically
+     *   available with a 1-day lag (varies by query; the error for a too-recent date names the
+     *   latest available day) and may be revised by a few percent over the following days. No
+     *   earlier than 2026-01-01.
+     * @param startingDate UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables
+     *   rollup mode: one row per entity aggregated over the whole range — addable counters are
+     *   summed across days, and a distinct count is never summed where summing could double-count
+     *   (a field's range value is recomputed exactly over the window, approximate via HLL with
+     *   typical error under 2%, null, or — for the creation-event counts, whose per-day values
+     *   cannot overlap — a per-day sum that is itself exact;…
+     * @param endingDate UTC date in YYYY-MM-DD format. End of the date range (exclusive); only
+     *   valid with `starting_date`. Data is typically available with a 1-day lag (varies by query;
+     *   the error for a too-recent date names the latest available day), so this can be at most
+     *   today — which is also the default when omitted, resolved once when the first page is served
+     *   and reused for the rest of the pagination sequence. At most 366 days after `starting_date`.
      * @param limit Number of results per page (1-1000, default 100).
      * @param page Opaque cursor from a previous response's `next_page` field.
-     * @param groupBy Dimensions to break results out by (e.g. `group_by[]=user_id`).
-     *   Supported on this endpoint: `product`, `rbac_group_id`, `user_id`. On this
-     *   endpoint `product` takes the values `claude_code` or `cowork` only (the
-     *   surfaces with plugin attribution). Grouped rows carry the requested dimension
-     *   values as additional fields and paginate like ungrouped responses via
-     *   `next_page`; an unsupported dimension returns 400. `rbac_group_id` attributes
+     * @param groupBy Dimensions to break results out by (e.g. `group_by[]=user_id`). Supported on
+     *   this endpoint: `product`, `rbac_group_id`, `user_id`. On this endpoint `product` takes the
+     *   values `claude_code` or `cowork` only (the surfaces with plugin attribution). Grouped rows
+     *   carry the requested dimension values as additional fields and paginate like ungrouped
+     *   responses via `next_page`; an unsupported dimension returns 400. `rbac_group_id` attributes
      *   a user to every group they held at any…
-     * @param filter Filters as `dimension:value`, e.g.
-     *   `filter[]=rbac_group_id:{id}`. Repeat the param for OR within a dimension and
-     *   across dimensions for AND. Supported dimensions on this endpoint:
-     *   `plugin_name`, `product`, `rbac_group_id`, `user_id`. Value forms:
-     *   `plugin_name` matches case-insensitively; `product` is `claude_code` or
-     *   `cowork` (the only surfaces with plugin attribution); `rbac_group_id` takes
-     *   the tagged id (`rbac_group_...`, as emitted in responses and by the
-     *   spend-limits API)…
-     * @param orderBy Sort field. Restricted to the endpoint's sort column plus its
-     *   rankable metrics (metrics default to descending; a few metrics rank in
-     *   date-range mode only, per the endpoint's documented orderable set).
-     * @param order Sort direction: `asc` or `desc`. Defaults to `asc` for the
-     *   endpoint's sort column and to `desc` when `order_by` names a metric (a top-N
-     *   ranking). Applies to `order_by`, or to the endpoint's default sort field when
-     *   `order_by` is omitted.
+     * @param filter Filters as `dimension:value`, e.g. `filter[]=rbac_group_id:{id}`. Repeat the
+     *   param for OR within a dimension and across dimensions for AND. Supported dimensions on this
+     *   endpoint: `plugin_name`, `product`, `rbac_group_id`, `user_id`. Value forms: `plugin_name`
+     *   matches case-insensitively; `product` is `claude_code` or `cowork` (the only surfaces with
+     *   plugin attribution); `rbac_group_id` takes the tagged id (`rbac_group_...`, as emitted in
+     *   responses and by the spend-limits API)…
+     * @param orderBy Sort field. Restricted to the endpoint's sort column plus its rankable metrics
+     *   (metrics default to descending; a few metrics rank in date-range mode only, per the
+     *   endpoint's documented orderable set).
+     * @param order Sort direction: `asc` or `desc`. Defaults to `asc` for the endpoint's sort
+     *   column and to `desc` when `order_by` names a metric (a top-N ranking). Applies to
+     *   `order_by`, or to the endpoint's default sort field when `order_by` is omitted.
      */
     fun listBetaOrganizationAnalyticsPluginsPaginated(
         clientConfig: ClientConfig,
@@ -227,7 +214,7 @@ object BetaOrganizationsAnalyticsPlugins {
         filter: List<String>? = null,
         orderBy: String? = null,
         order: ListBetaOrganizationAnalyticsPluginsOrderPresetEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaAnalyticsPluginActivity> =
         sdkItems(
             listBetaOrganizationAnalyticsPluginsPages(
@@ -241,11 +228,14 @@ object BetaOrganizationsAnalyticsPlugins {
                 filter,
                 orderBy,
                 order,
-                options
+                options,
             )
         )
 
-    /** The pages of [listBetaOrganizationAnalyticsPluginsPaginated], each with the answer it came in. */
+    /**
+     * The pages of [listBetaOrganizationAnalyticsPluginsPaginated], each with the answer it came
+     * in.
+     */
     fun listBetaOrganizationAnalyticsPluginsPages(
         clientConfig: ClientConfig,
         date: String? = null,
@@ -257,28 +247,26 @@ object BetaOrganizationsAnalyticsPlugins {
         filter: List<String>? = null,
         orderBy: String? = null,
         order: ListBetaOrganizationAnalyticsPluginsOrderPresetEnum? = null,
-        options: RequestOptions? = null
-    ): Sequence<SdkPage<BetaAnalyticsPluginsResponse, BetaAnalyticsPluginActivity>> = sdkPages(page) { position ->
-        val answer = listBetaOrganizationAnalyticsPlugins(
-            clientConfig,
-            date,
-            startingDate,
-            endingDate,
-            limit,
-            position,
-            groupBy,
-            filter,
-            orderBy,
-            order,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPage?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
-
-
-
-
+        options: RequestOptions? = null,
+    ): Sequence<SdkPage<BetaAnalyticsPluginsResponse, BetaAnalyticsPluginActivity>> =
+        sdkPages(page) { position ->
+            val answer =
+                listBetaOrganizationAnalyticsPlugins(
+                    clientConfig,
+                    date,
+                    startingDate,
+                    endingDate,
+                    limit,
+                    position,
+                    groupBy,
+                    filter,
+                    orderBy,
+                    order,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPage?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }

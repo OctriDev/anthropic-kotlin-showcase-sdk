@@ -17,11 +17,12 @@ import java.time.OffsetDateTime
 
 class BetaOrganizationsAnalyticsUserUsageReportNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Get per-user token usage across a date range. Returns one row per user, ranked by the chosen token metric. Use
-     * this to see which users consume the most tokens. Only usage attributable to a seat user is included; for
-     * organization-wide totals including direct API-key and automation traffic, use the bucketed
-     * `/v1/organizations/analytics/usage_report` endpoint. Available to organizations on a Claude Enterprise plan.
-     * Requires an API key with the `read:analytics` scope.
+     * Get per-user token usage across a date range. Returns one row per user, ranked by the chosen
+     * token metric. Use this to see which users consume the most tokens. Only usage attributable to
+     * a seat user is included; for organization-wide totals including direct API-key and automation
+     * traffic, use the bucketed `/v1/organizations/analytics/usage_report` endpoint. Available to
+     * organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics`
+     * scope.
      */
     fun retrieve(
         startingAt: OffsetDateTime,
@@ -41,37 +42,40 @@ class BetaOrganizationsAnalyticsUserUsageReportNamespace(private val clientConfi
         page: String? = null,
         orderBy: BetaAnalyticsUsageUsersOrderBy? = null,
         groupBy: List<RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaAnalyticsUsageUsersResponse {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.BetaOrganizationsAnalyticsUserUsageReport.retrieveBetaOrganizationsAnalyticsUserUsageReport(
-            clientConfig,
-            startingAt,
-            endingAt,
-            products,
-            models,
-            contextWindows,
-            inferenceGeos,
-            speeds,
-            slackChannelIds,
-            rbacGroupIds,
-            userIds,
-            bucketWidth,
-            order,
-            excludeDeletedUsers,
-            limit,
-            page,
-            orderBy,
-            groupBy,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics
+            .BetaOrganizationsAnalyticsUserUsageReport
+            .retrieveBetaOrganizationsAnalyticsUserUsageReport(
+                clientConfig,
+                startingAt,
+                endingAt,
+                products,
+                models,
+                contextWindows,
+                inferenceGeos,
+                speeds,
+                slackChannelIds,
+                rbacGroupIds,
+                userIds,
+                bucketWidth,
+                order,
+                excludeDeletedUsers,
+                limit,
+                page,
+                orderBy,
+                groupBy,
+                options,
+            )
     }
 
     /**
-     * Get per-user token usage across a date range. Returns one row per user, ranked by the chosen token metric. Use
-     * this to see which users consume the most tokens. Only usage attributable to a seat user is included; for
-     * organization-wide totals including direct API-key and automation traffic, use the bucketed
-     * `/v1/organizations/analytics/usage_report` endpoint. Available to organizations on a Claude Enterprise plan.
-     * Requires an API key with the `read:analytics` scope.
+     * Get per-user token usage across a date range. Returns one row per user, ranked by the chosen
+     * token metric. Use this to see which users consume the most tokens. Only usage attributable to
+     * a seat user is included; for organization-wide totals including direct API-key and automation
+     * traffic, use the bucketed `/v1/organizations/analytics/usage_report` endpoint. Available to
+     * organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics`
+     * scope.
      */
     fun retrievePaginated(
         startingAt: OffsetDateTime,
@@ -91,37 +95,40 @@ class BetaOrganizationsAnalyticsUserUsageReportNamespace(private val clientConfi
         page: String? = null,
         orderBy: BetaAnalyticsUsageUsersOrderBy? = null,
         groupBy: List<RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaAnalyticsUsageUsersItem> {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.BetaOrganizationsAnalyticsUserUsageReport.retrieveBetaOrganizationsAnalyticsUserUsageReportPaginated(
-            clientConfig,
-            startingAt,
-            endingAt,
-            products,
-            models,
-            contextWindows,
-            inferenceGeos,
-            speeds,
-            slackChannelIds,
-            rbacGroupIds,
-            userIds,
-            bucketWidth,
-            order,
-            excludeDeletedUsers,
-            limit,
-            page,
-            orderBy,
-            groupBy,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics
+            .BetaOrganizationsAnalyticsUserUsageReport
+            .retrieveBetaOrganizationsAnalyticsUserUsageReportPaginated(
+                clientConfig,
+                startingAt,
+                endingAt,
+                products,
+                models,
+                contextWindows,
+                inferenceGeos,
+                speeds,
+                slackChannelIds,
+                rbacGroupIds,
+                userIds,
+                bucketWidth,
+                order,
+                excludeDeletedUsers,
+                limit,
+                page,
+                orderBy,
+                groupBy,
+                options,
+            )
     }
 
     /**
-     * Get per-user token usage across a date range. Returns one row per user, ranked by the chosen token metric. Use
-     * this to see which users consume the most tokens. Only usage attributable to a seat user is included; for
-     * organization-wide totals including direct API-key and automation traffic, use the bucketed
-     * `/v1/organizations/analytics/usage_report` endpoint. Available to organizations on a Claude Enterprise plan.
-     * Requires an API key with the `read:analytics` scope.
+     * Get per-user token usage across a date range. Returns one row per user, ranked by the chosen
+     * token metric. Use this to see which users consume the most tokens. Only usage attributable to
+     * a seat user is included; for organization-wide totals including direct API-key and automation
+     * traffic, use the bucketed `/v1/organizations/analytics/usage_report` endpoint. Available to
+     * organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics`
+     * scope.
      */
     fun retrievePages(
         startingAt: OffsetDateTime,
@@ -141,67 +148,11 @@ class BetaOrganizationsAnalyticsUserUsageReportNamespace(private val clientConfi
         page: String? = null,
         orderBy: BetaAnalyticsUsageUsersOrderBy? = null,
         groupBy: List<RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<BetaAnalyticsUsageUsersResponse, BetaAnalyticsUsageUsersItem>> {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.BetaOrganizationsAnalyticsUserUsageReport.retrieveBetaOrganizationsAnalyticsUserUsageReportPages(
-            clientConfig,
-            startingAt,
-            endingAt,
-            products,
-            models,
-            contextWindows,
-            inferenceGeos,
-            speeds,
-            slackChannelIds,
-            rbacGroupIds,
-            userIds,
-            bucketWidth,
-            order,
-            excludeDeletedUsers,
-            limit,
-            page,
-            orderBy,
-            groupBy,
-            options
-        )
-    }
-
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
-    fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
-
-    /**
-     * The operations of [BetaOrganizationsAnalyticsUserUsageReportNamespace], returning the [SdkResponse] envelope
-     * around each result.
-     */
-    class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
-        /**
-         * Get per-user token usage across a date range. Returns one row per user, ranked by the chosen token metric.
-         * Use this to see which users consume the most tokens. Only usage attributable to a seat user is included; for
-         * organization-wide totals including direct API-key and automation traffic, use the bucketed
-         * `/v1/organizations/analytics/usage_report` endpoint. Available to organizations on a Claude Enterprise plan.
-         * Requires an API key with the `read:analytics` scope.
-         */
-        fun retrieve(
-            startingAt: OffsetDateTime,
-            endingAt: String? = null,
-            products: List<BetaAnalyticsProductFilter>? = null,
-            models: List<String>? = null,
-            contextWindows: List<BetaMessagesUsageReportContextWindow>? = null,
-            inferenceGeos: List<BetaInferenceGeoFilter>? = null,
-            speeds: List<RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds>? = null,
-            slackChannelIds: List<String>? = null,
-            rbacGroupIds: List<String>? = null,
-            userIds: List<String>? = null,
-            bucketWidth: RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPresetEnum? = null,
-            order: BetaAnalyticsSortOrder? = null,
-            excludeDeletedUsers: Boolean? = null,
-            limit: Long? = null,
-            page: String? = null,
-            orderBy: BetaAnalyticsUsageUsersOrderBy? = null,
-            groupBy: List<RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy>? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<BetaAnalyticsUsageUsersResponse> {
-            return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.BetaOrganizationsAnalyticsUserUsageReport.retrieveBetaOrganizationsAnalyticsUserUsageReportWithRawResponse(
+        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics
+            .BetaOrganizationsAnalyticsUserUsageReport
+            .retrieveBetaOrganizationsAnalyticsUserUsageReportPages(
                 clientConfig,
                 startingAt,
                 endingAt,
@@ -220,9 +171,73 @@ class BetaOrganizationsAnalyticsUserUsageReportNamespace(private val clientConfi
                 page,
                 orderBy,
                 groupBy,
-                options
+                options,
             )
-        }
+    }
 
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
+    fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
+
+    /**
+     * The operations of [BetaOrganizationsAnalyticsUserUsageReportNamespace], returning the
+     * [SdkResponse] envelope around each result.
+     */
+    class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
+        /**
+         * Get per-user token usage across a date range. Returns one row per user, ranked by the
+         * chosen token metric. Use this to see which users consume the most tokens. Only usage
+         * attributable to a seat user is included; for organization-wide totals including direct
+         * API-key and automation traffic, use the bucketed
+         * `/v1/organizations/analytics/usage_report` endpoint. Available to organizations on a
+         * Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
+         */
+        fun retrieve(
+            startingAt: OffsetDateTime,
+            endingAt: String? = null,
+            products: List<BetaAnalyticsProductFilter>? = null,
+            models: List<String>? = null,
+            contextWindows: List<BetaMessagesUsageReportContextWindow>? = null,
+            inferenceGeos: List<BetaInferenceGeoFilter>? = null,
+            speeds: List<RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds>? = null,
+            slackChannelIds: List<String>? = null,
+            rbacGroupIds: List<String>? = null,
+            userIds: List<String>? = null,
+            bucketWidth: RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPresetEnum? =
+                null,
+            order: BetaAnalyticsSortOrder? = null,
+            excludeDeletedUsers: Boolean? = null,
+            limit: Long? = null,
+            page: String? = null,
+            orderBy: BetaAnalyticsUsageUsersOrderBy? = null,
+            groupBy: List<RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy>? = null,
+            options: RequestOptions? = null,
+        ): SdkResponse<BetaAnalyticsUsageUsersResponse> {
+            return dev.octri.showcase.anthropic.methods.beta.organizations.analytics
+                .BetaOrganizationsAnalyticsUserUsageReport
+                .retrieveBetaOrganizationsAnalyticsUserUsageReportWithRawResponse(
+                    clientConfig,
+                    startingAt,
+                    endingAt,
+                    products,
+                    models,
+                    contextWindows,
+                    inferenceGeos,
+                    speeds,
+                    slackChannelIds,
+                    rbacGroupIds,
+                    userIds,
+                    bucketWidth,
+                    order,
+                    excludeDeletedUsers,
+                    limit,
+                    page,
+                    orderBy,
+                    groupBy,
+                    options,
+                )
+        }
     }
 }

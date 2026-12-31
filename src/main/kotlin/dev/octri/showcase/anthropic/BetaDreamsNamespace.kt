@@ -14,10 +14,11 @@ import dev.octri.showcase.anthropic.models.BetaTimestamp
 
 class BetaDreamsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates an asynchronous Dream job that reads memory-store data or session transcripts and writes consolidated
-     * memories to an output memory store. Supply `inputs` and `model`; use `output_behavior` to choose whether the job
-     * creates a new output store or writes to an existing one, and provide optional `instructions` to guide
-     * consolidation. Poll the returned Dream's status to follow the job through its lifecycle.
+     * Creates an asynchronous Dream job that reads memory-store data or session transcripts and
+     * writes consolidated memories to an output memory store. Supply `inputs` and `model`; use
+     * `output_behavior` to choose whether the job creates a new output store or writes to an
+     * existing one, and provide optional `instructions` to guide consolidation. Poll the returned
+     * Dream's status to follow the job through its lifecycle.
      */
     fun create(
         inputs: List<BetaDreamInput>,
@@ -26,7 +27,7 @@ class BetaDreamsNamespace(private val clientConfig: ClientConfig) {
         anthropicWorkspaceId: String? = null,
         instructions: String? = null,
         outputBehavior: BetaOutputBehavior? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaDream {
         return dev.octri.showcase.anthropic.methods.beta.BetaDreams.createBetaDreams(
             clientConfig,
@@ -36,14 +37,14 @@ class BetaDreamsNamespace(private val clientConfig: ClientConfig) {
             anthropicWorkspaceId,
             instructions,
             outputBehavior,
-            options
+            options,
         )
     }
 
     /**
-     * Lists Dreams, which are asynchronous memory-consolidation jobs. Use `statuses[]` and the `created_at` bounds to
-     * filter results, and use `limit` and `page` to navigate the list. The response includes `next_page` when another
-     * page is available.
+     * Lists Dreams, which are asynchronous memory-consolidation jobs. Use `statuses[]` and the
+     * `created_at` bounds to filter results, and use `limit` and `page` to navigate the list. The
+     * response includes `next_page` when another page is available.
      */
     fun list(
         limit: Int? = null,
@@ -54,7 +55,7 @@ class BetaDreamsNamespace(private val clientConfig: ClientConfig) {
         createdAtLt: BetaTimestamp? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaListDreamsResponse {
         return dev.octri.showcase.anthropic.methods.beta.BetaDreams.listBetaDreams(
             clientConfig,
@@ -66,14 +67,14 @@ class BetaDreamsNamespace(private val clientConfig: ClientConfig) {
             createdAtLt,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists Dreams, which are asynchronous memory-consolidation jobs. Use `statuses[]` and the `created_at` bounds to
-     * filter results, and use `limit` and `page` to navigate the list. The response includes `next_page` when another
-     * page is available.
+     * Lists Dreams, which are asynchronous memory-consolidation jobs. Use `statuses[]` and the
+     * `created_at` bounds to filter results, and use `limit` and `page` to navigate the list. The
+     * response includes `next_page` when another page is available.
      */
     fun listPaginated(
         limit: Int? = null,
@@ -84,7 +85,7 @@ class BetaDreamsNamespace(private val clientConfig: ClientConfig) {
         createdAtLt: BetaTimestamp? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaDream> {
         return dev.octri.showcase.anthropic.methods.beta.BetaDreams.listBetaDreamsPaginated(
             clientConfig,
@@ -96,14 +97,14 @@ class BetaDreamsNamespace(private val clientConfig: ClientConfig) {
             createdAtLt,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists Dreams, which are asynchronous memory-consolidation jobs. Use `statuses[]` and the `created_at` bounds to
-     * filter results, and use `limit` and `page` to navigate the list. The response includes `next_page` when another
-     * page is available.
+     * Lists Dreams, which are asynchronous memory-consolidation jobs. Use `statuses[]` and the
+     * `created_at` bounds to filter results, and use `limit` and `page` to navigate the list. The
+     * response includes `next_page` when another page is available.
      */
     fun listPages(
         limit: Int? = null,
@@ -114,7 +115,7 @@ class BetaDreamsNamespace(private val clientConfig: ClientConfig) {
         createdAtLt: BetaTimestamp? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<BetaListDreamsResponse, BetaDream>> {
         return dev.octri.showcase.anthropic.methods.beta.BetaDreams.listBetaDreamsPages(
             clientConfig,
@@ -126,78 +127,86 @@ class BetaDreamsNamespace(private val clientConfig: ClientConfig) {
             createdAtLt,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a specific Dream, an asynchronous memory-consolidation job. Use `dream_id` to identify the Dream; the
-     * response includes its lifecycle status, inputs, outputs, and usage details. Supply `anthropic-workspace-id` when
-     * your credentials can act on more than one Workspace.
+     * Retrieves a specific Dream, an asynchronous memory-consolidation job. Use `dream_id` to
+     * identify the Dream; the response includes its lifecycle status, inputs, outputs, and usage
+     * details. Supply `anthropic-workspace-id` when your credentials can act on more than one
+     * Workspace.
      */
     fun retrieve(
         dreamId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaDream {
         return dev.octri.showcase.anthropic.methods.beta.BetaDreams.retrieveBetaDreams(
             clientConfig,
             dreamId,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Cancels a Dream that is running or pending. Identify the job with `dream_id` to request cancellation. The
-     * response returns the Dream object with its current lifecycle status.
+     * Cancels a Dream that is running or pending. Identify the job with `dream_id` to request
+     * cancellation. The response returns the Dream object with its current lifecycle status.
      */
     fun cancel(
         dreamId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaDream {
         return dev.octri.showcase.anthropic.methods.beta.BetaDreams.cancelBetaDreams(
             clientConfig,
             dreamId,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Archives a Dream, changing its archived state without deleting the job. Identify the job with `dream_id` to
-     * archive it. The response returns the Dream object with its current details.
+     * Archives a Dream, changing its archived state without deleting the job. Identify the job with
+     * `dream_id` to archive it. The response returns the Dream object with its current details.
      */
     fun archive(
         dreamId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaDream {
         return dev.octri.showcase.anthropic.methods.beta.BetaDreams.archiveBetaDreams(
             clientConfig,
             dreamId,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [BetaDreamsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [BetaDreamsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates an asynchronous Dream job that reads memory-store data or session transcripts and writes consolidated
-         * memories to an output memory store. Supply `inputs` and `model`; use `output_behavior` to choose whether the
-         * job creates a new output store or writes to an existing one, and provide optional `instructions` to guide
-         * consolidation. Poll the returned Dream's status to follow the job through its lifecycle.
+         * Creates an asynchronous Dream job that reads memory-store data or session transcripts and
+         * writes consolidated memories to an output memory store. Supply `inputs` and `model`; use
+         * `output_behavior` to choose whether the job creates a new output store or writes to an
+         * existing one, and provide optional `instructions` to guide consolidation. Poll the
+         * returned Dream's status to follow the job through its lifecycle.
          */
         fun create(
             inputs: List<BetaDreamInput>,
@@ -206,24 +215,25 @@ class BetaDreamsNamespace(private val clientConfig: ClientConfig) {
             anthropicWorkspaceId: String? = null,
             instructions: String? = null,
             outputBehavior: BetaOutputBehavior? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaDream> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaDreams.createBetaDreamsWithRawResponse(
-                clientConfig,
-                inputs,
-                model,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                instructions,
-                outputBehavior,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaDreams
+                .createBetaDreamsWithRawResponse(
+                    clientConfig,
+                    inputs,
+                    model,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    instructions,
+                    outputBehavior,
+                    options,
+                )
         }
 
         /**
-         * Lists Dreams, which are asynchronous memory-consolidation jobs. Use `statuses[]` and the `created_at` bounds
-         * to filter results, and use `limit` and `page` to navigate the list. The response includes `next_page` when
-         * another page is available.
+         * Lists Dreams, which are asynchronous memory-consolidation jobs. Use `statuses[]` and the
+         * `created_at` bounds to filter results, and use `limit` and `page` to navigate the list.
+         * The response includes `next_page` when another page is available.
          */
         fun list(
             limit: Int? = null,
@@ -234,79 +244,84 @@ class BetaDreamsNamespace(private val clientConfig: ClientConfig) {
             createdAtLt: BetaTimestamp? = null,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaListDreamsResponse> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaDreams.listBetaDreamsWithRawResponse(
-                clientConfig,
-                limit,
-                page,
-                includeArchived,
-                statuses,
-                createdAtGt,
-                createdAtLt,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaDreams
+                .listBetaDreamsWithRawResponse(
+                    clientConfig,
+                    limit,
+                    page,
+                    includeArchived,
+                    statuses,
+                    createdAtGt,
+                    createdAtLt,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a specific Dream, an asynchronous memory-consolidation job. Use `dream_id` to identify the Dream;
-         * the response includes its lifecycle status, inputs, outputs, and usage details. Supply
-         * `anthropic-workspace-id` when your credentials can act on more than one Workspace.
+         * Retrieves a specific Dream, an asynchronous memory-consolidation job. Use `dream_id` to
+         * identify the Dream; the response includes its lifecycle status, inputs, outputs, and
+         * usage details. Supply `anthropic-workspace-id` when your credentials can act on more than
+         * one Workspace.
          */
         fun retrieve(
             dreamId: String,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaDream> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaDreams.retrieveBetaDreamsWithRawResponse(
-                clientConfig,
-                dreamId,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaDreams
+                .retrieveBetaDreamsWithRawResponse(
+                    clientConfig,
+                    dreamId,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
         }
 
         /**
-         * Cancels a Dream that is running or pending. Identify the job with `dream_id` to request cancellation. The
-         * response returns the Dream object with its current lifecycle status.
+         * Cancels a Dream that is running or pending. Identify the job with `dream_id` to request
+         * cancellation. The response returns the Dream object with its current lifecycle status.
          */
         fun cancel(
             dreamId: String,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaDream> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaDreams.cancelBetaDreamsWithRawResponse(
-                clientConfig,
-                dreamId,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaDreams
+                .cancelBetaDreamsWithRawResponse(
+                    clientConfig,
+                    dreamId,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
         }
 
         /**
-         * Archives a Dream, changing its archived state without deleting the job. Identify the job with `dream_id` to
-         * archive it. The response returns the Dream object with its current details.
+         * Archives a Dream, changing its archived state without deleting the job. Identify the job
+         * with `dream_id` to archive it. The response returns the Dream object with its current
+         * details.
          */
         fun archive(
             dreamId: String,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaDream> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaDreams.archiveBetaDreamsWithRawResponse(
-                clientConfig,
-                dreamId,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaDreams
+                .archiveBetaDreamsWithRawResponse(
+                    clientConfig,
+                    dreamId,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
         }
-
     }
 }

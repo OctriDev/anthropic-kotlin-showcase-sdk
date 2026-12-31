@@ -3,6 +3,12 @@
 
 package dev.octri.showcase.anthropic.methods.beta
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.models.BetaEnvironment
 import dev.octri.showcase.anthropic.models.BetaEnvironmentDeleteResponse
@@ -12,14 +18,8 @@ import dev.octri.showcase.anthropic.models.BetaPublicEnvironmentCreateRequestCon
 import dev.octri.showcase.anthropic.models.BetaPublicEnvironmentCreateRequestScopePresetEnum
 import dev.octri.showcase.anthropic.models.BetaPublicEnvironmentUpdateRequestConfig
 import dev.octri.showcase.anthropic.models.BetaPublicEnvironmentUpdateRequestScopePresetEnum
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object BetaEnvironments {
 
@@ -27,21 +27,20 @@ object BetaEnvironments {
      * Create a new environment with the specified configuration.
      *
      * @param name Human-readable name for the environment
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      * @param config Environment configuration
      * @param description Optional description of the environment
      * @param metadata User-provided metadata key-value pairs
-     * @param scope The visibility scope for this environment. 'organization' makes
-     *   the environment visible to all accounts. 'account' restricts visibility to the
-     *   owning account only. Only applicable for self-hosted environments. If not
-     *   specified, defaults based on organization type.
+     * @param scope The visibility scope for this environment. 'organization' makes the environment
+     *   visible to all accounts. 'account' restricts visibility to the owning account only. Only
+     *   applicable for self-hosted environments. If not specified, defaults based on organization
+     *   type.
      */
     fun createBetaEnvironments(
         clientConfig: ClientConfig,
@@ -52,23 +51,26 @@ object BetaEnvironments {
         description: String? = null,
         metadata: Map<String, String>? = null,
         scope: BetaPublicEnvironmentCreateRequestScopePresetEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaEnvironment {
         return createBetaEnvironmentsWithRawResponse(
-            clientConfig,
-            name,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            config,
-            description,
-            metadata,
-            scope,
-            options
-        ).data
+                clientConfig,
+                name,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                config,
+                description,
+                metadata,
+                scope,
+                options,
+            )
+            .data
     }
 
-
-    /** [createBetaEnvironments], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createBetaEnvironments], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun createBetaEnvironmentsWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -78,7 +80,7 @@ object BetaEnvironments {
         description: String? = null,
         metadata: Map<String, String>? = null,
         scope: BetaPublicEnvironmentCreateRequestScopePresetEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaEnvironment> {
         Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 256))
 
@@ -87,64 +89,63 @@ object BetaEnvironments {
                 "POST",
                 "/v1/environments?beta=true",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "config" to SdkClient.omitIfNull(config),
-                    "description" to SdkClient.omitIfNull(description),
-                    "metadata" to SdkClient.omitIfNull(metadata),
-                    "scope" to SdkClient.omitIfNull(scope)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "config" to SdkClient.omitIfNull(config),
+                        "description" to SdkClient.omitIfNull(description),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                        "scope" to SdkClient.omitIfNull(scope),
+                    ),
                 operationId = "createBetaEnvironments",
-                extraHeaders = SdkClient.headers(
-                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-                ),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
-
-
-
-
-
     /**
-     * Lists environments using cursor-based pagination. Set `include_archived` to include archived environments, and
-     * pass the previous response's `next_page` value in `page` to retrieve the next page.
+     * Lists environments using cursor-based pagination. Set `include_archived` to include archived
+     * environments, and pass the previous response's `next_page` value in `page` to retrieve the
+     * next page.
      *
      * List environments with pagination support.
      *
      * @param limit Maximum number of environments to return
-     * @param page Opaque cursor from previous response for pagination. Pass the
-     *   `next_page` value from the previous response.
+     * @param page Opaque cursor from previous response for pagination. Pass the `next_page` value
+     *   from the previous response.
      * @param includeArchived Include archived environments in the response
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun listBetaEnvironments(
         clientConfig: ClientConfig,
@@ -153,21 +154,24 @@ object BetaEnvironments {
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaEnvironmentListResponse {
         return listBetaEnvironmentsWithRawResponse(
-            clientConfig,
-            limit,
-            page,
-            includeArchived,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                limit,
+                page,
+                includeArchived,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
-
-    /** [listBetaEnvironments], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listBetaEnvironments], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun listBetaEnvironmentsWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
@@ -175,73 +179,72 @@ object BetaEnvironments {
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaEnvironmentListResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
-}
+        }
 
         return SdkClient.request<BetaEnvironmentListResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v1/environments?beta=true",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "page" to SdkClient.queryValue(page),
-                    "include_archived" to SdkClient.queryValue(includeArchived)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                        "include_archived" to SdkClient.queryValue(includeArchived),
+                    ),
                 operationId = "listBetaEnvironments",
-                extraHeaders = SdkClient.headers(
-                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-                ),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
-
-
-
-
-
     /**
-     * Lists environments using cursor-based pagination. Set `include_archived` to include archived environments, and
-     * pass the previous response's `next_page` value in `page` to retrieve the next page.
+     * Lists environments using cursor-based pagination. Set `include_archived` to include archived
+     * environments, and pass the previous response's `next_page` value in `page` to retrieve the
+     * next page.
      *
      * List environments with pagination support.
      *
      * @param limit Maximum number of environments to return
-     * @param page Opaque cursor from previous response for pagination. Pass the
-     *   `next_page` value from the previous response.
+     * @param page Opaque cursor from previous response for pagination. Pass the `next_page` value
+     *   from the previous response.
      * @param includeArchived Include archived environments in the response
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun listBetaEnvironmentsPaginated(
         clientConfig: ClientConfig,
@@ -250,7 +253,7 @@ object BetaEnvironments {
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaEnvironment> =
         sdkItems(
             listBetaEnvironmentsPages(
@@ -260,7 +263,7 @@ object BetaEnvironments {
                 includeArchived,
                 anthropicBeta,
                 anthropicWorkspaceId,
-                options
+                options,
             )
         )
 
@@ -272,125 +275,127 @@ object BetaEnvironments {
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
-    ): Sequence<SdkPage<BetaEnvironmentListResponse, BetaEnvironment>> = sdkPages(page) { position ->
-        val answer = listBetaEnvironments(
-            clientConfig,
-            limit,
-            position,
-            includeArchived,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPage?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
-
-
+        options: RequestOptions? = null,
+    ): Sequence<SdkPage<BetaEnvironmentListResponse, BetaEnvironment>> =
+        sdkPages(page) { position ->
+            val answer =
+                listBetaEnvironments(
+                    clientConfig,
+                    limit,
+                    position,
+                    includeArchived,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPage?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves a specific environment by its identifier. Use `environment_id` to select the environment, and supply
-     * `anthropic-workspace-id` when your credentials can access multiple workspaces.
+     * Retrieves a specific environment by its identifier. Use `environment_id` to select the
+     * environment, and supply `anthropic-workspace-id` when your credentials can access multiple
+     * workspaces.
      *
      * Retrieve a specific environment by ID.
      *
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun retrieveBetaEnvironments(
         clientConfig: ClientConfig,
         environmentId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaEnvironment {
         return retrieveBetaEnvironmentsWithRawResponse(
-            clientConfig,
-            environmentId,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                environmentId,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
-
     /**
-     * [retrieveBetaEnvironments], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [retrieveBetaEnvironments], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun retrieveBetaEnvironmentsWithRawResponse(
         clientConfig: ClientConfig,
         environmentId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaEnvironment> {
-        return SdkClient.request<BetaEnvironment>(SdkClient.RequestSpec("GET", "/v1/environments" +
-"/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}?beta=true",
-config = clientConfig,
-operationId = "retrieveBetaEnvironments",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaEnvironment>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/environments" +
+                    "/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}?beta=true",
+                config = clientConfig,
+                operationId = "retrieveBetaEnvironments",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
+            )
+        )
     }
 
-
-
-
-
-
     /**
-     * Updates the configuration and other editable properties of an existing environment. Send only the properties you
-     * want to change; use `scope` to control whether the environment is visible to the organization or only its owning
-     * account.
+     * Updates the configuration and other editable properties of an existing environment. Send only
+     * the properties you want to change; use `scope` to control whether the environment is visible
+     * to the organization or only its owning account.
      *
      * Update an existing environment's configuration.
      *
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      * @param config Updated environment configuration
-     * @param description Updated description of the environment. Omit to preserve;
-     *   null clears to null; an empty string is stored as an empty string.
-     * @param metadata User-provided metadata key-value pairs. Set a value to null or
-     *   empty string to delete the key.
+     * @param description Updated description of the environment. Omit to preserve; null clears to
+     *   null; an empty string is stored as an empty string.
+     * @param metadata User-provided metadata key-value pairs. Set a value to null or empty string
+     *   to delete the key.
      * @param name Updated name for the environment
-     * @param scope The visibility scope for this environment. 'organization' makes
-     *   the environment visible to all accounts. 'account' restricts visibility to the
-     *   owning account only.
+     * @param scope The visibility scope for this environment. 'organization' makes the environment
+     *   visible to all accounts. 'account' restricts visibility to the owning account only.
      */
     fun updateBetaEnvironments(
         clientConfig: ClientConfig,
@@ -402,24 +407,27 @@ errors = mapOf(
         metadata: Map<String, String?>? = null,
         name: String? = null,
         scope: BetaPublicEnvironmentUpdateRequestScopePresetEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaEnvironment {
         return updateBetaEnvironmentsWithRawResponse(
-            clientConfig,
-            environmentId,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            config,
-            description,
-            metadata,
-            name,
-            scope,
-            options
-        ).data
+                clientConfig,
+                environmentId,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                config,
+                description,
+                metadata,
+                name,
+                scope,
+                options,
+            )
+            .data
     }
 
-
-    /** [updateBetaEnvironments], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateBetaEnvironments], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun updateBetaEnvironmentsWithRawResponse(
         clientConfig: ClientConfig,
         environmentId: String,
@@ -430,199 +438,209 @@ errors = mapOf(
         metadata: Map<String, String?>? = null,
         name: String? = null,
         scope: BetaPublicEnvironmentUpdateRequestScopePresetEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaEnvironment> {
-        return SdkClient.request<BetaEnvironment>(SdkClient.RequestSpec("POST", "/v1/environments" +
-"/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}?beta=true",
-config = clientConfig,
-body = SdkClient.bodyMap(
-    "config" to SdkClient.omitIfNull(config),
-    "description" to SdkClient.omitIfNull(description),
-    "metadata" to SdkClient.omitIfNull(metadata),
-    "name" to SdkClient.omitIfNull(name),
-    "scope" to SdkClient.omitIfNull(scope)
-),
-operationId = "updateBetaEnvironments",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaEnvironment>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/environments" +
+                    "/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}?beta=true",
+                config = clientConfig,
+                body =
+                    SdkClient.bodyMap(
+                        "config" to SdkClient.omitIfNull(config),
+                        "description" to SdkClient.omitIfNull(description),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                        "name" to SdkClient.omitIfNull(name),
+                        "scope" to SdkClient.omitIfNull(scope),
+                    ),
+                operationId = "updateBetaEnvironments",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
+            )
+        )
     }
 
-
-
-
-
-
     /**
-     * Deletes an environment by its identifier and returns a deletion confirmation. Use this operation when you want to
-     * remove an environment rather than archive it.
+     * Deletes an environment by its identifier and returns a deletion confirmation. Use this
+     * operation when you want to remove an environment rather than archive it.
      *
      * Delete an environment by ID. Returns a confirmation of the deletion.
      *
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun deleteBetaEnvironments(
         clientConfig: ClientConfig,
         environmentId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaEnvironmentDeleteResponse {
         return deleteBetaEnvironmentsWithRawResponse(
-            clientConfig,
-            environmentId,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                environmentId,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
-
-    /** [deleteBetaEnvironments], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteBetaEnvironments], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun deleteBetaEnvironmentsWithRawResponse(
         clientConfig: ClientConfig,
         environmentId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaEnvironmentDeleteResponse> {
-        return SdkClient.request<BetaEnvironmentDeleteResponse>(SdkClient.RequestSpec("DELETE", "/v1/environments" +
-"/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}?beta=true",
-config = clientConfig,
-operationId = "deleteBetaEnvironments",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaEnvironmentDeleteResponse>(
+            SdkClient.RequestSpec(
+                "DELETE",
+                "/v1/environments" +
+                    "/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}?beta=true",
+                config = clientConfig,
+                operationId = "deleteBetaEnvironments",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
+            )
+        )
     }
 
-
-
-
-
-
     /**
-     * Archives an environment so it can no longer be used to create new sessions. Use this operation to retire an
-     * environment while retaining its resource record.
+     * Archives an environment so it can no longer be used to create new sessions. Use this
+     * operation to retire an environment while retaining its resource record.
      *
      * Archive an environment by ID. Archived environments cannot be used to create new sessions.
      *
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun archiveBetaEnvironments(
         clientConfig: ClientConfig,
         environmentId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaEnvironment {
         return archiveBetaEnvironmentsWithRawResponse(
-            clientConfig,
-            environmentId,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                environmentId,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
-
     /**
-     * [archiveBetaEnvironments], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [archiveBetaEnvironments], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun archiveBetaEnvironmentsWithRawResponse(
         clientConfig: ClientConfig,
         environmentId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaEnvironment> {
-        return SdkClient.request<BetaEnvironment>(SdkClient.RequestSpec("POST", "/v1/environments" +
-"/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}" +
-"/archive?beta=true",
-config = clientConfig,
-operationId = "archiveBetaEnvironments",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaEnvironment>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/environments" +
+                    "/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}" +
+                    "/archive?beta=true",
+                config = clientConfig,
+                operationId = "archiveBetaEnvironments",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
+            )
+        )
     }
-
-
-
-
-
-
-
 }

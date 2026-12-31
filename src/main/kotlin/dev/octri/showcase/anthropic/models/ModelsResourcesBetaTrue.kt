@@ -13,87 +13,82 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * The added session resource.
- */
+/** The added session resource. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaManagedAgentsAddSessionResource.Unknown::class
+    defaultImpl = BetaManagedAgentsAddSessionResource.Unknown::class,
 )
-@JsonSubTypes(
-    JsonSubTypes.Type(value = BetaManagedAgentsFileResource::class, name = "file")
-)
+@JsonSubTypes(JsonSubTypes.Type(value = BetaManagedAgentsFileResource::class, name = "file"))
 sealed interface BetaManagedAgentsAddSessionResource {
-    /** A [BetaManagedAgentsAddSessionResource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaManagedAgentsAddSessionResource {
+    /**
+     * A [BetaManagedAgentsAddSessionResource] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaManagedAgentsAddSessionResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Request parameters for adding a resource to a session.
- */
+/** Request parameters for adding a resource to a session. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaManagedAgentsAddSessionResourceParams.Unknown::class
+    defaultImpl = BetaManagedAgentsAddSessionResourceParams.Unknown::class,
 )
-@JsonSubTypes(
-    JsonSubTypes.Type(value = BetaManagedAgentsFileResourceParams::class, name = "file")
-)
+@JsonSubTypes(JsonSubTypes.Type(value = BetaManagedAgentsFileResourceParams::class, name = "file"))
 sealed interface BetaManagedAgentsAddSessionResourceParams {
-    /** A [BetaManagedAgentsAddSessionResourceParams] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaManagedAgentsAddSessionResourceParams {
+    /**
+     * A [BetaManagedAgentsAddSessionResourceParams] whose `type` names no branch this SDK knows,
+     * kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaManagedAgentsAddSessionResourceParams {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Mount a file uploaded via the Files API into the session.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Mount a file uploaded via the Files API into the session. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsFileResourceParams(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
+    /** Required enumerated value serialized in the `type` wire field. */
     val type: BetaManagedAgentsFileResourceParamsTypeEnum,
-    /**
-     * ID of a previously uploaded file.
-     */
+    /** ID of a previously uploaded file. */
     @JsonProperty("file_id") val fileId: String,
-    /**
-     * Mount path in the container. Defaults to `/mnt/session/uploads/<file_id>`.
-     */
+    /** Mount path in the container. Defaults to `/mnt/session/uploads/<file_id>`. */
     @JsonProperty("mount_path") val mountPath: String? = null,
     /**
-     * The fields to send as null, such as `BetaManagedAgentsFileResourceParams::mountPath`. Any other null is left out.
+     * The fields to send as null, such as `BetaManagedAgentsFileResourceParams::mountPath`. Any
+     * other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaManagedAgentsFileResourceParams, Any?>> = emptySet()
-) : SdkResource(), BetaManagedAgentsAddSessionResourceParams, BetaManagedAgentsSessionResourceParams {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    val clear: Set<KProperty1<BetaManagedAgentsFileResourceParams, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    BetaManagedAgentsAddSessionResourceParams,
+    BetaManagedAgentsSessionResourceParams {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
+/** Required enumerated value serialized in the `type` wire field. */
 enum class BetaManagedAgentsFileResourceParamsTypeEnum(@JsonValue val value: String) {
     FILE("file");
 
@@ -102,21 +97,16 @@ enum class BetaManagedAgentsFileResourceParamsTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Paginated list of resources attached to a session.
- */
+/** Paginated list of resources attached to a session. */
 data class BetaManagedAgentsListSessionResources(
-    /**
-     * Resources for the session, ordered by `created_at`.
-     */
+    /** Resources for the session, ordered by `created_at`. */
     val data: List<BetaManagedAgentsSessionResource>,
-    /**
-     * Opaque cursor for the next page. Null when no more results.
-     */
-    @JsonProperty("next_page") val nextPage: String? = null
+    /** Opaque cursor for the next page. Null when no more results. */
+    @JsonProperty("next_page") val nextPage: String? = null,
 ) : SdkResource()

@@ -5,26 +5,17 @@ package dev.octri.showcase.anthropic.models
 
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaDeleteInviteResponse` API schema.
- */
+/** Typed representation of the `BetaDeleteInviteResponse` API schema. */
 data class BetaDeleteInviteResponse(
-    /**
-     * ID of the Invite.
-     */
+    /** ID of the Invite. */
     val id: String,
-    /**
-     * Deleted object type. For Invites, this is always `"invite_deleted"`.
-     */
-    val type: BetaDeleteInviteResponseTypeEnum
+    /** Deleted object type. For Invites, this is always `"invite_deleted"`. */
+    val type: BetaDeleteInviteResponseTypeEnum,
 ) : SdkResource()
 
-/**
- * Deleted object type. For Invites, this is always `"invite_deleted"`.
- */
+/** Deleted object type. For Invites, this is always `"invite_deleted"`. */
 enum class BetaDeleteInviteResponseTypeEnum(@JsonValue val value: String) {
     INVITE_DELETED("invite_deleted");
 
@@ -33,7 +24,8 @@ enum class BetaDeleteInviteResponseTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

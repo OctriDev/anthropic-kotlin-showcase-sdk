@@ -11,36 +11,27 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `Base64ImageSource` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `Base64ImageSource` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class Base64ImageSource(
-    /**
-     * Required `byte`-formatted value serialized in the `data` wire field.
-     */
+    /** Required `byte`-formatted value serialized in the `data` wire field. */
     val data: ByteArray,
-    /**
-     * Required enumerated value serialized in the `media_type` wire field.
-     */
+    /** Required enumerated value serialized in the `media_type` wire field. */
     @JsonProperty("media_type") val mediaType: Base64ImageSourceMediaTypeEnum,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: Base64ImageSourceTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: Base64ImageSourceTypeEnum,
 ) : SdkResource(), RequestImageBlockSource
 
-/**
- * Required enumerated value serialized in the `media_type` wire field.
- */
-class Base64ImageSourceMediaTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is Base64ImageSourceMediaTypeEnum && value == other.value
+/** Required enumerated value serialized in the `media_type` wire field. */
+class Base64ImageSourceMediaTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is Base64ImageSourceMediaTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -51,13 +42,12 @@ class Base64ImageSourceMediaTypeEnum private constructor(
         @JvmField val IMAGE_WEBP = Base64ImageSourceMediaTypeEnum("image/webp")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = Base64ImageSourceMediaTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = Base64ImageSourceMediaTypeEnum(value)
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class Base64ImageSourceTypeEnum(@JsonValue val value: String) {
     BASE64("base64");
 
@@ -66,29 +56,23 @@ enum class Base64ImageSourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `FileImageSource` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `FileImageSource` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FileImageSource(
-    /**
-     * Required `string` value serialized in the `file_id` wire field.
-     */
+    /** Required `string` value serialized in the `file_id` wire field. */
     @JsonProperty("file_id") val fileId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: FileImageSourceTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: FileImageSourceTypeEnum,
 ) : SdkResource(), RequestImageBlockSource
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class FileImageSourceTypeEnum(@JsonValue val value: String) {
     FILE("file");
 
@@ -97,63 +81,71 @@ enum class FileImageSourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Required API value serialized in the `source` wire field.
- */
+/** Required API value serialized in the `source` wire field. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = RequestImageBlockSource.Unknown::class
+    defaultImpl = RequestImageBlockSource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = Base64ImageSource::class, name = "base64"),
     JsonSubTypes.Type(value = URLImageSource::class, name = "url"),
-    JsonSubTypes.Type(value = FileImageSource::class, name = "file")
+    JsonSubTypes.Type(value = FileImageSource::class, name = "file"),
 )
 sealed interface RequestImageBlockSource {
-    /** A [RequestImageBlockSource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : RequestImageBlockSource {
+    /**
+     * A [RequestImageBlockSource] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : RequestImageBlockSource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * Configures the transformations the server applies to this image before the model observes it. Each key names a
- * condition the server transforms images for; its value selects the transformation applied. Omitted keys keep their
- * default behavior, and an empty object is equivalent to omitting the field.
+ * Configures the transformations the server applies to this image before the model observes it.
+ * Each key names a condition the server transforms images for; its value selects the transformation
+ * applied. Omitted keys keep their default behavior, and an empty object is equivalent to omitting
+ * the field.
  */
 data class RequestImageTransformations(
     /**
-     * What the server does when this image exceeds the model's maximum image size. `"downsize"` (the default) scales
-     * the image down to fit, which changes the dimensions the model observes without telling you. `"error"` instead
-     * rejects the request with a 400 error naming the image's dimensions and the largest dimensions that fit, so you
-     * can scale the image deliberately — your image is never silently scaled down.
+     * What the server does when this image exceeds the model's maximum image size. `"downsize"`
+     * (the default) scales the image down to fit, which changes the dimensions the model observes
+     * without telling you. `"error"` instead rejects the request with a 400 error naming the
+     * image's dimensions and the largest dimensions that fit, so you can scale the image
+     * deliberately — your image is never silently scaled down.
      */
-    @JsonProperty("oversized_image") val oversizedImage: RequestImageTransformationsOversizedImageEnum? = null
+    @JsonProperty("oversized_image")
+    val oversizedImage: RequestImageTransformationsOversizedImageEnum? = null
 ) : SdkResource()
 
 /**
- * What the server does when this image exceeds the model's maximum image size. `"downsize"` (the default) scales the
- * image down to fit, which changes the dimensions the model observes without telling you. `"error"` instead rejects the
- * request with a 400 error naming the image's dimensions and the largest dimensions that fit, so you can scale the
- * image deliberately — your image is never silently scaled down.
+ * What the server does when this image exceeds the model's maximum image size. `"downsize"` (the
+ * default) scales the image down to fit, which changes the dimensions the model observes without
+ * telling you. `"error"` instead rejects the request with a 400 error naming the image's dimensions
+ * and the largest dimensions that fit, so you can scale the image deliberately — your image is
+ * never silently scaled down.
  */
-class RequestImageTransformationsOversizedImageEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class RequestImageTransformationsOversizedImageEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RequestImageTransformationsOversizedImageEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -162,28 +154,22 @@ class RequestImageTransformationsOversizedImageEnum private constructor(
         @JvmField val ERROR = RequestImageTransformationsOversizedImageEnum("error")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RequestImageTransformationsOversizedImageEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RequestImageTransformationsOversizedImageEnum(value)
     }
 }
 
-/**
- * Typed representation of the `URLImageSource` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `URLImageSource` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class URLImageSource(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: URLImageSourceTypeEnum,
-    /**
-     * Required `string` value serialized in the `url` wire field.
-     */
-    val url: String
+    /** Required `string` value serialized in the `url` wire field. */
+    val url: String,
 ) : SdkResource(), RequestImageBlockSource
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class URLImageSourceTypeEnum(@JsonValue val value: String) {
     URL("url");
 
@@ -192,7 +178,8 @@ enum class URLImageSourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

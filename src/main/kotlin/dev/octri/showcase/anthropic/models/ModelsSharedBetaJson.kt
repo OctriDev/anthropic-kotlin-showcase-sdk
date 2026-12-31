@@ -5,26 +5,17 @@ package dev.octri.showcase.anthropic.models
 
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaJsonOutputFormat` API schema.
- */
+/** Typed representation of the `BetaJsonOutputFormat` API schema. */
 data class BetaJsonOutputFormat(
-    /**
-     * The JSON schema of the format
-     */
+    /** The JSON schema of the format */
     val schema: Map<String, Any>,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: BetaJsonOutputFormatTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: BetaJsonOutputFormatTypeEnum,
 ) : SdkResource()
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaJsonOutputFormatTypeEnum(@JsonValue val value: String) {
     JSON_SCHEMA("json_schema");
 
@@ -33,12 +24,11 @@ enum class BetaJsonOutputFormatTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaJsonValue` API schema.
- */
+/** Typed representation of the `BetaJsonValue` API schema. */
 class BetaJsonValue : SdkResource()

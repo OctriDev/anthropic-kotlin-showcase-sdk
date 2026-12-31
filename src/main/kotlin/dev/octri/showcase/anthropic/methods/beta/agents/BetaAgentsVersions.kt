@@ -3,32 +3,32 @@
 
 package dev.octri.showcase.anthropic.methods.beta.agents
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
 import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaManagedAgentsAgent
 import dev.octri.showcase.anthropic.models.BetaManagedAgentsListAgentVersions
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
 
 object BetaAgentsVersions {
 
     /**
-     * Lists the versions recorded for a specific agent. Use `page` to continue from a previous response and `limit` to
-     * control the page size; the response provides a `next_page` cursor when more versions are available.
+     * Lists the versions recorded for a specific agent. Use `page` to continue from a previous
+     * response and `limit` to control the page size; the response provides a `next_page` cursor
+     * when more versions are available.
      *
      * @param agentId Path parameter agent_id
      * @param limit Maximum results per page. Default 20, maximum 100.
      * @param page Opaque pagination cursor.
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun listBetaAgentsVersions(
         clientConfig: ClientConfig,
@@ -37,21 +37,24 @@ object BetaAgentsVersions {
         page: String? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsListAgentVersions {
         return listBetaAgentsVersionsWithRawResponse(
-            clientConfig,
-            agentId,
-            limit,
-            page,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                agentId,
+                limit,
+                page,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
-
-    /** [listBetaAgentsVersions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listBetaAgentsVersions], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun listBetaAgentsVersionsWithRawResponse(
         clientConfig: ClientConfig,
         agentId: String,
@@ -59,56 +62,61 @@ object BetaAgentsVersions {
         page: String? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaManagedAgentsListAgentVersions> {
-        return SdkClient.request<BetaManagedAgentsListAgentVersions>(SdkClient.RequestSpec(
-            "GET",
-            "/v1/agents/${SdkClient.encodePathSegment(agentId, name = "agent_id")}" +
-    "/versions?beta=true",
-    config = clientConfig,
-    query = mapOf("limit" to SdkClient.queryValue(limit), "page" to SdkClient.queryValue(page)),
-    operationId = "listBetaAgentsVersions",
-    extraHeaders = SdkClient.headers(
-        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-        "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-    ),
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaManagedAgentsListAgentVersions>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/agents/${SdkClient.encodePathSegment(agentId, name = "agent_id")}" +
+                    "/versions?beta=true",
+                config = clientConfig,
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                    ),
+                operationId = "listBetaAgentsVersions",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                    ),
+            )
+        )
     }
 
-
-
-
-
-
     /**
-     * Lists the versions recorded for a specific agent. Use `page` to continue from a previous response and `limit` to
-     * control the page size; the response provides a `next_page` cursor when more versions are available.
+     * Lists the versions recorded for a specific agent. Use `page` to continue from a previous
+     * response and `limit` to control the page size; the response provides a `next_page` cursor
+     * when more versions are available.
      *
      * @param agentId Path parameter agent_id
      * @param limit Maximum results per page. Default 20, maximum 100.
      * @param page Opaque pagination cursor.
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun listBetaAgentsVersionsPaginated(
         clientConfig: ClientConfig,
@@ -117,7 +125,7 @@ object BetaAgentsVersions {
         page: String? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaManagedAgentsAgent> =
         sdkItems(
             listBetaAgentsVersionsPages(
@@ -127,7 +135,7 @@ object BetaAgentsVersions {
                 page,
                 anthropicBeta,
                 anthropicWorkspaceId,
-                options
+                options,
             )
         )
 
@@ -139,24 +147,22 @@ object BetaAgentsVersions {
         page: String? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
-    ): Sequence<SdkPage<BetaManagedAgentsListAgentVersions, BetaManagedAgentsAgent>> = sdkPages(page) { position ->
-        val answer = listBetaAgentsVersions(
-            clientConfig,
-            agentId,
-            limit,
-            position,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPage?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
-
-
-
-
+        options: RequestOptions? = null,
+    ): Sequence<SdkPage<BetaManagedAgentsListAgentVersions, BetaManagedAgentsAgent>> =
+        sdkPages(page) { position ->
+            val answer =
+                listBetaAgentsVersions(
+                    clientConfig,
+                    agentId,
+                    limit,
+                    position,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPage?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }

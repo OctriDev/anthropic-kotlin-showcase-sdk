@@ -12,26 +12,17 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaResponseToolReferenceBlock` API schema.
- */
+/** Typed representation of the `BetaResponseToolReferenceBlock` API schema. */
 data class BetaResponseToolReferenceBlock(
-    /**
-     * Required `string` value serialized in the `tool_name` wire field.
-     */
+    /** Required `string` value serialized in the `tool_name` wire field. */
     @JsonProperty("tool_name") val toolName: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: BetaResponseToolReferenceBlockTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: BetaResponseToolReferenceBlockTypeEnum,
 ) : SdkResource()
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaResponseToolReferenceBlockTypeEnum(@JsonValue val value: String) {
     TOOL_REFERENCE("tool_reference");
 
@@ -40,62 +31,58 @@ enum class BetaResponseToolReferenceBlockTypeEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Required API value serialized in the `content` wire field.
- */
+/** Required API value serialized in the `content` wire field. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaResponseToolSearchToolResultBlockContent.Unknown::class
+    defaultImpl = BetaResponseToolSearchToolResultBlockContent.Unknown::class,
 )
 @JsonSubTypes(
-    JsonSubTypes.Type(value = BetaResponseToolSearchToolResultError::class, name = "tool_search_tool_result_error"),
+    JsonSubTypes.Type(
+        value = BetaResponseToolSearchToolResultError::class,
+        name = "tool_search_tool_result_error",
+    ),
     JsonSubTypes.Type(
         value = BetaResponseToolSearchToolSearchResultBlock::class,
-        name = "tool_search_tool_search_result"
-    )
+        name = "tool_search_tool_search_result",
+    ),
 )
 sealed interface BetaResponseToolSearchToolResultBlockContent {
     /**
-     * A [BetaResponseToolSearchToolResultBlockContent] whose `type` names no branch this SDK knows, kept as received.
+     * A [BetaResponseToolSearchToolResultBlockContent] whose `type` names no branch this SDK knows,
+     * kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaResponseToolSearchToolResultBlockContent {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaResponseToolSearchToolResultBlockContent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Typed representation of the `BetaResponseToolSearchToolResultError` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaResponseToolSearchToolResultError` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseToolSearchToolResultError(
-    /**
-     * Required enumerated value serialized in the `error_code` wire field.
-     */
+    /** Required enumerated value serialized in the `error_code` wire field. */
     @JsonProperty("error_code") val errorCode: BetaToolSearchToolResultErrorCode,
-    /**
-     * Required `string` value serialized in the `error_message` wire field.
-     */
+    /** Required `string` value serialized in the `error_message` wire field. */
     @get:JsonInclude @JsonProperty("error_message") val errorMessage: String?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: BetaResponseToolSearchToolResultErrorTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: BetaResponseToolSearchToolResultErrorTypeEnum,
 ) : SdkResource(), BetaResponseToolSearchToolResultBlockContent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaResponseToolSearchToolResultErrorTypeEnum(@JsonValue val value: String) {
     TOOL_SEARCH_TOOL_RESULT_ERROR("tool_search_tool_result_error");
 
@@ -104,29 +91,23 @@ enum class BetaResponseToolSearchToolResultErrorTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaResponseToolSearchToolSearchResultBlock` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaResponseToolSearchToolSearchResultBlock` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseToolSearchToolSearchResultBlock(
-    /**
-     * Required array value serialized in the `tool_references` wire field.
-     */
+    /** Required array value serialized in the `tool_references` wire field. */
     @JsonProperty("tool_references") val toolReferences: List<BetaResponseToolReferenceBlock>,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: BetaResponseToolSearchToolSearchResultBlockTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: BetaResponseToolSearchToolSearchResultBlockTypeEnum,
 ) : SdkResource(), BetaResponseToolSearchToolResultBlockContent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaResponseToolSearchToolSearchResultBlockTypeEnum(@JsonValue val value: String) {
     TOOL_SEARCH_TOOL_SEARCH_RESULT("tool_search_tool_search_result");
 
@@ -135,32 +116,39 @@ enum class BetaResponseToolSearchToolSearchResultBlockTypeEnum(@JsonValue val va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Optional API value serialized in the `caller` wire field.
- */
+/** Optional API value serialized in the `caller` wire field. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaResponseToolUseBlockCaller.Unknown::class
+    defaultImpl = BetaResponseToolUseBlockCaller.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaDirectCaller::class, name = "direct"),
     JsonSubTypes.Type(value = BetaServerToolCaller::class, name = "code_execution_20250825"),
-    JsonSubTypes.Type(value = BetaServerToolCaller20260120::class, name = "code_execution_20260120")
+    JsonSubTypes.Type(
+        value = BetaServerToolCaller20260120::class,
+        name = "code_execution_20260120",
+    ),
 )
 sealed interface BetaResponseToolUseBlockCaller {
-    /** A [BetaResponseToolUseBlockCaller] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaResponseToolUseBlockCaller {
+    /**
+     * A [BetaResponseToolUseBlockCaller] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaResponseToolUseBlockCaller {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

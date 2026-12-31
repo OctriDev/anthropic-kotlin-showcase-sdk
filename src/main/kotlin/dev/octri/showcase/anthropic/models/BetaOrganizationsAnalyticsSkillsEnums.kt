@@ -6,13 +6,13 @@ package dev.octri.showcase.anthropic.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-
-class ListBetaOrganizationsAnalyticsSkillsOrderPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListBetaOrganizationsAnalyticsSkillsOrderPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListBetaOrganizationsAnalyticsSkillsOrderPresetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -21,6 +21,7 @@ class ListBetaOrganizationsAnalyticsSkillsOrderPresetEnum private constructor(
         @JvmField val DESC = ListBetaOrganizationsAnalyticsSkillsOrderPresetEnum("desc")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListBetaOrganizationsAnalyticsSkillsOrderPresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListBetaOrganizationsAnalyticsSkillsOrderPresetEnum(value)
     }
 }

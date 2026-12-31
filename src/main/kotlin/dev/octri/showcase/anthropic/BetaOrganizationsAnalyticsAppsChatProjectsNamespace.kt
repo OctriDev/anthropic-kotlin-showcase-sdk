@@ -10,10 +10,11 @@ import dev.octri.showcase.anthropic.models.ListBetaOrganizationsAnalyticsAppsCha
 
 class BetaOrganizationsAnalyticsAppsChatProjectsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Get per-project activity for a given day, with cursor-based pagination. Returns activity metrics for each project
-     * in the organization, sorted by project ID. Use `group_by[]` to break projects out per member or per RBAC group,
-     * and `filter[]` to scope results; the parameter descriptions list the supported dimensions. Available to
-     * organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
+     * Get per-project activity for a given day, with cursor-based pagination. Returns activity
+     * metrics for each project in the organization, sorted by project ID. Use `group_by[]` to break
+     * projects out per member or per RBAC group, and `filter[]` to scope results; the parameter
+     * descriptions list the supported dimensions. Available to organizations on a Claude Enterprise
+     * plan. Requires an API key with the `read:analytics` scope.
      */
     fun list(
         date: String? = null,
@@ -25,28 +26,31 @@ class BetaOrganizationsAnalyticsAppsChatProjectsNamespace(private val clientConf
         filter: List<String>? = null,
         orderBy: String? = null,
         order: ListBetaOrganizationsAnalyticsAppsChatProjectsOrderPresetEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaAnalyticsProjectsResponse {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.apps.chat.BetaOrganizationsAnalyticsAppsChatProjects.listBetaOrganizationsAnalyticsAppsChatProjects(
-            clientConfig,
-            date,
-            startingDate,
-            endingDate,
-            limit,
-            page,
-            groupBy,
-            filter,
-            orderBy,
-            order,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.apps.chat
+            .BetaOrganizationsAnalyticsAppsChatProjects
+            .listBetaOrganizationsAnalyticsAppsChatProjects(
+                clientConfig,
+                date,
+                startingDate,
+                endingDate,
+                limit,
+                page,
+                groupBy,
+                filter,
+                orderBy,
+                order,
+                options,
+            )
     }
 
     /**
-     * Get per-project activity for a given day, with cursor-based pagination. Returns activity metrics for each project
-     * in the organization, sorted by project ID. Use `group_by[]` to break projects out per member or per RBAC group,
-     * and `filter[]` to scope results; the parameter descriptions list the supported dimensions. Available to
-     * organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
+     * Get per-project activity for a given day, with cursor-based pagination. Returns activity
+     * metrics for each project in the organization, sorted by project ID. Use `group_by[]` to break
+     * projects out per member or per RBAC group, and `filter[]` to scope results; the parameter
+     * descriptions list the supported dimensions. Available to organizations on a Claude Enterprise
+     * plan. Requires an API key with the `read:analytics` scope.
      */
     fun listPaginated(
         date: String? = null,
@@ -58,28 +62,31 @@ class BetaOrganizationsAnalyticsAppsChatProjectsNamespace(private val clientConf
         filter: List<String>? = null,
         orderBy: String? = null,
         order: ListBetaOrganizationsAnalyticsAppsChatProjectsOrderPresetEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaAnalyticsProjectActivity> {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.apps.chat.BetaOrganizationsAnalyticsAppsChatProjects.listBetaOrganizationsAnalyticsAppsChatProjectsPaginated(
-            clientConfig,
-            date,
-            startingDate,
-            endingDate,
-            limit,
-            page,
-            groupBy,
-            filter,
-            orderBy,
-            order,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.apps.chat
+            .BetaOrganizationsAnalyticsAppsChatProjects
+            .listBetaOrganizationsAnalyticsAppsChatProjectsPaginated(
+                clientConfig,
+                date,
+                startingDate,
+                endingDate,
+                limit,
+                page,
+                groupBy,
+                filter,
+                orderBy,
+                order,
+                options,
+            )
     }
 
     /**
-     * Get per-project activity for a given day, with cursor-based pagination. Returns activity metrics for each project
-     * in the organization, sorted by project ID. Use `group_by[]` to break projects out per member or per RBAC group,
-     * and `filter[]` to scope results; the parameter descriptions list the supported dimensions. Available to
-     * organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
+     * Get per-project activity for a given day, with cursor-based pagination. Returns activity
+     * metrics for each project in the organization, sorted by project ID. Use `group_by[]` to break
+     * projects out per member or per RBAC group, and `filter[]` to scope results; the parameter
+     * descriptions list the supported dimensions. Available to organizations on a Claude Enterprise
+     * plan. Requires an API key with the `read:analytics` scope.
      */
     fun listPages(
         date: String? = null,
@@ -91,36 +98,42 @@ class BetaOrganizationsAnalyticsAppsChatProjectsNamespace(private val clientConf
         filter: List<String>? = null,
         orderBy: String? = null,
         order: ListBetaOrganizationsAnalyticsAppsChatProjectsOrderPresetEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<BetaAnalyticsProjectsResponse, BetaAnalyticsProjectActivity>> {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.apps.chat.BetaOrganizationsAnalyticsAppsChatProjects.listBetaOrganizationsAnalyticsAppsChatProjectsPages(
-            clientConfig,
-            date,
-            startingDate,
-            endingDate,
-            limit,
-            page,
-            groupBy,
-            filter,
-            orderBy,
-            order,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.apps.chat
+            .BetaOrganizationsAnalyticsAppsChatProjects
+            .listBetaOrganizationsAnalyticsAppsChatProjectsPages(
+                clientConfig,
+                date,
+                startingDate,
+                endingDate,
+                limit,
+                page,
+                groupBy,
+                filter,
+                orderBy,
+                order,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
     /**
-     * The operations of [BetaOrganizationsAnalyticsAppsChatProjectsNamespace], returning the [SdkResponse] envelope
-     * around each result.
+     * The operations of [BetaOrganizationsAnalyticsAppsChatProjectsNamespace], returning the
+     * [SdkResponse] envelope around each result.
      */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Get per-project activity for a given day, with cursor-based pagination. Returns activity metrics for each
-         * project in the organization, sorted by project ID. Use `group_by[]` to break projects out per member or per
-         * RBAC group, and `filter[]` to scope results; the parameter descriptions list the supported dimensions.
-         * Available to organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
+         * Get per-project activity for a given day, with cursor-based pagination. Returns activity
+         * metrics for each project in the organization, sorted by project ID. Use `group_by[]` to
+         * break projects out per member or per RBAC group, and `filter[]` to scope results; the
+         * parameter descriptions list the supported dimensions. Available to organizations on a
+         * Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
          */
         fun list(
             date: String? = null,
@@ -132,22 +145,23 @@ class BetaOrganizationsAnalyticsAppsChatProjectsNamespace(private val clientConf
             filter: List<String>? = null,
             orderBy: String? = null,
             order: ListBetaOrganizationsAnalyticsAppsChatProjectsOrderPresetEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaAnalyticsProjectsResponse> {
-            return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.apps.chat.BetaOrganizationsAnalyticsAppsChatProjects.listBetaOrganizationsAnalyticsAppsChatProjectsWithRawResponse(
-                clientConfig,
-                date,
-                startingDate,
-                endingDate,
-                limit,
-                page,
-                groupBy,
-                filter,
-                orderBy,
-                order,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.apps.chat
+                .BetaOrganizationsAnalyticsAppsChatProjects
+                .listBetaOrganizationsAnalyticsAppsChatProjectsWithRawResponse(
+                    clientConfig,
+                    date,
+                    startingDate,
+                    endingDate,
+                    limit,
+                    page,
+                    groupBy,
+                    filter,
+                    orderBy,
+                    order,
+                    options,
+                )
         }
-
     }
 }

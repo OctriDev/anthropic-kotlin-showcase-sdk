@@ -14,102 +14,95 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
- * Response when listing environments. This response model uses opaque cursor-based pagination. Use the `page` query
- * parameter with the value from `next_page` to fetch the next page.
+ * Response when listing environments. This response model uses opaque cursor-based pagination. Use
+ * the `page` query parameter with the value from `next_page` to fetch the next page.
  */
 data class BetaEnvironmentListResponse(
-    /**
-     * List of environments.
-     */
+    /** List of environments. */
     val data: List<BetaEnvironment>,
     /**
-     * Token for fetching the next page of results. If `null`, there are no more results available. Pass this value to
-     * the `page` parameter in the next request.
+     * Token for fetching the next page of results. If `null`, there are no more results available.
+     * Pass this value to the `page` parameter in the next request.
      */
-    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
+    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
 ) : SdkResource()
 
-/**
- * Public API request to create a new environment (without org/account fields).
- */
+/** Public API request to create a new environment (without org/account fields). */
 data class BetaPublicEnvironmentCreateRequest(
-    /**
-     * Human-readable name for the environment
-     */
+    /** Human-readable name for the environment */
     val name: String,
-    /**
-     * Environment configuration
-     */
+    /** Environment configuration */
     val config: BetaPublicEnvironmentCreateRequestConfig? = null,
-    /**
-     * Optional description of the environment
-     */
+    /** Optional description of the environment */
     val description: String? = null,
-    /**
-     * User-provided metadata key-value pairs
-     */
+    /** User-provided metadata key-value pairs */
     val metadata: Map<String, String>? = null,
     /**
-     * The visibility scope for this environment. 'organization' makes the environment visible to all accounts.
-     * 'account' restricts visibility to the owning account only. Only applicable for self-hosted environments. If not
-     * specified, defaults based on organization type.
+     * The visibility scope for this environment. 'organization' makes the environment visible to
+     * all accounts. 'account' restricts visibility to the owning account only. Only applicable for
+     * self-hosted environments. If not specified, defaults based on organization type.
      */
     val scope: BetaPublicEnvironmentCreateRequestScopePresetEnum? = null,
-    /** The fields to send as null, such as `BetaPublicEnvironmentCreateRequest::config`. Any other null is left out. */
+    /**
+     * The fields to send as null, such as `BetaPublicEnvironmentCreateRequest::config`. Any other
+     * null is left out.
+     */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaPublicEnvironmentCreateRequest, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaPublicEnvironmentCreateRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Optional enumerated value serialized in the `scope` wire field.
- */
-class BetaPublicEnvironmentCreateRequestScopePresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Optional enumerated value serialized in the `scope` wire field. */
+class BetaPublicEnvironmentCreateRequestScopePresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is BetaPublicEnvironmentCreateRequestScopePresetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ORGANIZATION = BetaPublicEnvironmentCreateRequestScopePresetEnum("organization")
+        @JvmField
+        val ORGANIZATION = BetaPublicEnvironmentCreateRequestScopePresetEnum("organization")
         @JvmField val ACCOUNT = BetaPublicEnvironmentCreateRequestScopePresetEnum("account")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaPublicEnvironmentCreateRequestScopePresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaPublicEnvironmentCreateRequestScopePresetEnum(value)
     }
 }
 
-/**
- * Environment configuration
- */
+/** Environment configuration */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaPublicEnvironmentCreateRequestConfig.Unknown::class
+    defaultImpl = BetaPublicEnvironmentCreateRequestConfig.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaCloudConfigParams::class, name = "cloud"),
-    JsonSubTypes.Type(value = BetaSelfHostedConfigParams::class, name = "self_hosted")
+    JsonSubTypes.Type(value = BetaSelfHostedConfigParams::class, name = "self_hosted"),
 )
 sealed interface BetaPublicEnvironmentCreateRequestConfig {
-    /** A [BetaPublicEnvironmentCreateRequestConfig] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaPublicEnvironmentCreateRequestConfig {
+    /**
+     * A [BetaPublicEnvironmentCreateRequestConfig] whose `type` names no branch this SDK knows,
+     * kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaPublicEnvironmentCreateRequestConfig {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

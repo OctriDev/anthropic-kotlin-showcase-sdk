@@ -7,67 +7,51 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Typed representation of the `BetaWorkspace` API schema.
- */
+/** Typed representation of the `BetaWorkspace` API schema. */
 data class BetaWorkspace(
     /**
-     * RFC 3339 datetime string indicating when the Workspace was archived, or `null` if the Workspace is not archived.
+     * RFC 3339 datetime string indicating when the Workspace was archived, or `null` if the
+     * Workspace is not archived.
      */
     @get:JsonInclude @JsonProperty("archived_at") val archivedAt: String?,
     /**
-     * Identifier for this Workspace's encryption compartment. When you configure a customer-managed encryption key
-     * (CMEK) on AWS, reference this value in your KMS key-policy condition so the key is scoped to this compartment. On
-     * GCP and Azure, Anthropic enforces the compartment binding automatically; you do not need to reference this value
-     * in your key configuration. See the CMEK integration guide for the required key configuration; unless your
-     * organization is on Claude Platform on…
+     * Identifier for this Workspace's encryption compartment. When you configure a customer-managed
+     * encryption key (CMEK) on AWS, reference this value in your KMS key-policy condition so the
+     * key is scoped to this compartment. On GCP and Azure, Anthropic enforces the compartment
+     * binding automatically; you do not need to reference this value in your key configuration. See
+     * the CMEK integration guide for the required key configuration; unless your organization is on
+     * Claude Platform on…
      */
     @JsonProperty("compartment_id") val compartmentId: String,
-    /**
-     * RFC 3339 datetime string indicating when the Workspace was created.
-     */
+    /** RFC 3339 datetime string indicating when the Workspace was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * Data residency configuration.
-     */
+    /** Data residency configuration. */
     @JsonProperty("data_residency") val dataResidency: BetaDataResidency,
-    /**
-     * Hex color code representing the Workspace in the Anthropic Console.
-     */
+    /** Hex color code representing the Workspace in the Anthropic Console. */
     @JsonProperty("display_color") val displayColor: String,
     /**
-     * ID of the customer-managed encryption key (CMEK) configuration to use for this Workspace. Setting this field
-     * requires CMEK to be enabled for your organization. When set, data stored for this Workspace is encrypted with the
-     * referenced key. Create key configurations with the External Keys API. On Claude Platform on AWS the value is the
-     * AWS KMS key ARN, and the key must be a single-Region key in the same AWS account and Region as the Workspace. On
-     * that platform the key is…
+     * ID of the customer-managed encryption key (CMEK) configuration to use for this Workspace.
+     * Setting this field requires CMEK to be enabled for your organization. When set, data stored
+     * for this Workspace is encrypted with the referenced key. Create key configurations with the
+     * External Keys API. On Claude Platform on AWS the value is the AWS KMS key ARN, and the key
+     * must be a single-Region key in the same AWS account and Region as the Workspace. On that
+     * platform the key is…
      */
     @get:JsonInclude @JsonProperty("external_key_id") val externalKeyId: String?,
-    /**
-     * ID of the Workspace.
-     */
+    /** ID of the Workspace. */
     val id: String,
-    /**
-     * Name of the Workspace.
-     */
+    /** Name of the Workspace. */
     val name: String,
-    /**
-     * User-defined tags as string key-value pairs. Keys may not begin with `anthropic`.
-     */
+    /** User-defined tags as string key-value pairs. Keys may not begin with `anthropic`. */
     val tags: Map<String, String>,
-    /**
-     * Object type. For Workspaces, this is always `"workspace"`.
-     */
-    val type: BetaWorkspaceTypeEnum
+    /** Object type. For Workspaces, this is always `"workspace"`. */
+    val type: BetaWorkspaceTypeEnum,
 ) : SdkResource()
 
-/**
- * Object type. For Workspaces, this is always `"workspace"`.
- */
+/** Object type. For Workspaces, this is always `"workspace"`. */
 enum class BetaWorkspaceTypeEnum(@JsonValue val value: String) {
     WORKSPACE("workspace");
 
@@ -76,36 +60,25 @@ enum class BetaWorkspaceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaWorkspaceMemberSchema` API schema.
- */
+/** Typed representation of the `BetaWorkspaceMemberSchema` API schema. */
 data class BetaWorkspaceMemberSchema(
-    /**
-     * Object type. For Workspace Members, this is always `"workspace_member"`.
-     */
+    /** Object type. For Workspace Members, this is always `"workspace_member"`. */
     val type: BetaWorkspaceMemberSchemaTypeEnum,
-    /**
-     * ID of the User.
-     */
+    /** ID of the User. */
     @JsonProperty("user_id") val userId: String,
-    /**
-     * ID of the Workspace.
-     */
+    /** ID of the Workspace. */
     @JsonProperty("workspace_id") val workspaceId: String,
-    /**
-     * Role of the Workspace Member.
-     */
-    @JsonProperty("workspace_role") val workspaceRole: BetaWorkspaceRoleSchema
+    /** Role of the Workspace Member. */
+    @JsonProperty("workspace_role") val workspaceRole: BetaWorkspaceRoleSchema,
 ) : SdkResource()
 
-/**
- * Object type. For Workspace Members, this is always `"workspace_member"`.
- */
+/** Object type. For Workspace Members, this is always `"workspace_member"`. */
 enum class BetaWorkspaceMemberSchemaTypeEnum(@JsonValue val value: String) {
     WORKSPACE_MEMBER("workspace_member");
 
@@ -114,7 +87,8 @@ enum class BetaWorkspaceMemberSchemaTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -7,54 +7,36 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Information about the container used in the request (for the code execution tool)
- */
+/** Information about the container used in the request (for the code execution tool) */
 data class BetaContainer(
-    /**
-     * The time at which the container will expire.
-     */
+    /** The time at which the container will expire. */
     @JsonProperty("expires_at") val expiresAt: OffsetDateTime,
-    /**
-     * Identifier for the container used in this request
-     */
+    /** Identifier for the container used in this request */
     val id: String,
-    /**
-     * Skills loaded in the container
-     */
-    @get:JsonInclude val skills: List<BetaContainerSkill>?
+    /** Skills loaded in the container */
+    @get:JsonInclude val skills: List<BetaContainerSkill>?,
 ) : SdkResource()
 
-/**
- * A skill that was loaded in a container (response model).
- */
+/** A skill that was loaded in a container (response model). */
 data class BetaContainerSkill(
-    /**
-     * Skill ID
-     */
+    /** Skill ID */
     @JsonProperty("skill_id") val skillId: String,
-    /**
-     * Type of skill - either 'anthropic' (built-in) or 'custom' (user-defined)
-     */
+    /** Type of skill - either 'anthropic' (built-in) or 'custom' (user-defined) */
     val type: BetaContainerSkillTypeEnum,
-    /**
-     * The resolved version: a skill version ID for custom skills.
-     */
-    val version: String
+    /** The resolved version: a skill version ID for custom skills. */
+    val version: String,
 ) : SdkResource()
 
-/**
- * Type of skill - either 'anthropic' (built-in) or 'custom' (user-defined)
- */
-class BetaContainerSkillTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaContainerSkillTypeEnum && value == other.value
+/** Type of skill - either 'anthropic' (built-in) or 'custom' (user-defined) */
+class BetaContainerSkillTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaContainerSkillTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -63,6 +45,7 @@ class BetaContainerSkillTypeEnum private constructor(
         @JvmField val CUSTOM = BetaContainerSkillTypeEnum("custom")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaContainerSkillTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaContainerSkillTypeEnum(value)
     }
 }

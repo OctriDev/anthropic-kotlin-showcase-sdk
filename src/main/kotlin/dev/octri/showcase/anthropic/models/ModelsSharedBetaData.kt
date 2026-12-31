@@ -14,30 +14,20 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaDataResidency` API schema.
- */
+/** Typed representation of the `BetaDataResidency` API schema. */
 data class BetaDataResidency(
-    /**
-     * Permitted inference geo values. 'unrestricted' means all geos are allowed.
-     */
-    @JsonProperty("allowed_inference_geos") val allowedInferenceGeos: BetaDataResidencyAllowedInferenceGeos,
-    /**
-     * Default inference geo applied when requests omit the parameter.
-     */
+    /** Permitted inference geo values. 'unrestricted' means all geos are allowed. */
+    @JsonProperty("allowed_inference_geos")
+    val allowedInferenceGeos: BetaDataResidencyAllowedInferenceGeos,
+    /** Default inference geo applied when requests omit the parameter. */
     @JsonProperty("default_inference_geo") val defaultInferenceGeo: String,
-    /**
-     * Geographic region for workspace data storage. Immutable after creation.
-     */
-    @JsonProperty("workspace_geo") val workspaceGeo: String
+    /** Geographic region for workspace data storage. Immutable after creation. */
+    @JsonProperty("workspace_geo") val workspaceGeo: String,
 ) : SdkResource()
 
-/**
- * Permitted inference geo values. 'unrestricted' means all geos are allowed.
- */
+/** Permitted inference geo values. 'unrestricted' means all geos are allowed. */
 @JsonDeserialize(using = BetaDataResidencyAllowedInferenceGeos.Deserializer::class)
 sealed interface BetaDataResidencyAllowedInferenceGeos {
     /** Chooses the branch this payload is shaped like. */
@@ -49,24 +39,32 @@ sealed interface BetaDataResidencyAllowedInferenceGeos {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    BetaDataResidencyAllowedInferenceGeos::class.java,
-                    "no BetaDataResidencyAllowedInferenceGeos branch accepts this payload")
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaDataResidencyAllowedInferenceGeos::class.java,
+                        "no BetaDataResidencyAllowedInferenceGeos branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : BetaDataResidencyAllowedInferenceGeos
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        BetaDataResidencyAllowedInferenceGeos
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : BetaDataResidencyAllowedInferenceGeos
 
     companion object {
         fun of(value: List<String>): BetaDataResidencyAllowedInferenceGeos = ListValue(value)
+
         fun of(value: String): BetaDataResidencyAllowedInferenceGeos = StringValue(value)
     }
 }

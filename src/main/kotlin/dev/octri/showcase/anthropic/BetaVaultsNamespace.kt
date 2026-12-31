@@ -10,20 +10,22 @@ import dev.octri.showcase.anthropic.models.BetaManagedAgentsVault
 
 class BetaVaultsNamespace(private val clientConfig: ClientConfig) {
     val credentials: BetaVaultsCredentialsNamespace
+
     init {
         credentials = BetaVaultsCredentialsNamespace(clientConfig)
     }
+
     /**
-     * Creates a vault for storing credentials that agents can use during sessions. Supply a `display_name` and
-     * optionally attach metadata to describe the vault. The response contains the created vault and its generated
-     * identifier.
+     * Creates a vault for storing credentials that agents can use during sessions. Supply a
+     * `display_name` and optionally attach metadata to describe the vault. The response contains
+     * the created vault and its generated identifier.
      */
     fun create(
         displayName: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsVault {
         return dev.octri.showcase.anthropic.methods.beta.BetaVaults.createBetaVaults(
             clientConfig,
@@ -31,14 +33,15 @@ class BetaVaultsNamespace(private val clientConfig: ClientConfig) {
             anthropicBeta,
             anthropicWorkspaceId,
             metadata,
-            options
+            options,
         )
     }
 
     /**
-     * Lists vaults in the selected Workspace, with pagination for large result sets. Use `include_archived` to include
-     * archived vaults and pass the returned `next_page` token to retrieve another page. The response includes vault
-     * records and a next-page token when more results are available.
+     * Lists vaults in the selected Workspace, with pagination for large result sets. Use
+     * `include_archived` to include archived vaults and pass the returned `next_page` token to
+     * retrieve another page. The response includes vault records and a next-page token when more
+     * results are available.
      */
     fun list(
         limit: Int? = null,
@@ -46,7 +49,7 @@ class BetaVaultsNamespace(private val clientConfig: ClientConfig) {
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsListVaultsResponse {
         return dev.octri.showcase.anthropic.methods.beta.BetaVaults.listBetaVaults(
             clientConfig,
@@ -55,14 +58,15 @@ class BetaVaultsNamespace(private val clientConfig: ClientConfig) {
             includeArchived,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists vaults in the selected Workspace, with pagination for large result sets. Use `include_archived` to include
-     * archived vaults and pass the returned `next_page` token to retrieve another page. The response includes vault
-     * records and a next-page token when more results are available.
+     * Lists vaults in the selected Workspace, with pagination for large result sets. Use
+     * `include_archived` to include archived vaults and pass the returned `next_page` token to
+     * retrieve another page. The response includes vault records and a next-page token when more
+     * results are available.
      */
     fun listPaginated(
         limit: Int? = null,
@@ -70,7 +74,7 @@ class BetaVaultsNamespace(private val clientConfig: ClientConfig) {
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaManagedAgentsVault> {
         return dev.octri.showcase.anthropic.methods.beta.BetaVaults.listBetaVaultsPaginated(
             clientConfig,
@@ -79,14 +83,15 @@ class BetaVaultsNamespace(private val clientConfig: ClientConfig) {
             includeArchived,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists vaults in the selected Workspace, with pagination for large result sets. Use `include_archived` to include
-     * archived vaults and pass the returned `next_page` token to retrieve another page. The response includes vault
-     * records and a next-page token when more results are available.
+     * Lists vaults in the selected Workspace, with pagination for large result sets. Use
+     * `include_archived` to include archived vaults and pass the returned `next_page` token to
+     * retrieve another page. The response includes vault records and a next-page token when more
+     * results are available.
      */
     fun listPages(
         limit: Int? = null,
@@ -94,7 +99,7 @@ class BetaVaultsNamespace(private val clientConfig: ClientConfig) {
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<BetaManagedAgentsListVaultsResponse, BetaManagedAgentsVault>> {
         return dev.octri.showcase.anthropic.methods.beta.BetaVaults.listBetaVaultsPages(
             clientConfig,
@@ -103,33 +108,34 @@ class BetaVaultsNamespace(private val clientConfig: ClientConfig) {
             includeArchived,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a vault by its identifier. Use `vault_id` to select the vault whose display name, metadata, and archive
-     * state you need. The response contains the vault record and its timestamps.
+     * Retrieves a vault by its identifier. Use `vault_id` to select the vault whose display name,
+     * metadata, and archive state you need. The response contains the vault record and its
+     * timestamps.
      */
     fun retrieve(
         vaultId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsVault {
         return dev.octri.showcase.anthropic.methods.beta.BetaVaults.retrieveBetaVaults(
             clientConfig,
             vaultId,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Updates a vault's display name or metadata. Supply `display_name` to change the name, or use `metadata` to add,
-     * replace, or delete individual metadata keys; omitted keys are preserved. A 200 response returns the updated
-     * vault.
+     * Updates a vault's display name or metadata. Supply `display_name` to change the name, or use
+     * `metadata` to add, replace, or delete individual metadata keys; omitted keys are preserved. A
+     * 200 response returns the updated vault.
      */
     fun update(
         vaultId: String,
@@ -137,7 +143,7 @@ class BetaVaultsNamespace(private val clientConfig: ClientConfig) {
         anthropicWorkspaceId: String? = null,
         displayName: String? = null,
         metadata: Map<String, String?>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsVault {
         return dev.octri.showcase.anthropic.methods.beta.BetaVaults.updateBetaVaults(
             clientConfig,
@@ -146,79 +152,88 @@ class BetaVaultsNamespace(private val clientConfig: ClientConfig) {
             anthropicWorkspaceId,
             displayName,
             metadata,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a vault. Use the vault identifier to select the vault to remove; a successful response confirms the
-     * deletion and includes the deleted vault's identifier.
+     * Deletes a vault. Use the vault identifier to select the vault to remove; a successful
+     * response confirms the deletion and includes the deleted vault's identifier.
      */
     fun delete(
         vaultId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsDeletedVault {
         return dev.octri.showcase.anthropic.methods.beta.BetaVaults.deleteBetaVaults(
             clientConfig,
             vaultId,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Archives a vault that stores credentials for use by agents during sessions. Use the vault identifier to select
-     * the vault to archive; the response returns the vault record, including its archive timestamp.
+     * Archives a vault that stores credentials for use by agents during sessions. Use the vault
+     * identifier to select the vault to archive; the response returns the vault record, including
+     * its archive timestamp.
      */
     fun archive(
         vaultId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsVault {
         return dev.octri.showcase.anthropic.methods.beta.BetaVaults.archiveBetaVaults(
             clientConfig,
             vaultId,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [BetaVaultsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [BetaVaultsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a vault for storing credentials that agents can use during sessions. Supply a `display_name` and
-         * optionally attach metadata to describe the vault. The response contains the created vault and its generated
-         * identifier.
+         * Creates a vault for storing credentials that agents can use during sessions. Supply a
+         * `display_name` and optionally attach metadata to describe the vault. The response
+         * contains the created vault and its generated identifier.
          */
         fun create(
             displayName: String,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
             metadata: Map<String, String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaManagedAgentsVault> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaVaults.createBetaVaultsWithRawResponse(
-                clientConfig,
-                displayName,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                metadata,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaVaults
+                .createBetaVaultsWithRawResponse(
+                    clientConfig,
+                    displayName,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    metadata,
+                    options,
+                )
         }
 
         /**
-         * Lists vaults in the selected Workspace, with pagination for large result sets. Use `include_archived` to
-         * include archived vaults and pass the returned `next_page` token to retrieve another page. The response
-         * includes vault records and a next-page token when more results are available.
+         * Lists vaults in the selected Workspace, with pagination for large result sets. Use
+         * `include_archived` to include archived vaults and pass the returned `next_page` token to
+         * retrieve another page. The response includes vault records and a next-page token when
+         * more results are available.
          */
         fun list(
             limit: Int? = null,
@@ -226,42 +241,45 @@ class BetaVaultsNamespace(private val clientConfig: ClientConfig) {
             includeArchived: Boolean? = null,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaManagedAgentsListVaultsResponse> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaVaults.listBetaVaultsWithRawResponse(
-                clientConfig,
-                limit,
-                page,
-                includeArchived,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaVaults
+                .listBetaVaultsWithRawResponse(
+                    clientConfig,
+                    limit,
+                    page,
+                    includeArchived,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a vault by its identifier. Use `vault_id` to select the vault whose display name, metadata, and
-         * archive state you need. The response contains the vault record and its timestamps.
+         * Retrieves a vault by its identifier. Use `vault_id` to select the vault whose display
+         * name, metadata, and archive state you need. The response contains the vault record and
+         * its timestamps.
          */
         fun retrieve(
             vaultId: String,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaManagedAgentsVault> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaVaults.retrieveBetaVaultsWithRawResponse(
-                clientConfig,
-                vaultId,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaVaults
+                .retrieveBetaVaultsWithRawResponse(
+                    clientConfig,
+                    vaultId,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
         }
 
         /**
-         * Updates a vault's display name or metadata. Supply `display_name` to change the name, or use `metadata` to
-         * add, replace, or delete individual metadata keys; omitted keys are preserved. A 200 response returns the
-         * updated vault.
+         * Updates a vault's display name or metadata. Supply `display_name` to change the name, or
+         * use `metadata` to add, replace, or delete individual metadata keys; omitted keys are
+         * preserved. A 200 response returns the updated vault.
          */
         fun update(
             vaultId: String,
@@ -269,56 +287,59 @@ class BetaVaultsNamespace(private val clientConfig: ClientConfig) {
             anthropicWorkspaceId: String? = null,
             displayName: String? = null,
             metadata: Map<String, String?>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaManagedAgentsVault> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaVaults.updateBetaVaultsWithRawResponse(
-                clientConfig,
-                vaultId,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                displayName,
-                metadata,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaVaults
+                .updateBetaVaultsWithRawResponse(
+                    clientConfig,
+                    vaultId,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    displayName,
+                    metadata,
+                    options,
+                )
         }
 
         /**
-         * Deletes a vault. Use the vault identifier to select the vault to remove; a successful response confirms the
-         * deletion and includes the deleted vault's identifier.
+         * Deletes a vault. Use the vault identifier to select the vault to remove; a successful
+         * response confirms the deletion and includes the deleted vault's identifier.
          */
         fun delete(
             vaultId: String,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaManagedAgentsDeletedVault> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaVaults.deleteBetaVaultsWithRawResponse(
-                clientConfig,
-                vaultId,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaVaults
+                .deleteBetaVaultsWithRawResponse(
+                    clientConfig,
+                    vaultId,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
         }
 
         /**
-         * Archives a vault that stores credentials for use by agents during sessions. Use the vault identifier to
-         * select the vault to archive; the response returns the vault record, including its archive timestamp.
+         * Archives a vault that stores credentials for use by agents during sessions. Use the vault
+         * identifier to select the vault to archive; the response returns the vault record,
+         * including its archive timestamp.
          */
         fun archive(
             vaultId: String,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaManagedAgentsVault> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaVaults.archiveBetaVaultsWithRawResponse(
-                clientConfig,
-                vaultId,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaVaults
+                .archiveBetaVaultsWithRawResponse(
+                    clientConfig,
+                    vaultId,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
         }
-
     }
 }

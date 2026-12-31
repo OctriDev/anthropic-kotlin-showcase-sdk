@@ -5,33 +5,22 @@ package dev.octri.showcase.anthropic.models
 
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaCreateRbacGroupParams` API schema.
- */
+/** Typed representation of the `BetaCreateRbacGroupParams` API schema. */
 data class BetaCreateRbacGroupParams(
-    /**
-     * Name of the RBAC Group. Not uniqueness-enforced.
-     */
+    /** Name of the RBAC Group. Not uniqueness-enforced. */
     val name: String
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaRbacGroupList` API schema.
- */
+/** Typed representation of the `BetaRbacGroupList` API schema. */
 data class BetaRbacGroupList(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
+    /** Required array value serialized in the `data` wire field. */
     val data: List<BetaRbacGroup>,
-    /**
-     * Indicates if there are more results in the requested page direction.
-     */
+    /** Indicates if there are more results in the requested page direction. */
     @JsonProperty("has_more") val hasMore: Boolean,
     /**
      * Token to provide in as `page` in the subsequent request to retrieve the next page of data.
      */
-    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
+    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
 ) : SdkResource()

@@ -13,45 +13,44 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
- * Controls for block binding: what happens when a thinking block this request sends back fails the conversation check.
- * Every field is optional; an empty object means every default.
+ * Controls for block binding: what happens when a thinking block this request sends back fails the
+ * conversation check. Every field is optional; an empty object means every default.
  */
 data class BetaThinkingBlockBinding(
     /**
-     * "error" (default) | "drop_block". What happens when a thinking block in `messages` fails the conversation check
-     * (it was created in a different conversation, or the messages before it have changed since). "error" fails the
-     * request with a 400 error. "drop_block" removes the failing blocks and the request proceeds; each removal is
-     * reported in `input_transformations`.
+     * "error" (default) | "drop_block". What happens when a thinking block in `messages` fails the
+     * conversation check (it was created in a different conversation, or the messages before it
+     * have changed since). "error" fails the request with a 400 error. "drop_block" removes the
+     * failing blocks and the request proceeds; each removal is reported in `input_transformations`.
      */
-    @JsonProperty("prefix_mismatch_behavior") val prefixMismatchBehavior: BetaThinkingPrefixMismatchBehavior? = null,
+    @JsonProperty("prefix_mismatch_behavior")
+    val prefixMismatchBehavior: BetaThinkingPrefixMismatchBehavior? = null,
     /**
-     * The fields to send as null, such as `BetaThinkingBlockBinding::prefixMismatchBehavior`. Any other null is left
-     * out.
+     * The fields to send as null, such as `BetaThinkingBlockBinding::prefixMismatchBehavior`. Any
+     * other null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaThinkingBlockBinding, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaThinkingBlockBinding, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * What happens when a thinking block in `messages` fails the conversation check: it was created in a different
- * conversation, or the messages before it have changed since. `"error"` (the default) fails the request with a 400
- * error. `"drop_block"` removes the failing blocks and the request proceeds; the model no longer sees the dropped
- * reasoning.
+ * What happens when a thinking block in `messages` fails the conversation check: it was created in
+ * a different conversation, or the messages before it have changed since. `"error"` (the default)
+ * fails the request with a 400 error. `"drop_block"` removes the failing blocks and the request
+ * proceeds; the model no longer sees the dropped reasoning.
  */
-class BetaThinkingPrefixMismatchBehavior private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaThinkingPrefixMismatchBehavior && value == other.value
+class BetaThinkingPrefixMismatchBehavior private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaThinkingPrefixMismatchBehavior && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -60,109 +59,110 @@ class BetaThinkingPrefixMismatchBehavior private constructor(
         @JvmField val DROP_BLOCK = BetaThinkingPrefixMismatchBehavior("drop_block")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaThinkingPrefixMismatchBehavior(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaThinkingPrefixMismatchBehavior(value)
     }
 }
 
-/**
- * Thinking capability details.
- */
+/** Thinking capability details. */
 data class BetaThinkingCapability(
-    /**
-     * Whether this capability is supported by the model.
-     */
+    /** Whether this capability is supported by the model. */
     val supported: Boolean,
-    /**
-     * Supported thinking type configurations.
-     */
-    val types: BetaThinkingTypes
+    /** Supported thinking type configurations. */
+    val types: BetaThinkingTypes,
 ) : SdkResource()
 
 /**
- * Configuration for enabling Claude's extended thinking. When enabled, responses include `thinking` content blocks
- * showing Claude's thinking process before the final answer. Requires a minimum budget of 1,024 tokens and counts
- * towards your `max_tokens` limit. See extended thinking for details.
+ * Configuration for enabling Claude's extended thinking. When enabled, responses include `thinking`
+ * content blocks showing Claude's thinking process before the final answer. Requires a minimum
+ * budget of 1,024 tokens and counts towards your `max_tokens` limit. See extended thinking for
+ * details.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaThinkingConfigParam.Unknown::class
+    defaultImpl = BetaThinkingConfigParam.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaThinkingConfigEnabled::class, name = "enabled"),
     JsonSubTypes.Type(value = BetaThinkingConfigDisabled::class, name = "disabled"),
-    JsonSubTypes.Type(value = BetaThinkingConfigAdaptive::class, name = "adaptive")
+    JsonSubTypes.Type(value = BetaThinkingConfigAdaptive::class, name = "adaptive"),
 )
 sealed interface BetaThinkingConfigParam {
-    /** A [BetaThinkingConfigParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaThinkingConfigParam {
+    /**
+     * A [BetaThinkingConfigParam] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaThinkingConfigParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Typed representation of the `BetaThinkingDroppedInputTransformation` API schema.
- */
+/** Typed representation of the `BetaThinkingDroppedInputTransformation` API schema. */
 data class BetaThinkingDroppedInputTransformation(
     /**
-     * Where the removed block was in your request, as `messages.{i}.content.{j}`: `i` indexes the `messages` array you
-     * sent and `j` that message's `content` array — the same form error messages use.
+     * Where the removed block was in your request, as `messages.{i}.content.{j}`: `i` indexes the
+     * `messages` array you sent and `j` that message's `content` array — the same form error
+     * messages use.
      */
     val path: String,
     /**
-     * Which binding check removed the block: `model_binding_mismatch` — it was created by a model whose reasoning the
-     * requested model may not read; `prefix_binding_mismatch` — the conversation before it differs from the
-     * conversation it was created in (the rest of that turn's consecutive thinking blocks are removed with it, each
-     * with this reason); `organization_binding_mismatch` — it was created under a different organization (an Anthropic
+     * Which binding check removed the block: `model_binding_mismatch` — it was created by a model
+     * whose reasoning the requested model may not read; `prefix_binding_mismatch` — the
+     * conversation before it differs from the conversation it was created in (the rest of that
+     * turn's consecutive thinking blocks are removed with it, each with this reason);
+     * `organization_binding_mismatch` — it was created under a different organization (an Anthropic
      * organization, AWS account or Google Cloud…
      */
     val reason: BetaThinkingDroppedInputTransformationReasonEnum,
-    /**
-     * Always `thinking_dropped` for this entry type.
-     */
-    val type: BetaThinkingDroppedInputTransformationTypeEnum
+    /** Always `thinking_dropped` for this entry type. */
+    val type: BetaThinkingDroppedInputTransformationTypeEnum,
 ) : SdkResource()
 
 /**
- * Which binding check removed the block: `model_binding_mismatch` — it was created by a model whose reasoning the
- * requested model may not read; `prefix_binding_mismatch` — the conversation before it differs from the conversation it
- * was created in (the rest of that turn's consecutive thinking blocks are removed with it, each with this reason);
- * `organization_binding_mismatch` — it was created under a different organization (an Anthropic organization, AWS
- * account or Google Cloud…
+ * Which binding check removed the block: `model_binding_mismatch` — it was created by a model whose
+ * reasoning the requested model may not read; `prefix_binding_mismatch` — the conversation before
+ * it differs from the conversation it was created in (the rest of that turn's consecutive thinking
+ * blocks are removed with it, each with this reason); `organization_binding_mismatch` — it was
+ * created under a different organization (an Anthropic organization, AWS account or Google Cloud…
  */
-class BetaThinkingDroppedInputTransformationReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class BetaThinkingDroppedInputTransformationReasonEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is BetaThinkingDroppedInputTransformationReasonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val MODEL_BINDING_MISMATCH = BetaThinkingDroppedInputTransformationReasonEnum("model_binding_mismatch")
+        val MODEL_BINDING_MISMATCH =
+            BetaThinkingDroppedInputTransformationReasonEnum("model_binding_mismatch")
         @JvmField
-        val PREFIX_BINDING_MISMATCH = BetaThinkingDroppedInputTransformationReasonEnum("prefix_binding_mismatch")
+        val PREFIX_BINDING_MISMATCH =
+            BetaThinkingDroppedInputTransformationReasonEnum("prefix_binding_mismatch")
         @JvmField
         val ORGANIZATION_BINDING_MISMATCH =
             BetaThinkingDroppedInputTransformationReasonEnum("organization_binding_mismatch")
         @JvmField
-        val END_USER_BINDING_MISMATCH = BetaThinkingDroppedInputTransformationReasonEnum("end_user_binding_mismatch")
+        val END_USER_BINDING_MISMATCH =
+            BetaThinkingDroppedInputTransformationReasonEnum("end_user_binding_mismatch")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaThinkingDroppedInputTransformationReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaThinkingDroppedInputTransformationReasonEnum(value)
     }
 }
 
-/**
- * Always `thinking_dropped` for this entry type.
- */
+/** Always `thinking_dropped` for this entry type. */
 enum class BetaThinkingDroppedInputTransformationTypeEnum(@JsonValue val value: String) {
     THINKING_DROPPED("thinking_dropped");
 
@@ -171,21 +171,16 @@ enum class BetaThinkingDroppedInputTransformationTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Supported thinking type configurations.
- */
+/** Supported thinking type configurations. */
 data class BetaThinkingTypes(
-    /**
-     * Whether the model supports thinking with type 'adaptive' (auto).
-     */
+    /** Whether the model supports thinking with type 'adaptive' (auto). */
     val adaptive: BetaCapabilitySupport,
-    /**
-     * Whether the model supports thinking with type 'enabled'.
-     */
-    val enabled: BetaCapabilitySupport
+    /** Whether the model supports thinking with type 'enabled'. */
+    val enabled: BetaCapabilitySupport,
 ) : SdkResource()

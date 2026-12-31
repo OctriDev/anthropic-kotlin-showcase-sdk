@@ -12,24 +12,18 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Typed representation of the `BetaOrganizationScope` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaOrganizationScope` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaOrganizationScope(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: BetaOrganizationScopeTypeEnum
 ) : SdkResource(), BetaSpendLimitScope, BetaSpendSummarySource
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaOrganizationScopeTypeEnum(@JsonValue val value: String) {
     ORGANIZATION("organization");
 
@@ -38,29 +32,23 @@ enum class BetaOrganizationScopeTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaOrgServiceScope` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaOrgServiceScope` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaOrgServiceScope(
-    /**
-     * Required `string` value serialized in the `service` wire field.
-     */
+    /** Required `string` value serialized in the `service` wire field. */
     val service: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: BetaOrgServiceScopeTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: BetaOrgServiceScopeTypeEnum,
 ) : SdkResource(), BetaSpendLimitScope, BetaSpendSummarySource
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaOrgServiceScopeTypeEnum(@JsonValue val value: String) {
     ORGANIZATION_SERVICE("organization_service");
 
@@ -69,29 +57,23 @@ enum class BetaOrgServiceScopeTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaRbacGroupScope` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaRbacGroupScope` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRbacGroupScope(
-    /**
-     * Required `string` value serialized in the `rbac_group_id` wire field.
-     */
+    /** Required `string` value serialized in the `rbac_group_id` wire field. */
     @JsonProperty("rbac_group_id") val rbacGroupId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: BetaRbacGroupScopeTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: BetaRbacGroupScopeTypeEnum,
 ) : SdkResource(), BetaSpendLimitScope, BetaSpendSummarySource
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaRbacGroupScopeTypeEnum(@JsonValue val value: String) {
     RBAC_GROUP("rbac_group");
 
@@ -100,29 +82,23 @@ enum class BetaRbacGroupScopeTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaSeatTierScope` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaSeatTierScope` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaSeatTierScope(
-    /**
-     * Required `string` value serialized in the `seat_tier` wire field.
-     */
+    /** Required `string` value serialized in the `seat_tier` wire field. */
     @JsonProperty("seat_tier") val seatTier: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: BetaSeatTierScopeTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: BetaSeatTierScopeTypeEnum,
 ) : SdkResource(), BetaSpendLimitScope, BetaSpendSummarySource
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaSeatTierScopeTypeEnum(@JsonValue val value: String) {
     SEAT_TIER("seat_tier");
 
@@ -131,59 +107,46 @@ enum class BetaSeatTierScopeTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A configured spend limit: a cap on metered spend for one scope and period.
- */
+/** A configured spend limit: a cap on metered spend for one scope and period. */
 data class BetaSpendLimit(
     /**
-     * Limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD): "50000" is
-     * $500.00. `null` means no numeric cap is configured at this scope — see the effective report for whether a limit
-     * applies.
+     * Limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents
+     * for USD): "50000" is $500.00. `null` means no numeric cap is configured at this scope — see
+     * the effective report for whether a limit applies.
      */
     @get:JsonInclude val amount: String?,
-    /**
-     * RFC 3339 datetime at which the spend limit was created.
-     */
+    /** RFC 3339 datetime at which the spend limit was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * ISO 4217 code of the organization's billing currency; the unit for `amount`.
-     */
+    /** ISO 4217 code of the organization's billing currency; the unit for `amount`. */
     val currency: String,
-    /**
-     * Unique tagged ID of the spend limit (`spl_...`).
-     */
+    /** Unique tagged ID of the spend limit (`spl_...`). */
     val id: String,
-    /**
-     * Length of the window the limit resets over. `amount` caps spend within each period.
-     */
+    /** Length of the window the limit resets over. `amount` caps spend within each period. */
     val period: BetaSpendLimitPeriodEnum,
     /**
-     * What the limit applies to. A tagged union on `type`; each variant carries the identifier for its scope.
+     * What the limit applies to. A tagged union on `type`; each variant carries the identifier for
+     * its scope.
      */
     val scope: BetaSpendLimitScope,
-    /**
-     * Object type. Always `spend_limit`.
-     */
+    /** Object type. Always `spend_limit`. */
     val type: BetaSpendLimitTypeEnum,
-    /**
-     * RFC 3339 datetime at which the spend limit was last modified.
-     */
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime
+    /** RFC 3339 datetime at which the spend limit was last modified. */
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
 ) : SdkResource()
 
-/**
- * Length of the window the limit resets over. `amount` caps spend within each period.
- */
-class BetaSpendLimitPeriodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaSpendLimitPeriodEnum && value == other.value
+/** Length of the window the limit resets over. `amount` caps spend within each period. */
+class BetaSpendLimitPeriodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaSpendLimitPeriodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -193,13 +156,12 @@ class BetaSpendLimitPeriodEnum private constructor(
         @JvmField val WEEKLY = BetaSpendLimitPeriodEnum("weekly")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaSpendLimitPeriodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaSpendLimitPeriodEnum(value)
     }
 }
 
-/**
- * Object type. Always `spend_limit`.
- */
+/** Object type. Always `spend_limit`. */
 enum class BetaSpendLimitTypeEnum(@JsonValue val value: String) {
     SPEND_LIMIT("spend_limit");
 
@@ -208,63 +170,47 @@ enum class BetaSpendLimitTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaSpendLimitIncreaseRequestSchema` API schema.
- */
+/** Typed representation of the `BetaSpendLimitIncreaseRequestSchema` API schema. */
 data class BetaSpendLimitIncreaseRequestSchema(
     /**
-     * A user within the organization. `name` and `email_address` are null when the underlying account is unavailable or
-     * has been deleted; `deleted` is true only for deleted accounts.
+     * A user within the organization. `name` and `email_address` are null when the underlying
+     * account is unavailable or has been deleted; `deleted` is true only for deleted accounts.
      */
     val actor: BetaUserActorSchema,
-    /**
-     * Required `date-time`-formatted value serialized in the `created_at` wire field.
-     */
+    /** Required `date-time`-formatted value serialized in the `created_at` wire field. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * Required `string` value serialized in the `id` wire field.
-     */
+    /** Required `string` value serialized in the `id` wire field. */
     val id: String,
-    /**
-     * Required enumerated value serialized in the `period` wire field.
-     */
+    /** Required enumerated value serialized in the `period` wire field. */
     val period: BetaSpendLimitIncreaseRequestSchemaPeriodEnum,
-    /**
-     * Required API value serialized in the `resolved_at` wire field.
-     */
+    /** Required API value serialized in the `resolved_at` wire field. */
     @get:JsonInclude @JsonProperty("resolved_at") val resolvedAt: String?,
-    /**
-     * Required API value serialized in the `resolved_by` wire field.
-     */
-    @get:JsonInclude @JsonProperty("resolved_by") val resolvedBy: BetaSpendLimitIncreaseRequestSchemaResolvedBy?,
-    /**
-     * Required API value serialized in the `spend_summary` wire field.
-     */
+    /** Required API value serialized in the `resolved_by` wire field. */
+    @get:JsonInclude
+    @JsonProperty("resolved_by")
+    val resolvedBy: BetaSpendLimitIncreaseRequestSchemaResolvedBy?,
+    /** Required API value serialized in the `spend_summary` wire field. */
     @get:JsonInclude @JsonProperty("spend_summary") val spendSummary: BetaSpendSummary?,
-    /**
-     * Required enumerated value serialized in the `status` wire field.
-     */
+    /** Required enumerated value serialized in the `status` wire field. */
     val status: BetaSpendLimitIncreaseRequestSchemaStatusEnum,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: BetaSpendLimitIncreaseRequestSchemaTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: BetaSpendLimitIncreaseRequestSchemaTypeEnum,
 ) : SdkResource()
 
-/**
- * Required enumerated value serialized in the `period` wire field.
- */
-class BetaSpendLimitIncreaseRequestSchemaPeriodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Required enumerated value serialized in the `period` wire field. */
+class BetaSpendLimitIncreaseRequestSchemaPeriodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is BetaSpendLimitIncreaseRequestSchemaPeriodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -274,19 +220,19 @@ class BetaSpendLimitIncreaseRequestSchemaPeriodEnum private constructor(
         @JvmField val WEEKLY = BetaSpendLimitIncreaseRequestSchemaPeriodEnum("weekly")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaSpendLimitIncreaseRequestSchemaPeriodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaSpendLimitIncreaseRequestSchemaPeriodEnum(value)
     }
 }
 
-/**
- * Required enumerated value serialized in the `status` wire field.
- */
-class BetaSpendLimitIncreaseRequestSchemaStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Required enumerated value serialized in the `status` wire field. */
+class BetaSpendLimitIncreaseRequestSchemaStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is BetaSpendLimitIncreaseRequestSchemaStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -296,13 +242,12 @@ class BetaSpendLimitIncreaseRequestSchemaStatusEnum private constructor(
         @JvmField val PENDING = BetaSpendLimitIncreaseRequestSchemaStatusEnum("pending")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaSpendLimitIncreaseRequestSchemaStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaSpendLimitIncreaseRequestSchemaStatusEnum(value)
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaSpendLimitIncreaseRequestSchemaTypeEnum(@JsonValue val value: String) {
     SPEND_LIMIT_INCREASE_REQUEST("spend_limit_increase_request");
 
@@ -311,115 +256,111 @@ enum class BetaSpendLimitIncreaseRequestSchemaTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Required API value serialized in the `resolved_by` wire field.
- */
+/** Required API value serialized in the `resolved_by` wire field. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaSpendLimitIncreaseRequestSchemaResolvedBy.Unknown::class
+    defaultImpl = BetaSpendLimitIncreaseRequestSchemaResolvedBy.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaUserActorSchema::class, name = "user_actor"),
-    JsonSubTypes.Type(value = BetaScopedApiKeyActorSchema::class, name = "scoped_api_key_actor")
+    JsonSubTypes.Type(value = BetaScopedApiKeyActorSchema::class, name = "scoped_api_key_actor"),
 )
 sealed interface BetaSpendLimitIncreaseRequestSchemaResolvedBy {
     /**
-     * A [BetaSpendLimitIncreaseRequestSchemaResolvedBy] whose `type` names no branch this SDK knows, kept as received.
+     * A [BetaSpendLimitIncreaseRequestSchemaResolvedBy] whose `type` names no branch this SDK
+     * knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaSpendLimitIncreaseRequestSchemaResolvedBy {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaSpendLimitIncreaseRequestSchemaResolvedBy {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * What the limit applies to. A tagged union on `type`; each variant carries the identifier for its scope.
+ * What the limit applies to. A tagged union on `type`; each variant carries the identifier for its
+ * scope.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaSpendLimitScope.Unknown::class
+    defaultImpl = BetaSpendLimitScope.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaUserScope::class, name = "user"),
     JsonSubTypes.Type(value = BetaSeatTierScope::class, name = "seat_tier"),
     JsonSubTypes.Type(value = BetaRbacGroupScope::class, name = "rbac_group"),
     JsonSubTypes.Type(value = BetaOrgServiceScope::class, name = "organization_service"),
-    JsonSubTypes.Type(value = BetaOrganizationScope::class, name = "organization")
+    JsonSubTypes.Type(value = BetaOrganizationScope::class, name = "organization"),
 )
 sealed interface BetaSpendLimitScope {
     /** A [BetaSpendLimitScope] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaSpendLimitScope {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaSpendLimitScope {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Per-member effective-limit report row (`GET /spend_limits/effective`).
- */
+/** Per-member effective-limit report row (`GET /spend_limits/effective`). */
 data class BetaSpendSummary(
     /**
-     * A user within the organization. `name` and `email_address` are null when the underlying account is unavailable or
-     * has been deleted; `deleted` is true only for deleted accounts.
+     * A user within the organization. `name` and `email_address` are null when the underlying
+     * account is unavailable or has been deleted; `deleted` is true only for deleted accounts.
      */
     val actor: BetaUserActorSchema,
     /**
-     * Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD).
-     * `null` means no limit applies for this row's `period` — each period resolves independently, so another period may
-     * still cap this member.
+     * Effective limit amount as a non-negative integer decimal string in the minor unit of
+     * `currency` (cents for USD). `null` means no limit applies for this row's `period` — each
+     * period resolves independently, so another period may still cap this member.
      */
     @get:JsonInclude val amount: String?,
     /**
-     * ISO 4217 code of the organization's billing currency; the unit for `amount` and `period_to_date_spend`.
+     * ISO 4217 code of the organization's billing currency; the unit for `amount` and
+     * `period_to_date_spend`.
      */
     val currency: String,
-    /**
-     * Period this row's effective limit and spend are reported for.
-     */
+    /** Period this row's effective limit and spend are reported for. */
     val period: BetaSpendSummaryPeriodEnum,
     /**
-     * The member's spend so far in the current period, as a non-negative decimal string in the minor unit of `currency`
-     * (cents for USD). May carry fractional minor units up to three decimal places (e.g. `"12050.5"`) — metered usage
-     * is not rounded to whole cents. Reads as `"0"` when the spend reading is temporarily unavailable.
+     * The member's spend so far in the current period, as a non-negative decimal string in the
+     * minor unit of `currency` (cents for USD). May carry fractional minor units up to three
+     * decimal places (e.g. `"12050.5"`) — metered usage is not rounded to whole cents. Reads as
+     * `"0"` when the spend reading is temporarily unavailable.
      */
     @JsonProperty("period_to_date_spend") val periodToDateSpend: String,
-    /**
-     * Scope selecting a single member of the organization.
-     */
+    /** Scope selecting a single member of the organization. */
     val scope: BetaUserScope,
-    /**
-     * Required API value serialized in the `source` wire field.
-     */
+    /** Required API value serialized in the `source` wire field. */
     val source: BetaSpendSummarySource,
-    /**
-     * Required `string` value serialized in the `spend_limit_id` wire field.
-     */
-    @JsonProperty("spend_limit_id") val spendLimitId: String
+    /** Required `string` value serialized in the `spend_limit_id` wire field. */
+    @JsonProperty("spend_limit_id") val spendLimitId: String,
 ) : SdkResource()
 
-/**
- * Period this row's effective limit and spend are reported for.
- */
-class BetaSpendSummaryPeriodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaSpendSummaryPeriodEnum && value == other.value
+/** Period this row's effective limit and spend are reported for. */
+class BetaSpendSummaryPeriodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaSpendSummaryPeriodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -429,55 +370,49 @@ class BetaSpendSummaryPeriodEnum private constructor(
         @JvmField val WEEKLY = BetaSpendSummaryPeriodEnum("weekly")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaSpendSummaryPeriodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaSpendSummaryPeriodEnum(value)
     }
 }
 
-/**
- * Required API value serialized in the `source` wire field.
- */
+/** Required API value serialized in the `source` wire field. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaSpendSummarySource.Unknown::class
+    defaultImpl = BetaSpendSummarySource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaUserScope::class, name = "user"),
     JsonSubTypes.Type(value = BetaSeatTierScope::class, name = "seat_tier"),
     JsonSubTypes.Type(value = BetaRbacGroupScope::class, name = "rbac_group"),
     JsonSubTypes.Type(value = BetaOrgServiceScope::class, name = "organization_service"),
-    JsonSubTypes.Type(value = BetaOrganizationScope::class, name = "organization")
+    JsonSubTypes.Type(value = BetaOrganizationScope::class, name = "organization"),
 )
 sealed interface BetaSpendSummarySource {
     /** A [BetaSpendSummarySource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaSpendSummarySource {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaSpendSummarySource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Scope selecting a single member of the organization.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Scope selecting a single member of the organization. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaUserScope(
-    /**
-     * Scope type. Always `user` for this scope.
-     */
+    /** Scope type. Always `user` for this scope. */
     val type: BetaUserScopeTypeEnum,
-    /**
-     * Tagged ID of the member the spend limit applies to.
-     */
-    @JsonProperty("user_id") val userId: String
+    /** Tagged ID of the member the spend limit applies to. */
+    @JsonProperty("user_id") val userId: String,
 ) : SdkResource(), BetaSpendLimitScope, BetaSpendSummarySource
 
-/**
- * Scope type. Always `user` for this scope.
- */
+/** Scope type. Always `user` for this scope. */
 enum class BetaUserScopeTypeEnum(@JsonValue val value: String) {
     USER("user");
 
@@ -486,7 +421,8 @@ enum class BetaUserScopeTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

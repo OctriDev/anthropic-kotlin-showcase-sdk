@@ -11,11 +11,12 @@ import dev.octri.showcase.anthropic.models.BetaFederationIssuerUpdateParamsJwks
 
 class BetaOrganizationsFederationIssuersNamespace(private val clientConfig: ClientConfig) {
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Register
-     * an OIDC issuer that Anthropic will trust for workload identity federation in your organization. The `jwks` field
-     * controls how the issuer's signing keys are obtained and takes one of three shapes selected by `type`: `discovery`
-     * (resolve keys through OIDC…
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. Register an OIDC issuer that Anthropic will trust for workload
+     * identity federation in your organization. The `jwks` field controls how the issuer's signing
+     * keys are obtained and takes one of three shapes selected by `type`: `discovery` (resolve keys
+     * through OIDC…
      */
     fun create(
         issuerUrl: String,
@@ -24,109 +25,123 @@ class BetaOrganizationsFederationIssuersNamespace(private val clientConfig: Clie
         checkJti: Boolean? = null,
         jwks: BetaFederationIssuerCreateParamsJwks? = null,
         maxJwtLifetimeSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaFederationIssuer {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsFederationIssuers.createBetaOrganizationsFederationIssuers(
-            clientConfig,
-            issuerUrl,
-            name,
-            anthropicBeta,
-            checkJti,
-            jwks,
-            maxJwtLifetimeSeconds,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations
+            .BetaOrganizationsFederationIssuers
+            .createBetaOrganizationsFederationIssuers(
+                clientConfig,
+                issuerUrl,
+                name,
+                anthropicBeta,
+                checkJti,
+                jwks,
+                maxJwtLifetimeSeconds,
+                options,
+            )
     }
 
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List
-     * federation issuers in your organization. Archived issuers are excluded unless `include_archived=true`.
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. List federation issuers in your organization. Archived issuers
+     * are excluded unless `include_archived=true`.
      */
     fun list(
         limit: Long? = null,
         page: String? = null,
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaFederationIssuerListResponse {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsFederationIssuers.listBetaOrganizationsFederationIssuers(
-            clientConfig,
-            limit,
-            page,
-            includeArchived,
-            anthropicBeta,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations
+            .BetaOrganizationsFederationIssuers
+            .listBetaOrganizationsFederationIssuers(
+                clientConfig,
+                limit,
+                page,
+                includeArchived,
+                anthropicBeta,
+                options,
+            )
     }
 
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List
-     * federation issuers in your organization. Archived issuers are excluded unless `include_archived=true`.
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. List federation issuers in your organization. Archived issuers
+     * are excluded unless `include_archived=true`.
      */
     fun listPaginated(
         limit: Long? = null,
         page: String? = null,
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaFederationIssuer> {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsFederationIssuers.listBetaOrganizationsFederationIssuersPaginated(
-            clientConfig,
-            limit,
-            page,
-            includeArchived,
-            anthropicBeta,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations
+            .BetaOrganizationsFederationIssuers
+            .listBetaOrganizationsFederationIssuersPaginated(
+                clientConfig,
+                limit,
+                page,
+                includeArchived,
+                anthropicBeta,
+                options,
+            )
     }
 
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List
-     * federation issuers in your organization. Archived issuers are excluded unless `include_archived=true`.
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. List federation issuers in your organization. Archived issuers
+     * are excluded unless `include_archived=true`.
      */
     fun listPages(
         limit: Long? = null,
         page: String? = null,
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<BetaFederationIssuerListResponse, BetaFederationIssuer>> {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsFederationIssuers.listBetaOrganizationsFederationIssuersPages(
-            clientConfig,
-            limit,
-            page,
-            includeArchived,
-            anthropicBeta,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations
+            .BetaOrganizationsFederationIssuers
+            .listBetaOrganizationsFederationIssuersPages(
+                clientConfig,
+                limit,
+                page,
+                includeArchived,
+                anthropicBeta,
+                options,
+            )
     }
 
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Retrieve a
-     * federation issuer by its ID (`fdis_...`).
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. Retrieve a federation issuer by its ID (`fdis_...`).
      */
     fun retrieve(
         federationIssuerId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaFederationIssuer {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsFederationIssuers.retrieveBetaOrganizationsFederationIssuers(
-            clientConfig,
-            federationIssuerId,
-            anthropicBeta,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations
+            .BetaOrganizationsFederationIssuers
+            .retrieveBetaOrganizationsFederationIssuers(
+                clientConfig,
+                federationIssuerId,
+                anthropicBeta,
+                options,
+            )
     }
 
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Partially
-     * update a federation issuer. Setting `jwks` replaces the full JWKS shape at once. Archived issuers cannot be
-     * updated; this returns 400. Create a new issuer instead. Updating an issuer that backs a rule with a scope outside
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. Partially update a federation issuer. Setting `jwks` replaces
+     * the full JWKS shape at once. Archived issuers cannot be updated; this returns 400. Create a
+     * new issuer instead. Updating an issuer that backs a rule with a scope outside
      * `workspace:developer` or…
      */
     fun update(
@@ -138,55 +153,64 @@ class BetaOrganizationsFederationIssuersNamespace(private val clientConfig: Clie
         jwksPollingDisabled: Boolean? = null,
         maxJwtLifetimeSeconds: Long? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaFederationIssuer {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsFederationIssuers.updateBetaOrganizationsFederationIssuers(
-            clientConfig,
-            federationIssuerId,
-            anthropicBeta,
-            checkJti,
-            issuerUrl,
-            jwks,
-            jwksPollingDisabled,
-            maxJwtLifetimeSeconds,
-            name,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations
+            .BetaOrganizationsFederationIssuers
+            .updateBetaOrganizationsFederationIssuers(
+                clientConfig,
+                federationIssuerId,
+                anthropicBeta,
+                checkJti,
+                issuerUrl,
+                jwks,
+                jwksPollingDisabled,
+                maxJwtLifetimeSeconds,
+                name,
+                options,
+            )
     }
 
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Archive a
-     * federation issuer. Idempotent; re-archiving returns the issuer with its original `archived_at`. Rejected with 400
-     * if any live (non-archived) federation rule still references the issuer; archive those rules first (a rule's
-     * issuer cannot be changed), or…
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. Archive a federation issuer. Idempotent; re-archiving returns
+     * the issuer with its original `archived_at`. Rejected with 400 if any live (non-archived)
+     * federation rule still references the issuer; archive those rules first (a rule's issuer
+     * cannot be changed), or…
      */
     fun archive(
         federationIssuerId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaFederationIssuer {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsFederationIssuers.archiveBetaOrganizationsFederationIssuers(
-            clientConfig,
-            federationIssuerId,
-            anthropicBeta,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations
+            .BetaOrganizationsFederationIssuers
+            .archiveBetaOrganizationsFederationIssuers(
+                clientConfig,
+                federationIssuerId,
+                anthropicBeta,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
     /**
-     * The operations of [BetaOrganizationsFederationIssuersNamespace], returning the [SdkResponse] envelope around each
-     * result.
+     * The operations of [BetaOrganizationsFederationIssuersNamespace], returning the [SdkResponse]
+     * envelope around each result.
      */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-         * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API.
-         * Register an OIDC issuer that Anthropic will trust for workload identity federation in your organization. The
-         * `jwks` field controls how the issuer's signing keys are obtained and takes one of three shapes selected by
+         * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login
+         * --scope org:admin` or a workload identity federation rule; Admin API keys are not
+         * accepted. See Manage WIF with the Admin API. Register an OIDC issuer that Anthropic will
+         * trust for workload identity federation in your organization. The `jwks` field controls
+         * how the issuer's signing keys are obtained and takes one of three shapes selected by
          * `type`: `discovery` (resolve keys through OIDC…
          */
         fun create(
@@ -196,66 +220,75 @@ class BetaOrganizationsFederationIssuersNamespace(private val clientConfig: Clie
             checkJti: Boolean? = null,
             jwks: BetaFederationIssuerCreateParamsJwks? = null,
             maxJwtLifetimeSeconds: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaFederationIssuer> {
-            return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsFederationIssuers.createBetaOrganizationsFederationIssuersWithRawResponse(
-                clientConfig,
-                issuerUrl,
-                name,
-                anthropicBeta,
-                checkJti,
-                jwks,
-                maxJwtLifetimeSeconds,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.organizations
+                .BetaOrganizationsFederationIssuers
+                .createBetaOrganizationsFederationIssuersWithRawResponse(
+                    clientConfig,
+                    issuerUrl,
+                    name,
+                    anthropicBeta,
+                    checkJti,
+                    jwks,
+                    maxJwtLifetimeSeconds,
+                    options,
+                )
         }
 
         /**
-         * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-         * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List
-         * federation issuers in your organization. Archived issuers are excluded unless `include_archived=true`.
+         * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login
+         * --scope org:admin` or a workload identity federation rule; Admin API keys are not
+         * accepted. See Manage WIF with the Admin API. List federation issuers in your
+         * organization. Archived issuers are excluded unless `include_archived=true`.
          */
         fun list(
             limit: Long? = null,
             page: String? = null,
             includeArchived: Boolean? = null,
             anthropicBeta: List<AnthropicBeta>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaFederationIssuerListResponse> {
-            return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsFederationIssuers.listBetaOrganizationsFederationIssuersWithRawResponse(
-                clientConfig,
-                limit,
-                page,
-                includeArchived,
-                anthropicBeta,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.organizations
+                .BetaOrganizationsFederationIssuers
+                .listBetaOrganizationsFederationIssuersWithRawResponse(
+                    clientConfig,
+                    limit,
+                    page,
+                    includeArchived,
+                    anthropicBeta,
+                    options,
+                )
         }
 
         /**
-         * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-         * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API.
-         * Retrieve a federation issuer by its ID (`fdis_...`).
+         * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login
+         * --scope org:admin` or a workload identity federation rule; Admin API keys are not
+         * accepted. See Manage WIF with the Admin API. Retrieve a federation issuer by its ID
+         * (`fdis_...`).
          */
         fun retrieve(
             federationIssuerId: String,
             anthropicBeta: List<AnthropicBeta>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaFederationIssuer> {
-            return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsFederationIssuers.retrieveBetaOrganizationsFederationIssuersWithRawResponse(
-                clientConfig,
-                federationIssuerId,
-                anthropicBeta,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.organizations
+                .BetaOrganizationsFederationIssuers
+                .retrieveBetaOrganizationsFederationIssuersWithRawResponse(
+                    clientConfig,
+                    federationIssuerId,
+                    anthropicBeta,
+                    options,
+                )
         }
 
         /**
-         * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-         * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API.
-         * Partially update a federation issuer. Setting `jwks` replaces the full JWKS shape at once. Archived issuers
-         * cannot be updated; this returns 400. Create a new issuer instead. Updating an issuer that backs a rule with a
-         * scope outside `workspace:developer` or…
+         * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login
+         * --scope org:admin` or a workload identity federation rule; Admin API keys are not
+         * accepted. See Manage WIF with the Admin API. Partially update a federation issuer.
+         * Setting `jwks` replaces the full JWKS shape at once. Archived issuers cannot be updated;
+         * this returns 400. Create a new issuer instead. Updating an issuer that backs a rule with
+         * a scope outside `workspace:developer` or…
          */
         fun update(
             federationIssuerId: String,
@@ -266,41 +299,45 @@ class BetaOrganizationsFederationIssuersNamespace(private val clientConfig: Clie
             jwksPollingDisabled: Boolean? = null,
             maxJwtLifetimeSeconds: Long? = null,
             name: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaFederationIssuer> {
-            return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsFederationIssuers.updateBetaOrganizationsFederationIssuersWithRawResponse(
-                clientConfig,
-                federationIssuerId,
-                anthropicBeta,
-                checkJti,
-                issuerUrl,
-                jwks,
-                jwksPollingDisabled,
-                maxJwtLifetimeSeconds,
-                name,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.organizations
+                .BetaOrganizationsFederationIssuers
+                .updateBetaOrganizationsFederationIssuersWithRawResponse(
+                    clientConfig,
+                    federationIssuerId,
+                    anthropicBeta,
+                    checkJti,
+                    issuerUrl,
+                    jwks,
+                    jwksPollingDisabled,
+                    maxJwtLifetimeSeconds,
+                    name,
+                    options,
+                )
         }
 
         /**
-         * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-         * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API.
-         * Archive a federation issuer. Idempotent; re-archiving returns the issuer with its original `archived_at`.
-         * Rejected with 400 if any live (non-archived) federation rule still references the issuer; archive those rules
+         * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login
+         * --scope org:admin` or a workload identity federation rule; Admin API keys are not
+         * accepted. See Manage WIF with the Admin API. Archive a federation issuer. Idempotent;
+         * re-archiving returns the issuer with its original `archived_at`. Rejected with 400 if any
+         * live (non-archived) federation rule still references the issuer; archive those rules
          * first (a rule's issuer cannot be changed), or…
          */
         fun archive(
             federationIssuerId: String,
             anthropicBeta: List<AnthropicBeta>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaFederationIssuer> {
-            return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsFederationIssuers.archiveBetaOrganizationsFederationIssuersWithRawResponse(
-                clientConfig,
-                federationIssuerId,
-                anthropicBeta,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.organizations
+                .BetaOrganizationsFederationIssuers
+                .archiveBetaOrganizationsFederationIssuersWithRawResponse(
+                    clientConfig,
+                    federationIssuerId,
+                    anthropicBeta,
+                    options,
+                )
         }
-
     }
 }

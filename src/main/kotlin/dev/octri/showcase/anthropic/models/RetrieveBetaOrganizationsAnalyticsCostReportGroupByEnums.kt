@@ -6,39 +6,45 @@ package dev.octri.showcase.anthropic.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-
-class RetrieveBetaOrganizationsAnalyticsCostReportGroupBy private constructor(
-    @get:JsonValue val value: String,
-) {
+class RetrieveBetaOrganizationsAnalyticsCostReportGroupBy
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RetrieveBetaOrganizationsAnalyticsCostReportGroupBy && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CONTEXT_WINDOW = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("context_window")
+        @JvmField
+        val CONTEXT_WINDOW = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("context_window")
         @JvmField val COST_TYPE = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("cost_type")
-        @JvmField val INFERENCE_GEO = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("inference_geo")
+        @JvmField
+        val INFERENCE_GEO = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("inference_geo")
         @JvmField val MODEL = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("model")
         @JvmField val PRODUCT = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("product")
-        @JvmField val RBAC_GROUP_ID = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("rbac_group_id")
-        @JvmField val SLACK_CHANNEL_ID = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("slack_channel_id")
+        @JvmField
+        val RBAC_GROUP_ID = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("rbac_group_id")
+        @JvmField
+        val SLACK_CHANNEL_ID =
+            RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("slack_channel_id")
         @JvmField val SPEED = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("speed")
         @JvmField val TOKEN_TYPE = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("token_type")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy(value)
     }
 }
 
-
-class RetrieveBetaOrganizationsAnalyticsCostReportSpeeds private constructor(
-    @get:JsonValue val value: String,
-) {
+class RetrieveBetaOrganizationsAnalyticsCostReportSpeeds
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RetrieveBetaOrganizationsAnalyticsCostReportSpeeds && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -47,20 +53,19 @@ class RetrieveBetaOrganizationsAnalyticsCostReportSpeeds private constructor(
         @JvmField val STANDARD = RetrieveBetaOrganizationsAnalyticsCostReportSpeeds("standard")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RetrieveBetaOrganizationsAnalyticsCostReportSpeeds(value)
+        @JvmStatic
+        fun fromValue(value: String) = RetrieveBetaOrganizationsAnalyticsCostReportSpeeds(value)
     }
 }
 
-
-/**
- * Time bucket granularity.
- */
-class RetrieveBetaOrganizationsAnalyticsUsageReportBucketWidth private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Time bucket granularity. */
+class RetrieveBetaOrganizationsAnalyticsUsageReportBucketWidth
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RetrieveBetaOrganizationsAnalyticsUsageReportBucketWidth && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -70,41 +75,49 @@ class RetrieveBetaOrganizationsAnalyticsUsageReportBucketWidth private construct
         @JvmField val V1M = RetrieveBetaOrganizationsAnalyticsUsageReportBucketWidth("1m")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RetrieveBetaOrganizationsAnalyticsUsageReportBucketWidth(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            RetrieveBetaOrganizationsAnalyticsUsageReportBucketWidth(value)
     }
 }
 
-
-class RetrieveBetaOrganizationsAnalyticsUsageReportGroupBy private constructor(
-    @get:JsonValue val value: String,
-) {
+class RetrieveBetaOrganizationsAnalyticsUsageReportGroupBy
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RetrieveBetaOrganizationsAnalyticsUsageReportGroupBy && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CONTEXT_WINDOW = RetrieveBetaOrganizationsAnalyticsUsageReportGroupBy("context_window")
-        @JvmField val INFERENCE_GEO = RetrieveBetaOrganizationsAnalyticsUsageReportGroupBy("inference_geo")
+        @JvmField
+        val CONTEXT_WINDOW = RetrieveBetaOrganizationsAnalyticsUsageReportGroupBy("context_window")
+        @JvmField
+        val INFERENCE_GEO = RetrieveBetaOrganizationsAnalyticsUsageReportGroupBy("inference_geo")
         @JvmField val MODEL = RetrieveBetaOrganizationsAnalyticsUsageReportGroupBy("model")
         @JvmField val PRODUCT = RetrieveBetaOrganizationsAnalyticsUsageReportGroupBy("product")
-        @JvmField val RBAC_GROUP_ID = RetrieveBetaOrganizationsAnalyticsUsageReportGroupBy("rbac_group_id")
-        @JvmField val SLACK_CHANNEL_ID = RetrieveBetaOrganizationsAnalyticsUsageReportGroupBy("slack_channel_id")
+        @JvmField
+        val RBAC_GROUP_ID = RetrieveBetaOrganizationsAnalyticsUsageReportGroupBy("rbac_group_id")
+        @JvmField
+        val SLACK_CHANNEL_ID =
+            RetrieveBetaOrganizationsAnalyticsUsageReportGroupBy("slack_channel_id")
         @JvmField val SPEED = RetrieveBetaOrganizationsAnalyticsUsageReportGroupBy("speed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RetrieveBetaOrganizationsAnalyticsUsageReportGroupBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = RetrieveBetaOrganizationsAnalyticsUsageReportGroupBy(value)
     }
 }
 
-
-class RetrieveBetaOrganizationsAnalyticsUsageReportSpeeds private constructor(
-    @get:JsonValue val value: String,
-) {
+class RetrieveBetaOrganizationsAnalyticsUsageReportSpeeds
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RetrieveBetaOrganizationsAnalyticsUsageReportSpeeds && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -113,43 +126,54 @@ class RetrieveBetaOrganizationsAnalyticsUsageReportSpeeds private constructor(
         @JvmField val STANDARD = RetrieveBetaOrganizationsAnalyticsUsageReportSpeeds("standard")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RetrieveBetaOrganizationsAnalyticsUsageReportSpeeds(value)
+        @JvmStatic
+        fun fromValue(value: String) = RetrieveBetaOrganizationsAnalyticsUsageReportSpeeds(value)
     }
 }
 
-
-class RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy private constructor(
-    @get:JsonValue val value: String,
-) {
+class RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CONTEXT_WINDOW = RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy("context_window")
-        @JvmField val COST_TYPE = RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy("cost_type")
-        @JvmField val INFERENCE_GEO = RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy("inference_geo")
+        @JvmField
+        val CONTEXT_WINDOW =
+            RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy("context_window")
+        @JvmField
+        val COST_TYPE = RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy("cost_type")
+        @JvmField
+        val INFERENCE_GEO = RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy("inference_geo")
         @JvmField val MODEL = RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy("model")
         @JvmField val PRODUCT = RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy("product")
-        @JvmField val RBAC_GROUP_ID = RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy("rbac_group_id")
-        @JvmField val SLACK_CHANNEL_ID = RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy("slack_channel_id")
+        @JvmField
+        val RBAC_GROUP_ID = RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy("rbac_group_id")
+        @JvmField
+        val SLACK_CHANNEL_ID =
+            RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy("slack_channel_id")
         @JvmField val SPEED = RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy("speed")
-        @JvmField val TOKEN_TYPE = RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy("token_type")
+        @JvmField
+        val TOKEN_TYPE = RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy("token_type")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy(value)
     }
 }
 
-
-class RetrieveBetaOrganizationsAnalyticsUserCostReportSpeeds private constructor(
-    @get:JsonValue val value: String,
-) {
+class RetrieveBetaOrganizationsAnalyticsUserCostReportSpeeds
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RetrieveBetaOrganizationsAnalyticsUserCostReportSpeeds && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -158,41 +182,52 @@ class RetrieveBetaOrganizationsAnalyticsUserCostReportSpeeds private constructor
         @JvmField val STANDARD = RetrieveBetaOrganizationsAnalyticsUserCostReportSpeeds("standard")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RetrieveBetaOrganizationsAnalyticsUserCostReportSpeeds(value)
+        @JvmStatic
+        fun fromValue(value: String) = RetrieveBetaOrganizationsAnalyticsUserCostReportSpeeds(value)
     }
 }
 
-
-class RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy private constructor(
-    @get:JsonValue val value: String,
-) {
+class RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CONTEXT_WINDOW = RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy("context_window")
-        @JvmField val INFERENCE_GEO = RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy("inference_geo")
+        @JvmField
+        val CONTEXT_WINDOW =
+            RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy("context_window")
+        @JvmField
+        val INFERENCE_GEO =
+            RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy("inference_geo")
         @JvmField val MODEL = RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy("model")
         @JvmField val PRODUCT = RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy("product")
-        @JvmField val RBAC_GROUP_ID = RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy("rbac_group_id")
-        @JvmField val SLACK_CHANNEL_ID = RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy("slack_channel_id")
+        @JvmField
+        val RBAC_GROUP_ID =
+            RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy("rbac_group_id")
+        @JvmField
+        val SLACK_CHANNEL_ID =
+            RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy("slack_channel_id")
         @JvmField val SPEED = RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy("speed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy(value)
     }
 }
 
-
-class RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds private constructor(
-    @get:JsonValue val value: String,
-) {
+class RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -201,17 +236,19 @@ class RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds private constructo
         @JvmField val STANDARD = RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds("standard")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds(value)
     }
 }
 
-
-class RetrieveBetaOrganizationsSpendLimitsEffectivePeriod private constructor(
-    @get:JsonValue val value: String,
-) {
+class RetrieveBetaOrganizationsSpendLimitsEffectivePeriod
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RetrieveBetaOrganizationsSpendLimitsEffectivePeriod && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -221,6 +258,7 @@ class RetrieveBetaOrganizationsSpendLimitsEffectivePeriod private constructor(
         @JvmField val WEEKLY = RetrieveBetaOrganizationsSpendLimitsEffectivePeriod("weekly")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RetrieveBetaOrganizationsSpendLimitsEffectivePeriod(value)
+        @JvmStatic
+        fun fromValue(value: String) = RetrieveBetaOrganizationsSpendLimitsEffectivePeriod(value)
     }
 }

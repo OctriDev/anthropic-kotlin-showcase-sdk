@@ -5,53 +5,38 @@ package dev.octri.showcase.anthropic.models
 
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaCreateTunnelCertificateParams` API schema.
- */
+/** Typed representation of the `BetaCreateTunnelCertificateParams` API schema. */
 data class BetaCreateTunnelCertificateParams(
     /**
-     * PEM-encoded X.509 CA certificate. Must contain exactly one certificate and no private-key material.
+     * PEM-encoded X.509 CA certificate. Must contain exactly one certificate and no private-key
+     * material.
      */
     @JsonProperty("ca_certificate_pem") val caCertificatePem: String
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaCreateTunnelCertificateRequestBody` API schema.
- */
+/** Typed representation of the `BetaCreateTunnelCertificateRequestBody` API schema. */
 data class BetaCreateTunnelCertificateRequestBody(
     /**
-     * PEM-encoded X.509 CA certificate. Must contain exactly one certificate and no private-key material. Maximum 8KB.
+     * PEM-encoded X.509 CA certificate. Must contain exactly one certificate and no private-key
+     * material. Maximum 8KB.
      */
     @JsonProperty("ca_certificate_pem") val caCertificatePem: String
 ) : SdkResource()
 
-/**
- * The tunnel's certificates.
- */
+/** The tunnel's certificates. */
 data class BetaListTunnelCertificatesResponse(
-    /**
-     * List of certificates, ordered by created_at descending.
-     */
+    /** List of certificates, ordered by created_at descending. */
     val data: List<BetaTunnelCertificate>,
-    /**
-     * Pagination cursor for the next page, or null if no more results.
-     */
-    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
+    /** Pagination cursor for the next page, or null if no more results. */
+    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaTunnelCertificateListResponse` API schema.
- */
+/** Typed representation of the `BetaTunnelCertificateListResponse` API schema. */
 data class BetaTunnelCertificateListResponse(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
+    /** Required array value serialized in the `data` wire field. */
     val data: List<BetaOrganizationTunnelCertificate>,
-    /**
-     * Opaque cursor for the next page, or `null` if there are no more results.
-     */
-    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
+    /** Opaque cursor for the next page, or `null` if there are no more results. */
+    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
 ) : SdkResource()

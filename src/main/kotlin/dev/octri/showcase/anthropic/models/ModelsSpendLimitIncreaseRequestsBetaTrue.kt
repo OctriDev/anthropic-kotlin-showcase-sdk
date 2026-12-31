@@ -5,19 +5,12 @@ package dev.octri.showcase.anthropic.models
 
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaSpendLimitIncreaseRequestListResponse` API schema.
- */
+/** Typed representation of the `BetaSpendLimitIncreaseRequestListResponse` API schema. */
 data class BetaSpendLimitIncreaseRequestListResponse(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
+    /** Required array value serialized in the `data` wire field. */
     val data: List<BetaSpendLimitIncreaseRequestSchema>,
-    /**
-     * Required `string` value serialized in the `next_page` wire field.
-     */
-    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
+    /** Required `string` value serialized in the `next_page` wire field. */
+    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
 ) : SdkResource()

@@ -10,16 +10,16 @@ import dev.octri.showcase.anthropic.models.BetaFileMetadataSchema
 
 class BetaFilesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Uploads a file for use with the beta Files API. Send the file as multipart form data and optionally set
-     * `expires_in_seconds` to control when its bytes become unavailable; the value must be between 3600 and 7776000.
-     * The response includes the created file's metadata.
+     * Uploads a file for use with the beta Files API. Send the file as multipart form data and
+     * optionally set `expires_in_seconds` to control when its bytes become unavailable; the value
+     * must be between 3600 and 7776000. The response includes the created file's metadata.
      */
     fun upload(
         file: SdkClient.UploadFile,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
         expiresInSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaFileMetadataSchema {
         return dev.octri.showcase.anthropic.methods.beta.BetaFiles.uploadBetaFiles(
             clientConfig,
@@ -27,13 +27,14 @@ class BetaFilesNamespace(private val clientConfig: ClientConfig) {
             anthropicBeta,
             anthropicWorkspaceId,
             expiresInSeconds,
-            options
+            options,
         )
     }
 
     /**
-     * Lists file metadata, with optional filtering by file IDs or scope. Use the `page` cursor and `limit` to paginate,
-     * or use `ids[]` to retrieve a single page of selected files; `ids[]` cannot be combined with `page` or `limit`.
+     * Lists file metadata, with optional filtering by file IDs or scope. Use the `page` cursor and
+     * `limit` to paginate, or use `ids[]` to retrieve a single page of selected files; `ids[]`
+     * cannot be combined with `page` or `limit`.
      */
     fun list(
         page: String? = null,
@@ -42,7 +43,7 @@ class BetaFilesNamespace(private val clientConfig: ClientConfig) {
         scopeId: String? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaFileListResponse {
         return dev.octri.showcase.anthropic.methods.beta.BetaFiles.listBetaFiles(
             clientConfig,
@@ -52,13 +53,14 @@ class BetaFilesNamespace(private val clientConfig: ClientConfig) {
             scopeId,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists file metadata, with optional filtering by file IDs or scope. Use the `page` cursor and `limit` to paginate,
-     * or use `ids[]` to retrieve a single page of selected files; `ids[]` cannot be combined with `page` or `limit`.
+     * Lists file metadata, with optional filtering by file IDs or scope. Use the `page` cursor and
+     * `limit` to paginate, or use `ids[]` to retrieve a single page of selected files; `ids[]`
+     * cannot be combined with `page` or `limit`.
      */
     fun listPaginated(
         page: String? = null,
@@ -67,7 +69,7 @@ class BetaFilesNamespace(private val clientConfig: ClientConfig) {
         scopeId: String? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaFileMetadataSchema> {
         return dev.octri.showcase.anthropic.methods.beta.BetaFiles.listBetaFilesPaginated(
             clientConfig,
@@ -77,13 +79,14 @@ class BetaFilesNamespace(private val clientConfig: ClientConfig) {
             scopeId,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists file metadata, with optional filtering by file IDs or scope. Use the `page` cursor and `limit` to paginate,
-     * or use `ids[]` to retrieve a single page of selected files; `ids[]` cannot be combined with `page` or `limit`.
+     * Lists file metadata, with optional filtering by file IDs or scope. Use the `page` cursor and
+     * `limit` to paginate, or use `ids[]` to retrieve a single page of selected files; `ids[]`
+     * cannot be combined with `page` or `limit`.
      */
     fun listPages(
         page: String? = null,
@@ -92,7 +95,7 @@ class BetaFilesNamespace(private val clientConfig: ClientConfig) {
         scopeId: String? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<BetaFileListResponse, BetaFileMetadataSchema>> {
         return dev.octri.showcase.anthropic.methods.beta.BetaFiles.listBetaFilesPages(
             clientConfig,
@@ -102,98 +105,107 @@ class BetaFilesNamespace(private val clientConfig: ClientConfig) {
             scopeId,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves metadata for a specific file. Use `file_id` to identify the file whose metadata you need. The response
-     * includes file details such as its filename, MIME type, size, and expiration time.
+     * Retrieves metadata for a specific file. Use `file_id` to identify the file whose metadata you
+     * need. The response includes file details such as its filename, MIME type, size, and
+     * expiration time.
      */
     fun retrieve(
         fileId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaFileMetadataSchema {
         return dev.octri.showcase.anthropic.methods.beta.BetaFiles.retrieveBetaFiles(
             clientConfig,
             fileId,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a file from the Files API. Supply `file_id` to identify the file to delete. A successful response
-     * confirms deletion by returning the deleted file's ID.
+     * Deletes a file from the Files API. Supply `file_id` to identify the file to delete. A
+     * successful response confirms deletion by returning the deleted file's ID.
      */
     fun delete(
         fileId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaFileDeleteResponse {
         return dev.octri.showcase.anthropic.methods.beta.BetaFiles.deleteBetaFiles(
             clientConfig,
             fileId,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Downloads the contents of a specific file. Supply `file_id` to identify which file's bytes to retrieve. The
-     * successful response contains the file data as an octet stream.
+     * Downloads the contents of a specific file. Supply `file_id` to identify which file's bytes to
+     * retrieve. The successful response contains the file data as an octet stream.
      */
     fun download(
         fileId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ByteArray {
         return dev.octri.showcase.anthropic.methods.beta.BetaFiles.downloadBetaFiles(
             clientConfig,
             fileId,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [BetaFilesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [BetaFilesNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Uploads a file for use with the beta Files API. Send the file as multipart form data and optionally set
-         * `expires_in_seconds` to control when its bytes become unavailable; the value must be between 3600 and 7776000.
-         * The response includes the created file's metadata.
+         * Uploads a file for use with the beta Files API. Send the file as multipart form data and
+         * optionally set `expires_in_seconds` to control when its bytes become unavailable; the
+         * value must be between 3600 and 7776000. The response includes the created file's
+         * metadata.
          */
         fun upload(
             file: SdkClient.UploadFile,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
             expiresInSeconds: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaFileMetadataSchema> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaFiles.uploadBetaFilesWithRawResponse(
-                clientConfig,
-                file,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                expiresInSeconds,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaFiles
+                .uploadBetaFilesWithRawResponse(
+                    clientConfig,
+                    file,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    expiresInSeconds,
+                    options,
+                )
         }
 
         /**
-         * Lists file metadata, with optional filtering by file IDs or scope. Use the `page` cursor and `limit` to
-         * paginate, or use `ids[]` to retrieve a single page of selected files; `ids[]` cannot be combined with `page`
-         * or `limit`.
+         * Lists file metadata, with optional filtering by file IDs or scope. Use the `page` cursor
+         * and `limit` to paginate, or use `ids[]` to retrieve a single page of selected files;
+         * `ids[]` cannot be combined with `page` or `limit`.
          */
         fun list(
             page: String? = null,
@@ -202,7 +214,7 @@ class BetaFilesNamespace(private val clientConfig: ClientConfig) {
             scopeId: String? = null,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaFileListResponse> {
             return dev.octri.showcase.anthropic.methods.beta.BetaFiles.listBetaFilesWithRawResponse(
                 clientConfig,
@@ -212,66 +224,69 @@ class BetaFilesNamespace(private val clientConfig: ClientConfig) {
                 scopeId,
                 anthropicBeta,
                 anthropicWorkspaceId,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves metadata for a specific file. Use `file_id` to identify the file whose metadata you need. The
-         * response includes file details such as its filename, MIME type, size, and expiration time.
+         * Retrieves metadata for a specific file. Use `file_id` to identify the file whose metadata
+         * you need. The response includes file details such as its filename, MIME type, size, and
+         * expiration time.
          */
         fun retrieve(
             fileId: String,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaFileMetadataSchema> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaFiles.retrieveBetaFilesWithRawResponse(
-                clientConfig,
-                fileId,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaFiles
+                .retrieveBetaFilesWithRawResponse(
+                    clientConfig,
+                    fileId,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
         }
 
         /**
-         * Deletes a file from the Files API. Supply `file_id` to identify the file to delete. A successful response
-         * confirms deletion by returning the deleted file's ID.
+         * Deletes a file from the Files API. Supply `file_id` to identify the file to delete. A
+         * successful response confirms deletion by returning the deleted file's ID.
          */
         fun delete(
             fileId: String,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaFileDeleteResponse> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaFiles.deleteBetaFilesWithRawResponse(
-                clientConfig,
-                fileId,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaFiles
+                .deleteBetaFilesWithRawResponse(
+                    clientConfig,
+                    fileId,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
         }
 
         /**
-         * Downloads the contents of a specific file. Supply `file_id` to identify which file's bytes to retrieve. The
-         * successful response contains the file data as an octet stream.
+         * Downloads the contents of a specific file. Supply `file_id` to identify which file's
+         * bytes to retrieve. The successful response contains the file data as an octet stream.
          */
         fun download(
             fileId: String,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ByteArray> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaFiles.downloadBetaFilesWithRawResponse(
-                clientConfig,
-                fileId,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaFiles
+                .downloadBetaFilesWithRawResponse(
+                    clientConfig,
+                    fileId,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
         }
-
     }
 }

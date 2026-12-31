@@ -11,68 +11,49 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo
 import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaComputerUseTool_20241022` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaComputerUseTool_20241022` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaComputerUseTool20241022(
-    /**
-     * The height of the display in pixels.
-     */
+    /** The height of the display in pixels. */
     @JsonProperty("display_height_px") val displayHeightPx: Long,
-    /**
-     * The width of the display in pixels.
-     */
+    /** The width of the display in pixels. */
     @JsonProperty("display_width_px") val displayWidthPx: Long,
     /**
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
      */
     val name: BetaComputerUseTool20241022NameEnum,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: BetaComputerUseTool20241022TypeEnum,
-    /**
-     * Optional array value serialized in the `allowed_callers` wire field.
-     */
+    /** Optional array value serialized in the `allowed_callers` wire field. */
     @JsonProperty("allowed_callers") val allowedCallers: List<BetaAllowedCaller>? = null,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
     /**
-     * If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
-     * tool search.
+     * If true, tool will not be included in initial system prompt. Only loaded when returned via
+     * tool_reference from tool search.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
-    /**
-     * The X11 display number (e.g. 0, 1) for the display.
-     */
+    /** The X11 display number (e.g. 0, 1) for the display. */
     @JsonProperty("display_number") val displayNumber: Long? = null,
-    /**
-     * Optional array value serialized in the `input_examples` wire field.
-     */
+    /** Optional array value serialized in the `input_examples` wire field. */
     @JsonProperty("input_examples") val inputExamples: List<Map<String, BetaJsonValue>>? = null,
-    /**
-     * When true, guarantees schema validation on tool names and inputs
-     */
+    /** When true, guarantees schema validation on tool names and inputs */
     val strict: Boolean? = null,
-    /** The fields to send as null, such as `BetaComputerUseTool20241022::cacheControl`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaComputerUseTool20241022, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaComputerUseTool20241022::cacheControl`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaComputerUseTool20241022, Any?>> = emptySet(),
 ) : SdkResource(), BetaCountMessageTokensParamsToolsItem, BetaCreateMessageParamsToolsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
- */
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
 enum class BetaComputerUseTool20241022NameEnum(@JsonValue val value: String) {
     COMPUTER("computer");
 
@@ -81,14 +62,13 @@ enum class BetaComputerUseTool20241022NameEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaComputerUseTool20241022TypeEnum(@JsonValue val value: String) {
     COMPUTER_20241022("computer_20241022");
 
@@ -97,68 +77,51 @@ enum class BetaComputerUseTool20241022TypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaComputerUseTool_20250124` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaComputerUseTool_20250124` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaComputerUseTool20250124(
-    /**
-     * The height of the display in pixels.
-     */
+    /** The height of the display in pixels. */
     @JsonProperty("display_height_px") val displayHeightPx: Long,
-    /**
-     * The width of the display in pixels.
-     */
+    /** The width of the display in pixels. */
     @JsonProperty("display_width_px") val displayWidthPx: Long,
     /**
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
      */
     val name: BetaComputerUseTool20250124NameEnum,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: BetaComputerUseTool20250124TypeEnum,
-    /**
-     * Optional array value serialized in the `allowed_callers` wire field.
-     */
+    /** Optional array value serialized in the `allowed_callers` wire field. */
     @JsonProperty("allowed_callers") val allowedCallers: List<BetaAllowedCaller>? = null,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
     /**
-     * If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
-     * tool search.
+     * If true, tool will not be included in initial system prompt. Only loaded when returned via
+     * tool_reference from tool search.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
-    /**
-     * The X11 display number (e.g. 0, 1) for the display.
-     */
+    /** The X11 display number (e.g. 0, 1) for the display. */
     @JsonProperty("display_number") val displayNumber: Long? = null,
-    /**
-     * Optional array value serialized in the `input_examples` wire field.
-     */
+    /** Optional array value serialized in the `input_examples` wire field. */
     @JsonProperty("input_examples") val inputExamples: List<Map<String, BetaJsonValue>>? = null,
-    /**
-     * When true, guarantees schema validation on tool names and inputs
-     */
+    /** When true, guarantees schema validation on tool names and inputs */
     val strict: Boolean? = null,
-    /** The fields to send as null, such as `BetaComputerUseTool20250124::cacheControl`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaComputerUseTool20250124, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaComputerUseTool20250124::cacheControl`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaComputerUseTool20250124, Any?>> = emptySet(),
 ) : SdkResource(), BetaCountMessageTokensParamsToolsItem, BetaCreateMessageParamsToolsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
- */
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
 enum class BetaComputerUseTool20250124NameEnum(@JsonValue val value: String) {
     COMPUTER("computer");
 
@@ -167,14 +130,13 @@ enum class BetaComputerUseTool20250124NameEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaComputerUseTool20250124TypeEnum(@JsonValue val value: String) {
     COMPUTER_20250124("computer_20250124");
 
@@ -183,72 +145,53 @@ enum class BetaComputerUseTool20250124TypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaComputerUseTool_20251124` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaComputerUseTool_20251124` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaComputerUseTool20251124(
-    /**
-     * The height of the display in pixels.
-     */
+    /** The height of the display in pixels. */
     @JsonProperty("display_height_px") val displayHeightPx: Long,
-    /**
-     * The width of the display in pixels.
-     */
+    /** The width of the display in pixels. */
     @JsonProperty("display_width_px") val displayWidthPx: Long,
     /**
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
      */
     val name: BetaComputerUseTool20251124NameEnum,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: BetaComputerUseTool20251124TypeEnum,
-    /**
-     * Optional array value serialized in the `allowed_callers` wire field.
-     */
+    /** Optional array value serialized in the `allowed_callers` wire field. */
     @JsonProperty("allowed_callers") val allowedCallers: List<BetaAllowedCaller>? = null,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
     /**
-     * If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
-     * tool search.
+     * If true, tool will not be included in initial system prompt. Only loaded when returned via
+     * tool_reference from tool search.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
-    /**
-     * The X11 display number (e.g. 0, 1) for the display.
-     */
+    /** The X11 display number (e.g. 0, 1) for the display. */
     @JsonProperty("display_number") val displayNumber: Long? = null,
-    /**
-     * Whether to enable an action to take a zoomed-in screenshot of the screen.
-     */
+    /** Whether to enable an action to take a zoomed-in screenshot of the screen. */
     @JsonProperty("enable_zoom") val enableZoom: Boolean? = null,
-    /**
-     * Optional array value serialized in the `input_examples` wire field.
-     */
+    /** Optional array value serialized in the `input_examples` wire field. */
     @JsonProperty("input_examples") val inputExamples: List<Map<String, BetaJsonValue>>? = null,
-    /**
-     * When true, guarantees schema validation on tool names and inputs
-     */
+    /** When true, guarantees schema validation on tool names and inputs */
     val strict: Boolean? = null,
-    /** The fields to send as null, such as `BetaComputerUseTool20251124::cacheControl`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaComputerUseTool20251124, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaComputerUseTool20251124::cacheControl`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaComputerUseTool20251124, Any?>> = emptySet(),
 ) : SdkResource(), BetaCountMessageTokensParamsToolsItem, BetaCreateMessageParamsToolsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
- */
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
 enum class BetaComputerUseTool20251124NameEnum(@JsonValue val value: String) {
     COMPUTER("computer");
 
@@ -257,14 +200,13 @@ enum class BetaComputerUseTool20251124NameEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaComputerUseTool20251124TypeEnum(@JsonValue val value: String) {
     COMPUTER_20251124("computer_20251124");
 
@@ -273,48 +215,39 @@ enum class BetaComputerUseTool20251124TypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Configuration for a group of tools from an MCP server. Allows configuring enabled status and defer_loading for all
- * tools from an MCP server, with optional per-tool overrides.
+ * Configuration for a group of tools from an MCP server. Allows configuring enabled status and
+ * defer_loading for all tools from an MCP server, with optional per-tool overrides.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaMCPToolset(
-    /**
-     * Name of the MCP server to configure tools for
-     */
+    /** Name of the MCP server to configure tools for */
     @JsonProperty("mcp_server_name") val mcpServerName: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: BetaMCPToolsetTypeEnum,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
-    /**
-     * Configuration overrides for specific tools, keyed by tool name
-     */
+    /** Configuration overrides for specific tools, keyed by tool name */
     val configs: Map<String, BetaMCPToolConfig>? = null,
-    /**
-     * Default configuration applied to all tools from this server
-     */
+    /** Default configuration applied to all tools from this server */
     @JsonProperty("default_config") val defaultConfig: BetaMCPToolDefaultConfig? = null,
-    /** The fields to send as null, such as `BetaMCPToolset::cacheControl`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaMCPToolset, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaMCPToolset::cacheControl`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaMCPToolset, Any?>> = emptySet(),
 ) : SdkResource(), BetaCountMessageTokensParamsToolsItem, BetaCreateMessageParamsToolsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaMCPToolsetTypeEnum(@JsonValue val value: String) {
     MCP_TOOLSET("mcp_toolset");
 
@@ -323,14 +256,13 @@ enum class BetaMCPToolsetTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Optional `string` value serialized in the `fallbacks` wire field.
- */
+/** Optional `string` value serialized in the `fallbacks` wire field. */
 enum class Default(@JsonValue val value: String) {
     DEFAULT("default");
 
@@ -339,56 +271,45 @@ enum class Default(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaMemoryTool_20250818` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaMemoryTool_20250818` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaMemoryTool20250818(
     /**
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
      */
     val name: BetaMemoryTool20250818NameEnum,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: BetaMemoryTool20250818TypeEnum,
-    /**
-     * Optional array value serialized in the `allowed_callers` wire field.
-     */
+    /** Optional array value serialized in the `allowed_callers` wire field. */
     @JsonProperty("allowed_callers") val allowedCallers: List<BetaAllowedCaller>? = null,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
     /**
-     * If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
-     * tool search.
+     * If true, tool will not be included in initial system prompt. Only loaded when returned via
+     * tool_reference from tool search.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
-    /**
-     * Optional array value serialized in the `input_examples` wire field.
-     */
+    /** Optional array value serialized in the `input_examples` wire field. */
     @JsonProperty("input_examples") val inputExamples: List<Map<String, BetaJsonValue>>? = null,
-    /**
-     * When true, guarantees schema validation on tool names and inputs
-     */
+    /** When true, guarantees schema validation on tool names and inputs */
     val strict: Boolean? = null,
-    /** The fields to send as null, such as `BetaMemoryTool20250818::cacheControl`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaMemoryTool20250818, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaMemoryTool20250818::cacheControl`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaMemoryTool20250818, Any?>> = emptySet(),
 ) : SdkResource(), BetaCountMessageTokensParamsToolsItem, BetaCreateMessageParamsToolsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
- */
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
 enum class BetaMemoryTool20250818NameEnum(@JsonValue val value: String) {
     MEMORY("memory");
 
@@ -397,14 +318,13 @@ enum class BetaMemoryTool20250818NameEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaMemoryTool20250818TypeEnum(@JsonValue val value: String) {
     MEMORY_20250818("memory_20250818");
 
@@ -413,56 +333,45 @@ enum class BetaMemoryTool20250818TypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaTextEditor_20241022` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaTextEditor_20241022` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaTextEditor20241022(
     /**
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
      */
     val name: BetaTextEditor20241022NameEnum,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: BetaTextEditor20241022TypeEnum,
-    /**
-     * Optional array value serialized in the `allowed_callers` wire field.
-     */
+    /** Optional array value serialized in the `allowed_callers` wire field. */
     @JsonProperty("allowed_callers") val allowedCallers: List<BetaAllowedCaller>? = null,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
     /**
-     * If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
-     * tool search.
+     * If true, tool will not be included in initial system prompt. Only loaded when returned via
+     * tool_reference from tool search.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
-    /**
-     * Optional array value serialized in the `input_examples` wire field.
-     */
+    /** Optional array value serialized in the `input_examples` wire field. */
     @JsonProperty("input_examples") val inputExamples: List<Map<String, BetaJsonValue>>? = null,
-    /**
-     * When true, guarantees schema validation on tool names and inputs
-     */
+    /** When true, guarantees schema validation on tool names and inputs */
     val strict: Boolean? = null,
-    /** The fields to send as null, such as `BetaTextEditor20241022::cacheControl`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaTextEditor20241022, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaTextEditor20241022::cacheControl`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaTextEditor20241022, Any?>> = emptySet(),
 ) : SdkResource(), BetaCountMessageTokensParamsToolsItem, BetaCreateMessageParamsToolsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
- */
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
 enum class BetaTextEditor20241022NameEnum(@JsonValue val value: String) {
     STR_REPLACE_EDITOR("str_replace_editor");
 
@@ -471,14 +380,13 @@ enum class BetaTextEditor20241022NameEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaTextEditor20241022TypeEnum(@JsonValue val value: String) {
     TEXT_EDITOR_20241022("text_editor_20241022");
 
@@ -487,56 +395,45 @@ enum class BetaTextEditor20241022TypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaTextEditor_20250124` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaTextEditor_20250124` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaTextEditor20250124(
     /**
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
      */
     val name: BetaTextEditor20250124NameEnum,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: BetaTextEditor20250124TypeEnum,
-    /**
-     * Optional array value serialized in the `allowed_callers` wire field.
-     */
+    /** Optional array value serialized in the `allowed_callers` wire field. */
     @JsonProperty("allowed_callers") val allowedCallers: List<BetaAllowedCaller>? = null,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
     /**
-     * If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
-     * tool search.
+     * If true, tool will not be included in initial system prompt. Only loaded when returned via
+     * tool_reference from tool search.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
-    /**
-     * Optional array value serialized in the `input_examples` wire field.
-     */
+    /** Optional array value serialized in the `input_examples` wire field. */
     @JsonProperty("input_examples") val inputExamples: List<Map<String, BetaJsonValue>>? = null,
-    /**
-     * When true, guarantees schema validation on tool names and inputs
-     */
+    /** When true, guarantees schema validation on tool names and inputs */
     val strict: Boolean? = null,
-    /** The fields to send as null, such as `BetaTextEditor20250124::cacheControl`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaTextEditor20250124, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaTextEditor20250124::cacheControl`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaTextEditor20250124, Any?>> = emptySet(),
 ) : SdkResource(), BetaCountMessageTokensParamsToolsItem, BetaCreateMessageParamsToolsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
- */
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
 enum class BetaTextEditor20250124NameEnum(@JsonValue val value: String) {
     STR_REPLACE_EDITOR("str_replace_editor");
 
@@ -545,14 +442,13 @@ enum class BetaTextEditor20250124NameEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaTextEditor20250124TypeEnum(@JsonValue val value: String) {
     TEXT_EDITOR_20250124("text_editor_20250124");
 
@@ -561,56 +457,45 @@ enum class BetaTextEditor20250124TypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaTextEditor_20250429` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaTextEditor_20250429` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaTextEditor20250429(
     /**
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
      */
     val name: BetaTextEditor20250429NameEnum,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: BetaTextEditor20250429TypeEnum,
-    /**
-     * Optional array value serialized in the `allowed_callers` wire field.
-     */
+    /** Optional array value serialized in the `allowed_callers` wire field. */
     @JsonProperty("allowed_callers") val allowedCallers: List<BetaAllowedCaller>? = null,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
     /**
-     * If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
-     * tool search.
+     * If true, tool will not be included in initial system prompt. Only loaded when returned via
+     * tool_reference from tool search.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
-    /**
-     * Optional array value serialized in the `input_examples` wire field.
-     */
+    /** Optional array value serialized in the `input_examples` wire field. */
     @JsonProperty("input_examples") val inputExamples: List<Map<String, BetaJsonValue>>? = null,
-    /**
-     * When true, guarantees schema validation on tool names and inputs
-     */
+    /** When true, guarantees schema validation on tool names and inputs */
     val strict: Boolean? = null,
-    /** The fields to send as null, such as `BetaTextEditor20250429::cacheControl`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaTextEditor20250429, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaTextEditor20250429::cacheControl`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaTextEditor20250429, Any?>> = emptySet(),
 ) : SdkResource(), BetaCountMessageTokensParamsToolsItem, BetaCreateMessageParamsToolsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
- */
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
 enum class BetaTextEditor20250429NameEnum(@JsonValue val value: String) {
     STR_REPLACE_BASED_EDIT_TOOL("str_replace_based_edit_tool");
 
@@ -619,14 +504,13 @@ enum class BetaTextEditor20250429NameEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaTextEditor20250429TypeEnum(@JsonValue val value: String) {
     TEXT_EDITOR_20250429("text_editor_20250429");
 
@@ -635,7 +519,8 @@ enum class BetaTextEditor20250429TypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

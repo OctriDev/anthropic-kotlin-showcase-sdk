@@ -11,34 +11,21 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `ResponseDocumentBlock` API schema.
- */
+/** Typed representation of the `ResponseDocumentBlock` API schema. */
 data class ResponseDocumentBlock(
-    /**
-     * Citation configuration for the document
-     */
+    /** Citation configuration for the document */
     @get:JsonInclude val citations: ResponseCitationsConfig?,
-    /**
-     * Required API value serialized in the `source` wire field.
-     */
+    /** Required API value serialized in the `source` wire field. */
     val source: ResponseDocumentBlockSource,
-    /**
-     * The title of the document
-     */
+    /** The title of the document */
     @get:JsonInclude val title: String?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: ResponseDocumentBlockTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: ResponseDocumentBlockTypeEnum,
 ) : SdkResource()
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ResponseDocumentBlockTypeEnum(@JsonValue val value: String) {
     DOCUMENT("document");
 
@@ -47,31 +34,35 @@ enum class ResponseDocumentBlockTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Required API value serialized in the `source` wire field.
- */
+/** Required API value serialized in the `source` wire field. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ResponseDocumentBlockSource.Unknown::class
+    defaultImpl = ResponseDocumentBlockSource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = Base64PDFSource::class, name = "base64"),
-    JsonSubTypes.Type(value = PlainTextSource::class, name = "text")
+    JsonSubTypes.Type(value = PlainTextSource::class, name = "text"),
 )
 sealed interface ResponseDocumentBlockSource {
-    /** A [ResponseDocumentBlockSource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ResponseDocumentBlockSource {
+    /**
+     * A [ResponseDocumentBlockSource] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ResponseDocumentBlockSource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

@@ -11,55 +11,51 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
 /**
- * How the model should use the provided tools. The model can use a specific tool, any available tool, decide by itself,
- * or not use tools at all.
+ * How the model should use the provided tools. The model can use a specific tool, any available
+ * tool, decide by itself, or not use tools at all.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaToolChoice.Unknown::class
+    defaultImpl = BetaToolChoice.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaToolChoiceAuto::class, name = "auto"),
     JsonSubTypes.Type(value = BetaToolChoiceAny::class, name = "any"),
     JsonSubTypes.Type(value = BetaToolChoiceTool::class, name = "tool"),
-    JsonSubTypes.Type(value = BetaToolChoiceNone::class, name = "none")
+    JsonSubTypes.Type(value = BetaToolChoiceNone::class, name = "none"),
 )
 sealed interface BetaToolChoice {
     /** A [BetaToolChoice] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaToolChoice {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaToolChoice {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * The model will use any available tools.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The model will use any available tools. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaToolChoiceAny(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: BetaToolChoiceAnyTypeEnum,
     /**
-     * Whether to disable parallel tool use. Defaults to `false`. If set to `true`, the model will output exactly one
-     * tool use.
+     * Whether to disable parallel tool use. Defaults to `false`. If set to `true`, the model will
+     * output exactly one tool use.
      */
-    @JsonProperty("disable_parallel_tool_use") val disableParallelToolUse: Boolean? = null
+    @JsonProperty("disable_parallel_tool_use") val disableParallelToolUse: Boolean? = null,
 ) : SdkResource(), BetaToolChoice
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaToolChoiceAnyTypeEnum(@JsonValue val value: String) {
     ANY("any");
 
@@ -68,30 +64,26 @@ enum class BetaToolChoiceAnyTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The model will automatically decide whether to use tools.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The model will automatically decide whether to use tools. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaToolChoiceAuto(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: BetaToolChoiceAutoTypeEnum,
     /**
-     * Whether to disable parallel tool use. Defaults to `false`. If set to `true`, the model will output at most one
-     * tool use.
+     * Whether to disable parallel tool use. Defaults to `false`. If set to `true`, the model will
+     * output at most one tool use.
      */
-    @JsonProperty("disable_parallel_tool_use") val disableParallelToolUse: Boolean? = null
+    @JsonProperty("disable_parallel_tool_use") val disableParallelToolUse: Boolean? = null,
 ) : SdkResource(), BetaToolChoice
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaToolChoiceAutoTypeEnum(@JsonValue val value: String) {
     AUTO("auto");
 
@@ -100,25 +92,21 @@ enum class BetaToolChoiceAutoTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The model will not be allowed to use tools.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The model will not be allowed to use tools. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaToolChoiceNone(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: BetaToolChoiceNoneTypeEnum
 ) : SdkResource(), BetaToolChoice
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaToolChoiceNoneTypeEnum(@JsonValue val value: String) {
     NONE("none");
 
@@ -127,34 +115,28 @@ enum class BetaToolChoiceNoneTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The model will use the specified tool with `tool_choice.name`.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The model will use the specified tool with `tool_choice.name`. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaToolChoiceTool(
-    /**
-     * The name of the tool to use.
-     */
+    /** The name of the tool to use. */
     val name: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: BetaToolChoiceToolTypeEnum,
     /**
-     * Whether to disable parallel tool use. Defaults to `false`. If set to `true`, the model will output exactly one
-     * tool use.
+     * Whether to disable parallel tool use. Defaults to `false`. If set to `true`, the model will
+     * output exactly one tool use.
      */
-    @JsonProperty("disable_parallel_tool_use") val disableParallelToolUse: Boolean? = null
+    @JsonProperty("disable_parallel_tool_use") val disableParallelToolUse: Boolean? = null,
 ) : SdkResource(), BetaToolChoice
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaToolChoiceToolTypeEnum(@JsonValue val value: String) {
     TOOL("tool");
 
@@ -163,28 +145,21 @@ enum class BetaToolChoiceToolTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaToolUsesKeep` API schema.
- */
+/** Typed representation of the `BetaToolUsesKeep` API schema. */
 data class BetaToolUsesKeep(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: BetaToolUsesKeepTypeEnum,
-    /**
-     * Required `integer` value serialized in the `value` wire field.
-     */
-    val value: Long
+    /** Required `integer` value serialized in the `value` wire field. */
+    val value: Long,
 ) : SdkResource()
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaToolUsesKeepTypeEnum(@JsonValue val value: String) {
     TOOL_USES("tool_uses");
 
@@ -193,7 +168,8 @@ enum class BetaToolUsesKeepTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

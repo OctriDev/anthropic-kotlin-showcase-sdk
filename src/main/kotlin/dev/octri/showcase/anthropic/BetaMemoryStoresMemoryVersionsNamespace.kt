@@ -12,9 +12,10 @@ import dev.octri.showcase.anthropic.models.BetaTimestamp
 
 class BetaMemoryStoresMemoryVersionsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists a memory store's version history, with optional filters for memory, actor, operation, and creation time.
-     * Results are ordered newest first; use `page` with the response's `next_page` cursor to continue through the
-     * history. Set `view` to choose whether version content is populated.
+     * Lists a memory store's version history, with optional filters for memory, actor, operation,
+     * and creation time. Results are ordered newest first; use `page` with the response's
+     * `next_page` cursor to continue through the history. Set `view` to choose whether version
+     * content is populated.
      */
     fun list(
         memoryStoreId: String,
@@ -30,31 +31,33 @@ class BetaMemoryStoresMemoryVersionsNamespace(private val clientConfig: ClientCo
         view: BetaManagedAgentsMemoryView? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsListMemoryVersionsResult {
-        return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemoryVersions.listBetaMemoryStoresMemoryVersions(
-            clientConfig,
-            memoryStoreId,
-            memoryId,
-            sessionId,
-            apiKeyId,
-            serviceAccountId,
-            operation,
-            createdAtGte,
-            createdAtLte,
-            limit,
-            page,
-            view,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemoryVersions
+            .listBetaMemoryStoresMemoryVersions(
+                clientConfig,
+                memoryStoreId,
+                memoryId,
+                sessionId,
+                apiKeyId,
+                serviceAccountId,
+                operation,
+                createdAtGte,
+                createdAtLte,
+                limit,
+                page,
+                view,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
     }
 
     /**
-     * Lists a memory store's version history, with optional filters for memory, actor, operation, and creation time.
-     * Results are ordered newest first; use `page` with the response's `next_page` cursor to continue through the
-     * history. Set `view` to choose whether version content is populated.
+     * Lists a memory store's version history, with optional filters for memory, actor, operation,
+     * and creation time. Results are ordered newest first; use `page` with the response's
+     * `next_page` cursor to continue through the history. Set `view` to choose whether version
+     * content is populated.
      */
     fun listPaginated(
         memoryStoreId: String,
@@ -70,31 +73,33 @@ class BetaMemoryStoresMemoryVersionsNamespace(private val clientConfig: ClientCo
         view: BetaManagedAgentsMemoryView? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaManagedAgentsMemoryVersion> {
-        return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemoryVersions.listBetaMemoryStoresMemoryVersionsPaginated(
-            clientConfig,
-            memoryStoreId,
-            memoryId,
-            sessionId,
-            apiKeyId,
-            serviceAccountId,
-            operation,
-            createdAtGte,
-            createdAtLte,
-            limit,
-            page,
-            view,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemoryVersions
+            .listBetaMemoryStoresMemoryVersionsPaginated(
+                clientConfig,
+                memoryStoreId,
+                memoryId,
+                sessionId,
+                apiKeyId,
+                serviceAccountId,
+                operation,
+                createdAtGte,
+                createdAtLte,
+                limit,
+                page,
+                view,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
     }
 
     /**
-     * Lists a memory store's version history, with optional filters for memory, actor, operation, and creation time.
-     * Results are ordered newest first; use `page` with the response's `next_page` cursor to continue through the
-     * history. Set `view` to choose whether version content is populated.
+     * Lists a memory store's version history, with optional filters for memory, actor, operation,
+     * and creation time. Results are ordered newest first; use `page` with the response's
+     * `next_page` cursor to continue through the history. Set `view` to choose whether version
+     * content is populated.
      */
     fun listPages(
         memoryStoreId: String,
@@ -110,31 +115,34 @@ class BetaMemoryStoresMemoryVersionsNamespace(private val clientConfig: ClientCo
         view: BetaManagedAgentsMemoryView? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
-    ): Sequence<SdkPage<BetaManagedAgentsListMemoryVersionsResult, BetaManagedAgentsMemoryVersion>> {
-        return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemoryVersions.listBetaMemoryStoresMemoryVersionsPages(
-            clientConfig,
-            memoryStoreId,
-            memoryId,
-            sessionId,
-            apiKeyId,
-            serviceAccountId,
-            operation,
-            createdAtGte,
-            createdAtLte,
-            limit,
-            page,
-            view,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Sequence<
+        SdkPage<BetaManagedAgentsListMemoryVersionsResult, BetaManagedAgentsMemoryVersion>
+    > {
+        return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemoryVersions
+            .listBetaMemoryStoresMemoryVersionsPages(
+                clientConfig,
+                memoryStoreId,
+                memoryId,
+                sessionId,
+                apiKeyId,
+                serviceAccountId,
+                operation,
+                createdAtGte,
+                createdAtLte,
+                limit,
+                page,
+                view,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
     }
 
     /**
-     * Retrieves a specific immutable memory-version record from a memory store. Use `view` to choose whether the
-     * response includes the version's content; deleted or redacted versions can have content and related fields set to
-     * null.
+     * Retrieves a specific immutable memory-version record from a memory store. Use `view` to
+     * choose whether the response includes the version's content; deleted or redacted versions can
+     * have content and related fields set to null.
      */
     fun retrieve(
         memoryStoreId: String,
@@ -142,53 +150,59 @@ class BetaMemoryStoresMemoryVersionsNamespace(private val clientConfig: ClientCo
         view: BetaManagedAgentsMemoryView? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsMemoryVersion {
-        return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemoryVersions.retrieveBetaMemoryStoresMemoryVersions(
-            clientConfig,
-            memoryStoreId,
-            memoryVersionId,
-            view,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemoryVersions
+            .retrieveBetaMemoryStoresMemoryVersions(
+                clientConfig,
+                memoryStoreId,
+                memoryVersionId,
+                view,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
     }
 
     /**
-     * Redacts a memory version in a memory store, removing its content and path-related data from the version record.
-     * Use this operation when you need to redact a specific historical version; the response returns the updated
-     * version record with redaction details.
+     * Redacts a memory version in a memory store, removing its content and path-related data from
+     * the version record. Use this operation when you need to redact a specific historical version;
+     * the response returns the updated version record with redaction details.
      */
     fun redact(
         memoryStoreId: String,
         memoryVersionId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsMemoryVersion {
-        return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemoryVersions.redactBetaMemoryStoresMemoryVersions(
-            clientConfig,
-            memoryStoreId,
-            memoryVersionId,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemoryVersions
+            .redactBetaMemoryStoresMemoryVersions(
+                clientConfig,
+                memoryStoreId,
+                memoryVersionId,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
     /**
-     * The operations of [BetaMemoryStoresMemoryVersionsNamespace], returning the [SdkResponse] envelope around each
-     * result.
+     * The operations of [BetaMemoryStoresMemoryVersionsNamespace], returning the [SdkResponse]
+     * envelope around each result.
      */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists a memory store's version history, with optional filters for memory, actor, operation, and creation
-         * time. Results are ordered newest first; use `page` with the response's `next_page` cursor to continue through
-         * the history. Set `view` to choose whether version content is populated.
+         * Lists a memory store's version history, with optional filters for memory, actor,
+         * operation, and creation time. Results are ordered newest first; use `page` with the
+         * response's `next_page` cursor to continue through the history. Set `view` to choose
+         * whether version content is populated.
          */
         fun list(
             memoryStoreId: String,
@@ -204,31 +218,33 @@ class BetaMemoryStoresMemoryVersionsNamespace(private val clientConfig: ClientCo
             view: BetaManagedAgentsMemoryView? = null,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaManagedAgentsListMemoryVersionsResult> {
-            return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemoryVersions.listBetaMemoryStoresMemoryVersionsWithRawResponse(
-                clientConfig,
-                memoryStoreId,
-                memoryId,
-                sessionId,
-                apiKeyId,
-                serviceAccountId,
-                operation,
-                createdAtGte,
-                createdAtLte,
-                limit,
-                page,
-                view,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.memoryStores
+                .BetaMemoryStoresMemoryVersions
+                .listBetaMemoryStoresMemoryVersionsWithRawResponse(
+                    clientConfig,
+                    memoryStoreId,
+                    memoryId,
+                    sessionId,
+                    apiKeyId,
+                    serviceAccountId,
+                    operation,
+                    createdAtGte,
+                    createdAtLte,
+                    limit,
+                    page,
+                    view,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a specific immutable memory-version record from a memory store. Use `view` to choose whether the
-         * response includes the version's content; deleted or redacted versions can have content and related fields set
-         * to null.
+         * Retrieves a specific immutable memory-version record from a memory store. Use `view` to
+         * choose whether the response includes the version's content; deleted or redacted versions
+         * can have content and related fields set to null.
          */
         fun retrieve(
             memoryStoreId: String,
@@ -236,40 +252,43 @@ class BetaMemoryStoresMemoryVersionsNamespace(private val clientConfig: ClientCo
             view: BetaManagedAgentsMemoryView? = null,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaManagedAgentsMemoryVersion> {
-            return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemoryVersions.retrieveBetaMemoryStoresMemoryVersionsWithRawResponse(
-                clientConfig,
-                memoryStoreId,
-                memoryVersionId,
-                view,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.memoryStores
+                .BetaMemoryStoresMemoryVersions
+                .retrieveBetaMemoryStoresMemoryVersionsWithRawResponse(
+                    clientConfig,
+                    memoryStoreId,
+                    memoryVersionId,
+                    view,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
         }
 
         /**
-         * Redacts a memory version in a memory store, removing its content and path-related data from the version
-         * record. Use this operation when you need to redact a specific historical version; the response returns the
-         * updated version record with redaction details.
+         * Redacts a memory version in a memory store, removing its content and path-related data
+         * from the version record. Use this operation when you need to redact a specific historical
+         * version; the response returns the updated version record with redaction details.
          */
         fun redact(
             memoryStoreId: String,
             memoryVersionId: String,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaManagedAgentsMemoryVersion> {
-            return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemoryVersions.redactBetaMemoryStoresMemoryVersionsWithRawResponse(
-                clientConfig,
-                memoryStoreId,
-                memoryVersionId,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.memoryStores
+                .BetaMemoryStoresMemoryVersions
+                .redactBetaMemoryStoresMemoryVersionsWithRawResponse(
+                    clientConfig,
+                    memoryStoreId,
+                    memoryVersionId,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
         }
-
     }
 }

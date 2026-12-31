@@ -12,27 +12,19 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `CitationsDelta` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `CitationsDelta` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CitationsDelta(
-    /**
-     * Required API value serialized in the `citation` wire field.
-     */
+    /** Required API value serialized in the `citation` wire field. */
     val citation: CitationsDeltaCitation,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: CitationsDeltaTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: CitationsDeltaTypeEnum,
 ) : SdkResource(), ContentBlockDeltaEventDelta
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class CitationsDeltaTypeEnum(@JsonValue val value: String) {
     CITATIONS_DELTA("citations_delta");
 
@@ -41,60 +33,61 @@ enum class CitationsDeltaTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Required API value serialized in the `citation` wire field.
- */
+/** Required API value serialized in the `citation` wire field. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = CitationsDeltaCitation.Unknown::class
+    defaultImpl = CitationsDeltaCitation.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = ResponseCharLocationCitation::class, name = "char_location"),
     JsonSubTypes.Type(value = ResponsePageLocationCitation::class, name = "page_location"),
-    JsonSubTypes.Type(value = ResponseContentBlockLocationCitation::class, name = "content_block_location"),
-    JsonSubTypes.Type(value = ResponseWebSearchResultLocationCitation::class, name = "web_search_result_location"),
-    JsonSubTypes.Type(value = ResponseSearchResultLocationCitation::class, name = "search_result_location")
+    JsonSubTypes.Type(
+        value = ResponseContentBlockLocationCitation::class,
+        name = "content_block_location",
+    ),
+    JsonSubTypes.Type(
+        value = ResponseWebSearchResultLocationCitation::class,
+        name = "web_search_result_location",
+    ),
+    JsonSubTypes.Type(
+        value = ResponseSearchResultLocationCitation::class,
+        name = "search_result_location",
+    ),
 )
 sealed interface CitationsDeltaCitation {
     /** A [CitationsDeltaCitation] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : CitationsDeltaCitation {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : CitationsDeltaCitation {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Typed representation of the `ContentBlockDeltaEvent` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `ContentBlockDeltaEvent` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ContentBlockDeltaEvent(
-    /**
-     * Required API value serialized in the `delta` wire field.
-     */
+    /** Required API value serialized in the `delta` wire field. */
     val delta: ContentBlockDeltaEventDelta,
-    /**
-     * Required `integer` value serialized in the `index` wire field.
-     */
+    /** Required `integer` value serialized in the `index` wire field. */
     val index: Long,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: ContentBlockDeltaEventTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: ContentBlockDeltaEventTypeEnum,
 ) : SdkResource(), MessageStreamEvent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ContentBlockDeltaEventTypeEnum(@JsonValue val value: String) {
     CONTENT_BLOCK_DELTA("content_block_delta");
 
@@ -103,60 +96,55 @@ enum class ContentBlockDeltaEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Required API value serialized in the `delta` wire field.
- */
+/** Required API value serialized in the `delta` wire field. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ContentBlockDeltaEventDelta.Unknown::class
+    defaultImpl = ContentBlockDeltaEventDelta.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = TextContentBlockDelta::class, name = "text_delta"),
     JsonSubTypes.Type(value = InputJsonContentBlockDelta::class, name = "input_json_delta"),
     JsonSubTypes.Type(value = CitationsDelta::class, name = "citations_delta"),
     JsonSubTypes.Type(value = ThinkingContentBlockDelta::class, name = "thinking_delta"),
-    JsonSubTypes.Type(value = SignatureContentBlockDelta::class, name = "signature_delta")
+    JsonSubTypes.Type(value = SignatureContentBlockDelta::class, name = "signature_delta"),
 )
 sealed interface ContentBlockDeltaEventDelta {
-    /** A [ContentBlockDeltaEventDelta] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ContentBlockDeltaEventDelta {
+    /**
+     * A [ContentBlockDeltaEventDelta] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ContentBlockDeltaEventDelta {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Typed representation of the `ContentBlockStartEvent` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `ContentBlockStartEvent` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ContentBlockStartEvent(
-    /**
-     * Required API value serialized in the `content_block` wire field.
-     */
+    /** Required API value serialized in the `content_block` wire field. */
     @JsonProperty("content_block") val contentBlock: ContentBlockStartEventContentBlock,
-    /**
-     * Required `integer` value serialized in the `index` wire field.
-     */
+    /** Required `integer` value serialized in the `index` wire field. */
     val index: Long,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: ContentBlockStartEventTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: ContentBlockStartEventTypeEnum,
 ) : SdkResource(), MessageStreamEvent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ContentBlockStartEventTypeEnum(@JsonValue val value: String) {
     CONTENT_BLOCK_START("content_block_start");
 
@@ -165,19 +153,18 @@ enum class ContentBlockStartEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Required API value serialized in the `content_block` wire field.
- */
+/** Required API value serialized in the `content_block` wire field. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ContentBlockStartEventContentBlock.Unknown::class
+    defaultImpl = ContentBlockStartEventContentBlock.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = ResponseTextBlock::class, name = "text"),
@@ -185,49 +172,59 @@ enum class ContentBlockStartEventTypeEnum(@JsonValue val value: String) {
     JsonSubTypes.Type(value = ResponseRedactedThinkingBlock::class, name = "redacted_thinking"),
     JsonSubTypes.Type(value = ResponseToolUseBlock::class, name = "tool_use"),
     JsonSubTypes.Type(value = ResponseServerToolUseBlock::class, name = "server_tool_use"),
-    JsonSubTypes.Type(value = ResponseWebSearchToolResultBlock::class, name = "web_search_tool_result"),
-    JsonSubTypes.Type(value = ResponseWebFetchToolResultBlock::class, name = "web_fetch_tool_result"),
-    JsonSubTypes.Type(value = ResponseCodeExecutionToolResultBlock::class, name = "code_execution_tool_result"),
+    JsonSubTypes.Type(
+        value = ResponseWebSearchToolResultBlock::class,
+        name = "web_search_tool_result",
+    ),
+    JsonSubTypes.Type(
+        value = ResponseWebFetchToolResultBlock::class,
+        name = "web_fetch_tool_result",
+    ),
+    JsonSubTypes.Type(
+        value = ResponseCodeExecutionToolResultBlock::class,
+        name = "code_execution_tool_result",
+    ),
     JsonSubTypes.Type(
         value = ResponseBashCodeExecutionToolResultBlock::class,
-        name = "bash_code_execution_tool_result"
+        name = "bash_code_execution_tool_result",
     ),
     JsonSubTypes.Type(
         value = ResponseTextEditorCodeExecutionToolResultBlock::class,
-        name = "text_editor_code_execution_tool_result"
+        name = "text_editor_code_execution_tool_result",
     ),
-    JsonSubTypes.Type(value = ResponseToolSearchToolResultBlock::class, name = "tool_search_tool_result"),
-    JsonSubTypes.Type(value = ResponseContainerUploadBlock::class, name = "container_upload")
+    JsonSubTypes.Type(
+        value = ResponseToolSearchToolResultBlock::class,
+        name = "tool_search_tool_result",
+    ),
+    JsonSubTypes.Type(value = ResponseContainerUploadBlock::class, name = "container_upload"),
 )
 sealed interface ContentBlockStartEventContentBlock {
-    /** A [ContentBlockStartEventContentBlock] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ContentBlockStartEventContentBlock {
+    /**
+     * A [ContentBlockStartEventContentBlock] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ContentBlockStartEventContentBlock {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Typed representation of the `ContentBlockStopEvent` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `ContentBlockStopEvent` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ContentBlockStopEvent(
-    /**
-     * Required `integer` value serialized in the `index` wire field.
-     */
+    /** Required `integer` value serialized in the `index` wire field. */
     val index: Long,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: ContentBlockStopEventTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: ContentBlockStopEventTypeEnum,
 ) : SdkResource(), MessageStreamEvent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ContentBlockStopEventTypeEnum(@JsonValue val value: String) {
     CONTENT_BLOCK_STOP("content_block_stop");
 
@@ -236,29 +233,23 @@ enum class ContentBlockStopEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `InputJsonContentBlockDelta` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `InputJsonContentBlockDelta` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class InputJsonContentBlockDelta(
-    /**
-     * Required `string` value serialized in the `partial_json` wire field.
-     */
+    /** Required `string` value serialized in the `partial_json` wire field. */
     @JsonProperty("partial_json") val partialJson: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: InputJsonContentBlockDeltaTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: InputJsonContentBlockDeltaTypeEnum,
 ) : SdkResource(), ContentBlockDeltaEventDelta
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class InputJsonContentBlockDeltaTypeEnum(@JsonValue val value: String) {
     INPUT_JSON_DELTA("input_json_delta");
 
@@ -267,43 +258,36 @@ enum class InputJsonContentBlockDeltaTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `MessageDelta` API schema.
- */
+/** Typed representation of the `MessageDelta` API schema. */
 data class MessageDelta(
     /**
-     * Information about the container used in this request. This will be non-null if a container tool (e.g. code
-     * execution) was used.
+     * Information about the container used in this request. This will be non-null if a container
+     * tool (e.g. code execution) was used.
      */
     @get:JsonInclude val container: Container?,
     /**
-     * Structured information about why model output stopped. This is `null` when the `stop_reason` has no additional
-     * detail to report.
+     * Structured information about why model output stopped. This is `null` when the `stop_reason`
+     * has no additional detail to report.
      */
     @get:JsonInclude @JsonProperty("stop_details") val stopDetails: RefusalStopDetails?,
-    /**
-     * Required API value serialized in the `stop_reason` wire field.
-     */
+    /** Required API value serialized in the `stop_reason` wire field. */
     @get:JsonInclude @JsonProperty("stop_reason") val stopReason: StopReason?,
-    /**
-     * Required `string` value serialized in the `stop_sequence` wire field.
-     */
-    @get:JsonInclude @JsonProperty("stop_sequence") val stopSequence: String?
+    /** Required `string` value serialized in the `stop_sequence` wire field. */
+    @get:JsonInclude @JsonProperty("stop_sequence") val stopSequence: String?,
 ) : SdkResource()
 
-/**
- * Typed representation of the `StopReason` API schema.
- */
-class StopReason private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Typed representation of the `StopReason` API schema. */
+class StopReason private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is StopReason && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -317,36 +301,31 @@ class StopReason private constructor(
         @JvmField val MODEL_CONTEXT_WINDOW_EXCEEDED = StopReason("model_context_window_exceeded")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = StopReason(value)
+        @JvmStatic
+        fun fromValue(value: String) = StopReason(value)
     }
 }
 
-/**
- * Typed representation of the `MessageDeltaEvent` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `MessageDeltaEvent` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class MessageDeltaEvent(
-    /**
-     * Required object value serialized in the `delta` wire field.
-     */
+    /** Required object value serialized in the `delta` wire field. */
     val delta: MessageDelta,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: MessageDeltaEventTypeEnum,
     /**
-     * Billing and rate-limit usage. Anthropic's API bills and rate-limits by token counts, as tokens represent the
-     * underlying cost to our systems. Under the hood, the API transforms requests into a format suitable for the model.
-     * The model's output then goes through a parsing stage before becoming an API response. As a result, the token
-     * counts in `usage` will not match one-to-one with the exact visible content of an API request or response. For
-     * example, `output_tokens` will be…
+     * Billing and rate-limit usage. Anthropic's API bills and rate-limits by token counts, as
+     * tokens represent the underlying cost to our systems. Under the hood, the API transforms
+     * requests into a format suitable for the model. The model's output then goes through a parsing
+     * stage before becoming an API response. As a result, the token counts in `usage` will not
+     * match one-to-one with the exact visible content of an API request or response. For example,
+     * `output_tokens` will be…
      */
-    val usage: MessageDeltaUsage
+    val usage: MessageDeltaUsage,
 ) : SdkResource(), MessageStreamEvent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class MessageDeltaEventTypeEnum(@JsonValue val value: String) {
     MESSAGE_DELTA("message_delta");
 
@@ -355,61 +334,48 @@ enum class MessageDeltaEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `MessageDeltaUsage` API schema.
- */
+/** Typed representation of the `MessageDeltaUsage` API schema. */
 data class MessageDeltaUsage(
-    /**
-     * The cumulative number of input tokens used to create the cache entry.
-     */
-    @get:JsonInclude @JsonProperty("cache_creation_input_tokens") val cacheCreationInputTokens: Long?,
-    /**
-     * The cumulative number of input tokens read from the cache.
-     */
+    /** The cumulative number of input tokens used to create the cache entry. */
+    @get:JsonInclude
+    @JsonProperty("cache_creation_input_tokens")
+    val cacheCreationInputTokens: Long?,
+    /** The cumulative number of input tokens read from the cache. */
     @get:JsonInclude @JsonProperty("cache_read_input_tokens") val cacheReadInputTokens: Long?,
-    /**
-     * The cumulative number of input tokens which were used.
-     */
+    /** The cumulative number of input tokens which were used. */
     @get:JsonInclude @JsonProperty("input_tokens") val inputTokens: Long?,
-    /**
-     * The cumulative number of output tokens which were used.
-     */
+    /** The cumulative number of output tokens which were used. */
     @JsonProperty("output_tokens") val outputTokens: Long,
     /**
-     * Breakdown of output tokens by category. `output_tokens` remains the inclusive, authoritative total used for
-     * billing. This object provides a read-only decomposition for observability — for example, how many of the billed
-     * output tokens were spent on internal reasoning that may have been summarized before being returned to you.
+     * Breakdown of output tokens by category. `output_tokens` remains the inclusive, authoritative
+     * total used for billing. This object provides a read-only decomposition for observability —
+     * for example, how many of the billed output tokens were spent on internal reasoning that may
+     * have been summarized before being returned to you.
      */
-    @get:JsonInclude @JsonProperty("output_tokens_details") val outputTokensDetails: OutputTokensDetails?,
-    /**
-     * The number of server tool requests.
-     */
-    @get:JsonInclude @JsonProperty("server_tool_use") val serverToolUse: ServerToolUsage?
+    @get:JsonInclude
+    @JsonProperty("output_tokens_details")
+    val outputTokensDetails: OutputTokensDetails?,
+    /** The number of server tool requests. */
+    @get:JsonInclude @JsonProperty("server_tool_use") val serverToolUse: ServerToolUsage?,
 ) : SdkResource()
 
-/**
- * Typed representation of the `MessageStartEvent` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `MessageStartEvent` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class MessageStartEvent(
-    /**
-     * Required object value serialized in the `message` wire field.
-     */
+    /** Required object value serialized in the `message` wire field. */
     val message: Message,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: MessageStartEventTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: MessageStartEventTypeEnum,
 ) : SdkResource(), MessageStreamEvent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class MessageStartEventTypeEnum(@JsonValue val value: String) {
     MESSAGE_START("message_start");
 
@@ -418,25 +384,21 @@ enum class MessageStartEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `MessageStopEvent` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `MessageStopEvent` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class MessageStopEvent(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: MessageStopEventTypeEnum
 ) : SdkResource(), MessageStreamEvent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class MessageStopEventTypeEnum(@JsonValue val value: String) {
     MESSAGE_STOP("message_stop");
 
@@ -445,19 +407,18 @@ enum class MessageStopEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `MessageStreamEvent` API schema.
- */
+/** Typed representation of the `MessageStreamEvent` API schema. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = MessageStreamEvent.Unknown::class
+    defaultImpl = MessageStreamEvent.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = MessageStartEvent::class, name = "message_start"),
@@ -465,39 +426,36 @@ enum class MessageStopEventTypeEnum(@JsonValue val value: String) {
     JsonSubTypes.Type(value = MessageStopEvent::class, name = "message_stop"),
     JsonSubTypes.Type(value = ContentBlockStartEvent::class, name = "content_block_start"),
     JsonSubTypes.Type(value = ContentBlockDeltaEvent::class, name = "content_block_delta"),
-    JsonSubTypes.Type(value = ContentBlockStopEvent::class, name = "content_block_stop")
+    JsonSubTypes.Type(value = ContentBlockStopEvent::class, name = "content_block_stop"),
 )
 sealed interface MessageStreamEvent {
     /** A [MessageStreamEvent] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : MessageStreamEvent {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : MessageStreamEvent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Typed representation of the `SignatureContentBlockDelta` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `SignatureContentBlockDelta` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SignatureContentBlockDelta(
     /**
-     * The `signature` for this thinking block: an opaque value used to verify that the block was generated by Claude
-     * when it is passed back to the API. Delivered in a `signature_delta` event just before the block's
-     * `content_block_stop` event.
+     * The `signature` for this thinking block: an opaque value used to verify that the block was
+     * generated by Claude when it is passed back to the API. Delivered in a `signature_delta` event
+     * just before the block's `content_block_stop` event.
      */
     val signature: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: SignatureContentBlockDeltaTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: SignatureContentBlockDeltaTypeEnum,
 ) : SdkResource(), ContentBlockDeltaEventDelta
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class SignatureContentBlockDeltaTypeEnum(@JsonValue val value: String) {
     SIGNATURE_DELTA("signature_delta");
 
@@ -506,29 +464,23 @@ enum class SignatureContentBlockDeltaTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `TextContentBlockDelta` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `TextContentBlockDelta` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class TextContentBlockDelta(
-    /**
-     * Required `string` value serialized in the `text` wire field.
-     */
+    /** Required `string` value serialized in the `text` wire field. */
     val text: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: TextContentBlockDeltaTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: TextContentBlockDeltaTypeEnum,
 ) : SdkResource(), ContentBlockDeltaEventDelta
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class TextContentBlockDeltaTypeEnum(@JsonValue val value: String) {
     TEXT_DELTA("text_delta");
 
@@ -537,30 +489,26 @@ enum class TextContentBlockDeltaTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `ThinkingContentBlockDelta` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `ThinkingContentBlockDelta` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ThinkingContentBlockDelta(
     /**
-     * The incremental `thinking` text for this content block. Concatenate the `thinking` values of successive
-     * `thinking_delta` events to assemble the block's full `thinking` value.
+     * The incremental `thinking` text for this content block. Concatenate the `thinking` values of
+     * successive `thinking_delta` events to assemble the block's full `thinking` value.
      */
     val thinking: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: ThinkingContentBlockDeltaTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: ThinkingContentBlockDeltaTypeEnum,
 ) : SdkResource(), ContentBlockDeltaEventDelta
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ThinkingContentBlockDeltaTypeEnum(@JsonValue val value: String) {
     THINKING_DELTA("thinking_delta");
 
@@ -569,7 +517,8 @@ enum class ThinkingContentBlockDeltaTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

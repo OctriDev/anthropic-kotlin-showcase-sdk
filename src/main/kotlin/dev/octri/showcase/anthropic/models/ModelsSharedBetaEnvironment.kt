@@ -12,31 +12,21 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * `cloud` environment configuration.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** `cloud` environment configuration. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaCloudConfig(
-    /**
-     * Network configuration policy.
-     */
+    /** Network configuration policy. */
     val networking: BetaCloudConfigNetworking,
-    /**
-     * Package manager configuration.
-     */
+    /** Package manager configuration. */
     val packages: BetaPackages,
-    /**
-     * Environment type
-     */
-    val type: BetaCloudConfigTypeEnum
+    /** Environment type */
+    val type: BetaCloudConfigTypeEnum,
 ) : SdkResource(), BetaEnvironmentConfig
 
-/**
- * Environment type
- */
+/** Environment type */
 enum class BetaCloudConfigTypeEnum(@JsonValue val value: String) {
     CLOUD("cloud");
 
@@ -45,61 +35,40 @@ enum class BetaCloudConfigTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Unified Environment resource for both cloud and self-hosted environments.
- */
+/** Unified Environment resource for both cloud and self-hosted environments. */
 data class BetaEnvironment(
-    /**
-     * RFC 3339 timestamp when environment was archived, or null if not archived
-     */
+    /** RFC 3339 timestamp when environment was archived, or null if not archived */
     @get:JsonInclude @JsonProperty("archived_at") val archivedAt: String?,
-    /**
-     * Environment configuration (either Anthropic Cloud or self-hosted)
-     */
+    /** Environment configuration (either Anthropic Cloud or self-hosted) */
     val config: BetaEnvironmentConfig,
-    /**
-     * RFC 3339 timestamp when environment was created
-     */
+    /** RFC 3339 timestamp when environment was created */
     @JsonProperty("created_at") val createdAt: String,
-    /**
-     * User-provided description for the environment; null when unset
-     */
+    /** User-provided description for the environment; null when unset */
     @get:JsonInclude val description: String?,
-    /**
-     * Environment identifier (e.g., 'env_...')
-     */
+    /** Environment identifier (e.g., 'env_...') */
     val id: String,
-    /**
-     * User-provided metadata key-value pairs
-     */
+    /** User-provided metadata key-value pairs */
     val metadata: Map<String, String>,
-    /**
-     * Human-readable name for the environment
-     */
+    /** Human-readable name for the environment */
     val name: String,
-    /**
-     * The type of object (always 'environment')
-     */
+    /** The type of object (always 'environment') */
     val type: BetaEnvironmentTypeEnum,
-    /**
-     * RFC 3339 timestamp when environment was last updated
-     */
+    /** RFC 3339 timestamp when environment was last updated */
     @JsonProperty("updated_at") val updatedAt: String,
     /**
-     * The visibility scope for this environment. 'organization' means visible to all accounts. 'account' means visible
-     * only to the owning account.
+     * The visibility scope for this environment. 'organization' means visible to all accounts.
+     * 'account' means visible only to the owning account.
      */
-    val scope: BetaEnvironmentScopeEnum? = null
+    val scope: BetaEnvironmentScopeEnum? = null,
 ) : SdkResource()
 
-/**
- * The type of object (always 'environment')
- */
+/** The type of object (always 'environment') */
 enum class BetaEnvironmentTypeEnum(@JsonValue val value: String) {
     ENVIRONMENT("environment");
 
@@ -108,20 +77,22 @@ enum class BetaEnvironmentTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The visibility scope for this environment. 'organization' means visible to all accounts. 'account' means visible only
- * to the owning account.
+ * The visibility scope for this environment. 'organization' means visible to all accounts.
+ * 'account' means visible only to the owning account.
  */
-class BetaEnvironmentScopeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaEnvironmentScopeEnum && value == other.value
+class BetaEnvironmentScopeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaEnvironmentScopeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -130,48 +101,44 @@ class BetaEnvironmentScopeEnum private constructor(
         @JvmField val ACCOUNT = BetaEnvironmentScopeEnum("account")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaEnvironmentScopeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaEnvironmentScopeEnum(value)
     }
 }
 
-/**
- * Environment configuration (either Anthropic Cloud or self-hosted)
- */
+/** Environment configuration (either Anthropic Cloud or self-hosted) */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaEnvironmentConfig.Unknown::class
+    defaultImpl = BetaEnvironmentConfig.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaCloudConfig::class, name = "cloud"),
-    JsonSubTypes.Type(value = BetaSelfHostedConfig::class, name = "self_hosted")
+    JsonSubTypes.Type(value = BetaSelfHostedConfig::class, name = "self_hosted"),
 )
 sealed interface BetaEnvironmentConfig {
     /** A [BetaEnvironmentConfig] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaEnvironmentConfig {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaEnvironmentConfig {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Configuration for self-hosted environments.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Configuration for self-hosted environments. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaSelfHostedConfig(
-    /**
-     * Environment type
-     */
+    /** Environment type */
     val type: BetaSelfHostedConfigTypeEnum
 ) : SdkResource(), BetaEnvironmentConfig
 
-/**
- * Environment type
- */
+/** Environment type */
 enum class BetaSelfHostedConfigTypeEnum(@JsonValue val value: String) {
     SELF_HOSTED("self_hosted");
 
@@ -180,7 +147,8 @@ enum class BetaSelfHostedConfigTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

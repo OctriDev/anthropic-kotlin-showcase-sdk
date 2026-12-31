@@ -12,15 +12,9 @@ import java.nio.file.Path
 import java.nio.file.StandardCopyOption
 import kotlin.reflect.KProperty1
 
-
-
-
-
-
-
 /**
- * What the API sends bit by bit, each item as it arrives. Reading to the end closes the
- * connection. A caller that may stop earlier reads it in [use], which closes it then.
+ * What the API sends bit by bit, each item as it arrives. Reading to the end closes the connection.
+ * A caller that may stop earlier reads it in [use], which closes it then.
  */
 class SdkStream<out T>
 internal constructor(
@@ -33,11 +27,9 @@ internal constructor(
     override fun close() = connection.close()
 }
 
-
-
 /**
- * What [event] holds. An event named `error` ends the stream, unless the API declares a model
- * for it.
+ * What [event] holds. An event named `error` ends the stream, unless the API declares a model for
+ * it.
  */
 private fun <T> eventValue(event: SdkClient.SdkStreamEvent, read: () -> T): T {
     if (event.event != "error") return read()
@@ -59,7 +51,6 @@ private fun <T> eventValue(event: SdkClient.SdkStreamEvent, read: () -> T): T {
 private const val EVENT_STATUS = 200
 
 /** The events of a stream up to its `[DONE]`, each as [read] decodes it. */
-
 internal fun <T> sdkEvents(
     stream: SdkStream<SdkClient.SdkStreamEvent>,
     read: (SdkClient.SdkStreamEvent) -> T,
@@ -75,9 +66,6 @@ internal fun <T> sdkEvents(
         },
         stream,
     )
-
-
-
 
 /** One page of a list: the answer as the API gave it, and its items. */
 data class SdkPage<out R, out T>(val data: R, val items: List<T>, val hasMore: Boolean)
@@ -99,14 +87,11 @@ internal fun <R, T, S : Any> sdkPages(
 }
 
 /** The items of all pages, one after the other. */
-
 internal fun <T> sdkItems(pages: Sequence<SdkPage<*, T>>): Sequence<T> = pages.flatMap { it.items }
 
-
-
-
-
-/** Writes [file] through [write]. It appears once it is complete, and not at all when that fails. */
+/**
+ * Writes [file] through [write]. It appears once it is complete, and not at all when that fails.
+ */
 internal inline fun sdkSave(file: Path, write: (OutputStream) -> Unit) {
     val partial = file.resolveSibling("${file.fileName}.part-${java.util.UUID.randomUUID()}")
     try {
@@ -117,14 +102,16 @@ internal inline fun sdkSave(file: Path, write: (OutputStream) -> Unit) {
     }
 }
 
-
 /** The keys of the [fields] a caller clears on [model], each with a null to send. */
 internal fun <T : Any> sdkNulls(model: T, fields: Set<KProperty1<T, Any?>>): Map<String, Any?> {
     if (fields.isEmpty()) return emptyMap()
     val names =
-        model::class.constructors.flatMap { it.parameters }.associate { parameter ->
-            val renamed = parameter.annotations.filterIsInstance<JsonProperty>()
-            parameter.name to (renamed.firstOrNull()?.value ?: parameter.name)
-        }
+        model::class
+            .constructors
+            .flatMap { it.parameters }
+            .associate { parameter ->
+                val renamed = parameter.annotations.filterIsInstance<JsonProperty>()
+                parameter.name to (renamed.firstOrNull()?.value ?: parameter.name)
+            }
     return fields.filter { it.get(model) == null }.associate { (names[it.name] ?: it.name) to null }
 }

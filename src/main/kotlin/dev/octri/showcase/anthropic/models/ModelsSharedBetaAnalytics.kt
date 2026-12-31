@@ -7,30 +7,19 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * A user in the organization, identified by tagged id and email address.
- */
+/** A user in the organization, identified by tagged id and email address. */
 data class BetaAnalyticsUser(
-    /**
-     * Email address of the user
-     */
+    /** Email address of the user */
     @JsonProperty("email_address") val emailAddress: String,
-    /**
-     * Tagged user identifier (e.g. `user_...`)
-     */
+    /** Tagged user identifier (e.g. `user_...`) */
     val id: String,
-    /**
-     * Object type. Always `user`.
-     */
-    val type: BetaAnalyticsUserTypeEnum
+    /** Object type. Always `user`. */
+    val type: BetaAnalyticsUserTypeEnum,
 ) : SdkResource()
 
-/**
- * Object type. Always `user`.
- */
+/** Object type. Always `user`. */
 enum class BetaAnalyticsUserTypeEnum(@JsonValue val value: String) {
     USER("user");
 
@@ -39,49 +28,45 @@ enum class BetaAnalyticsUserTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaAnalyticsUserActor` API schema.
- */
+/** Typed representation of the `BetaAnalyticsUserActor` API schema. */
 data class BetaAnalyticsUserActor(
     /**
-     * True when the account has been deleted, or when the user is no longer a member of the organization or its
-     * associated organizations (for example, their membership was removed or they were deprovisioned via your identity
-     * provider). `email` stays populated for removed users and is null when the account has been deleted. `name`
-     * follows the rules described on that field. The `user_id` is still populated for reconciliation.
+     * True when the account has been deleted, or when the user is no longer a member of the
+     * organization or its associated organizations (for example, their membership was removed or
+     * they were deprovisioned via your identity provider). `email` stays populated for removed
+     * users and is null when the account has been deleted. `name` follows the rules described on
+     * that field. The `user_id` is still populated for reconciliation.
      */
     val deleted: Boolean,
     /**
-     * The user's email address, including for users who are no longer members of the organization or its associated
-     * organizations. Null when the account has been deleted (check `deleted`) and for system-minted service accounts,
-     * which have no person's mailbox behind them (check `name`).
+     * The user's email address, including for users who are no longer members of the organization
+     * or its associated organizations. Null when the account has been deleted (check `deleted`) and
+     * for system-minted service accounts, which have no person's mailbox behind them (check
+     * `name`).
      */
     @get:JsonInclude val email: String?,
     /**
-     * The user's full name. Null when the user has not set a name. Returns `"Deleted User"` when the account itself has
-     * been deleted, or when the user is no longer a member of the organization or its associated organizations and the
-     * organization has chosen to hide the names of removed users. Otherwise, the name stays populated for removed
-     * users. Rows for system-minted service accounts render the service name (for example, `"Claude Security"` for
+     * The user's full name. Null when the user has not set a name. Returns `"Deleted User"` when
+     * the account itself has been deleted, or when the user is no longer a member of the
+     * organization or its associated organizations and the organization has chosen to hide the
+     * names of removed users. Otherwise, the name stays populated for removed users. Rows for
+     * system-minted service accounts render the service name (for example, `"Claude Security"` for
      * usage by Anthropic's…
      */
     @get:JsonInclude val name: String?,
-    /**
-     * Actor type. Always `"user_actor"`.
-     */
+    /** Actor type. Always `"user_actor"`. */
     val type: BetaAnalyticsUserActorTypeEnum,
-    /**
-     * Tagged user ID.
-     */
-    @JsonProperty("user_id") val userId: String
+    /** Tagged user ID. */
+    @JsonProperty("user_id") val userId: String,
 ) : SdkResource()
 
-/**
- * Actor type. Always `"user_actor"`.
- */
+/** Actor type. Always `"user_actor"`. */
 enum class BetaAnalyticsUserActorTypeEnum(@JsonValue val value: String) {
     USER_ACTOR("user_actor");
 
@@ -90,7 +75,8 @@ enum class BetaAnalyticsUserActorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

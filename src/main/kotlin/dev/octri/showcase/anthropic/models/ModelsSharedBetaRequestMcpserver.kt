@@ -8,72 +8,50 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaRequestMCPServerToolConfiguration` API schema.
- */
+/** Typed representation of the `BetaRequestMCPServerToolConfiguration` API schema. */
 data class BetaRequestMCPServerToolConfiguration(
-    /**
-     * Optional array value serialized in the `allowed_tools` wire field.
-     */
+    /** Optional array value serialized in the `allowed_tools` wire field. */
     @JsonProperty("allowed_tools") val allowedTools: List<String>? = null,
-    /**
-     * Optional `boolean` value serialized in the `enabled` wire field.
-     */
+    /** Optional `boolean` value serialized in the `enabled` wire field. */
     val enabled: Boolean? = null,
     /**
-     * The fields to send as null, such as `BetaRequestMCPServerToolConfiguration::allowedTools`. Any other null is left
-     * out.
+     * The fields to send as null, such as `BetaRequestMCPServerToolConfiguration::allowedTools`.
+     * Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaRequestMCPServerToolConfiguration, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaRequestMCPServerToolConfiguration, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Typed representation of the `BetaRequestMCPServerURLDefinition` API schema.
- */
+/** Typed representation of the `BetaRequestMCPServerURLDefinition` API schema. */
 data class BetaRequestMCPServerURLDefinition(
-    /**
-     * Required `string` value serialized in the `name` wire field.
-     */
+    /** Required `string` value serialized in the `name` wire field. */
     val name: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: BetaRequestMCPServerURLDefinitionTypeEnum,
-    /**
-     * Required `string` value serialized in the `url` wire field.
-     */
+    /** Required `string` value serialized in the `url` wire field. */
     val url: String,
-    /**
-     * Optional `string` value serialized in the `authorization_token` wire field.
-     */
+    /** Optional `string` value serialized in the `authorization_token` wire field. */
     @JsonProperty("authorization_token") val authorizationToken: String? = null,
+    /** Optional API value serialized in the `tool_configuration` wire field. */
+    @JsonProperty("tool_configuration")
+    val toolConfiguration: BetaRequestMCPServerToolConfiguration? = null,
     /**
-     * Optional API value serialized in the `tool_configuration` wire field.
-     */
-    @JsonProperty("tool_configuration") val toolConfiguration: BetaRequestMCPServerToolConfiguration? = null,
-    /**
-     * The fields to send as null, such as `BetaRequestMCPServerURLDefinition::authorizationToken`. Any other null is
-     * left out.
+     * The fields to send as null, such as `BetaRequestMCPServerURLDefinition::authorizationToken`.
+     * Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaRequestMCPServerURLDefinition, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaRequestMCPServerURLDefinition, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaRequestMCPServerURLDefinitionTypeEnum(@JsonValue val value: String) {
     URL("url");
 
@@ -82,7 +60,8 @@ enum class BetaRequestMCPServerURLDefinitionTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

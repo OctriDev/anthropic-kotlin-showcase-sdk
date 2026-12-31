@@ -6,44 +6,30 @@ package dev.octri.showcase.anthropic.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Response after recording a heartbeat for a work item.
- */
+/** Response after recording a heartbeat for a work item. */
 data class BetaSelfHostedWorkHeartbeatResponse(
-    /**
-     * RFC 3339 timestamp of the actual heartbeat from DB
-     */
+    /** RFC 3339 timestamp of the actual heartbeat from DB */
     @JsonProperty("last_heartbeat") val lastHeartbeat: String,
-    /**
-     * Whether the heartbeat succeeded in extending the lease
-     */
+    /** Whether the heartbeat succeeded in extending the lease */
     @JsonProperty("lease_extended") val leaseExtended: Boolean,
-    /**
-     * Current state of the work item (active/stopping/stopped)
-     */
+    /** Current state of the work item (active/stopping/stopped) */
     val state: BetaSelfHostedWorkHeartbeatResponseStateEnum,
-    /**
-     * Effective TTL applied to the lease
-     */
+    /** Effective TTL applied to the lease */
     @JsonProperty("ttl_seconds") val ttlSeconds: Long,
-    /**
-     * The type of response
-     */
-    val type: BetaSelfHostedWorkHeartbeatResponseTypeEnum
+    /** The type of response */
+    val type: BetaSelfHostedWorkHeartbeatResponseTypeEnum,
 ) : SdkResource()
 
-/**
- * Current state of the work item (active/stopping/stopped)
- */
-class BetaSelfHostedWorkHeartbeatResponseStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Current state of the work item (active/stopping/stopped) */
+class BetaSelfHostedWorkHeartbeatResponseStateEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is BetaSelfHostedWorkHeartbeatResponseStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -55,13 +41,12 @@ class BetaSelfHostedWorkHeartbeatResponseStateEnum private constructor(
         @JvmField val STOPPED = BetaSelfHostedWorkHeartbeatResponseStateEnum("stopped")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaSelfHostedWorkHeartbeatResponseStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaSelfHostedWorkHeartbeatResponseStateEnum(value)
     }
 }
 
-/**
- * The type of response
- */
+/** The type of response */
 enum class BetaSelfHostedWorkHeartbeatResponseTypeEnum(@JsonValue val value: String) {
     WORK_HEARTBEAT("work_heartbeat");
 
@@ -70,7 +55,8 @@ enum class BetaSelfHostedWorkHeartbeatResponseTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

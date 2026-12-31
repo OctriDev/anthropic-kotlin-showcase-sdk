@@ -3,6 +3,12 @@
 
 package dev.octri.showcase.anthropic.methods.beta
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaManagedAgentsBudget
@@ -16,47 +22,35 @@ import dev.octri.showcase.anthropic.models.BetaManagedAgentsSessionInitialEventP
 import dev.octri.showcase.anthropic.models.BetaManagedAgentsSessionResourceParams
 import dev.octri.showcase.anthropic.models.BetaManagedAgentsSessionStatus
 import dev.octri.showcase.anthropic.models.BetaTimestamp
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object BetaSessions {
 
     /**
-     * Creates a session using an agent and an environment, with optional resources, credentials, events, and a spend
-     * budget. Provide `agent` and `environment_id`; use `initial_events` to send events as the session is created, or
-     * omit it to create the session without initial events. The response contains the created session and its initial
-     * status.
+     * Creates a session using an agent and an environment, with optional resources, credentials,
+     * events, and a spend budget. Provide `agent` and `environment_id`; use `initial_events` to
+     * send events as the session is created, or omit it to create the session without initial
+     * events. The response contains the created session and its initial status.
      *
-     * @param agent Agent identifier. Accepts the `agent` ID string, which pins the
-     *   latest version for the session, or an `agent` object with both id and version
-     *   specified.
-     * @param environmentId ID of the `environment` defining the container
-     *   configuration for this session.
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
-     * @param title Human-readable session title.
-     * @param metadata Arbitrary key-value metadata attached to the session. Maximum
-     *   16 pairs, keys up to 64 chars, values up to 512 chars.
-     * @param resources Resources (e.g. repositories, files) to mount into the
-     *   session's container.
-     * @param vaultIds Vault IDs for stored credentials the agent can use during the
+     * @param agent Agent identifier. Accepts the `agent` ID string, which pins the latest version
+     *   for the session, or an `agent` object with both id and version specified.
+     * @param environmentId ID of the `environment` defining the container configuration for this
      *   session.
-     * @param initialEvents Initial events to send to the `session` at creation,
-     *   processed in order. Supports `user.message` and `user.define_outcome` events.
-     *   Maximum 50 events.
-     * @param budget Enforced spend ceiling for the session. Omit to create an
-     *   uncapped session. Every model the session can run — the agent's model and each
-     *   callable agent's model — must have a public list price, or the request is
-     *   rejected with reason `model_not_budgetable`.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
+     * @param title Human-readable session title.
+     * @param metadata Arbitrary key-value metadata attached to the session. Maximum 16 pairs, keys
+     *   up to 64 chars, values up to 512 chars.
+     * @param resources Resources (e.g. repositories, files) to mount into the session's container.
+     * @param vaultIds Vault IDs for stored credentials the agent can use during the session.
+     * @param initialEvents Initial events to send to the `session` at creation, processed in order.
+     *   Supports `user.message` and `user.define_outcome` events. Maximum 50 events.
+     * @param budget Enforced spend ceiling for the session. Omit to create an uncapped session.
+     *   Every model the session can run — the agent's model and each callable agent's model — must
+     *   have a public list price, or the request is rejected with reason `model_not_budgetable`.
      */
     fun createBetaSessions(
         clientConfig: ClientConfig,
@@ -70,26 +64,29 @@ object BetaSessions {
         vaultIds: List<String>? = null,
         initialEvents: List<BetaManagedAgentsSessionInitialEventParams>? = null,
         budget: BetaManagedAgentsBudget? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsSession {
         return createBetaSessionsWithRawResponse(
-            clientConfig,
-            agent,
-            environmentId,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            title,
-            metadata,
-            resources,
-            vaultIds,
-            initialEvents,
-            budget,
-            options
-        ).data
+                clientConfig,
+                agent,
+                environmentId,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                title,
+                metadata,
+                resources,
+                vaultIds,
+                initialEvents,
+                budget,
+                options,
+            )
+            .data
     }
 
-
-    /** [createBetaSessions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createBetaSessions], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun createBetaSessionsWithRawResponse(
         clientConfig: ClientConfig,
         agent: BetaManagedAgentsCreateSessionAgentUnionParams,
@@ -102,86 +99,87 @@ object BetaSessions {
         vaultIds: List<String>? = null,
         initialEvents: List<BetaManagedAgentsSessionInitialEventParams>? = null,
         budget: BetaManagedAgentsBudget? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaManagedAgentsSession> {
-        Validation.validateLength("environment_id", environmentId, Validation.LengthOpts(min = 1, max = 128))
+        Validation.validateLength(
+            "environment_id",
+            environmentId,
+            Validation.LengthOpts(min = 1, max = 128),
+        )
 
         return SdkClient.request<BetaManagedAgentsSession>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v1/sessions?beta=true",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "agent" to agent,
-                    "environment_id" to environmentId,
-                    "title" to SdkClient.omitIfNull(title),
-                    "metadata" to SdkClient.omitIfNull(metadata),
-                    "resources" to SdkClient.omitIfNull(resources),
-                    "vault_ids" to SdkClient.omitIfNull(vaultIds),
-                    "initial_events" to SdkClient.omitIfNull(initialEvents),
-                    "budget" to SdkClient.omitIfNull(budget)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "agent" to agent,
+                        "environment_id" to environmentId,
+                        "title" to SdkClient.omitIfNull(title),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                        "resources" to SdkClient.omitIfNull(resources),
+                        "vault_ids" to SdkClient.omitIfNull(vaultIds),
+                        "initial_events" to SdkClient.omitIfNull(initialEvents),
+                        "budget" to SdkClient.omitIfNull(budget),
+                    ),
                 operationId = "createBetaSessions",
-                extraHeaders = SdkClient.headers(
-                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-                ),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
-
-
-
-
-
     /**
-     * Lists sessions with cursor-based pagination and optional filters for creation time, agent, memory store,
-     * deployment, and status. Use `include_archived` to include archived sessions and `order` to choose the
-     * creation-time sort direction. Pass a returned cursor in `page` to navigate between pages.
+     * Lists sessions with cursor-based pagination and optional filters for creation time, agent,
+     * memory store, deployment, and status. Use `include_archived` to include archived sessions and
+     * `order` to choose the creation-time sort direction. Pass a returned cursor in `page` to
+     * navigate between pages.
      *
      * @param limit Maximum number of results to return.
      * @param page Opaque pagination cursor from a previous response.
-     * @param includeArchived When true, includes archived sessions. Default: false
-     *   (exclude archived).
+     * @param includeArchived When true, includes archived sessions. Default: false (exclude
+     *   archived).
      * @param createdAtGte Return sessions created at or after this time (inclusive).
      * @param createdAtGt Return sessions created after this time (exclusive).
-     * @param createdAtLte Return sessions created at or before this time
-     *   (inclusive).
+     * @param createdAtLte Return sessions created at or before this time (inclusive).
      * @param createdAtLt Return sessions created before this time (exclusive).
      * @param agentId Filter sessions created with this agent ID.
-     * @param agentVersion Filter by agent version. Only applies when `agent_id` is
-     *   also set.
-     * @param order Sort direction for results, ordered by `created_at`. Defaults to
-     *   `desc` (newest first).
-     * @param memoryStoreId Filter sessions whose resources contain a `memory_store`
-     *   with this memory store ID.
+     * @param agentVersion Filter by agent version. Only applies when `agent_id` is also set.
+     * @param order Sort direction for results, ordered by `created_at`. Defaults to `desc` (newest
+     *   first).
+     * @param memoryStoreId Filter sessions whose resources contain a `memory_store` with this
+     *   memory store ID.
      * @param deploymentId Filter sessions created by this deployment ID.
-     * @param statuses Filter by session status. Repeat the parameter to match any of
-     *   multiple statuses.
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param statuses Filter by session status. Repeat the parameter to match any of multiple
+     *   statuses.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun listBetaSessions(
         clientConfig: ClientConfig,
@@ -200,31 +198,34 @@ object BetaSessions {
         statuses: List<BetaManagedAgentsSessionStatus>? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsListSessions {
         return listBetaSessionsWithRawResponse(
-            clientConfig,
-            limit,
-            page,
-            includeArchived,
-            createdAtGte,
-            createdAtGt,
-            createdAtLte,
-            createdAtLt,
-            agentId,
-            agentVersion,
-            order,
-            memoryStoreId,
-            deploymentId,
-            statuses,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                limit,
+                page,
+                includeArchived,
+                createdAtGte,
+                createdAtGt,
+                createdAtLte,
+                createdAtLt,
+                agentId,
+                agentVersion,
+                order,
+                memoryStoreId,
+                deploymentId,
+                statuses,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
-
-    /** [listBetaSessions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listBetaSessions], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun listBetaSessionsWithRawResponse(
         clientConfig: ClientConfig,
         limit: Int? = null,
@@ -242,102 +243,104 @@ object BetaSessions {
         statuses: List<BetaManagedAgentsSessionStatus>? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaManagedAgentsListSessions> {
         if (createdAtGte != null) {
             Validation.validateDateTime("created_at[gte]", createdAtGte)
-}
+        }
 
         if (createdAtGt != null) {
             Validation.validateDateTime("created_at[gt]", createdAtGt)
-}
+        }
 
         if (createdAtLte != null) {
             Validation.validateDateTime("created_at[lte]", createdAtLte)
-}
+        }
 
         if (createdAtLt != null) {
             Validation.validateDateTime("created_at[lt]", createdAtLt)
-}
+        }
 
-        return SdkClient.request<BetaManagedAgentsListSessions>(SdkClient.RequestSpec(
-            "GET",
-            "/v1/sessions?beta=true",
-            config = clientConfig,
-            query = mapOf(
-                "limit" to SdkClient.queryValue(limit),
-                "page" to SdkClient.queryValue(page),
-                "include_archived" to SdkClient.queryValue(includeArchived),
-                "created_at[gte]" to
-            SdkClient.queryValue(createdAtGte, format = "date-time"), "created_at[gt]" to
-            SdkClient.queryValue(createdAtGt, format = "date-time"), "created_at[lte]" to
-            SdkClient.queryValue(createdAtLte, format = "date-time"), "created_at[lt]" to
-            SdkClient.queryValue(createdAtLt, format = "date-time"),
-            "agent_id" to SdkClient.queryValue(agentId),
-            "agent_version" to SdkClient.queryValue(agentVersion),
-            "order" to SdkClient.queryValue(order),
-            "memory_store_id" to SdkClient.queryValue(memoryStoreId),
-            "deployment_id" to SdkClient.queryValue(deploymentId),
-            "statuses[]" to SdkClient.queryValue(statuses)),
-            operationId = "listBetaSessions",
-            extraHeaders = SdkClient.headers(
-                "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-                "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-            ),
-            options = options,
-            errors = mapOf(
-                "400" to BetaErrorResponse::class.java,
-                "401" to BetaErrorResponse::class.java,
-                "403" to BetaErrorResponse::class.java,
-                "404" to BetaErrorResponse::class.java,
-                "408" to BetaErrorResponse::class.java,
-                "409" to BetaErrorResponse::class.java,
-                "412" to BetaErrorResponse::class.java,
-                "413" to BetaErrorResponse::class.java,
-                "429" to BetaErrorResponse::class.java,
-                "431" to BetaErrorResponse::class.java,
-                "499" to BetaErrorResponse::class.java,
-                "500" to BetaErrorResponse::class.java,
-                "501" to BetaErrorResponse::class.java,
-                "503" to BetaErrorResponse::class.java,
-                "504" to BetaErrorResponse::class.java
-            )))
+        return SdkClient.request<BetaManagedAgentsListSessions>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/sessions?beta=true",
+                config = clientConfig,
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                        "include_archived" to SdkClient.queryValue(includeArchived),
+                        "created_at[gte]" to
+                            SdkClient.queryValue(createdAtGte, format = "date-time"),
+                        "created_at[gt]" to SdkClient.queryValue(createdAtGt, format = "date-time"),
+                        "created_at[lte]" to
+                            SdkClient.queryValue(createdAtLte, format = "date-time"),
+                        "created_at[lt]" to SdkClient.queryValue(createdAtLt, format = "date-time"),
+                        "agent_id" to SdkClient.queryValue(agentId),
+                        "agent_version" to SdkClient.queryValue(agentVersion),
+                        "order" to SdkClient.queryValue(order),
+                        "memory_store_id" to SdkClient.queryValue(memoryStoreId),
+                        "deployment_id" to SdkClient.queryValue(deploymentId),
+                        "statuses[]" to SdkClient.queryValue(statuses),
+                    ),
+                operationId = "listBetaSessions",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                    ),
+            )
+        )
     }
 
-
-
-
-
-
     /**
-     * Lists sessions with cursor-based pagination and optional filters for creation time, agent, memory store,
-     * deployment, and status. Use `include_archived` to include archived sessions and `order` to choose the
-     * creation-time sort direction. Pass a returned cursor in `page` to navigate between pages.
+     * Lists sessions with cursor-based pagination and optional filters for creation time, agent,
+     * memory store, deployment, and status. Use `include_archived` to include archived sessions and
+     * `order` to choose the creation-time sort direction. Pass a returned cursor in `page` to
+     * navigate between pages.
      *
      * @param limit Maximum number of results to return.
      * @param page Opaque pagination cursor from a previous response.
-     * @param includeArchived When true, includes archived sessions. Default: false
-     *   (exclude archived).
+     * @param includeArchived When true, includes archived sessions. Default: false (exclude
+     *   archived).
      * @param createdAtGte Return sessions created at or after this time (inclusive).
      * @param createdAtGt Return sessions created after this time (exclusive).
-     * @param createdAtLte Return sessions created at or before this time
-     *   (inclusive).
+     * @param createdAtLte Return sessions created at or before this time (inclusive).
      * @param createdAtLt Return sessions created before this time (exclusive).
      * @param agentId Filter sessions created with this agent ID.
-     * @param agentVersion Filter by agent version. Only applies when `agent_id` is
-     *   also set.
-     * @param order Sort direction for results, ordered by `created_at`. Defaults to
-     *   `desc` (newest first).
-     * @param memoryStoreId Filter sessions whose resources contain a `memory_store`
-     *   with this memory store ID.
+     * @param agentVersion Filter by agent version. Only applies when `agent_id` is also set.
+     * @param order Sort direction for results, ordered by `created_at`. Defaults to `desc` (newest
+     *   first).
+     * @param memoryStoreId Filter sessions whose resources contain a `memory_store` with this
+     *   memory store ID.
      * @param deploymentId Filter sessions created by this deployment ID.
-     * @param statuses Filter by session status. Repeat the parameter to match any of
-     *   multiple statuses.
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param statuses Filter by session status. Repeat the parameter to match any of multiple
+     *   statuses.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun listBetaSessionsPaginated(
         clientConfig: ClientConfig,
@@ -356,7 +359,7 @@ object BetaSessions {
         statuses: List<BetaManagedAgentsSessionStatus>? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaManagedAgentsSession> =
         sdkItems(
             listBetaSessionsPages(
@@ -376,7 +379,7 @@ object BetaSessions {
                 statuses,
                 anthropicBeta,
                 anthropicWorkspaceId,
-                options
+                options,
             )
         )
 
@@ -398,131 +401,135 @@ object BetaSessions {
         statuses: List<BetaManagedAgentsSessionStatus>? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
-    ): Sequence<SdkPage<BetaManagedAgentsListSessions, BetaManagedAgentsSession>> = sdkPages(page) { position ->
-        val answer = listBetaSessions(
-            clientConfig,
-            limit,
-            position,
-            includeArchived,
-            createdAtGte,
-            createdAtGt,
-            createdAtLte,
-            createdAtLt,
-            agentId,
-            agentVersion,
-            order,
-            memoryStoreId,
-            deploymentId,
-            statuses,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPage?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
-
-
+        options: RequestOptions? = null,
+    ): Sequence<SdkPage<BetaManagedAgentsListSessions, BetaManagedAgentsSession>> =
+        sdkPages(page) { position ->
+            val answer =
+                listBetaSessions(
+                    clientConfig,
+                    limit,
+                    position,
+                    includeArchived,
+                    createdAtGte,
+                    createdAtGt,
+                    createdAtLte,
+                    createdAtLt,
+                    agentId,
+                    agentVersion,
+                    order,
+                    memoryStoreId,
+                    deploymentId,
+                    statuses,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPage?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves a session by its identifier, including its status, agent snapshot, resources, usage, and timing
-     * statistics. Use `session_id` to select the session you need to inspect. The response includes the session's
-     * archive timestamp when it has been archived.
+     * Retrieves a session by its identifier, including its status, agent snapshot, resources,
+     * usage, and timing statistics. Use `session_id` to select the session you need to inspect. The
+     * response includes the session's archive timestamp when it has been archived.
      *
      * @param sessionId Path parameter session_id
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun retrieveBetaSessions(
         clientConfig: ClientConfig,
         sessionId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsSession {
         return retrieveBetaSessionsWithRawResponse(
-            clientConfig,
-            sessionId,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                sessionId,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
-
-    /** [retrieveBetaSessions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveBetaSessions], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun retrieveBetaSessionsWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaManagedAgentsSession> {
-        return SdkClient.request<BetaManagedAgentsSession>(SdkClient.RequestSpec("GET", "/v1/sessions" +
-"/${SdkClient.encodePathSegment(sessionId, name = "session_id")}?beta=true",
-config = clientConfig,
-operationId = "retrieveBetaSessions",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaManagedAgentsSession>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/sessions" +
+                    "/${SdkClient.encodePathSegment(sessionId, name = "session_id")}?beta=true",
+                config = clientConfig,
+                operationId = "retrieveBetaSessions",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                    ),
+            )
+        )
     }
 
-
-
-
-
-
     /**
-     * Updates selected properties of a session while preserving fields you omit. Use `title`, `metadata`, `agent`, or
-     * `budget` as needed; `vault_ids` is reserved and requests that set it are rejected. Mid-session agent updates can
-     * change only `tools` and `mcp_servers`, require a session that is not running, and replace those arrays in full.
+     * Updates selected properties of a session while preserving fields you omit. Use `title`,
+     * `metadata`, `agent`, or `budget` as needed; `vault_ids` is reserved and requests that set it
+     * are rejected. Mid-session agent updates can change only `tools` and `mcp_servers`, require a
+     * session that is not running, and replace those arrays in full.
      *
      * @param sessionId Path parameter session_id
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      * @param title Human-readable session title.
-     * @param metadata Metadata patch. Set a key to a string to upsert it, or to null
-     *   to delete it. Omit the field to preserve.
-     * @param vaultIds Vault IDs (`vlt_*`) to attach to the session. Not yet
-     *   supported; requests setting this field are rejected. Reserved for future use.
-     * @param agent Agent configuration update. Only `tools` and `mcp_servers` are
-     *   updatable mid-session. Only valid for sessions created from an agent or
-     *   deployment reference. The session must not be running.
-     * @param budget Enforced spend ceiling for the session. Set an object to replace
-     *   the budget of a session that was created with one, or `null` to remove it;
-     *   omit to preserve. A budget cannot be added to a session created without one
-     *   (rejected with reason `budget_create_only`), and a removed budget cannot be
-     *   re-added. Allowed in any non-terminated status. Lowering `max_list_cost` to at
-     *   or below the session's consumed list cost is rejected with reason
-     *   `budget_not_raised`, and every model the…
+     * @param metadata Metadata patch. Set a key to a string to upsert it, or to null to delete it.
+     *   Omit the field to preserve.
+     * @param vaultIds Vault IDs (`vlt_*`) to attach to the session. Not yet supported; requests
+     *   setting this field are rejected. Reserved for future use.
+     * @param agent Agent configuration update. Only `tools` and `mcp_servers` are updatable
+     *   mid-session. Only valid for sessions created from an agent or deployment reference. The
+     *   session must not be running.
+     * @param budget Enforced spend ceiling for the session. Set an object to replace the budget of
+     *   a session that was created with one, or `null` to remove it; omit to preserve. A budget
+     *   cannot be added to a session created without one (rejected with reason
+     *   `budget_create_only`), and a removed budget cannot be re-added. Allowed in any
+     *   non-terminated status. Lowering `max_list_cost` to at or below the session's consumed list
+     *   cost is rejected with reason `budget_not_raised`, and every model the…
      */
     fun updateBetaSessions(
         clientConfig: ClientConfig,
@@ -534,24 +541,27 @@ errors = mapOf(
         vaultIds: List<String>? = null,
         agent: BetaManagedAgentsSessionAgentUpdate? = null,
         budget: BetaManagedAgentsBudget? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsSession {
         return updateBetaSessionsWithRawResponse(
-            clientConfig,
-            sessionId,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            title,
-            metadata,
-            vaultIds,
-            agent,
-            budget,
-            options
-        ).data
+                clientConfig,
+                sessionId,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                title,
+                metadata,
+                vaultIds,
+                agent,
+                budget,
+                options,
+            )
+            .data
     }
 
-
-    /** [updateBetaSessions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateBetaSessions], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun updateBetaSessionsWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
@@ -562,188 +572,199 @@ errors = mapOf(
         vaultIds: List<String>? = null,
         agent: BetaManagedAgentsSessionAgentUpdate? = null,
         budget: BetaManagedAgentsBudget? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaManagedAgentsSession> {
-        return SdkClient.request<BetaManagedAgentsSession>(SdkClient.RequestSpec("POST", "/v1/sessions" +
-"/${SdkClient.encodePathSegment(sessionId, name = "session_id")}?beta=true",
-config = clientConfig,
-body = SdkClient.bodyMap(
-    "title" to SdkClient.omitIfNull(title),
-    "metadata" to SdkClient.omitIfNull(metadata),
-    "vault_ids" to SdkClient.omitIfNull(vaultIds),
-    "agent" to SdkClient.omitIfNull(agent),
-    "budget" to SdkClient.omitIfNull(budget)
-),
-operationId = "updateBetaSessions",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaManagedAgentsSession>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/sessions" +
+                    "/${SdkClient.encodePathSegment(sessionId, name = "session_id")}?beta=true",
+                config = clientConfig,
+                body =
+                    SdkClient.bodyMap(
+                        "title" to SdkClient.omitIfNull(title),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                        "vault_ids" to SdkClient.omitIfNull(vaultIds),
+                        "agent" to SdkClient.omitIfNull(agent),
+                        "budget" to SdkClient.omitIfNull(budget),
+                    ),
+                operationId = "updateBetaSessions",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                    ),
+            )
+        )
     }
 
-
-
-
-
-
     /**
-     * Deletes a session permanently. Supply the session identifier for the session you want to remove. A successful
-     * response confirms deletion and includes the deleted session's identifier.
+     * Deletes a session permanently. Supply the session identifier for the session you want to
+     * remove. A successful response confirms deletion and includes the deleted session's
+     * identifier.
      *
      * @param sessionId Path parameter session_id
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun deleteBetaSessions(
         clientConfig: ClientConfig,
         sessionId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsDeletedSession {
         return deleteBetaSessionsWithRawResponse(
-            clientConfig,
-            sessionId,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                sessionId,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
-
-    /** [deleteBetaSessions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteBetaSessions], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun deleteBetaSessionsWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaManagedAgentsDeletedSession> {
-        return SdkClient.request<BetaManagedAgentsDeletedSession>(SdkClient.RequestSpec("DELETE", "/v1/sessions" +
-"/${SdkClient.encodePathSegment(sessionId, name = "session_id")}?beta=true",
-config = clientConfig,
-operationId = "deleteBetaSessions",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaManagedAgentsDeletedSession>(
+            SdkClient.RequestSpec(
+                "DELETE",
+                "/v1/sessions" +
+                    "/${SdkClient.encodePathSegment(sessionId, name = "session_id")}?beta=true",
+                config = clientConfig,
+                operationId = "deleteBetaSessions",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                    ),
+            )
+        )
     }
 
-
-
-
-
-
     /**
-     * Archives a session, marking it as archived while retaining its session record. Use this operation when the
-     * session should no longer be active; the response includes the session's `archived_at` value and other session
-     * details.
+     * Archives a session, marking it as archived while retaining its session record. Use this
+     * operation when the session should no longer be active; the response includes the session's
+     * `archived_at` value and other session details.
      *
      * @param sessionId Path parameter session_id
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun archiveBetaSessions(
         clientConfig: ClientConfig,
         sessionId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsSession {
         return archiveBetaSessionsWithRawResponse(
-            clientConfig,
-            sessionId,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                sessionId,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
-
-    /** [archiveBetaSessions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [archiveBetaSessions], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun archiveBetaSessionsWithRawResponse(
         clientConfig: ClientConfig,
         sessionId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaManagedAgentsSession> {
-        return SdkClient.request<BetaManagedAgentsSession>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/sessions/${SdkClient.encodePathSegment(sessionId, name = "session_id")}" +
-    "/archive?beta=true",
-    config = clientConfig,
-    operationId = "archiveBetaSessions",
-    extraHeaders = SdkClient.headers(
-        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-        "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-    ),
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaManagedAgentsSession>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/sessions/${SdkClient.encodePathSegment(sessionId, name = "session_id")}" +
+                    "/archive?beta=true",
+                config = clientConfig,
+                operationId = "archiveBetaSessions",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                    ),
+            )
+        )
     }
-
-
-
-
-
-
-
 }

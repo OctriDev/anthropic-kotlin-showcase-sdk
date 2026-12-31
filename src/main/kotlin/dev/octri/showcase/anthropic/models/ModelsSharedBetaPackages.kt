@@ -7,48 +7,29 @@ import com.fasterxml.jackson.annotation.JsonAnyGetter
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonValue
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Packages (and their versions) available in this environment.
- */
+/** Packages (and their versions) available in this environment. */
 data class BetaPackages(
-    /**
-     * Ubuntu/Debian packages to install
-     */
+    /** Ubuntu/Debian packages to install */
     val apt: List<String>,
-    /**
-     * Rust packages to install
-     */
+    /** Rust packages to install */
     val cargo: List<String>,
-    /**
-     * Ruby packages to install
-     */
+    /** Ruby packages to install */
     val gem: List<String>,
-    /**
-     * Go packages to install
-     */
+    /** Go packages to install */
     val go: List<String>,
-    /**
-     * Node.js packages to install
-     */
+    /** Node.js packages to install */
     val npm: List<String>,
-    /**
-     * Python packages to install
-     */
+    /** Python packages to install */
     val pip: List<String>,
-    /**
-     * Package configuration type
-     */
-    val type: BetaPackagesTypeEnum? = null
+    /** Package configuration type */
+    val type: BetaPackagesTypeEnum? = null,
 ) : SdkResource()
 
-/**
- * Package configuration type
- */
+/** Package configuration type */
 enum class BetaPackagesTypeEnum(@JsonValue val value: String) {
     PACKAGES("packages");
 
@@ -57,57 +38,42 @@ enum class BetaPackagesTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Specify packages (and optionally their versions) available in this environment. When versioning, use the version
- * semantics relevant for the package manager, e.g. for `pip` use `package==1.0.0`. You are responsible for validating
- * the package and version exist. Unversioned installs the latest. Under `limited` networking, requires
- * `networking.allow_package_managers` to be `true`.
+ * Specify packages (and optionally their versions) available in this environment. When versioning,
+ * use the version semantics relevant for the package manager, e.g. for `pip` use `package==1.0.0`.
+ * You are responsible for validating the package and version exist. Unversioned installs the
+ * latest. Under `limited` networking, requires `networking.allow_package_managers` to be `true`.
  */
 data class BetaPackagesParams(
-    /**
-     * Ubuntu/Debian packages to install
-     */
+    /** Ubuntu/Debian packages to install */
     val apt: List<String>? = null,
-    /**
-     * Rust packages to install
-     */
+    /** Rust packages to install */
     val cargo: List<String>? = null,
-    /**
-     * Ruby packages to install
-     */
+    /** Ruby packages to install */
     val gem: List<String>? = null,
-    /**
-     * Go packages to install
-     */
+    /** Go packages to install */
     val go: List<String>? = null,
-    /**
-     * Node.js packages to install
-     */
+    /** Node.js packages to install */
     val npm: List<String>? = null,
-    /**
-     * Python packages to install
-     */
+    /** Python packages to install */
     val pip: List<String>? = null,
-    /**
-     * Package configuration type
-     */
+    /** Package configuration type */
     val type: BetaPackagesParamsTypeEnum? = null,
-    /** The fields to send as null, such as `BetaPackagesParams::apt`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaPackagesParams, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaPackagesParams::apt`. Any other null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaPackagesParams, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Package configuration type
- */
+/** Package configuration type */
 enum class BetaPackagesParamsTypeEnum(@JsonValue val value: String) {
     PACKAGES("packages");
 
@@ -116,7 +82,8 @@ enum class BetaPackagesParamsTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

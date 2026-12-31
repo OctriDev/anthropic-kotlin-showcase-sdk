@@ -7,28 +7,19 @@ import com.fasterxml.jackson.annotation.JsonAnyGetter
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonValue
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaDeleteRbacGroupResponse` API schema.
- */
+/** Typed representation of the `BetaDeleteRbacGroupResponse` API schema. */
 data class BetaDeleteRbacGroupResponse(
-    /**
-     * ID of the RBAC Group.
-     */
+    /** ID of the RBAC Group. */
     val id: String,
-    /**
-     * Deleted object type. For RBAC Groups, this is always `"rbac_group_deleted"`.
-     */
-    val type: BetaDeleteRbacGroupResponseTypeEnum
+    /** Deleted object type. For RBAC Groups, this is always `"rbac_group_deleted"`. */
+    val type: BetaDeleteRbacGroupResponseTypeEnum,
 ) : SdkResource()
 
-/**
- * Deleted object type. For RBAC Groups, this is always `"rbac_group_deleted"`.
- */
+/** Deleted object type. For RBAC Groups, this is always `"rbac_group_deleted"`. */
 enum class BetaDeleteRbacGroupResponseTypeEnum(@JsonValue val value: String) {
     RBAC_GROUP_DELETED("rbac_group_deleted");
 
@@ -37,23 +28,21 @@ enum class BetaDeleteRbacGroupResponseTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaUpdateRbacGroupParams` API schema.
- */
+/** Typed representation of the `BetaUpdateRbacGroupParams` API schema. */
 data class BetaUpdateRbacGroupParams(
-    /**
-     * Name of the RBAC Group. Not uniqueness-enforced.
-     */
+    /** Name of the RBAC Group. Not uniqueness-enforced. */
     val name: String? = null,
-    /** The fields to send as null, such as `BetaUpdateRbacGroupParams::name`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaUpdateRbacGroupParams, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaUpdateRbacGroupParams::name`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaUpdateRbacGroupParams, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }

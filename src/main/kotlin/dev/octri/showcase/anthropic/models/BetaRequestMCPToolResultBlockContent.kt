@@ -14,9 +14,7 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 
-/**
- * Optional API value serialized in the `content` wire field.
- */
+/** Optional API value serialized in the `content` wire field. */
 @JsonDeserialize(using = BetaRequestMCPToolResultBlockContent.Deserializer::class)
 sealed interface BetaRequestMCPToolResultBlockContent {
     /** Chooses the branch this payload is shaped like. */
@@ -28,26 +26,38 @@ sealed interface BetaRequestMCPToolResultBlockContent {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<BetaRequestTextBlock>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    BetaRequestMCPToolResultBlockContent::class.java,
-                    "no BetaRequestMCPToolResultBlockContent branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<BetaRequestTextBlock>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaRequestMCPToolResultBlockContent::class.java,
+                        "no BetaRequestMCPToolResultBlockContent branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : BetaRequestMCPToolResultBlockContent
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<BetaRequestTextBlock>) : BetaRequestMCPToolResultBlockContent
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<BetaRequestTextBlock>) :
+        BetaRequestMCPToolResultBlockContent
 
     companion object {
         fun of(value: String): BetaRequestMCPToolResultBlockContent = StringValue(value)
-        fun of(value: List<BetaRequestTextBlock>): BetaRequestMCPToolResultBlockContent = ListValue(value)
+
+        fun of(value: List<BetaRequestTextBlock>): BetaRequestMCPToolResultBlockContent =
+            ListValue(value)
     }
 }

@@ -6,606 +6,593 @@ package dev.octri.showcase.anthropic.models
 import com.fasterxml.jackson.annotation.JsonAnyGetter
 import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonProperty
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * ``close_tab``'s config overrides.
- */
+/** ``close_tab``'s config overrides. */
 data class BetaBrowserCloseTabConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `BetaBrowserCloseTabConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaBrowserCloseTabConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaBrowserCloseTabConfig::deferLoading`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaBrowserCloseTabConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``double_click``'s config overrides.
- */
+/** ``double_click``'s config overrides. */
 data class BetaBrowserDoubleClickConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `BetaBrowserDoubleClickConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaBrowserDoubleClickConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaBrowserDoubleClickConfig::deferLoading`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaBrowserDoubleClickConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``file_upload``'s config overrides.
- */
+/** ``file_upload``'s config overrides. */
 data class BetaBrowserFileUploadConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `BetaBrowserFileUploadConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaBrowserFileUploadConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaBrowserFileUploadConfig::deferLoading`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaBrowserFileUploadConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``find``'s config overrides.
- */
+/** ``find``'s config overrides. */
 data class BetaBrowserFindConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `BetaBrowserFindConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaBrowserFindConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaBrowserFindConfig::deferLoading`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaBrowserFindConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``form_input``'s config overrides.
- */
+/** ``form_input``'s config overrides. */
 data class BetaBrowserFormInputConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `BetaBrowserFormInputConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaBrowserFormInputConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaBrowserFormInputConfig::deferLoading`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaBrowserFormInputConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``get_page_text``'s config overrides.
- */
+/** ``get_page_text``'s config overrides. */
 data class BetaBrowserGetPageTextConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `BetaBrowserGetPageTextConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaBrowserGetPageTextConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaBrowserGetPageTextConfig::deferLoading`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaBrowserGetPageTextConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``hold_key``'s config overrides.
- */
+/** ``hold_key``'s config overrides. */
 data class BetaBrowserHoldKeyConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `BetaBrowserHoldKeyConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaBrowserHoldKeyConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaBrowserHoldKeyConfig::deferLoading`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaBrowserHoldKeyConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``hover``'s config overrides.
- */
+/** ``hover``'s config overrides. */
 data class BetaBrowserHoverConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `BetaBrowserHoverConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaBrowserHoverConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaBrowserHoverConfig::deferLoading`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaBrowserHoverConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``javascript_exec``'s config overrides.
- */
+/** ``javascript_exec``'s config overrides. */
 data class BetaBrowserJavascriptExecConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
     /**
-     * The fields to send as null, such as `BetaBrowserJavascriptExecConfig::deferLoading`. Any other null is left out.
+     * The fields to send as null, such as `BetaBrowserJavascriptExecConfig::deferLoading`. Any
+     * other null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaBrowserJavascriptExecConfig, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaBrowserJavascriptExecConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``key``'s config overrides.
- */
+/** ``key``'s config overrides. */
 data class BetaBrowserKeyConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `BetaBrowserKeyConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaBrowserKeyConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaBrowserKeyConfig::deferLoading`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaBrowserKeyConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``left_click``'s config overrides.
- */
+/** ``left_click``'s config overrides. */
 data class BetaBrowserLeftClickConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `BetaBrowserLeftClickConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaBrowserLeftClickConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaBrowserLeftClickConfig::deferLoading`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaBrowserLeftClickConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``left_click_drag``'s config overrides.
- */
+/** ``left_click_drag``'s config overrides. */
 data class BetaBrowserLeftClickDragConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
     /**
-     * The fields to send as null, such as `BetaBrowserLeftClickDragConfig::deferLoading`. Any other null is left out.
+     * The fields to send as null, such as `BetaBrowserLeftClickDragConfig::deferLoading`. Any other
+     * null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaBrowserLeftClickDragConfig, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaBrowserLeftClickDragConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``left_mouse_down``'s config overrides.
- */
+/** ``left_mouse_down``'s config overrides. */
 data class BetaBrowserLeftMouseDownConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
     /**
-     * The fields to send as null, such as `BetaBrowserLeftMouseDownConfig::deferLoading`. Any other null is left out.
+     * The fields to send as null, such as `BetaBrowserLeftMouseDownConfig::deferLoading`. Any other
+     * null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaBrowserLeftMouseDownConfig, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaBrowserLeftMouseDownConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``left_mouse_up``'s config overrides.
- */
+/** ``left_mouse_up``'s config overrides. */
 data class BetaBrowserLeftMouseUpConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `BetaBrowserLeftMouseUpConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaBrowserLeftMouseUpConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaBrowserLeftMouseUpConfig::deferLoading`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaBrowserLeftMouseUpConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``list_tabs``'s config overrides.
- */
+/** ``list_tabs``'s config overrides. */
 data class BetaBrowserListTabsConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `BetaBrowserListTabsConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaBrowserListTabsConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaBrowserListTabsConfig::deferLoading`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaBrowserListTabsConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``middle_click``'s config overrides.
- */
+/** ``middle_click``'s config overrides. */
 data class BetaBrowserMiddleClickConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `BetaBrowserMiddleClickConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaBrowserMiddleClickConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaBrowserMiddleClickConfig::deferLoading`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaBrowserMiddleClickConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``mouse_move``'s config overrides.
- */
+/** ``mouse_move``'s config overrides. */
 data class BetaBrowserMouseMoveConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `BetaBrowserMouseMoveConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaBrowserMouseMoveConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaBrowserMouseMoveConfig::deferLoading`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaBrowserMouseMoveConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``navigate``'s config overrides.
- */
+/** ``navigate``'s config overrides. */
 data class BetaBrowserNavigateConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `BetaBrowserNavigateConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaBrowserNavigateConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaBrowserNavigateConfig::deferLoading`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaBrowserNavigateConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``new_tab``'s config overrides.
- */
+/** ``new_tab``'s config overrides. */
 data class BetaBrowserNewTabConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `BetaBrowserNewTabConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaBrowserNewTabConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaBrowserNewTabConfig::deferLoading`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaBrowserNewTabConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``read_console``'s config overrides.
- */
+/** ``read_console``'s config overrides. */
 data class BetaBrowserReadConsoleConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `BetaBrowserReadConsoleConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaBrowserReadConsoleConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaBrowserReadConsoleConfig::deferLoading`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaBrowserReadConsoleConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``read_network``'s config overrides.
- */
+/** ``read_network``'s config overrides. */
 data class BetaBrowserReadNetworkConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `BetaBrowserReadNetworkConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaBrowserReadNetworkConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaBrowserReadNetworkConfig::deferLoading`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaBrowserReadNetworkConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``read_page``'s config overrides.
- */
+/** ``read_page``'s config overrides. */
 data class BetaBrowserReadPageConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `BetaBrowserReadPageConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaBrowserReadPageConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaBrowserReadPageConfig::deferLoading`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaBrowserReadPageConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``right_click``'s config overrides.
- */
+/** ``right_click``'s config overrides. */
 data class BetaBrowserRightClickConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `BetaBrowserRightClickConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaBrowserRightClickConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaBrowserRightClickConfig::deferLoading`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaBrowserRightClickConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``screenshot``'s config overrides.
- */
+/** ``screenshot``'s config overrides. */
 data class BetaBrowserScreenshotConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `BetaBrowserScreenshotConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaBrowserScreenshotConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaBrowserScreenshotConfig::deferLoading`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaBrowserScreenshotConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``scroll``'s config overrides.
- */
+/** ``scroll``'s config overrides. */
 data class BetaBrowserScrollConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `BetaBrowserScrollConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaBrowserScrollConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaBrowserScrollConfig::deferLoading`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaBrowserScrollConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``scroll_to``'s config overrides.
- */
+/** ``scroll_to``'s config overrides. */
 data class BetaBrowserScrollToConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `BetaBrowserScrollToConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaBrowserScrollToConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaBrowserScrollToConfig::deferLoading`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaBrowserScrollToConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * One open browser tab reported in a `browser_state` block's `tabs` inventory. `tab_id` is the caller-assigned
- * identifier for the tab; `title` and `url` describe the page the tab is currently showing and may be empty strings (a
- * blank tab legitimately has both empty). `active` marks the tab that is active after this call; whenever `tabs` is
- * non-empty, exactly one entry is marked.
+ * One open browser tab reported in a `browser_state` block's `tabs` inventory. `tab_id` is the
+ * caller-assigned identifier for the tab; `title` and `url` describe the page the tab is currently
+ * showing and may be empty strings (a blank tab legitimately has both empty). `active` marks the
+ * tab that is active after this call; whenever `tabs` is non-empty, exactly one entry is marked.
  */
 data class BetaBrowserStateTabEntry(
-    /**
-     * The caller-assigned identifier for this tab, unique within the inventory.
-     */
+    /** The caller-assigned identifier for this tab, unique within the inventory. */
     @JsonProperty("tab_id") val tabId: String,
-    /**
-     * The title of the page the tab is showing. May be empty.
-     */
+    /** The title of the page the tab is showing. May be empty. */
     val title: String,
-    /**
-     * The URL of the page the tab is showing. May be empty.
-     */
+    /** The URL of the page the tab is showing. May be empty. */
     val url: String,
     /**
-     * Whether this tab is the active tab after this call. Whenever `tabs` is non-empty, exactly one entry is marked
-     * `active: true`.
+     * Whether this tab is the active tab after this call. Whenever `tabs` is non-empty, exactly one
+     * entry is marked `active: true`.
      */
-    val active: Boolean? = null
+    val active: Boolean? = null,
 ) : SdkResource()
 
-/**
- * ``switch_tab``'s config overrides.
- */
+/** ``switch_tab``'s config overrides. */
 data class BetaBrowserSwitchTabConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `BetaBrowserSwitchTabConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaBrowserSwitchTabConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaBrowserSwitchTabConfig::deferLoading`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaBrowserSwitchTabConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }

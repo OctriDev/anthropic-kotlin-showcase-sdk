@@ -18,37 +18,33 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
- * Specification for an Agent. Provide a specific `version` or use the short-form `agent="agent_id"` for the most recent
- * version
+ * Specification for an Agent. Provide a specific `version` or use the short-form `agent="agent_id"`
+ * for the most recent version
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAgentParams(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
+    /** Required enumerated value serialized in the `type` wire field. */
     val type: BetaManagedAgentsAgentParamsTypeEnum,
-    /**
-     * The `agent` ID.
-     */
+    /** The `agent` ID. */
     val id: String,
     /**
-     * The specific `agent` version to use. Omit to use the latest version. Must be at least 1 if specified.
+     * The specific `agent` version to use. Omit to use the latest version. Must be at least 1 if
+     * specified.
      */
-    val version: Int? = null
-) : SdkResource(),
-BetaManagedAgentsAgentUnionParams,
-BetaManagedAgentsCreateSessionAgentUnionParamsChoice,
-BetaManagedAgentsMultiagentRosterEntryParamsChoice
+    val version: Int? = null,
+) :
+    SdkResource(),
+    BetaManagedAgentsAgentUnionParams,
+    BetaManagedAgentsCreateSessionAgentUnionParamsChoice,
+    BetaManagedAgentsMultiagentRosterEntryParamsChoice
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
+/** Required enumerated value serialized in the `type` wire field. */
 enum class BetaManagedAgentsAgentParamsTypeEnum(@JsonValue val value: String) {
     AGENT("agent");
 
@@ -57,68 +53,61 @@ enum class BetaManagedAgentsAgentParamsTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Reference to an `agent` plus optional configuration overrides. Each provided field replaces the agent's value for the
- * caller's use; the agent resource is unchanged.
+ * Reference to an `agent` plus optional configuration overrides. Each provided field replaces the
+ * agent's value for the caller's use; the agent resource is unchanged.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAgentWithOverridesParams(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
+    /** Required enumerated value serialized in the `type` wire field. */
     val type: BetaManagedAgentsAgentWithOverridesParamsTypeEnum,
-    /**
-     * The `agent` ID.
-     */
+    /** The `agent` ID. */
     val id: String,
-    /**
-     * The specific `agent` version to use. Omit to use the latest version.
-     */
+    /** The specific `agent` version to use. Omit to use the latest version. */
     val version: Int? = null,
     /**
-     * Replacement model. Accepts the model string, e.g. `claude-opus-5`, or a `model_config` object. Omit to use the
-     * agent's model.
+     * Replacement model. Accepts the model string, e.g. `claude-opus-5`, or a `model_config`
+     * object. Omit to use the agent's model.
      */
     val model: BetaManagedAgentsModelParams? = null,
     /**
-     * Replacement system prompt. Up to 100,000 characters. Set to null to clear the agent's system prompt; omit to
-     * preserve it.
+     * Replacement system prompt. Up to 100,000 characters. Set to null to clear the agent's system
+     * prompt; omit to preserve it.
      */
     val system: String? = null,
     /**
-     * Replacement tool list. Full replacement: the provided array becomes the tool configuration. Send an empty array
-     * to clear; omit to preserve the agent's tools.
+     * Replacement tool list. Full replacement: the provided array becomes the tool configuration.
+     * Send an empty array to clear; omit to preserve the agent's tools.
      */
     val tools: List<BetaManagedAgentsAgentToolParams>? = null,
     /**
-     * Replacement MCP server list. Full replacement: the provided array becomes the MCP servers. Send an empty array to
-     * clear; omit to preserve the agent's servers.
+     * Replacement MCP server list. Full replacement: the provided array becomes the MCP servers.
+     * Send an empty array to clear; omit to preserve the agent's servers.
      */
     @JsonProperty("mcp_servers") val mcpServers: List<BetaManagedAgentsMCPServerParams>? = null,
     /**
-     * Replacement skill list. Full replacement: the provided array becomes the skills. Send an empty array to clear;
-     * omit to preserve the agent's skills.
+     * Replacement skill list. Full replacement: the provided array becomes the skills. Send an
+     * empty array to clear; omit to preserve the agent's skills.
      */
     val skills: List<BetaManagedAgentsSkillParams>? = null,
     /**
-     * The fields to send as null, such as `BetaManagedAgentsAgentWithOverridesParams::system`. Any other null is left
-     * out.
+     * The fields to send as null, such as `BetaManagedAgentsAgentWithOverridesParams::system`. Any
+     * other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaManagedAgentsAgentWithOverridesParams, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaManagedAgentsAgentWithOverridesParams, Any?>> = emptySet(),
 ) : SdkResource(), BetaManagedAgentsCreateSessionAgentUnionParamsChoice {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
+/** Required enumerated value serialized in the `type` wire field. */
 enum class BetaManagedAgentsAgentWithOverridesParamsTypeEnum(@JsonValue val value: String) {
     AGENT_WITH_OVERRIDES("agent_with_overrides");
 
@@ -127,14 +116,13 @@ enum class BetaManagedAgentsAgentWithOverridesParamsTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaManagedAgentsCreateSessionAgentUnionParams` API schema.
- */
+/** Typed representation of the `BetaManagedAgentsCreateSessionAgentUnionParams` API schema. */
 @JsonDeserialize(using = BetaManagedAgentsCreateSessionAgentUnionParams.Deserializer::class)
 sealed interface BetaManagedAgentsCreateSessionAgentUnionParams {
     /** Chooses the branch this payload is shaped like. */
@@ -145,9 +133,8 @@ sealed interface BetaManagedAgentsCreateSessionAgentUnionParams {
         ): BetaManagedAgentsCreateSessionAgentUnionParams {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out BetaManagedAgentsCreateSessionAgentUnionParams>> = listOf(
-                BetaManagedAgentsCreateSessionAgentUnionParamsChoice::class.java
-            )
+            val objectTypes: List<Class<out BetaManagedAgentsCreateSessionAgentUnionParams>> =
+                listOf(BetaManagedAgentsCreateSessionAgentUnionParamsChoice::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -156,140 +143,147 @@ sealed interface BetaManagedAgentsCreateSessionAgentUnionParams {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    BetaManagedAgentsCreateSessionAgentUnionParams::class.java,
-                    "no BetaManagedAgentsCreateSessionAgentUnionParams branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaManagedAgentsCreateSessionAgentUnionParams::class.java,
+                        "no BetaManagedAgentsCreateSessionAgentUnionParams branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : BetaManagedAgentsCreateSessionAgentUnionParams
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        BetaManagedAgentsCreateSessionAgentUnionParams
 
     companion object {
         fun of(value: String): BetaManagedAgentsCreateSessionAgentUnionParams = StringValue(value)
     }
 }
 
-/**
- * Required API value serialized in the `agent` wire field.
- */
+/** Required API value serialized in the `agent` wire field. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaManagedAgentsCreateSessionAgentUnionParamsChoice.Unknown::class
+    defaultImpl = BetaManagedAgentsCreateSessionAgentUnionParamsChoice.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaManagedAgentsAgentParams::class, name = "agent"),
-    JsonSubTypes.Type(value = BetaManagedAgentsAgentWithOverridesParams::class, name = "agent_with_overrides")
+    JsonSubTypes.Type(
+        value = BetaManagedAgentsAgentWithOverridesParams::class,
+        name = "agent_with_overrides",
+    ),
 )
-sealed interface BetaManagedAgentsCreateSessionAgentUnionParamsChoice : BetaManagedAgentsCreateSessionAgentUnionParams {
+sealed interface BetaManagedAgentsCreateSessionAgentUnionParamsChoice :
+    BetaManagedAgentsCreateSessionAgentUnionParams {
     /**
-     * A [BetaManagedAgentsCreateSessionAgentUnionParamsChoice] whose `type` names no branch this SDK knows, kept as
-     * received.
+     * A [BetaManagedAgentsCreateSessionAgentUnionParamsChoice] whose `type` names no branch this
+     * SDK knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaManagedAgentsCreateSessionAgentUnionParamsChoice {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) :
+        BetaManagedAgentsCreateSessionAgentUnionParamsChoice {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Request parameters for creating a `session`.
- */
+/** Request parameters for creating a `session`. */
 data class BetaManagedAgentsCreateSessionParams(
     /**
-     * Agent identifier. Accepts the `agent` ID string, which pins the latest version for the session, or an `agent`
-     * object with both id and version specified.
+     * Agent identifier. Accepts the `agent` ID string, which pins the latest version for the
+     * session, or an `agent` object with both id and version specified.
      */
     val agent: BetaManagedAgentsCreateSessionAgentUnionParams,
-    /**
-     * ID of the `environment` defining the container configuration for this session.
-     */
+    /** ID of the `environment` defining the container configuration for this session. */
     @JsonProperty("environment_id") val environmentId: String,
-    /**
-     * Human-readable session title.
-     */
+    /** Human-readable session title. */
     val title: String? = null,
     /**
-     * Arbitrary key-value metadata attached to the session. Maximum 16 pairs, keys up to 64 chars, values up to 512
-     * chars.
+     * Arbitrary key-value metadata attached to the session. Maximum 16 pairs, keys up to 64 chars,
+     * values up to 512 chars.
      */
     val metadata: Map<String, String>? = null,
-    /**
-     * Resources (e.g. repositories, files) to mount into the session's container.
-     */
+    /** Resources (e.g. repositories, files) to mount into the session's container. */
     val resources: List<BetaManagedAgentsSessionResourceParams>? = null,
-    /**
-     * Vault IDs for stored credentials the agent can use during the session.
-     */
+    /** Vault IDs for stored credentials the agent can use during the session. */
     @JsonProperty("vault_ids") val vaultIds: List<String>? = null,
     /**
-     * Initial events to send to the `session` at creation, processed in order. Supports `user.message` and
-     * `user.define_outcome` events. Maximum 50 events.
+     * Initial events to send to the `session` at creation, processed in order. Supports
+     * `user.message` and `user.define_outcome` events. Maximum 50 events.
      */
-    @JsonProperty("initial_events") val initialEvents: List<BetaManagedAgentsSessionInitialEventParams>? = null,
+    @JsonProperty("initial_events")
+    val initialEvents: List<BetaManagedAgentsSessionInitialEventParams>? = null,
     /**
-     * Enforced spend ceiling for the session. Omit to create an uncapped session. Every model the session can run — the
-     * agent's model and each callable agent's model — must have a public list price, or the request is rejected with
-     * reason `model_not_budgetable`.
+     * Enforced spend ceiling for the session. Omit to create an uncapped session. Every model the
+     * session can run — the agent's model and each callable agent's model — must have a public list
+     * price, or the request is rejected with reason `model_not_budgetable`.
      */
     val budget: BetaManagedAgentsBudget? = null,
     /**
-     * The fields to send as null, such as `BetaManagedAgentsCreateSessionParams::title`. Any other null is left out.
+     * The fields to send as null, such as `BetaManagedAgentsCreateSessionParams::title`. Any other
+     * null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaManagedAgentsCreateSessionParams, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaManagedAgentsCreateSessionParams, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Paginated list of sessions.
- */
+/** Paginated list of sessions. */
 data class BetaManagedAgentsListSessions(
-    /**
-     * List of sessions.
-     */
+    /** List of sessions. */
     val data: List<BetaManagedAgentsSession>? = null,
-    /**
-     * Opaque cursor for the next page. Null when no more results.
-     */
+    /** Opaque cursor for the next page. Null when no more results. */
     @JsonProperty("next_page") val nextPage: String? = null,
     /**
-     * Opaque cursor for the previous page. Null when on the first page. Pass as the `page` parameter to navigate
-     * backward.
+     * Opaque cursor for the previous page. Null when on the first page. Pass as the `page`
+     * parameter to navigate backward.
      */
-    @JsonProperty("prev_page") val prevPage: String? = null
+    @JsonProperty("prev_page") val prevPage: String? = null,
 ) : SdkResource()
 
 /**
- * An event sent to the `session` immediately after it is created. Supports `user.message` and `user.define_outcome`.
+ * An event sent to the `session` immediately after it is created. Supports `user.message` and
+ * `user.define_outcome`.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaManagedAgentsSessionInitialEventParams.Unknown::class
+    defaultImpl = BetaManagedAgentsSessionInitialEventParams.Unknown::class,
 )
 @JsonSubTypes(
-    JsonSubTypes.Type(value = BetaManagedAgentsUserMessageEventParams::class, name = "user.message"),
-    JsonSubTypes.Type(value = BetaManagedAgentsUserDefineOutcomeEventParams::class, name = "user.define_outcome")
+    JsonSubTypes.Type(
+        value = BetaManagedAgentsUserMessageEventParams::class,
+        name = "user.message",
+    ),
+    JsonSubTypes.Type(
+        value = BetaManagedAgentsUserDefineOutcomeEventParams::class,
+        name = "user.define_outcome",
+    ),
 )
 sealed interface BetaManagedAgentsSessionInitialEventParams {
-    /** A [BetaManagedAgentsSessionInitialEventParams] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaManagedAgentsSessionInitialEventParams {
+    /**
+     * A [BetaManagedAgentsSessionInitialEventParams] whose `type` names no branch this SDK knows,
+     * kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaManagedAgentsSessionInitialEventParams {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

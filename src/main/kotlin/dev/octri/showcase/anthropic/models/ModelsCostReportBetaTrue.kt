@@ -7,122 +7,119 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Typed representation of the `BetaAnalyticsCostBucketedResponse` API schema.
- */
+/** Typed representation of the `BetaAnalyticsCostBucketedResponse` API schema. */
 data class BetaAnalyticsCostBucketedResponse(
     /**
-     * Time buckets for this page, oldest first: one per `bucket_width` interval, including intervals with no data
-     * (their `results` list is empty). A page holds at most `limit` buckets.
+     * Time buckets for this page, oldest first: one per `bucket_width` interval, including
+     * intervals with no data (their `results` list is empty). A page holds at most `limit` buckets.
      */
     val data: List<BetaAnalyticsCostReportTimeBucket>,
     /**
-     * RFC 3339 timestamp of the export this response was served from. Null when no export yet covers any part of the
-     * requested range, in which case every bucket's `results` list is empty. Buckets beyond this watermark are
-     * incomplete; for stable results, set `ending_at` to this value or earlier. Data is typically refreshed every 4
-     * hours but not final until about 30 days after the usage date (late-arriving events, reconciliation adjustments).
+     * RFC 3339 timestamp of the export this response was served from. Null when no export yet
+     * covers any part of the requested range, in which case every bucket's `results` list is empty.
+     * Buckets beyond this watermark are incomplete; for stable results, set `ending_at` to this
+     * value or earlier. Data is typically refreshed every 4 hours but not final until about 30 days
+     * after the usage date (late-arriving events, reconciliation adjustments).
      */
     @get:JsonInclude @JsonProperty("data_refreshed_at") val dataRefreshedAt: String?,
     /**
-     * Whether another page is available. When true, pass `next_page` as the `page` parameter to fetch it.
+     * Whether another page is available. When true, pass `next_page` as the `page` parameter to
+     * fetch it.
      */
     @JsonProperty("has_more") val hasMore: Boolean,
     /**
-     * Opaque cursor for the next page, or null when `has_more` is false. Pass it as the `page` parameter, keeping the
-     * other parameters unchanged. A cursor can expire after the underlying data refreshes; the request then returns
-     * HTTP 410 and pagination must restart from the first page.
+     * Opaque cursor for the next page, or null when `has_more` is false. Pass it as the `page`
+     * parameter, keeping the other parameters unchanged. A cursor can expire after the underlying
+     * data refreshes; the request then returns HTTP 410 and pagination must restart from the first
+     * page.
      */
     @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
-    /**
-     * ID of the Organization.
-     */
-    @JsonProperty("organization_id") val organizationId: String
+    /** ID of the Organization. */
+    @JsonProperty("organization_id") val organizationId: String,
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaAnalyticsCostBucketedResult` API schema.
- */
+/** Typed representation of the `BetaAnalyticsCostBucketedResult` API schema. */
 data class BetaAnalyticsCostBucketedResult(
-    /**
-     * Amount (post-discount, pre-credit) in fractional cents.
-     */
+    /** Amount (post-discount, pre-credit) in fractional cents. */
     val amount: String,
     /**
-     * Context-window pricing tier of the usage or cost. Null unless `context_window` is in `group_by[]`; it can also be
-     * null on grouped rows with no context-window tier, such as code execution.
+     * Context-window pricing tier of the usage or cost. Null unless `context_window` is in
+     * `group_by[]`; it can also be null on grouped rows with no context-window tier, such as code
+     * execution.
      */
-    @get:JsonInclude @JsonProperty("context_window") val contextWindow: BetaMessagesUsageReportContextWindow?,
+    @get:JsonInclude
+    @JsonProperty("context_window")
+    val contextWindow: BetaMessagesUsageReportContextWindow?,
     /**
      * Cost component when `group_by[]=cost_type`; null otherwise (amount is the combined total).
      */
     @get:JsonInclude @JsonProperty("cost_type") val costType: BetaAnalyticsCostType?,
-    /**
-     * Currency code for the cost amount. Currently always `"USD"`.
-     */
+    /** Currency code for the cost amount. Currently always `"USD"`. */
     val currency: BetaAnalyticsCostBucketedResultCurrencyEnum,
     /**
-     * Inference region of the usage or cost. Null unless `inference_geo` is in `group_by[]`; it can also be null on
-     * grouped rows where the region is not set (the rows that `inference_geos[]=not_available` matches).
+     * Inference region of the usage or cost. Null unless `inference_geo` is in `group_by[]`; it can
+     * also be null on grouped rows where the region is not set (the rows that
+     * `inference_geos[]=not_available` matches).
      */
     @get:JsonInclude @JsonProperty("inference_geo") val inferenceGeo: BetaInferenceGeo?,
-    /**
-     * List-price amount (pre-discount) in fractional cents.
-     */
+    /** List-price amount (pre-discount) in fractional cents. */
     @JsonProperty("list_amount") val listAmount: String,
     /**
-     * Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example,
-     * `claude-opus-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost
-     * is not attributed to a specific model, such as code execution.
+     * Model that produced the usage or cost, as a model name in the form the `models[]` filter
+     * accepts (for example, `claude-opus-5`). Null unless `model` is in `group_by[]`; it can also
+     * be null on grouped rows whose usage or cost is not attributed to a specific model, such as
+     * code execution.
      */
     @get:JsonInclude val model: String?,
     /**
-     * Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on
-     * grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`,
-     * `office_agent`, `claude_in_chrome`, `claude_design`, and `claude-tag`. `claude-tag` is Claude Tag, the Claude
-     * product in Slack. Some unattributed usage is reported as "other".
+     * Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it
+     * can also be null on grouped rows whose usage cannot be attributed to a known surface. Values
+     * include `chat`, `claude_code`, `cowork`, `office_agent`, `claude_in_chrome`, `claude_design`,
+     * and `claude-tag`. `claude-tag` is Claude Tag, the Claude product in Slack. Some unattributed
+     * usage is reported as "other".
      */
     @get:JsonInclude val product: String?,
     /**
-     * RBAC group (team) the usage is attributed to, in the public tagged `rbac_group_...` spelling — the same spelling
-     * the activity resources use for this key, so the same team has one id across resources and it round-trips as an
-     * `rbac_group_ids[]` filter value. Populated only when `rbac_group_id` is in `group_by[]`. Any-membership
-     * semantics: a user in several groups contributes their full usage to each of those groups' rows, so the
-     * named-group rows overlap and their sum can…
+     * RBAC group (team) the usage is attributed to, in the public tagged `rbac_group_...` spelling
+     * — the same spelling the activity resources use for this key, so the same team has one id
+     * across resources and it round-trips as an `rbac_group_ids[]` filter value. Populated only
+     * when `rbac_group_id` is in `group_by[]`. Any-membership semantics: a user in several groups
+     * contributes their full usage to each of those groups' rows, so the named-group rows overlap
+     * and their sum can…
      */
     @get:JsonInclude @JsonProperty("rbac_group_id") val rbacGroupId: String?,
     /**
-     * Number of API requests in this row's scope. Null when `group_by` includes `cost_type` or `token_type` (the count
-     * has no per-component attribution; read it from the ungrouped response). For sandbox / code-execution events, this
-     * counts execution spans rather than HTTP requests (these rows surface with `product: null`).
+     * Number of API requests in this row's scope. Null when `group_by` includes `cost_type` or
+     * `token_type` (the count has no per-component attribution; read it from the ungrouped
+     * response). For sandbox / code-execution events, this counts execution spans rather than HTTP
+     * requests (these rows surface with `product: null`).
      */
     @get:JsonInclude val requests: Long?,
     /**
-     * Slack channel the usage originated from. Populated only when `slack_channel_id` is in `group_by[]`; null for
-     * usage outside Slack (and for rows recorded before channel attribution was enabled).
+     * Slack channel the usage originated from. Populated only when `slack_channel_id` is in
+     * `group_by[]`; null for usage outside Slack (and for rows recorded before channel attribution
+     * was enabled).
      */
     @get:JsonInclude @JsonProperty("slack_channel_id") val slackChannelId: String?,
     /**
-     * Inference speed mode of the usage or cost: `fast` or `standard`. Null unless `speed` is in `group_by[]`.
+     * Inference speed mode of the usage or cost: `fast` or `standard`. Null unless `speed` is in
+     * `group_by[]`.
      */
     @get:JsonInclude val speed: BetaAnalyticsCostBucketedResultSpeedPresetEnum?,
-    /**
-     * Token type when `group_by[]=token_type` and `cost_type=tokens`; null otherwise.
-     */
-    @get:JsonInclude @JsonProperty("token_type") val tokenType: BetaCostReportTokenType?
+    /** Token type when `group_by[]=token_type` and `cost_type=tokens`; null otherwise. */
+    @get:JsonInclude @JsonProperty("token_type") val tokenType: BetaCostReportTokenType?,
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaMessagesUsageReportContextWindow` API schema.
- */
-class BetaMessagesUsageReportContextWindow private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaMessagesUsageReportContextWindow && value == other.value
+/** Typed representation of the `BetaMessagesUsageReportContextWindow` API schema. */
+class BetaMessagesUsageReportContextWindow private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaMessagesUsageReportContextWindow && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -131,18 +128,18 @@ class BetaMessagesUsageReportContextWindow private constructor(
         @JvmField val V200K_1M = BetaMessagesUsageReportContextWindow("200k-1M")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaMessagesUsageReportContextWindow(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaMessagesUsageReportContextWindow(value)
     }
 }
 
-/**
- * Typed representation of the `BetaAnalyticsCostType` API schema.
- */
-class BetaAnalyticsCostType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaAnalyticsCostType && value == other.value
+/** Typed representation of the `BetaAnalyticsCostType` API schema. */
+class BetaAnalyticsCostType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaAnalyticsCostType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -152,13 +149,12 @@ class BetaAnalyticsCostType private constructor(
         @JvmField val WEB_SEARCH = BetaAnalyticsCostType("web_search")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaAnalyticsCostType(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaAnalyticsCostType(value)
     }
 }
 
-/**
- * Currency code for the cost amount. Currently always `"USD"`.
- */
+/** Currency code for the cost amount. Currently always `"USD"`. */
 enum class BetaAnalyticsCostBucketedResultCurrencyEnum(@JsonValue val value: String) {
     USD("USD");
 
@@ -167,19 +163,18 @@ enum class BetaAnalyticsCostBucketedResultCurrencyEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaInferenceGeo` API schema.
- */
-class BetaInferenceGeo private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Typed representation of the `BetaInferenceGeo` API schema. */
+class BetaInferenceGeo private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is BetaInferenceGeo && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -188,19 +183,19 @@ class BetaInferenceGeo private constructor(
         @JvmField val US = BetaInferenceGeo("us")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaInferenceGeo(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaInferenceGeo(value)
     }
 }
 
-/**
- * Required enumerated value serialized in the `speed` wire field.
- */
-class BetaAnalyticsCostBucketedResultSpeedPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Required enumerated value serialized in the `speed` wire field. */
+class BetaAnalyticsCostBucketedResultSpeedPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is BetaAnalyticsCostBucketedResultSpeedPresetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -209,116 +204,95 @@ class BetaAnalyticsCostBucketedResultSpeedPresetEnum private constructor(
         @JvmField val STANDARD = BetaAnalyticsCostBucketedResultSpeedPresetEnum("standard")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaAnalyticsCostBucketedResultSpeedPresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaAnalyticsCostBucketedResultSpeedPresetEnum(value)
     }
 }
 
-/**
- * Typed representation of the `BetaCostReportTokenType` API schema.
- */
-class BetaCostReportTokenType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaCostReportTokenType && value == other.value
+/** Typed representation of the `BetaCostReportTokenType` API schema. */
+class BetaCostReportTokenType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaCostReportTokenType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val CACHE_CREATION_EPHEMERAL_1H_INPUT_TOKENS = BetaCostReportTokenType(
-            "cache_creation.ephemeral_1h_input_tokens"
-        )
+        val CACHE_CREATION_EPHEMERAL_1H_INPUT_TOKENS =
+            BetaCostReportTokenType("cache_creation.ephemeral_1h_input_tokens")
         @JvmField
-        val CACHE_CREATION_EPHEMERAL_5M_INPUT_TOKENS = BetaCostReportTokenType(
-            "cache_creation.ephemeral_5m_input_tokens"
-        )
+        val CACHE_CREATION_EPHEMERAL_5M_INPUT_TOKENS =
+            BetaCostReportTokenType("cache_creation.ephemeral_5m_input_tokens")
         @JvmField val CACHE_READ_INPUT_TOKENS = BetaCostReportTokenType("cache_read_input_tokens")
         @JvmField val OUTPUT_TOKENS = BetaCostReportTokenType("output_tokens")
         @JvmField val UNCACHED_INPUT_TOKENS = BetaCostReportTokenType("uncached_input_tokens")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaCostReportTokenType(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaCostReportTokenType(value)
     }
 }
 
-/**
- * Typed representation of the `BetaAnalyticsCostReportTimeBucket` API schema.
- */
+/** Typed representation of the `BetaAnalyticsCostReportTimeBucket` API schema. */
 data class BetaAnalyticsCostReportTimeBucket(
-    /**
-     * End of the time bucket (exclusive) in RFC 3339 format.
-     */
+    /** End of the time bucket (exclusive) in RFC 3339 format. */
     @JsonProperty("ending_at") val endingAt: OffsetDateTime,
     /**
-     * Rows for this time bucket. Empty when the bucket has no data; otherwise a single combined row when `group_by[]`
-     * is omitted, or one row per group (subject to the per-bucket group cap described on the `group_by[]` parameter).
+     * Rows for this time bucket. Empty when the bucket has no data; otherwise a single combined row
+     * when `group_by[]` is omitted, or one row per group (subject to the per-bucket group cap
+     * described on the `group_by[]` parameter).
      */
     val results: List<BetaAnalyticsCostBucketedResult>,
-    /**
-     * Start of the time bucket (inclusive) in RFC 3339 format.
-     */
-    @JsonProperty("starting_at") val startingAt: OffsetDateTime
+    /** Start of the time bucket (inclusive) in RFC 3339 format. */
+    @JsonProperty("starting_at") val startingAt: OffsetDateTime,
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaCostReportItem` API schema.
- */
+/** Typed representation of the `BetaCostReportItem` API schema. */
 data class BetaCostReportItem(
-    /**
-     * Currency code for the cost amount. Currently always `"USD"`.
-     */
+    /** Currency code for the cost amount. Currently always `"USD"`. */
     val currency: String,
     /**
-     * Cost amount in lowest currency units (e.g. cents) as a decimal string. For example, `"123.45"` in `"USD"`
-     * represents `$1.23`.
+     * Cost amount in lowest currency units (e.g. cents) as a decimal string. For example,
+     * `"123.45"` in `"USD"` represents `$1.23`.
      */
     val amount: String,
     /**
-     * ID of the Workspace this cost is associated with. `null` if not grouping by workspace or for the default
-     * workspace.
+     * ID of the Workspace this cost is associated with. `null` if not grouping by workspace or for
+     * the default workspace.
      */
     @get:JsonInclude @JsonProperty("workspace_id") val workspaceId: String?,
-    /**
-     * Description of the cost item. `null` if not grouping by description.
-     */
+    /** Description of the cost item. `null` if not grouping by description. */
     @get:JsonInclude val description: String?,
-    /**
-     * Type of cost. `null` if not grouping by description.
-     */
+    /** Type of cost. `null` if not grouping by description. */
     @get:JsonInclude @JsonProperty("cost_type") val costType: BetaCostType?,
-    /**
-     * Input context window used. `null` if not grouping by description or for non-token costs.
-     */
-    @get:JsonInclude @JsonProperty("context_window") val contextWindow: BetaMessagesUsageReportContextWindow?,
-    /**
-     * Model name used. `null` if not grouping by description or for non-token costs.
-     */
+    /** Input context window used. `null` if not grouping by description or for non-token costs. */
+    @get:JsonInclude
+    @JsonProperty("context_window")
+    val contextWindow: BetaMessagesUsageReportContextWindow?,
+    /** Model name used. `null` if not grouping by description or for non-token costs. */
     @get:JsonInclude val model: String?,
-    /**
-     * Service tier used. `null` if not grouping by description or for non-token costs.
-     */
+    /** Service tier used. `null` if not grouping by description or for non-token costs. */
     @get:JsonInclude @JsonProperty("service_tier") val serviceTier: BetaCostReportServiceTier?,
-    /**
-     * Type of token. `null` if not grouping by description or for non-token costs.
-     */
+    /** Type of token. `null` if not grouping by description or for non-token costs. */
     @get:JsonInclude @JsonProperty("token_type") val tokenType: BetaCostReportTokenType?,
     /**
-     * Inference geo used matching requests' `inference_geo` parameter if set, otherwise the workspace's
-     * `default_inference_geo`. For models that do not support specifying `inference_geo` the value is
-     * `"not_available"`. Always `null` if not grouping by inference geo.
+     * Inference geo used matching requests' `inference_geo` parameter if set, otherwise the
+     * workspace's `default_inference_geo`. For models that do not support specifying
+     * `inference_geo` the value is `"not_available"`. Always `null` if not grouping by inference
+     * geo.
      */
-    @get:JsonInclude @JsonProperty("inference_geo") val inferenceGeo: BetaInferenceGeoFilter?
+    @get:JsonInclude @JsonProperty("inference_geo") val inferenceGeo: BetaInferenceGeoFilter?,
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaCostType` API schema.
- */
-class BetaCostType private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Typed representation of the `BetaCostType` API schema. */
+class BetaCostType private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is BetaCostType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -329,18 +303,18 @@ class BetaCostType private constructor(
         @JvmField val WEB_SEARCH = BetaCostType("web_search")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaCostType(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaCostType(value)
     }
 }
 
-/**
- * Typed representation of the `BetaCostReportServiceTier` API schema.
- */
-class BetaCostReportServiceTier private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaCostReportServiceTier && value == other.value
+/** Typed representation of the `BetaCostReportServiceTier` API schema. */
+class BetaCostReportServiceTier private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaCostReportServiceTier && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -349,18 +323,18 @@ class BetaCostReportServiceTier private constructor(
         @JvmField val STANDARD = BetaCostReportServiceTier("standard")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaCostReportServiceTier(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaCostReportServiceTier(value)
     }
 }
 
-/**
- * Typed representation of the `BetaInferenceGeoFilter` API schema.
- */
-class BetaInferenceGeoFilter private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaInferenceGeoFilter && value == other.value
+/** Typed representation of the `BetaInferenceGeoFilter` API schema. */
+class BetaInferenceGeoFilter private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaInferenceGeoFilter && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -370,45 +344,37 @@ class BetaInferenceGeoFilter private constructor(
         @JvmField val US = BetaInferenceGeoFilter("us")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaInferenceGeoFilter(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaInferenceGeoFilter(value)
     }
 }
 
-/**
- * Typed representation of the `BetaCostReportTimeBucket` API schema.
- */
+/** Typed representation of the `BetaCostReportTimeBucket` API schema. */
 data class BetaCostReportTimeBucket(
-    /**
-     * Start of the time bucket (inclusive) in RFC 3339 format.
-     */
+    /** Start of the time bucket (inclusive) in RFC 3339 format. */
     @JsonProperty("starting_at") val startingAt: OffsetDateTime,
-    /**
-     * End of the time bucket (exclusive) in RFC 3339 format.
-     */
+    /** End of the time bucket (exclusive) in RFC 3339 format. */
     @JsonProperty("ending_at") val endingAt: OffsetDateTime,
     /**
-     * List of cost items for this time bucket. There may be multiple items if one or more `group_by[]` parameters are
-     * specified.
+     * List of cost items for this time bucket. There may be multiple items if one or more
+     * `group_by[]` parameters are specified.
      */
-    val results: List<BetaCostReportItem>
+    val results: List<BetaCostReportItem>,
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaGetCostReportResponse` API schema.
- */
+/** Typed representation of the `BetaGetCostReportResponse` API schema. */
 data class BetaGetCostReportResponse(
     /**
-     * List of time buckets for this page, oldest first: one per `bucket_width` interval, including intervals with no
-     * costs (their `results` list is empty). A page holds at most `limit` buckets.
+     * List of time buckets for this page, oldest first: one per `bucket_width` interval, including
+     * intervals with no costs (their `results` list is empty). A page holds at most `limit`
+     * buckets.
      */
     val data: List<BetaCostReportTimeBucket>,
-    /**
-     * Indicates if there are more results.
-     */
+    /** Indicates if there are more results. */
     @JsonProperty("has_more") val hasMore: Boolean,
     /**
-     * Opaque cursor for the next page, or `null` when `has_more` is false. Pass it as the `page` parameter in the next
-     * request.
+     * Opaque cursor for the next page, or `null` when `has_more` is false. Pass it as the `page`
+     * parameter in the next request.
      */
-    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
+    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
 ) : SdkResource()

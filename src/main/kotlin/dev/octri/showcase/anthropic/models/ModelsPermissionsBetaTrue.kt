@@ -12,23 +12,17 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaAllConnectorsPermissionResource` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaAllConnectorsPermissionResource` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaAllConnectorsPermissionResource(
-    /**
-     * Kind of resource the permission applies to.
-     */
+    /** Kind of resource the permission applies to. */
     val type: BetaAllConnectorsPermissionResourceTypeEnum
 ) : SdkResource(), BetaRbacRolePermissionResource
 
-/**
- * Kind of resource the permission applies to.
- */
+/** Kind of resource the permission applies to. */
 enum class BetaAllConnectorsPermissionResourceTypeEnum(@JsonValue val value: String) {
     ALL_CONNECTORS("all_connectors");
 
@@ -37,29 +31,23 @@ enum class BetaAllConnectorsPermissionResourceTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaConnectorPermissionResource` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaConnectorPermissionResource` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaConnectorPermissionResource(
-    /**
-     * ID of the connector the permission applies to.
-     */
+    /** ID of the connector the permission applies to. */
     @JsonProperty("connector_id") val connectorId: String,
-    /**
-     * Kind of resource the permission applies to.
-     */
-    val type: BetaConnectorPermissionResourceTypeEnum
+    /** Kind of resource the permission applies to. */
+    val type: BetaConnectorPermissionResourceTypeEnum,
 ) : SdkResource(), BetaRbacRolePermissionResource
 
-/**
- * Kind of resource the permission applies to.
- */
+/** Kind of resource the permission applies to. */
 enum class BetaConnectorPermissionResourceTypeEnum(@JsonValue val value: String) {
     CONNECTOR("connector");
 
@@ -68,36 +56,31 @@ enum class BetaConnectorPermissionResourceTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaConnectorScopePermissionResource` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaConnectorScopePermissionResource` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaConnectorScopePermissionResource(
-    /**
-     * ID of the connector the permission applies to.
-     */
+    /** ID of the connector the permission applies to. */
     @JsonProperty("connector_id") val connectorId: String,
     /**
-     * OAuth scope the permission names — the role may receive this scope when tokens are minted for the connector.
-     * Subject to the same encoding rule as `tool_name`: a scope containing characters outside `[a-zA-Z0-9_-]` (or
-     * colliding with a reserved form) appears server-encoded in a stable `{prefix}_{32-hex}` form. OAuth scopes
-     * routinely contain `:` and `/`, so most appear encoded.
+     * OAuth scope the permission names — the role may receive this scope when tokens are minted for
+     * the connector. Subject to the same encoding rule as `tool_name`: a scope containing
+     * characters outside `[a-zA-Z0-9_-]` (or colliding with a reserved form) appears server-encoded
+     * in a stable `{prefix}_{32-hex}` form. OAuth scopes routinely contain `:` and `/`, so most
+     * appear encoded.
      */
     val scope: String,
-    /**
-     * Kind of resource the permission applies to.
-     */
-    val type: BetaConnectorScopePermissionResourceTypeEnum
+    /** Kind of resource the permission applies to. */
+    val type: BetaConnectorScopePermissionResourceTypeEnum,
 ) : SdkResource(), BetaRbacRolePermissionResource
 
-/**
- * Kind of resource the permission applies to.
- */
+/** Kind of resource the permission applies to. */
 enum class BetaConnectorScopePermissionResourceTypeEnum(@JsonValue val value: String) {
     CONNECTOR_SCOPE("connector_scope");
 
@@ -106,36 +89,30 @@ enum class BetaConnectorScopePermissionResourceTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaConnectorToolPermissionResource` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaConnectorToolPermissionResource` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaConnectorToolPermissionResource(
-    /**
-     * ID of the connector the permission applies to.
-     */
+    /** ID of the connector the permission applies to. */
     @JsonProperty("connector_id") val connectorId: String,
     /**
-     * Published name of the connector tool the permission applies to. When the published name contains characters
-     * outside `[a-zA-Z0-9_-]` (or collides with a reserved form), it is server-encoded into a stable
-     * `{prefix}_{32-hex}` form — a shortened readable prefix of the name plus a hash — from which the published name is
-     * not recoverable.
+     * Published name of the connector tool the permission applies to. When the published name
+     * contains characters outside `[a-zA-Z0-9_-]` (or collides with a reserved form), it is
+     * server-encoded into a stable `{prefix}_{32-hex}` form — a shortened readable prefix of the
+     * name plus a hash — from which the published name is not recoverable.
      */
     @JsonProperty("tool_name") val toolName: String,
-    /**
-     * Kind of resource the permission applies to.
-     */
-    val type: BetaConnectorToolPermissionResourceTypeEnum
+    /** Kind of resource the permission applies to. */
+    val type: BetaConnectorToolPermissionResourceTypeEnum,
 ) : SdkResource(), BetaRbacRolePermissionResource
 
-/**
- * Kind of resource the permission applies to.
- */
+/** Kind of resource the permission applies to. */
 enum class BetaConnectorToolPermissionResourceTypeEnum(@JsonValue val value: String) {
     CONNECTOR_TOOL("connector_tool");
 
@@ -144,29 +121,23 @@ enum class BetaConnectorToolPermissionResourceTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaOrganizationPermissionResource` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaOrganizationPermissionResource` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaOrganizationPermissionResource(
-    /**
-     * UUID of the organization the permission applies to.
-     */
+    /** UUID of the organization the permission applies to. */
     @JsonProperty("organization_id") val organizationId: String,
-    /**
-     * Kind of resource the permission applies to.
-     */
-    val type: BetaOrganizationPermissionResourceTypeEnum
+    /** Kind of resource the permission applies to. */
+    val type: BetaOrganizationPermissionResourceTypeEnum,
 ) : SdkResource(), BetaRbacRolePermissionResource
 
-/**
- * Kind of resource the permission applies to.
- */
+/** Kind of resource the permission applies to. */
 enum class BetaOrganizationPermissionResourceTypeEnum(@JsonValue val value: String) {
     ORGANIZATION("organization");
 
@@ -175,37 +146,33 @@ enum class BetaOrganizationPermissionResourceTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaRbacRolePermission` API schema.
- */
+/** Typed representation of the `BetaRbacRolePermission` API schema. */
 data class BetaRbacRolePermission(
     /**
-     * Action the permission grants on the resource. The vocabulary follows the resource: an `organization` grant
-     * carries a product-feature entitlement (for example `chat`), an admin-panel permission entitlement
-     * (`permission_*`), or a blanket capability-access mode — `capability_access_all` grants every product-feature
-     * entitlement, and `capability_access_all_ga` grants the generally-available subset as it stands at
+     * Action the permission grants on the resource. The vocabulary follows the resource: an
+     * `organization` grant carries a product-feature entitlement (for example `chat`), an
+     * admin-panel permission entitlement (`permission_*`), or a blanket capability-access mode —
+     * `capability_access_all` grants every product-feature entitlement, and
+     * `capability_access_all_ga` grants the generally-available subset as it stands at
      * permission-check time; neither mode grants model-access…
      */
     val action: String,
     /**
-     * What the permission applies to. A tagged union: `type` names the kind of resource and determines which identifier
-     * fields are present.
+     * What the permission applies to. A tagged union: `type` names the kind of resource and
+     * determines which identifier fields are present.
      */
     val resource: BetaRbacRolePermissionResource,
-    /**
-     * Object type. For RBAC Role Permissions, this is always `"rbac_role_permission"`.
-     */
-    val type: BetaRbacRolePermissionTypeEnum
+    /** Object type. For RBAC Role Permissions, this is always `"rbac_role_permission"`. */
+    val type: BetaRbacRolePermissionTypeEnum,
 ) : SdkResource()
 
-/**
- * Object type. For RBAC Role Permissions, this is always `"rbac_role_permission"`.
- */
+/** Object type. For RBAC Role Permissions, this is always `"rbac_role_permission"`. */
 enum class BetaRbacRolePermissionTypeEnum(@JsonValue val value: String) {
     RBAC_ROLE_PERMISSION("rbac_role_permission");
 
@@ -214,53 +181,54 @@ enum class BetaRbacRolePermissionTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaRbacRolePermissionList` API schema.
- */
+/** Typed representation of the `BetaRbacRolePermissionList` API schema. */
 data class BetaRbacRolePermissionList(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
+    /** Required array value serialized in the `data` wire field. */
     val data: List<BetaRbacRolePermission>,
-    /**
-     * Indicates whether there are more results beyond this page.
-     */
+    /** Indicates whether there are more results beyond this page. */
     @JsonProperty("has_more") val hasMore: Boolean,
-    /**
-     * Opaque cursor for the next page. Pass as the `page` parameter on the next request.
-     */
-    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
+    /** Opaque cursor for the next page. Pass as the `page` parameter on the next request. */
+    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
 ) : SdkResource()
 
 /**
- * What the permission applies to. A tagged union: `type` names the kind of resource and determines which identifier
- * fields are present.
+ * What the permission applies to. A tagged union: `type` names the kind of resource and determines
+ * which identifier fields are present.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaRbacRolePermissionResource.Unknown::class
+    defaultImpl = BetaRbacRolePermissionResource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaOrganizationPermissionResource::class, name = "organization"),
     JsonSubTypes.Type(value = BetaConnectorToolPermissionResource::class, name = "connector_tool"),
-    JsonSubTypes.Type(value = BetaConnectorScopePermissionResource::class, name = "connector_scope"),
+    JsonSubTypes.Type(
+        value = BetaConnectorScopePermissionResource::class,
+        name = "connector_scope",
+    ),
     JsonSubTypes.Type(value = BetaConnectorPermissionResource::class, name = "connector"),
-    JsonSubTypes.Type(value = BetaAllConnectorsPermissionResource::class, name = "all_connectors")
+    JsonSubTypes.Type(value = BetaAllConnectorsPermissionResource::class, name = "all_connectors"),
 )
 sealed interface BetaRbacRolePermissionResource {
-    /** A [BetaRbacRolePermissionResource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaRbacRolePermissionResource {
+    /**
+     * A [BetaRbacRolePermissionResource] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaRbacRolePermissionResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

@@ -3,6 +3,11 @@
 
 package dev.octri.showcase.anthropic.methods.beta
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
 import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.models.BetaEnrollmentUrl
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
@@ -12,39 +17,31 @@ import dev.octri.showcase.anthropic.models.BetaUserProfile
 import dev.octri.showcase.anthropic.models.BetaUserProfileAccessType
 import dev.octri.showcase.anthropic.models.BetaUserProfileListOrder
 import dev.octri.showcase.anthropic.models.BetaUserProfileListOrderBy
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
 
 object BetaUserProfiles {
 
     /**
-     * Creates a user profile representing an individual end user or a company the platform resells API access to. Set
-     * `access_type` to `application` or `passthrough` to identify how the platform uses the API; it defaults to
-     * `application`.
+     * Creates a user profile representing an individual end user or a company the platform resells
+     * API access to. Set `access_type` to `application` or `passthrough` to identify how the
+     * platform uses the API; it defaults to `application`.
      *
-     * @param externalId Platform's own identifier for this user. Not enforced
-     *   unique. Maximum 255 characters.
-     * @param name Optional for all profiles. Real-world name of the entity this
-     *   profile represents (company or individual); for a company the platform resells
-     *   Claude access to (`access_type` `passthrough`), that company's name where
-     *   known. Maximum 255 characters.
-     * @param accessType How the platform uses the API for this entity. `application`
-     *   (default): the profile represents an individual end-user of the platform's
-     *   product. `passthrough`: the profile identifies a company the platform resells
-     *   Claude access to.
-     * @param externalUserOnboardedAt When the entity this profile represents opened
-     *   its account with the platform, in RFC 3339 format: for an `application`
-     *   profile, when the end-user signed up; for a `passthrough` profile, when the
-     *   company became the platform's customer. Must be a complete timestamp no more
-     *   than 1 minute in the future. Optional.
-     * @param metadata Free-form key-value data to attach to this user profile.
-     *   Maximum 16 keys, with keys up to 64 characters and values up to 512
-     *   characters. Values must be non-empty strings.
+     * @param externalId Platform's own identifier for this user. Not enforced unique. Maximum 255
+     *   characters.
+     * @param name Optional for all profiles. Real-world name of the entity this profile represents
+     *   (company or individual); for a company the platform resells Claude access to (`access_type`
+     *   `passthrough`), that company's name where known. Maximum 255 characters.
+     * @param accessType How the platform uses the API for this entity. `application` (default): the
+     *   profile represents an individual end-user of the platform's product. `passthrough`: the
+     *   profile identifies a company the platform resells Claude access to.
+     * @param externalUserOnboardedAt When the entity this profile represents opened its account
+     *   with the platform, in RFC 3339 format: for an `application` profile, when the end-user
+     *   signed up; for a `passthrough` profile, when the company became the platform's customer.
+     *   Must be a complete timestamp no more than 1 minute in the future. Optional.
+     * @param metadata Free-form key-value data to attach to this user profile. Maximum 16 keys,
+     *   with keys up to 64 characters and values up to 512 characters. Values must be non-empty
+     *   strings.
      */
     fun createBetaUserProfiles(
         clientConfig: ClientConfig,
@@ -54,22 +51,25 @@ object BetaUserProfiles {
         accessType: BetaUserProfileAccessType? = null,
         externalUserOnboardedAt: BetaTimestamp? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaUserProfile {
         return createBetaUserProfilesWithRawResponse(
-            clientConfig,
-            anthropicBeta,
-            externalId,
-            name,
-            accessType,
-            externalUserOnboardedAt,
-            metadata,
-            options
-        ).data
+                clientConfig,
+                anthropicBeta,
+                externalId,
+                name,
+                accessType,
+                externalUserOnboardedAt,
+                metadata,
+                options,
+            )
+            .data
     }
 
-
-    /** [createBetaUserProfiles], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createBetaUserProfiles], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun createBetaUserProfilesWithRawResponse(
         clientConfig: ClientConfig,
         anthropicBeta: List<AnthropicBeta>? = null,
@@ -78,49 +78,53 @@ object BetaUserProfiles {
         accessType: BetaUserProfileAccessType? = null,
         externalUserOnboardedAt: BetaTimestamp? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaUserProfile> {
-        return SdkClient.request<BetaUserProfile>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/user_profiles?beta=true",
-            config = clientConfig,
-            body = SdkClient.bodyMap(
-                "external_id" to SdkClient.omitIfNull(externalId),
-                "name" to SdkClient.omitIfNull(name),
-                "access_type" to SdkClient.omitIfNull(accessType),
-                "external_user_onboarded_at" to
-            SdkClient.omitIfNull(externalUserOnboardedAt),
-            "metadata" to SdkClient.omitIfNull(metadata)),
-            operationId = "createBetaUserProfiles",
-            extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
-            options = options,
-            errors = mapOf(
-                "400" to BetaErrorResponse::class.java,
-                "401" to BetaErrorResponse::class.java,
-                "403" to BetaErrorResponse::class.java,
-                "404" to BetaErrorResponse::class.java,
-                "408" to BetaErrorResponse::class.java,
-                "409" to BetaErrorResponse::class.java,
-                "412" to BetaErrorResponse::class.java,
-                "413" to BetaErrorResponse::class.java,
-                "429" to BetaErrorResponse::class.java,
-                "431" to BetaErrorResponse::class.java,
-                "499" to BetaErrorResponse::class.java,
-                "500" to BetaErrorResponse::class.java,
-                "501" to BetaErrorResponse::class.java,
-                "503" to BetaErrorResponse::class.java,
-                "504" to BetaErrorResponse::class.java
-            )))
+        return SdkClient.request<BetaUserProfile>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/user_profiles?beta=true",
+                config = clientConfig,
+                body =
+                    SdkClient.bodyMap(
+                        "external_id" to SdkClient.omitIfNull(externalId),
+                        "name" to SdkClient.omitIfNull(name),
+                        "access_type" to SdkClient.omitIfNull(accessType),
+                        "external_user_onboarded_at" to
+                            SdkClient.omitIfNull(externalUserOnboardedAt),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                    ),
+                operationId = "createBetaUserProfiles",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                    ),
+            )
+        )
     }
 
-
-
-
-
-
     /**
-     * Lists user profiles with cursor-based pagination. Use `order` and `order_by` to control result ordering, and pass
-     * the returned `next_page` value as `page` to retrieve the next page.
+     * Lists user profiles with cursor-based pagination. Use `order` and `order_by` to control
+     * result ordering, and pass the returned `next_page` value as `page` to retrieve the next page.
      *
      * @param limit Query parameter for limit
      * @param page Query parameter for page
@@ -134,21 +138,24 @@ object BetaUserProfiles {
         order: BetaUserProfileListOrder? = null,
         orderBy: BetaUserProfileListOrderBy? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaListUserProfilesResponse {
         return listBetaUserProfilesWithRawResponse(
-            clientConfig,
-            limit,
-            page,
-            order,
-            orderBy,
-            anthropicBeta,
-            options
-        ).data
+                clientConfig,
+                limit,
+                page,
+                order,
+                orderBy,
+                anthropicBeta,
+                options,
+            )
+            .data
     }
 
-
-    /** [listBetaUserProfiles], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listBetaUserProfiles], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun listBetaUserProfilesWithRawResponse(
         clientConfig: ClientConfig,
         limit: Int? = null,
@@ -156,51 +163,51 @@ object BetaUserProfiles {
         order: BetaUserProfileListOrder? = null,
         orderBy: BetaUserProfileListOrderBy? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaListUserProfilesResponse> {
         return SdkClient.request<BetaListUserProfilesResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v1/user_profiles?beta=true",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "page" to SdkClient.queryValue(page),
-                    "order" to SdkClient.queryValue(order),
-                    "order_by" to SdkClient.queryValue(orderBy)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                        "order" to SdkClient.queryValue(order),
+                        "order_by" to SdkClient.queryValue(orderBy),
+                    ),
                 operationId = "listBetaUserProfiles",
-                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
-
-
-
-
-
     /**
-     * Lists user profiles with cursor-based pagination. Use `order` and `order_by` to control result ordering, and pass
-     * the returned `next_page` value as `page` to retrieve the next page.
+     * Lists user profiles with cursor-based pagination. Use `order` and `order_by` to control
+     * result ordering, and pass the returned `next_page` value as `page` to retrieve the next page.
      *
      * @param limit Query parameter for limit
      * @param page Query parameter for page
@@ -214,9 +221,19 @@ object BetaUserProfiles {
         order: BetaUserProfileListOrder? = null,
         orderBy: BetaUserProfileListOrderBy? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaUserProfile> =
-        sdkItems(listBetaUserProfilesPages(clientConfig, limit, page, order, orderBy, anthropicBeta, options))
+        sdkItems(
+            listBetaUserProfilesPages(
+                clientConfig,
+                limit,
+                page,
+                order,
+                orderBy,
+                anthropicBeta,
+                options,
+            )
+        )
 
     /** The pages of [listBetaUserProfilesPaginated], each with the answer it came in. */
     fun listBetaUserProfilesPages(
@@ -226,20 +243,28 @@ object BetaUserProfiles {
         order: BetaUserProfileListOrder? = null,
         orderBy: BetaUserProfileListOrderBy? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
-    ): Sequence<SdkPage<BetaListUserProfilesResponse, BetaUserProfile>> = sdkPages(page) { position ->
-        val answer = listBetaUserProfiles(clientConfig, limit, position, order, orderBy, anthropicBeta, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPage?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
-
-
+        options: RequestOptions? = null,
+    ): Sequence<SdkPage<BetaListUserProfilesResponse, BetaUserProfile>> =
+        sdkPages(page) { position ->
+            val answer =
+                listBetaUserProfiles(
+                    clientConfig,
+                    limit,
+                    position,
+                    order,
+                    orderBy,
+                    anthropicBeta,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPage?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves a user profile by its identifier. Use `user_profile_id` to select the profile and inspect its
-     * represented entity, metadata, trust grants, and timestamps.
+     * Retrieves a user profile by its identifier. Use `user_profile_id` to select the profile and
+     * inspect its represented entity, metadata, trust grants, and timestamps.
      *
      * @param userProfileId Path parameter user_profile_id
      */
@@ -247,71 +272,79 @@ object BetaUserProfiles {
         clientConfig: ClientConfig,
         userProfileId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaUserProfile {
-        return retrieveBetaUserProfilesWithRawResponse(clientConfig, userProfileId, anthropicBeta, options).data
+        return retrieveBetaUserProfilesWithRawResponse(
+                clientConfig,
+                userProfileId,
+                anthropicBeta,
+                options,
+            )
+            .data
     }
 
-
     /**
-     * [retrieveBetaUserProfiles], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [retrieveBetaUserProfiles], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun retrieveBetaUserProfilesWithRawResponse(
         clientConfig: ClientConfig,
         userProfileId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaUserProfile> {
-        return SdkClient.request<BetaUserProfile>(SdkClient.RequestSpec("GET", "/v1/user_profiles" +
-"/${SdkClient.encodePathSegment(userProfileId, name = "user_profile_id")}?beta=true",
-config = clientConfig,
-operationId = "retrieveBetaUserProfiles",
-extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaUserProfile>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/user_profiles" +
+                    "/${SdkClient.encodePathSegment(userProfileId, name = "user_profile_id")}?beta=true",
+                config = clientConfig,
+                operationId = "retrieveBetaUserProfiles",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                    ),
+            )
+        )
     }
 
-
-
-
-
-
     /**
-     * Updates the supplied attributes of a user profile while leaving omitted attributes unchanged. Use `metadata` to
-     * merge key-value updates, and provide a complete RFC 3339 timestamp when setting `external_user_onboarded_at`;
-     * once set, that timestamp cannot be cleared.
+     * Updates the supplied attributes of a user profile while leaving omitted attributes unchanged.
+     * Use `metadata` to merge key-value updates, and provide a complete RFC 3339 timestamp when
+     * setting `external_user_onboarded_at`; once set, that timestamp cannot be cleared.
      *
      * @param userProfileId Path parameter user_profile_id
-     * @param externalId If present, replaces the stored external_id. Omit to leave
-     *   unchanged. Maximum 255 characters.
-     * @param metadata Key-value pairs to merge into the stored metadata. Keys
-     *   provided overwrite existing values. To remove a key, set its value to an empty
-     *   string. Keys not provided are left unchanged. Maximum 16 keys, with keys up to
-     *   64 characters and values up to 512 characters.
-     * @param name If present, replaces the stored name. Omit to leave unchanged.
+     * @param externalId If present, replaces the stored external_id. Omit to leave unchanged.
      *   Maximum 255 characters.
-     * @param accessType If present, replaces the stored access type. Omit to leave
-     *   unchanged.
-     * @param externalUserOnboardedAt If present, replaces the stored account
-     *   creation time. Omit to leave unchanged; once set, the value cannot be cleared
-     *   and `null` is rejected. Must be a complete RFC 3339 timestamp no more than 1
-     *   minute in the future.
+     * @param metadata Key-value pairs to merge into the stored metadata. Keys provided overwrite
+     *   existing values. To remove a key, set its value to an empty string. Keys not provided are
+     *   left unchanged. Maximum 16 keys, with keys up to 64 characters and values up to 512
+     *   characters.
+     * @param name If present, replaces the stored name. Omit to leave unchanged. Maximum 255
+     *   characters.
+     * @param accessType If present, replaces the stored access type. Omit to leave unchanged.
+     * @param externalUserOnboardedAt If present, replaces the stored account creation time. Omit to
+     *   leave unchanged; once set, the value cannot be cleared and `null` is rejected. Must be a
+     *   complete RFC 3339 timestamp no more than 1 minute in the future.
      */
     fun updateBetaUserProfiles(
         clientConfig: ClientConfig,
@@ -322,23 +355,26 @@ errors = mapOf(
         name: String? = null,
         accessType: BetaUserProfileAccessType? = null,
         externalUserOnboardedAt: BetaTimestamp? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaUserProfile {
         return updateBetaUserProfilesWithRawResponse(
-            clientConfig,
-            userProfileId,
-            anthropicBeta,
-            externalId,
-            metadata,
-            name,
-            accessType,
-            externalUserOnboardedAt,
-            options
-        ).data
+                clientConfig,
+                userProfileId,
+                anthropicBeta,
+                externalId,
+                metadata,
+                name,
+                accessType,
+                externalUserOnboardedAt,
+                options,
+            )
+            .data
     }
 
-
-    /** [updateBetaUserProfiles], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateBetaUserProfiles], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun updateBetaUserProfilesWithRawResponse(
         clientConfig: ClientConfig,
         userProfileId: String,
@@ -348,48 +384,55 @@ errors = mapOf(
         name: String? = null,
         accessType: BetaUserProfileAccessType? = null,
         externalUserOnboardedAt: BetaTimestamp? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaUserProfile> {
-        return SdkClient.request<BetaUserProfile>(SdkClient.RequestSpec("POST", "/v1/user_profiles" +
-"/${SdkClient.encodePathSegment(userProfileId, name = "user_profile_id")}?beta=true",
-config = clientConfig,
-body = SdkClient.bodyMap(
-    "external_id" to SdkClient.omitIfNull(externalId),
-    "metadata" to SdkClient.omitIfNull(metadata),
-    "name" to SdkClient.omitIfNull(name),
-    "access_type" to SdkClient.omitIfNull(accessType),
-    "external_user_onboarded_at" to
-        SdkClient.omitIfNull(externalUserOnboardedAt)),
-        operationId = "updateBetaUserProfiles",
-        extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
-        options = options,
-        errors = mapOf(
-            "400" to BetaErrorResponse::class.java,
-            "401" to BetaErrorResponse::class.java,
-            "403" to BetaErrorResponse::class.java,
-            "404" to BetaErrorResponse::class.java,
-            "408" to BetaErrorResponse::class.java,
-            "409" to BetaErrorResponse::class.java,
-            "412" to BetaErrorResponse::class.java,
-            "413" to BetaErrorResponse::class.java,
-            "429" to BetaErrorResponse::class.java,
-            "431" to BetaErrorResponse::class.java,
-            "499" to BetaErrorResponse::class.java,
-            "500" to BetaErrorResponse::class.java,
-            "501" to BetaErrorResponse::class.java,
-            "503" to BetaErrorResponse::class.java,
-            "504" to BetaErrorResponse::class.java
-        )))
+        return SdkClient.request<BetaUserProfile>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/user_profiles" +
+                    "/${SdkClient.encodePathSegment(userProfileId, name = "user_profile_id")}?beta=true",
+                config = clientConfig,
+                body =
+                    SdkClient.bodyMap(
+                        "external_id" to SdkClient.omitIfNull(externalId),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                        "name" to SdkClient.omitIfNull(name),
+                        "access_type" to SdkClient.omitIfNull(accessType),
+                        "external_user_onboarded_at" to
+                            SdkClient.omitIfNull(externalUserOnboardedAt),
+                    ),
+                operationId = "updateBetaUserProfiles",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                    ),
+            )
+        )
     }
 
-
-
-
-
-
     /**
-     * Creates an enrollment URL for a user profile so you can send it to the represented end user. Use
-     * `user_profile_id` to choose the profile, and provide the returned URL before its `expires_at` time.
+     * Creates an enrollment URL for a user profile so you can send it to the represented end user.
+     * Use `user_profile_id` to choose the profile, and provide the returned URL before its
+     * `expires_at` time.
      *
      * @param userProfileId Path parameter user_profile_id
      */
@@ -397,57 +440,59 @@ body = SdkClient.bodyMap(
         clientConfig: ClientConfig,
         userProfileId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaEnrollmentUrl {
         return createBetaUserProfilesEnrollmentUrlWithRawResponse(
-            clientConfig,
-            userProfileId,
-            anthropicBeta,
-            options
-        ).data
+                clientConfig,
+                userProfileId,
+                anthropicBeta,
+                options,
+            )
+            .data
     }
 
-
     /**
-     * [createBetaUserProfilesEnrollmentUrl], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [createBetaUserProfilesEnrollmentUrl], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     fun createBetaUserProfilesEnrollmentUrlWithRawResponse(
         clientConfig: ClientConfig,
         userProfileId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaEnrollmentUrl> {
-        return SdkClient.request<BetaEnrollmentUrl>(SdkClient.RequestSpec("POST", "/v1/user_profiles" +
-"/${SdkClient.encodePathSegment(userProfileId, name = "user_profile_id")}" +
-"/enrollment_url?beta=true",
-config = clientConfig,
-operationId = "createBetaUserProfilesEnrollmentUrl",
-extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaEnrollmentUrl>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/user_profiles" +
+                    "/${SdkClient.encodePathSegment(userProfileId, name = "user_profile_id")}" +
+                    "/enrollment_url?beta=true",
+                config = clientConfig,
+                operationId = "createBetaUserProfilesEnrollmentUrl",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                    ),
+            )
+        )
     }
-
-
-
-
-
-
-
 }

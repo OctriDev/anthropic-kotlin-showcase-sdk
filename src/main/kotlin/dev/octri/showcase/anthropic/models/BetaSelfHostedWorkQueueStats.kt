@@ -7,40 +7,32 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 
 /**
- * Statistics about the work queue for an environment. Uses Redis Stream consumer group metrics for O(1) queries.
+ * Statistics about the work queue for an environment. Uses Redis Stream consumer group metrics for
+ * O(1) queries.
  */
 data class BetaSelfHostedWorkQueueStats(
-    /**
-     * Number of work items waiting to be picked up (lag from consumer group)
-     */
+    /** Number of work items waiting to be picked up (lag from consumer group) */
     val depth: Long,
     /**
-     * RFC 3339 timestamp of oldest item in the work stream (includes both queued and pending items), null if stream
-     * empty
+     * RFC 3339 timestamp of oldest item in the work stream (includes both queued and pending
+     * items), null if stream empty
      */
     @get:JsonInclude @JsonProperty("oldest_queued_at") val oldestQueuedAt: String?,
-    /**
-     * Number of work items being processed (polled but not acknowledged)
-     */
+    /** Number of work items being processed (polled but not acknowledged) */
     val pending: Long,
-    /**
-     * The type of object
-     */
+    /** The type of object */
     val type: BetaSelfHostedWorkQueueStatsTypeEnum,
     /**
-     * Number of workers that have polled for work in the last 30 seconds. Requires worker_id to be sent with poll
-     * requests.
+     * Number of workers that have polled for work in the last 30 seconds. Requires worker_id to be
+     * sent with poll requests.
      */
-    @get:JsonInclude @JsonProperty("workers_polling") val workersPolling: Long?
+    @get:JsonInclude @JsonProperty("workers_polling") val workersPolling: Long?,
 ) : SdkResource()
 
-/**
- * The type of object
- */
+/** The type of object */
 enum class BetaSelfHostedWorkQueueStatsTypeEnum(@JsonValue val value: String) {
     WORK_QUEUE_STATS("work_queue_stats");
 
@@ -49,7 +41,8 @@ enum class BetaSelfHostedWorkQueueStatsTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

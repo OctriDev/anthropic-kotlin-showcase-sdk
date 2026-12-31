@@ -3,68 +3,64 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations.analytics.apps.chat
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.BetaAnalyticsProjectActivity
 import dev.octri.showcase.anthropic.models.BetaAnalyticsProjectsResponse
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
-import dev.octri.showcase.anthropic.ClientConfig
 import dev.octri.showcase.anthropic.models.ListBetaOrganizationsAnalyticsAppsChatProjectsGroupBy
 import dev.octri.showcase.anthropic.models.ListBetaOrganizationsAnalyticsAppsChatProjectsOrderPresetEnum
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object BetaOrganizationsAnalyticsAppsChatProjects {
 
     /**
-     * Get per-project activity for a given day, with cursor-based pagination. Returns activity metrics for each project
-     * in the organization, sorted by project ID. Use `group_by[]` to break projects out per member or per RBAC group,
-     * and `filter[]` to scope results; the parameter descriptions list the supported dimensions. Available to
-     * organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
+     * Get per-project activity for a given day, with cursor-based pagination. Returns activity
+     * metrics for each project in the organization, sorted by project ID. Use `group_by[]` to break
+     * projects out per member or per RBAC group, and `filter[]` to scope results; the parameter
+     * descriptions list the supported dimensions. Available to organizations on a Claude Enterprise
+     * plan. Requires an API key with the `read:analytics` scope.
      *
-     * @param date UTC date in YYYY-MM-DD format. The day to get project activity
-     *   for. Data is typically available with a 1-day lag (varies by query; the error
-     *   for a too-recent date names the latest available day) and may be revised by a
-     *   few percent over the following days. No earlier than 2026-01-01.
-     * @param startingDate UTC date in YYYY-MM-DD format. Start of a date range
-     *   (inclusive). Enables rollup mode: one row per entity aggregated over the whole
-     *   range — addable counters are summed across days, and a distinct count is never
-     *   summed where summing could double-count (a field's range value is recomputed
-     *   exactly over the window, approximate via HLL with typical error under 2%,
-     *   null, or — for the creation-event counts, whose per-day values cannot overlap
-     *   — a per-day sum that is itself exact;…
-     * @param endingDate UTC date in YYYY-MM-DD format. End of the date range
-     *   (exclusive); only valid with `starting_date`. Data is typically available with
-     *   a 1-day lag (varies by query; the error for a too-recent date names the latest
-     *   available day), so this can be at most today — which is also the default when
-     *   omitted, resolved once when the first page is served and reused for the rest
-     *   of the pagination sequence. At most 366 days after `starting_date`.
+     * @param date UTC date in YYYY-MM-DD format. The day to get project activity for. Data is
+     *   typically available with a 1-day lag (varies by query; the error for a too-recent date
+     *   names the latest available day) and may be revised by a few percent over the following
+     *   days. No earlier than 2026-01-01.
+     * @param startingDate UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables
+     *   rollup mode: one row per entity aggregated over the whole range — addable counters are
+     *   summed across days, and a distinct count is never summed where summing could double-count
+     *   (a field's range value is recomputed exactly over the window, approximate via HLL with
+     *   typical error under 2%, null, or — for the creation-event counts, whose per-day values
+     *   cannot overlap — a per-day sum that is itself exact;…
+     * @param endingDate UTC date in YYYY-MM-DD format. End of the date range (exclusive); only
+     *   valid with `starting_date`. Data is typically available with a 1-day lag (varies by query;
+     *   the error for a too-recent date names the latest available day), so this can be at most
+     *   today — which is also the default when omitted, resolved once when the first page is served
+     *   and reused for the rest of the pagination sequence. At most 366 days after `starting_date`.
      * @param limit Number of results per page (1-1000, default 100).
      * @param page Opaque cursor from a previous response's `next_page` field.
-     * @param groupBy Dimensions to break results out by (e.g. `group_by[]=user_id`).
-     *   Supported on this endpoint: `rbac_group_id`, `user_id`. Grouped rows carry the
-     *   requested dimension values as additional fields and paginate like ungrouped
-     *   responses via `next_page`; an unsupported dimension returns 400.
-     *   `rbac_group_id` attributes a user to every group they held at any point during
-     *   each covered UTC day, so grouped rows are not an exclusive partition and can
-     *   sum above org-level totals. At most 100…
-     * @param filter Filters as `dimension:value`, e.g.
-     *   `filter[]=rbac_group_id:{id}`. Repeat the param for OR within a dimension and
-     *   across dimensions for AND. Supported dimensions on this endpoint:
-     *   `project_id`, `rbac_group_id`, `user_id`. Value forms: `project_id` takes a
+     * @param groupBy Dimensions to break results out by (e.g. `group_by[]=user_id`). Supported on
+     *   this endpoint: `rbac_group_id`, `user_id`. Grouped rows carry the requested dimension
+     *   values as additional fields and paginate like ungrouped responses via `next_page`; an
+     *   unsupported dimension returns 400. `rbac_group_id` attributes a user to every group they
+     *   held at any point during each covered UTC day, so grouped rows are not an exclusive
+     *   partition and can sum above org-level totals. At most 100…
+     * @param filter Filters as `dimension:value`, e.g. `filter[]=rbac_group_id:{id}`. Repeat the
+     *   param for OR within a dimension and across dimensions for AND. Supported dimensions on this
+     *   endpoint: `project_id`, `rbac_group_id`, `user_id`. Value forms: `project_id` takes a
      *   tagged project id (`claude_proj_...`); `rbac_group_id` takes the tagged id
-     *   (`rbac_group_...`, as emitted in responses and by the spend-limits API) or a
-     *   bare group UUID, and matches users who held the group at any point…
-     * @param orderBy Sort field. Restricted to the endpoint's sort column plus its
-     *   rankable metrics (metrics default to descending; a few metrics rank in
-     *   date-range mode only, per the endpoint's documented orderable set).
-     * @param order Sort direction: `asc` or `desc`. Defaults to `asc` for the
-     *   endpoint's sort column and to `desc` when `order_by` names a metric (a top-N
-     *   ranking). Applies to `order_by`, or to the endpoint's default sort field when
-     *   `order_by` is omitted.
+     *   (`rbac_group_...`, as emitted in responses and by the spend-limits API) or a bare group
+     *   UUID, and matches users who held the group at any point…
+     * @param orderBy Sort field. Restricted to the endpoint's sort column plus its rankable metrics
+     *   (metrics default to descending; a few metrics rank in date-range mode only, per the
+     *   endpoint's documented orderable set).
+     * @param order Sort direction: `asc` or `desc`. Defaults to `asc` for the endpoint's sort
+     *   column and to `desc` when `order_by` names a metric (a top-N ranking). Applies to
+     *   `order_by`, or to the endpoint's default sort field when `order_by` is omitted.
      */
     fun listBetaOrganizationsAnalyticsAppsChatProjects(
         clientConfig: ClientConfig,
@@ -77,27 +73,27 @@ object BetaOrganizationsAnalyticsAppsChatProjects {
         filter: List<String>? = null,
         orderBy: String? = null,
         order: ListBetaOrganizationsAnalyticsAppsChatProjectsOrderPresetEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaAnalyticsProjectsResponse {
         return listBetaOrganizationsAnalyticsAppsChatProjectsWithRawResponse(
-            clientConfig,
-            date,
-            startingDate,
-            endingDate,
-            limit,
-            page,
-            groupBy,
-            filter,
-            orderBy,
-            order,
-            options
-        ).data
+                clientConfig,
+                date,
+                startingDate,
+                endingDate,
+                limit,
+                page,
+                groupBy,
+                filter,
+                orderBy,
+                order,
+                options,
+            )
+            .data
     }
 
-
     /**
-     * [listBetaOrganizationsAnalyticsAppsChatProjects], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [listBetaOrganizationsAnalyticsAppsChatProjects], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     fun listBetaOrganizationsAnalyticsAppsChatProjectsWithRawResponse(
         clientConfig: ClientConfig,
@@ -110,107 +106,100 @@ object BetaOrganizationsAnalyticsAppsChatProjects {
         filter: List<String>? = null,
         orderBy: String? = null,
         order: ListBetaOrganizationsAnalyticsAppsChatProjectsOrderPresetEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaAnalyticsProjectsResponse> {
         if (groupBy != null) {
             Validation.validateItems("group_by[]", groupBy, Validation.LengthOpts(max = 100))
-}
+        }
 
         if (filter != null) {
             Validation.validateItems("filter[]", filter, Validation.LengthOpts(max = 100))
-}
+        }
 
         return SdkClient.request<BetaAnalyticsProjectsResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v1/organizations/analytics/apps/chat/projects?beta=true",
                 config = clientConfig,
-                query = mapOf(
-                    "date" to SdkClient.queryValue(date),
-                    "starting_date" to SdkClient.queryValue(startingDate),
-                    "ending_date" to SdkClient.queryValue(endingDate),
-                    "limit" to SdkClient.queryValue(limit),
-                    "page" to SdkClient.queryValue(page),
-                    "group_by[]" to SdkClient.queryValue(groupBy),
-                    "filter[]" to SdkClient.queryValue(filter),
-                    "order_by" to SdkClient.queryValue(orderBy),
-                    "order" to SdkClient.queryValue(order)
-                ),
+                query =
+                    mapOf(
+                        "date" to SdkClient.queryValue(date),
+                        "starting_date" to SdkClient.queryValue(startingDate),
+                        "ending_date" to SdkClient.queryValue(endingDate),
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                        "group_by[]" to SdkClient.queryValue(groupBy),
+                        "filter[]" to SdkClient.queryValue(filter),
+                        "order_by" to SdkClient.queryValue(orderBy),
+                        "order" to SdkClient.queryValue(order),
+                    ),
                 operationId = "listBetaOrganizationsAnalyticsAppsChatProjects",
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
-
-
-
-
-
     /**
-     * Get per-project activity for a given day, with cursor-based pagination. Returns activity metrics for each project
-     * in the organization, sorted by project ID. Use `group_by[]` to break projects out per member or per RBAC group,
-     * and `filter[]` to scope results; the parameter descriptions list the supported dimensions. Available to
-     * organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
+     * Get per-project activity for a given day, with cursor-based pagination. Returns activity
+     * metrics for each project in the organization, sorted by project ID. Use `group_by[]` to break
+     * projects out per member or per RBAC group, and `filter[]` to scope results; the parameter
+     * descriptions list the supported dimensions. Available to organizations on a Claude Enterprise
+     * plan. Requires an API key with the `read:analytics` scope.
      *
-     * @param date UTC date in YYYY-MM-DD format. The day to get project activity
-     *   for. Data is typically available with a 1-day lag (varies by query; the error
-     *   for a too-recent date names the latest available day) and may be revised by a
-     *   few percent over the following days. No earlier than 2026-01-01.
-     * @param startingDate UTC date in YYYY-MM-DD format. Start of a date range
-     *   (inclusive). Enables rollup mode: one row per entity aggregated over the whole
-     *   range — addable counters are summed across days, and a distinct count is never
-     *   summed where summing could double-count (a field's range value is recomputed
-     *   exactly over the window, approximate via HLL with typical error under 2%,
-     *   null, or — for the creation-event counts, whose per-day values cannot overlap
-     *   — a per-day sum that is itself exact;…
-     * @param endingDate UTC date in YYYY-MM-DD format. End of the date range
-     *   (exclusive); only valid with `starting_date`. Data is typically available with
-     *   a 1-day lag (varies by query; the error for a too-recent date names the latest
-     *   available day), so this can be at most today — which is also the default when
-     *   omitted, resolved once when the first page is served and reused for the rest
-     *   of the pagination sequence. At most 366 days after `starting_date`.
+     * @param date UTC date in YYYY-MM-DD format. The day to get project activity for. Data is
+     *   typically available with a 1-day lag (varies by query; the error for a too-recent date
+     *   names the latest available day) and may be revised by a few percent over the following
+     *   days. No earlier than 2026-01-01.
+     * @param startingDate UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables
+     *   rollup mode: one row per entity aggregated over the whole range — addable counters are
+     *   summed across days, and a distinct count is never summed where summing could double-count
+     *   (a field's range value is recomputed exactly over the window, approximate via HLL with
+     *   typical error under 2%, null, or — for the creation-event counts, whose per-day values
+     *   cannot overlap — a per-day sum that is itself exact;…
+     * @param endingDate UTC date in YYYY-MM-DD format. End of the date range (exclusive); only
+     *   valid with `starting_date`. Data is typically available with a 1-day lag (varies by query;
+     *   the error for a too-recent date names the latest available day), so this can be at most
+     *   today — which is also the default when omitted, resolved once when the first page is served
+     *   and reused for the rest of the pagination sequence. At most 366 days after `starting_date`.
      * @param limit Number of results per page (1-1000, default 100).
      * @param page Opaque cursor from a previous response's `next_page` field.
-     * @param groupBy Dimensions to break results out by (e.g. `group_by[]=user_id`).
-     *   Supported on this endpoint: `rbac_group_id`, `user_id`. Grouped rows carry the
-     *   requested dimension values as additional fields and paginate like ungrouped
-     *   responses via `next_page`; an unsupported dimension returns 400.
-     *   `rbac_group_id` attributes a user to every group they held at any point during
-     *   each covered UTC day, so grouped rows are not an exclusive partition and can
-     *   sum above org-level totals. At most 100…
-     * @param filter Filters as `dimension:value`, e.g.
-     *   `filter[]=rbac_group_id:{id}`. Repeat the param for OR within a dimension and
-     *   across dimensions for AND. Supported dimensions on this endpoint:
-     *   `project_id`, `rbac_group_id`, `user_id`. Value forms: `project_id` takes a
+     * @param groupBy Dimensions to break results out by (e.g. `group_by[]=user_id`). Supported on
+     *   this endpoint: `rbac_group_id`, `user_id`. Grouped rows carry the requested dimension
+     *   values as additional fields and paginate like ungrouped responses via `next_page`; an
+     *   unsupported dimension returns 400. `rbac_group_id` attributes a user to every group they
+     *   held at any point during each covered UTC day, so grouped rows are not an exclusive
+     *   partition and can sum above org-level totals. At most 100…
+     * @param filter Filters as `dimension:value`, e.g. `filter[]=rbac_group_id:{id}`. Repeat the
+     *   param for OR within a dimension and across dimensions for AND. Supported dimensions on this
+     *   endpoint: `project_id`, `rbac_group_id`, `user_id`. Value forms: `project_id` takes a
      *   tagged project id (`claude_proj_...`); `rbac_group_id` takes the tagged id
-     *   (`rbac_group_...`, as emitted in responses and by the spend-limits API) or a
-     *   bare group UUID, and matches users who held the group at any point…
-     * @param orderBy Sort field. Restricted to the endpoint's sort column plus its
-     *   rankable metrics (metrics default to descending; a few metrics rank in
-     *   date-range mode only, per the endpoint's documented orderable set).
-     * @param order Sort direction: `asc` or `desc`. Defaults to `asc` for the
-     *   endpoint's sort column and to `desc` when `order_by` names a metric (a top-N
-     *   ranking). Applies to `order_by`, or to the endpoint's default sort field when
-     *   `order_by` is omitted.
+     *   (`rbac_group_...`, as emitted in responses and by the spend-limits API) or a bare group
+     *   UUID, and matches users who held the group at any point…
+     * @param orderBy Sort field. Restricted to the endpoint's sort column plus its rankable metrics
+     *   (metrics default to descending; a few metrics rank in date-range mode only, per the
+     *   endpoint's documented orderable set).
+     * @param order Sort direction: `asc` or `desc`. Defaults to `asc` for the endpoint's sort
+     *   column and to `desc` when `order_by` names a metric (a top-N ranking). Applies to
+     *   `order_by`, or to the endpoint's default sort field when `order_by` is omitted.
      */
     fun listBetaOrganizationsAnalyticsAppsChatProjectsPaginated(
         clientConfig: ClientConfig,
@@ -223,7 +212,7 @@ object BetaOrganizationsAnalyticsAppsChatProjects {
         filter: List<String>? = null,
         orderBy: String? = null,
         order: ListBetaOrganizationsAnalyticsAppsChatProjectsOrderPresetEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaAnalyticsProjectActivity> =
         sdkItems(
             listBetaOrganizationsAnalyticsAppsChatProjectsPages(
@@ -237,11 +226,14 @@ object BetaOrganizationsAnalyticsAppsChatProjects {
                 filter,
                 orderBy,
                 order,
-                options
+                options,
             )
         )
 
-    /** The pages of [listBetaOrganizationsAnalyticsAppsChatProjectsPaginated], each with the answer it came in. */
+    /**
+     * The pages of [listBetaOrganizationsAnalyticsAppsChatProjectsPaginated], each with the answer
+     * it came in.
+     */
     fun listBetaOrganizationsAnalyticsAppsChatProjectsPages(
         clientConfig: ClientConfig,
         date: String? = null,
@@ -253,28 +245,26 @@ object BetaOrganizationsAnalyticsAppsChatProjects {
         filter: List<String>? = null,
         orderBy: String? = null,
         order: ListBetaOrganizationsAnalyticsAppsChatProjectsOrderPresetEnum? = null,
-        options: RequestOptions? = null
-    ): Sequence<SdkPage<BetaAnalyticsProjectsResponse, BetaAnalyticsProjectActivity>> = sdkPages(page) { position ->
-        val answer = listBetaOrganizationsAnalyticsAppsChatProjects(
-            clientConfig,
-            date,
-            startingDate,
-            endingDate,
-            limit,
-            position,
-            groupBy,
-            filter,
-            orderBy,
-            order,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPage?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
-
-
-
-
+        options: RequestOptions? = null,
+    ): Sequence<SdkPage<BetaAnalyticsProjectsResponse, BetaAnalyticsProjectActivity>> =
+        sdkPages(page) { position ->
+            val answer =
+                listBetaOrganizationsAnalyticsAppsChatProjects(
+                    clientConfig,
+                    date,
+                    startingDate,
+                    endingDate,
+                    limit,
+                    position,
+                    groupBy,
+                    filter,
+                    orderBy,
+                    order,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPage?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }

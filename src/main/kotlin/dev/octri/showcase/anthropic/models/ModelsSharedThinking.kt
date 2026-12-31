@@ -13,37 +13,32 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `ThinkingConfigAdaptive` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `ThinkingConfigAdaptive` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ThinkingConfigAdaptive(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: ThinkingConfigAdaptiveTypeEnum,
     /**
-     * Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally.
-     * When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity.
-     * Defaults to `summarized`.
+     * Controls how thinking content appears in the response. When set to `summarized`, thinking is
+     * returned normally. When set to `omitted`, thinking content is redacted but a signature is
+     * returned for multi-turn continuity. Defaults to `summarized`.
      */
     val display: ThinkingDisplayMode? = null,
-    /** The fields to send as null, such as `ThinkingConfigAdaptive::display`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ThinkingConfigAdaptive, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ThinkingConfigAdaptive::display`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ThinkingConfigAdaptive, Any?>> = emptySet(),
 ) : SdkResource(), ThinkingConfigParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ThinkingConfigAdaptiveTypeEnum(@JsonValue val value: String) {
     ADAPTIVE("adaptive");
 
@@ -52,19 +47,18 @@ enum class ThinkingConfigAdaptiveTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `ThinkingDisplayMode` API schema.
- */
-class ThinkingDisplayMode private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Typed representation of the `ThinkingDisplayMode` API schema. */
+class ThinkingDisplayMode private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ThinkingDisplayMode && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -73,24 +67,20 @@ class ThinkingDisplayMode private constructor(
         @JvmField val OMITTED = ThinkingDisplayMode("omitted")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ThinkingDisplayMode(value)
+        @JvmStatic
+        fun fromValue(value: String) = ThinkingDisplayMode(value)
     }
 }
 
-/**
- * Typed representation of the `ThinkingConfigDisabled` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `ThinkingConfigDisabled` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ThinkingConfigDisabled(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: ThinkingConfigDisabledTypeEnum
 ) : SdkResource(), ThinkingConfigParam
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ThinkingConfigDisabledTypeEnum(@JsonValue val value: String) {
     DISABLED("disabled");
 
@@ -99,43 +89,40 @@ enum class ThinkingConfigDisabledTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `ThinkingConfigEnabled` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `ThinkingConfigEnabled` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ThinkingConfigEnabled(
     /**
-     * Determines how many tokens Claude can use for its internal reasoning process. Larger budgets can enable more
-     * thorough analysis for complex problems, improving response quality. Must be ≥1024 and less than `max_tokens`. See
-     * extended thinking for details.
+     * Determines how many tokens Claude can use for its internal reasoning process. Larger budgets
+     * can enable more thorough analysis for complex problems, improving response quality. Must be
+     * ≥1024 and less than `max_tokens`. See extended thinking for details.
      */
     @JsonProperty("budget_tokens") val budgetTokens: Long,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: ThinkingConfigEnabledTypeEnum,
     /**
-     * Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally.
-     * When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity.
-     * Defaults to `summarized`.
+     * Controls how thinking content appears in the response. When set to `summarized`, thinking is
+     * returned normally. When set to `omitted`, thinking content is redacted but a signature is
+     * returned for multi-turn continuity. Defaults to `summarized`.
      */
     val display: ThinkingDisplayMode? = null,
-    /** The fields to send as null, such as `ThinkingConfigEnabled::display`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ThinkingConfigEnabled, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ThinkingConfigEnabled::display`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ThinkingConfigEnabled, Any?>> = emptySet(),
 ) : SdkResource(), ThinkingConfigParam {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ThinkingConfigEnabledTypeEnum(@JsonValue val value: String) {
     ENABLED("enabled");
 
@@ -144,34 +131,38 @@ enum class ThinkingConfigEnabledTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Configuration for enabling Claude's extended thinking. When enabled, responses include `thinking` content blocks
- * showing Claude's thinking process before the final answer. Requires a minimum budget of 1,024 tokens and counts
- * towards your `max_tokens` limit. See extended thinking for details.
+ * Configuration for enabling Claude's extended thinking. When enabled, responses include `thinking`
+ * content blocks showing Claude's thinking process before the final answer. Requires a minimum
+ * budget of 1,024 tokens and counts towards your `max_tokens` limit. See extended thinking for
+ * details.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ThinkingConfigParam.Unknown::class
+    defaultImpl = ThinkingConfigParam.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = ThinkingConfigEnabled::class, name = "enabled"),
     JsonSubTypes.Type(value = ThinkingConfigDisabled::class, name = "disabled"),
-    JsonSubTypes.Type(value = ThinkingConfigAdaptive::class, name = "adaptive")
+    JsonSubTypes.Type(value = ThinkingConfigAdaptive::class, name = "adaptive"),
 )
 sealed interface ThinkingConfigParam {
     /** A [ThinkingConfigParam] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ThinkingConfigParam {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ThinkingConfigParam {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

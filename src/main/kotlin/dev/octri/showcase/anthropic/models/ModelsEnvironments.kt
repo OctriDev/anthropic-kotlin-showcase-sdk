@@ -12,41 +12,40 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
- * Request params for `cloud` environment configuration. Fields default to null; on update, omitted fields preserve the
- * existing value.
+ * Request params for `cloud` environment configuration. Fields default to null; on update, omitted
+ * fields preserve the existing value.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaCloudConfigParams(
-    /**
-     * Environment type
-     */
+    /** Environment type */
     val type: BetaCloudConfigParamsTypeEnum,
-    /**
-     * Network configuration policy. Omit on update to preserve the existing value.
-     */
+    /** Network configuration policy. Omit on update to preserve the existing value. */
     val networking: BetaCloudConfigParamsNetworking? = null,
     /**
-     * Package manager configuration. Under `limited` networking, requires `networking.allow_package_managers` to be
-     * `true`. Omit on update to preserve the existing value.
+     * Package manager configuration. Under `limited` networking, requires
+     * `networking.allow_package_managers` to be `true`. Omit on update to preserve the existing
+     * value.
      */
     val packages: BetaPackagesParams? = null,
-    /** The fields to send as null, such as `BetaCloudConfigParams::networking`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaCloudConfigParams, Any?>> = emptySet()
-) : SdkResource(), BetaPublicEnvironmentCreateRequestConfig, BetaPublicEnvironmentUpdateRequestConfig {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `BetaCloudConfigParams::networking`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaCloudConfigParams, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    BetaPublicEnvironmentCreateRequestConfig,
+    BetaPublicEnvironmentUpdateRequestConfig {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Environment type
- */
+/** Environment type */
 enum class BetaCloudConfigParamsTypeEnum(@JsonValue val value: String) {
     CLOUD("cloud");
 
@@ -55,137 +54,132 @@ enum class BetaCloudConfigParamsTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Response after deleting an environment.
- */
+/** Response after deleting an environment. */
 data class BetaEnvironmentDeleteResponse(
-    /**
-     * Environment identifier
-     */
+    /** Environment identifier */
     val id: String,
-    /**
-     * The type of response
-     */
-    val type: BetaEnvironmentDeleteResponseTypeEnum
+    /** The type of response */
+    val type: BetaEnvironmentDeleteResponseTypeEnum,
 ) : SdkResource()
 
-/**
- * The type of response
- */
-class BetaEnvironmentDeleteResponseTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaEnvironmentDeleteResponseTypeEnum && value == other.value
+/** The type of response */
+class BetaEnvironmentDeleteResponseTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaEnvironmentDeleteResponseTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ENVIRONMENT_DELETED = BetaEnvironmentDeleteResponseTypeEnum("environment_deleted")
+        @JvmField
+        val ENVIRONMENT_DELETED = BetaEnvironmentDeleteResponseTypeEnum("environment_deleted")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaEnvironmentDeleteResponseTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaEnvironmentDeleteResponseTypeEnum(value)
     }
 }
 
-/**
- * Public API request to update an environment (without org/account fields).
- */
+/** Public API request to update an environment (without org/account fields). */
 data class BetaPublicEnvironmentUpdateRequest(
-    /**
-     * Updated environment configuration
-     */
+    /** Updated environment configuration */
     val config: BetaPublicEnvironmentUpdateRequestConfig? = null,
     /**
-     * Updated description of the environment. Omit to preserve; null clears to null; an empty string is stored as an
-     * empty string.
+     * Updated description of the environment. Omit to preserve; null clears to null; an empty
+     * string is stored as an empty string.
      */
     val description: String? = null,
     /**
-     * User-provided metadata key-value pairs. Set a value to null or empty string to delete the key.
+     * User-provided metadata key-value pairs. Set a value to null or empty string to delete the
+     * key.
      */
     val metadata: Map<String, String?>? = null,
-    /**
-     * Updated name for the environment
-     */
+    /** Updated name for the environment */
     val name: String? = null,
     /**
-     * The visibility scope for this environment. 'organization' makes the environment visible to all accounts.
-     * 'account' restricts visibility to the owning account only.
+     * The visibility scope for this environment. 'organization' makes the environment visible to
+     * all accounts. 'account' restricts visibility to the owning account only.
      */
     val scope: BetaPublicEnvironmentUpdateRequestScopePresetEnum? = null,
-    /** The fields to send as null, such as `BetaPublicEnvironmentUpdateRequest::config`. Any other null is left out. */
+    /**
+     * The fields to send as null, such as `BetaPublicEnvironmentUpdateRequest::config`. Any other
+     * null is left out.
+     */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaPublicEnvironmentUpdateRequest, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaPublicEnvironmentUpdateRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Optional enumerated value serialized in the `scope` wire field.
- */
-class BetaPublicEnvironmentUpdateRequestScopePresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Optional enumerated value serialized in the `scope` wire field. */
+class BetaPublicEnvironmentUpdateRequestScopePresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is BetaPublicEnvironmentUpdateRequestScopePresetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ORGANIZATION = BetaPublicEnvironmentUpdateRequestScopePresetEnum("organization")
+        @JvmField
+        val ORGANIZATION = BetaPublicEnvironmentUpdateRequestScopePresetEnum("organization")
         @JvmField val ACCOUNT = BetaPublicEnvironmentUpdateRequestScopePresetEnum("account")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaPublicEnvironmentUpdateRequestScopePresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaPublicEnvironmentUpdateRequestScopePresetEnum(value)
     }
 }
 
-/**
- * Updated environment configuration
- */
+/** Updated environment configuration */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaPublicEnvironmentUpdateRequestConfig.Unknown::class
+    defaultImpl = BetaPublicEnvironmentUpdateRequestConfig.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaCloudConfigParams::class, name = "cloud"),
-    JsonSubTypes.Type(value = BetaSelfHostedConfigParams::class, name = "self_hosted")
+    JsonSubTypes.Type(value = BetaSelfHostedConfigParams::class, name = "self_hosted"),
 )
 sealed interface BetaPublicEnvironmentUpdateRequestConfig {
-    /** A [BetaPublicEnvironmentUpdateRequestConfig] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaPublicEnvironmentUpdateRequestConfig {
+    /**
+     * A [BetaPublicEnvironmentUpdateRequestConfig] whose `type` names no branch this SDK knows,
+     * kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaPublicEnvironmentUpdateRequestConfig {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Request params for `self_hosted` environment configuration.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Request params for `self_hosted` environment configuration. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaSelfHostedConfigParams(
-    /**
-     * Environment type
-     */
+    /** Environment type */
     val type: BetaSelfHostedConfigParamsTypeEnum
-) : SdkResource(), BetaPublicEnvironmentCreateRequestConfig, BetaPublicEnvironmentUpdateRequestConfig
+) :
+    SdkResource(),
+    BetaPublicEnvironmentCreateRequestConfig,
+    BetaPublicEnvironmentUpdateRequestConfig
 
-/**
- * Environment type
- */
+/** Environment type */
 enum class BetaSelfHostedConfigParamsTypeEnum(@JsonValue val value: String) {
     SELF_HOSTED("self_hosted");
 
@@ -194,7 +188,8 @@ enum class BetaSelfHostedConfigParamsTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

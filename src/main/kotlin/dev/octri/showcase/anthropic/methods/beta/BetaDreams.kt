@@ -3,43 +3,41 @@
 
 package dev.octri.showcase.anthropic.methods.beta
 
-import dev.octri.showcase.anthropic.models.AnthropicBeta
-import dev.octri.showcase.anthropic.models.BetaDream
-import dev.octri.showcase.anthropic.models.BetaDreamingErrorResponse
-import dev.octri.showcase.anthropic.models.BetaDreamInput
-import dev.octri.showcase.anthropic.models.BetaDreamModelParams
-import dev.octri.showcase.anthropic.models.BetaDreamStatus
-import dev.octri.showcase.anthropic.models.BetaListDreamsResponse
-import dev.octri.showcase.anthropic.models.BetaOutputBehavior
-import dev.octri.showcase.anthropic.models.BetaTimestamp
 import dev.octri.showcase.anthropic.ClientConfig
 import dev.octri.showcase.anthropic.RequestOptions
 import dev.octri.showcase.anthropic.SdkClient
-import dev.octri.showcase.anthropic.sdkItems
 import dev.octri.showcase.anthropic.SdkPage
-import dev.octri.showcase.anthropic.sdkPages
 import dev.octri.showcase.anthropic.SdkResponse
 import dev.octri.showcase.anthropic.Validation
+import dev.octri.showcase.anthropic.models.AnthropicBeta
+import dev.octri.showcase.anthropic.models.BetaDream
+import dev.octri.showcase.anthropic.models.BetaDreamInput
+import dev.octri.showcase.anthropic.models.BetaDreamModelParams
+import dev.octri.showcase.anthropic.models.BetaDreamStatus
+import dev.octri.showcase.anthropic.models.BetaDreamingErrorResponse
+import dev.octri.showcase.anthropic.models.BetaListDreamsResponse
+import dev.octri.showcase.anthropic.models.BetaOutputBehavior
+import dev.octri.showcase.anthropic.models.BetaTimestamp
+import dev.octri.showcase.anthropic.sdkItems
+import dev.octri.showcase.anthropic.sdkPages
 
 object BetaDreams {
 
     /**
-     * Creates an asynchronous Dream job that reads memory-store data or session transcripts and writes consolidated
-     * memories to an output memory store. Supply `inputs` and `model`; use `output_behavior` to choose whether the job
-     * creates a new output store or writes to an existing one, and provide optional `instructions` to guide
-     * consolidation. Poll the returned Dream's status to follow the job through its lifecycle.
+     * Creates an asynchronous Dream job that reads memory-store data or session transcripts and
+     * writes consolidated memories to an output memory store. Supply `inputs` and `model`; use
+     * `output_behavior` to choose whether the job creates a new output store or writes to an
+     * existing one, and provide optional `instructions` to guide consolidation. Poll the returned
+     * Dream's status to follow the job through its lifecycle.
      *
      * @param inputs Required array value serialized in the `inputs` wire field.
      * @param model Required API value serialized in the `model` wire field.
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
-     * @param instructions Optional API value serialized in the `instructions` wire
-     *   field.
-     * @param outputBehavior Optional object value serialized in the
-     *   `output_behavior` wire field.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
+     * @param instructions Optional API value serialized in the `instructions` wire field.
+     * @param outputBehavior Optional object value serialized in the `output_behavior` wire field.
      */
     fun createBetaDreams(
         clientConfig: ClientConfig,
@@ -49,22 +47,25 @@ object BetaDreams {
         anthropicWorkspaceId: String? = null,
         instructions: String? = null,
         outputBehavior: BetaOutputBehavior? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaDream {
         return createBetaDreamsWithRawResponse(
-            clientConfig,
-            inputs,
-            model,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            instructions,
-            outputBehavior,
-            options
-        ).data
+                clientConfig,
+                inputs,
+                model,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                instructions,
+                outputBehavior,
+                options,
+            )
+            .data
     }
 
-
-    /** [createBetaDreams], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createBetaDreams], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun createBetaDreamsWithRawResponse(
         clientConfig: ClientConfig,
         inputs: List<BetaDreamInput>,
@@ -73,70 +74,68 @@ object BetaDreams {
         anthropicWorkspaceId: String? = null,
         instructions: String? = null,
         outputBehavior: BetaOutputBehavior? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaDream> {
         return SdkClient.request<BetaDream>(
             SdkClient.RequestSpec(
                 "POST",
                 "/v1/dreams?beta=true",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "inputs" to inputs,
-                    "model" to model,
-                    "instructions" to SdkClient.omitIfNull(instructions),
-                    "output_behavior" to SdkClient.omitIfNull(outputBehavior)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "inputs" to inputs,
+                        "model" to model,
+                        "instructions" to SdkClient.omitIfNull(instructions),
+                        "output_behavior" to SdkClient.omitIfNull(outputBehavior),
+                    ),
                 operationId = "createBetaDreams",
-                extraHeaders = SdkClient.headers(
-                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-                ),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaDreamingErrorResponse::class.java,
-                    "401" to BetaDreamingErrorResponse::class.java,
-                    "403" to BetaDreamingErrorResponse::class.java,
-                    "404" to BetaDreamingErrorResponse::class.java,
-                    "408" to BetaDreamingErrorResponse::class.java,
-                    "409" to BetaDreamingErrorResponse::class.java,
-                    "412" to BetaDreamingErrorResponse::class.java,
-                    "413" to BetaDreamingErrorResponse::class.java,
-                    "429" to BetaDreamingErrorResponse::class.java,
-                    "431" to BetaDreamingErrorResponse::class.java,
-                    "499" to BetaDreamingErrorResponse::class.java,
-                    "500" to BetaDreamingErrorResponse::class.java,
-                    "501" to BetaDreamingErrorResponse::class.java,
-                    "503" to BetaDreamingErrorResponse::class.java,
-                    "504" to BetaDreamingErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaDreamingErrorResponse::class.java,
+                        "401" to BetaDreamingErrorResponse::class.java,
+                        "403" to BetaDreamingErrorResponse::class.java,
+                        "404" to BetaDreamingErrorResponse::class.java,
+                        "408" to BetaDreamingErrorResponse::class.java,
+                        "409" to BetaDreamingErrorResponse::class.java,
+                        "412" to BetaDreamingErrorResponse::class.java,
+                        "413" to BetaDreamingErrorResponse::class.java,
+                        "429" to BetaDreamingErrorResponse::class.java,
+                        "431" to BetaDreamingErrorResponse::class.java,
+                        "499" to BetaDreamingErrorResponse::class.java,
+                        "500" to BetaDreamingErrorResponse::class.java,
+                        "501" to BetaDreamingErrorResponse::class.java,
+                        "503" to BetaDreamingErrorResponse::class.java,
+                        "504" to BetaDreamingErrorResponse::class.java,
+                    ),
             )
         )
     }
 
-
-
-
-
-
     /**
-     * Lists Dreams, which are asynchronous memory-consolidation jobs. Use `statuses[]` and the `created_at` bounds to
-     * filter results, and use `limit` and `page` to navigate the list. The response includes `next_page` when another
-     * page is available.
+     * Lists Dreams, which are asynchronous memory-consolidation jobs. Use `statuses[]` and the
+     * `created_at` bounds to filter results, and use `limit` and `page` to navigate the list. The
+     * response includes `next_page` when another page is available.
      *
      * @param limit Query parameter for limit
      * @param page Query parameter for page
      * @param includeArchived Query parameter for include_archived
-     * @param statuses Filter by lifecycle status. Repeat the parameter to match any
-     *   of multiple statuses. Empty applies no status filter.
-     * @param createdAtGt Return dreams with `created_at` strictly after this
-     *   timestamp (exclusive lower bound, RFC 3339). Unset applies no lower bound.
-     * @param createdAtLt Return dreams with `created_at` strictly before this
-     *   timestamp (exclusive upper bound, RFC 3339). Unset applies no upper bound.
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param statuses Filter by lifecycle status. Repeat the parameter to match any of multiple
+     *   statuses. Empty applies no status filter.
+     * @param createdAtGt Return dreams with `created_at` strictly after this timestamp (exclusive
+     *   lower bound, RFC 3339). Unset applies no lower bound.
+     * @param createdAtLt Return dreams with `created_at` strictly before this timestamp (exclusive
+     *   upper bound, RFC 3339). Unset applies no upper bound.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun listBetaDreams(
         clientConfig: ClientConfig,
@@ -148,24 +147,27 @@ object BetaDreams {
         createdAtLt: BetaTimestamp? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaListDreamsResponse {
         return listBetaDreamsWithRawResponse(
-            clientConfig,
-            limit,
-            page,
-            includeArchived,
-            statuses,
-            createdAtGt,
-            createdAtLt,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                limit,
+                page,
+                includeArchived,
+                statuses,
+                createdAtGt,
+                createdAtLt,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
-
-    /** [listBetaDreams], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listBetaDreams], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun listBetaDreamsWithRawResponse(
         clientConfig: ClientConfig,
         limit: Int? = null,
@@ -176,77 +178,78 @@ object BetaDreams {
         createdAtLt: BetaTimestamp? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaListDreamsResponse> {
         if (createdAtGt != null) {
             Validation.validateDateTime("created_at[gt]", createdAtGt)
-}
+        }
 
         if (createdAtLt != null) {
             Validation.validateDateTime("created_at[lt]", createdAtLt)
-}
+        }
 
-        return SdkClient.request<BetaListDreamsResponse>(SdkClient.RequestSpec(
-            "GET",
-            "/v1/dreams?beta=true",
-            config = clientConfig,
-            query = mapOf(
-                "limit" to SdkClient.queryValue(limit),
-                "page" to SdkClient.queryValue(page),
-                "include_archived" to SdkClient.queryValue(includeArchived),
-                "statuses[]" to SdkClient.queryValue(statuses),
-                "created_at[gt]" to
-            SdkClient.queryValue(createdAtGt, format = "date-time"), "created_at[lt]" to
-            SdkClient.queryValue(createdAtLt, format = "date-time")),
-            operationId = "listBetaDreams",
-            extraHeaders = SdkClient.headers(
-                "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-                "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-            ),
-            options = options,
-            errors = mapOf(
-                "400" to BetaDreamingErrorResponse::class.java,
-                "401" to BetaDreamingErrorResponse::class.java,
-                "403" to BetaDreamingErrorResponse::class.java,
-                "404" to BetaDreamingErrorResponse::class.java,
-                "408" to BetaDreamingErrorResponse::class.java,
-                "409" to BetaDreamingErrorResponse::class.java,
-                "412" to BetaDreamingErrorResponse::class.java,
-                "413" to BetaDreamingErrorResponse::class.java,
-                "429" to BetaDreamingErrorResponse::class.java,
-                "431" to BetaDreamingErrorResponse::class.java,
-                "499" to BetaDreamingErrorResponse::class.java,
-                "500" to BetaDreamingErrorResponse::class.java,
-                "501" to BetaDreamingErrorResponse::class.java,
-                "503" to BetaDreamingErrorResponse::class.java,
-                "504" to BetaDreamingErrorResponse::class.java
-            )))
+        return SdkClient.request<BetaListDreamsResponse>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/dreams?beta=true",
+                config = clientConfig,
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                        "include_archived" to SdkClient.queryValue(includeArchived),
+                        "statuses[]" to SdkClient.queryValue(statuses),
+                        "created_at[gt]" to SdkClient.queryValue(createdAtGt, format = "date-time"),
+                        "created_at[lt]" to SdkClient.queryValue(createdAtLt, format = "date-time"),
+                    ),
+                operationId = "listBetaDreams",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaDreamingErrorResponse::class.java,
+                        "401" to BetaDreamingErrorResponse::class.java,
+                        "403" to BetaDreamingErrorResponse::class.java,
+                        "404" to BetaDreamingErrorResponse::class.java,
+                        "408" to BetaDreamingErrorResponse::class.java,
+                        "409" to BetaDreamingErrorResponse::class.java,
+                        "412" to BetaDreamingErrorResponse::class.java,
+                        "413" to BetaDreamingErrorResponse::class.java,
+                        "429" to BetaDreamingErrorResponse::class.java,
+                        "431" to BetaDreamingErrorResponse::class.java,
+                        "499" to BetaDreamingErrorResponse::class.java,
+                        "500" to BetaDreamingErrorResponse::class.java,
+                        "501" to BetaDreamingErrorResponse::class.java,
+                        "503" to BetaDreamingErrorResponse::class.java,
+                        "504" to BetaDreamingErrorResponse::class.java,
+                    ),
+            )
+        )
     }
 
-
-
-
-
-
     /**
-     * Lists Dreams, which are asynchronous memory-consolidation jobs. Use `statuses[]` and the `created_at` bounds to
-     * filter results, and use `limit` and `page` to navigate the list. The response includes `next_page` when another
-     * page is available.
+     * Lists Dreams, which are asynchronous memory-consolidation jobs. Use `statuses[]` and the
+     * `created_at` bounds to filter results, and use `limit` and `page` to navigate the list. The
+     * response includes `next_page` when another page is available.
      *
      * @param limit Query parameter for limit
      * @param page Query parameter for page
      * @param includeArchived Query parameter for include_archived
-     * @param statuses Filter by lifecycle status. Repeat the parameter to match any
-     *   of multiple statuses. Empty applies no status filter.
-     * @param createdAtGt Return dreams with `created_at` strictly after this
-     *   timestamp (exclusive lower bound, RFC 3339). Unset applies no lower bound.
-     * @param createdAtLt Return dreams with `created_at` strictly before this
-     *   timestamp (exclusive upper bound, RFC 3339). Unset applies no upper bound.
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param statuses Filter by lifecycle status. Repeat the parameter to match any of multiple
+     *   statuses. Empty applies no status filter.
+     * @param createdAtGt Return dreams with `created_at` strictly after this timestamp (exclusive
+     *   lower bound, RFC 3339). Unset applies no lower bound.
+     * @param createdAtLt Return dreams with `created_at` strictly before this timestamp (exclusive
+     *   upper bound, RFC 3339). Unset applies no upper bound.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun listBetaDreamsPaginated(
         clientConfig: ClientConfig,
@@ -258,7 +261,7 @@ object BetaDreams {
         createdAtLt: BetaTimestamp? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaDream> =
         sdkItems(
             listBetaDreamsPages(
@@ -271,7 +274,7 @@ object BetaDreams {
                 createdAtLt,
                 anthropicBeta,
                 anthropicWorkspaceId,
-                options
+                options,
             )
         )
 
@@ -286,64 +289,67 @@ object BetaDreams {
         createdAtLt: BetaTimestamp? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
-    ): Sequence<SdkPage<BetaListDreamsResponse, BetaDream>> = sdkPages(page) { position ->
-        val answer = listBetaDreams(
-            clientConfig,
-            limit,
-            position,
-            includeArchived,
-            statuses,
-            createdAtGt,
-            createdAtLt,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPage?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
-
-
+        options: RequestOptions? = null,
+    ): Sequence<SdkPage<BetaListDreamsResponse, BetaDream>> =
+        sdkPages(page) { position ->
+            val answer =
+                listBetaDreams(
+                    clientConfig,
+                    limit,
+                    position,
+                    includeArchived,
+                    statuses,
+                    createdAtGt,
+                    createdAtLt,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPage?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves a specific Dream, an asynchronous memory-consolidation job. Use `dream_id` to identify the Dream; the
-     * response includes its lifecycle status, inputs, outputs, and usage details. Supply `anthropic-workspace-id` when
-     * your credentials can act on more than one Workspace.
+     * Retrieves a specific Dream, an asynchronous memory-consolidation job. Use `dream_id` to
+     * identify the Dream; the response includes its lifecycle status, inputs, outputs, and usage
+     * details. Supply `anthropic-workspace-id` when your credentials can act on more than one
+     * Workspace.
      *
      * @param dreamId Path parameter dream_id
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun retrieveBetaDreams(
         clientConfig: ClientConfig,
         dreamId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaDream {
         return retrieveBetaDreamsWithRawResponse(
-            clientConfig,
-            dreamId,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                dreamId,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
-
-    /** [retrieveBetaDreams], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveBetaDreams], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun retrieveBetaDreamsWithRawResponse(
         clientConfig: ClientConfig,
         dreamId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaDream> {
         return SdkClient.request<BetaDream>(
             SdkClient.RequestSpec(
@@ -351,172 +357,180 @@ object BetaDreams {
                 "/v1/dreams/${SdkClient.encodePathSegment(dreamId, name = "dream_id")}?beta=true",
                 config = clientConfig,
                 operationId = "retrieveBetaDreams",
-                extraHeaders = SdkClient.headers(
-                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-                ),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaDreamingErrorResponse::class.java,
-                    "401" to BetaDreamingErrorResponse::class.java,
-                    "403" to BetaDreamingErrorResponse::class.java,
-                    "404" to BetaDreamingErrorResponse::class.java,
-                    "408" to BetaDreamingErrorResponse::class.java,
-                    "409" to BetaDreamingErrorResponse::class.java,
-                    "412" to BetaDreamingErrorResponse::class.java,
-                    "413" to BetaDreamingErrorResponse::class.java,
-                    "429" to BetaDreamingErrorResponse::class.java,
-                    "431" to BetaDreamingErrorResponse::class.java,
-                    "499" to BetaDreamingErrorResponse::class.java,
-                    "500" to BetaDreamingErrorResponse::class.java,
-                    "501" to BetaDreamingErrorResponse::class.java,
-                    "503" to BetaDreamingErrorResponse::class.java,
-                    "504" to BetaDreamingErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaDreamingErrorResponse::class.java,
+                        "401" to BetaDreamingErrorResponse::class.java,
+                        "403" to BetaDreamingErrorResponse::class.java,
+                        "404" to BetaDreamingErrorResponse::class.java,
+                        "408" to BetaDreamingErrorResponse::class.java,
+                        "409" to BetaDreamingErrorResponse::class.java,
+                        "412" to BetaDreamingErrorResponse::class.java,
+                        "413" to BetaDreamingErrorResponse::class.java,
+                        "429" to BetaDreamingErrorResponse::class.java,
+                        "431" to BetaDreamingErrorResponse::class.java,
+                        "499" to BetaDreamingErrorResponse::class.java,
+                        "500" to BetaDreamingErrorResponse::class.java,
+                        "501" to BetaDreamingErrorResponse::class.java,
+                        "503" to BetaDreamingErrorResponse::class.java,
+                        "504" to BetaDreamingErrorResponse::class.java,
+                    ),
             )
         )
     }
 
-
-
-
-
-
     /**
-     * Cancels a Dream that is running or pending. Identify the job with `dream_id` to request cancellation. The
-     * response returns the Dream object with its current lifecycle status.
+     * Cancels a Dream that is running or pending. Identify the job with `dream_id` to request
+     * cancellation. The response returns the Dream object with its current lifecycle status.
      *
      * @param dreamId Path parameter dream_id
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun cancelBetaDreams(
         clientConfig: ClientConfig,
         dreamId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaDream {
-        return cancelBetaDreamsWithRawResponse(clientConfig, dreamId, anthropicBeta, anthropicWorkspaceId, options).data
+        return cancelBetaDreamsWithRawResponse(
+                clientConfig,
+                dreamId,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
-
-    /** [cancelBetaDreams], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [cancelBetaDreams], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun cancelBetaDreamsWithRawResponse(
         clientConfig: ClientConfig,
         dreamId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaDream> {
-        return SdkClient.request<BetaDream>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/dreams/${SdkClient.encodePathSegment(dreamId, name = "dream_id")}" +
-    "/cancel?beta=true",
-    config = clientConfig,
-    operationId = "cancelBetaDreams",
-    extraHeaders = SdkClient.headers(
-        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-        "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-    ),
-    options = options,
-    errors = mapOf(
-        "400" to BetaDreamingErrorResponse::class.java,
-        "401" to BetaDreamingErrorResponse::class.java,
-        "403" to BetaDreamingErrorResponse::class.java,
-        "404" to BetaDreamingErrorResponse::class.java,
-        "408" to BetaDreamingErrorResponse::class.java,
-        "409" to BetaDreamingErrorResponse::class.java,
-        "412" to BetaDreamingErrorResponse::class.java,
-        "413" to BetaDreamingErrorResponse::class.java,
-        "429" to BetaDreamingErrorResponse::class.java,
-        "431" to BetaDreamingErrorResponse::class.java,
-        "499" to BetaDreamingErrorResponse::class.java,
-        "500" to BetaDreamingErrorResponse::class.java,
-        "501" to BetaDreamingErrorResponse::class.java,
-        "503" to BetaDreamingErrorResponse::class.java,
-        "504" to BetaDreamingErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaDream>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/dreams/${SdkClient.encodePathSegment(dreamId, name = "dream_id")}" +
+                    "/cancel?beta=true",
+                config = clientConfig,
+                operationId = "cancelBetaDreams",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaDreamingErrorResponse::class.java,
+                        "401" to BetaDreamingErrorResponse::class.java,
+                        "403" to BetaDreamingErrorResponse::class.java,
+                        "404" to BetaDreamingErrorResponse::class.java,
+                        "408" to BetaDreamingErrorResponse::class.java,
+                        "409" to BetaDreamingErrorResponse::class.java,
+                        "412" to BetaDreamingErrorResponse::class.java,
+                        "413" to BetaDreamingErrorResponse::class.java,
+                        "429" to BetaDreamingErrorResponse::class.java,
+                        "431" to BetaDreamingErrorResponse::class.java,
+                        "499" to BetaDreamingErrorResponse::class.java,
+                        "500" to BetaDreamingErrorResponse::class.java,
+                        "501" to BetaDreamingErrorResponse::class.java,
+                        "503" to BetaDreamingErrorResponse::class.java,
+                        "504" to BetaDreamingErrorResponse::class.java,
+                    ),
+            )
+        )
     }
 
-
-
-
-
-
     /**
-     * Archives a Dream, changing its archived state without deleting the job. Identify the job with `dream_id` to
-     * archive it. The response returns the Dream object with its current details.
+     * Archives a Dream, changing its archived state without deleting the job. Identify the job with
+     * `dream_id` to archive it. The response returns the Dream object with its current details.
      *
      * @param dreamId Path parameter dream_id
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun archiveBetaDreams(
         clientConfig: ClientConfig,
         dreamId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaDream {
         return archiveBetaDreamsWithRawResponse(
-            clientConfig,
-            dreamId,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                dreamId,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
-
-    /** [archiveBetaDreams], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [archiveBetaDreams], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun archiveBetaDreamsWithRawResponse(
         clientConfig: ClientConfig,
         dreamId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaDream> {
-        return SdkClient.request<BetaDream>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/dreams/${SdkClient.encodePathSegment(dreamId, name = "dream_id")}" +
-    "/archive?beta=true",
-    config = clientConfig,
-    operationId = "archiveBetaDreams",
-    extraHeaders = SdkClient.headers(
-        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-        "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-    ),
-    options = options,
-    errors = mapOf(
-        "400" to BetaDreamingErrorResponse::class.java,
-        "401" to BetaDreamingErrorResponse::class.java,
-        "403" to BetaDreamingErrorResponse::class.java,
-        "404" to BetaDreamingErrorResponse::class.java,
-        "408" to BetaDreamingErrorResponse::class.java,
-        "409" to BetaDreamingErrorResponse::class.java,
-        "412" to BetaDreamingErrorResponse::class.java,
-        "413" to BetaDreamingErrorResponse::class.java,
-        "429" to BetaDreamingErrorResponse::class.java,
-        "431" to BetaDreamingErrorResponse::class.java,
-        "499" to BetaDreamingErrorResponse::class.java,
-        "500" to BetaDreamingErrorResponse::class.java,
-        "501" to BetaDreamingErrorResponse::class.java,
-        "503" to BetaDreamingErrorResponse::class.java,
-        "504" to BetaDreamingErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaDream>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/dreams/${SdkClient.encodePathSegment(dreamId, name = "dream_id")}" +
+                    "/archive?beta=true",
+                config = clientConfig,
+                operationId = "archiveBetaDreams",
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
+                options = options,
+                errors =
+                    mapOf(
+                        "400" to BetaDreamingErrorResponse::class.java,
+                        "401" to BetaDreamingErrorResponse::class.java,
+                        "403" to BetaDreamingErrorResponse::class.java,
+                        "404" to BetaDreamingErrorResponse::class.java,
+                        "408" to BetaDreamingErrorResponse::class.java,
+                        "409" to BetaDreamingErrorResponse::class.java,
+                        "412" to BetaDreamingErrorResponse::class.java,
+                        "413" to BetaDreamingErrorResponse::class.java,
+                        "429" to BetaDreamingErrorResponse::class.java,
+                        "431" to BetaDreamingErrorResponse::class.java,
+                        "499" to BetaDreamingErrorResponse::class.java,
+                        "500" to BetaDreamingErrorResponse::class.java,
+                        "501" to BetaDreamingErrorResponse::class.java,
+                        "503" to BetaDreamingErrorResponse::class.java,
+                        "504" to BetaDreamingErrorResponse::class.java,
+                    ),
+            )
+        )
     }
-
-
-
-
-
-
-
 }

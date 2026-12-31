@@ -5,23 +5,14 @@ package dev.octri.showcase.anthropic.models
 
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaRbacRoleList` API schema.
- */
+/** Typed representation of the `BetaRbacRoleList` API schema. */
 data class BetaRbacRoleList(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
+    /** Required array value serialized in the `data` wire field. */
     val data: List<BetaRbacRole>,
-    /**
-     * Indicates whether there are more results beyond this page.
-     */
+    /** Indicates whether there are more results beyond this page. */
     @JsonProperty("has_more") val hasMore: Boolean,
-    /**
-     * Opaque cursor for the next page. Pass as the `page` parameter on the next request.
-     */
-    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
+    /** Opaque cursor for the next page. Pass as the `page` parameter on the next request. */
+    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
 ) : SdkResource()

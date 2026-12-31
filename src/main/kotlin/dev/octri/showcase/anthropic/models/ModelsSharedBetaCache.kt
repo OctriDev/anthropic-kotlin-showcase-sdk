@@ -6,27 +6,20 @@ package dev.octri.showcase.anthropic.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaCacheControlEphemeral` API schema.
- */
+/** Typed representation of the `BetaCacheControlEphemeral` API schema. */
 data class BetaCacheControlEphemeral(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: BetaCacheControlEphemeralTypeEnum,
     /**
-     * The time-to-live for the cache control breakpoint. This may be one the following values: - `5m`: 5 minutes -
-     * `1h`: 1 hour Defaults to `5m`. See prompt caching pricing for details.
+     * The time-to-live for the cache control breakpoint. This may be one the following values: -
+     * `5m`: 5 minutes - `1h`: 1 hour Defaults to `5m`. See prompt caching pricing for details.
      */
-    val ttl: BetaCacheControlEphemeralTtlEnum? = null
+    val ttl: BetaCacheControlEphemeralTtlEnum? = null,
 ) : SdkResource()
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaCacheControlEphemeralTypeEnum(@JsonValue val value: String) {
     EPHEMERAL("ephemeral");
 
@@ -35,20 +28,22 @@ enum class BetaCacheControlEphemeralTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The time-to-live for the cache control breakpoint. This may be one the following values: - `5m`: 5 minutes - `1h`: 1
- * hour Defaults to `5m`. See prompt caching pricing for details.
+ * The time-to-live for the cache control breakpoint. This may be one the following values: - `5m`:
+ * 5 minutes - `1h`: 1 hour Defaults to `5m`. See prompt caching pricing for details.
  */
-class BetaCacheControlEphemeralTtlEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaCacheControlEphemeralTtlEnum && value == other.value
+class BetaCacheControlEphemeralTtlEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaCacheControlEphemeralTtlEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -57,20 +52,15 @@ class BetaCacheControlEphemeralTtlEnum private constructor(
         @JvmField val V1H = BetaCacheControlEphemeralTtlEnum("1h")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaCacheControlEphemeralTtlEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaCacheControlEphemeralTtlEnum(value)
     }
 }
 
-/**
- * Typed representation of the `BetaCacheCreation` API schema.
- */
+/** Typed representation of the `BetaCacheCreation` API schema. */
 data class BetaCacheCreation(
-    /**
-     * The number of input tokens used to create the 1 hour cache entry.
-     */
+    /** The number of input tokens used to create the 1 hour cache entry. */
     @JsonProperty("ephemeral_1h_input_tokens") val ephemeral1hInputTokens: Long,
-    /**
-     * The number of input tokens used to create the 5 minute cache entry.
-     */
-    @JsonProperty("ephemeral_5m_input_tokens") val ephemeral5mInputTokens: Long
+    /** The number of input tokens used to create the 5 minute cache entry. */
+    @JsonProperty("ephemeral_5m_input_tokens") val ephemeral5mInputTokens: Long,
 ) : SdkResource()

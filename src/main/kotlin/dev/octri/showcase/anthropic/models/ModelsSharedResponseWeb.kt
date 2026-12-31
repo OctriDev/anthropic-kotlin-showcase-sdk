@@ -17,35 +17,23 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `ResponseWebFetchResultBlock` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `ResponseWebFetchResultBlock` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseWebFetchResultBlock(
-    /**
-     * Required object value serialized in the `content` wire field.
-     */
+    /** Required object value serialized in the `content` wire field. */
     val content: ResponseDocumentBlock,
-    /**
-     * ISO 8601 timestamp when the content was retrieved
-     */
+    /** ISO 8601 timestamp when the content was retrieved */
     @get:JsonInclude @JsonProperty("retrieved_at") val retrievedAt: String?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: ResponseWebFetchResultBlockTypeEnum,
-    /**
-     * Fetched content URL
-     */
-    val url: String
+    /** Fetched content URL */
+    val url: String,
 ) : SdkResource(), ResponseWebFetchToolResultBlockContent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ResponseWebFetchResultBlockTypeEnum(@JsonValue val value: String) {
     WEB_FETCH_RESULT("web_fetch_result");
 
@@ -54,78 +42,81 @@ enum class ResponseWebFetchResultBlockTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Required API value serialized in the `caller` wire field.
- */
+/** Required API value serialized in the `caller` wire field. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ResponseWebFetchToolResultBlockCaller.Unknown::class
+    defaultImpl = ResponseWebFetchToolResultBlockCaller.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = DirectCaller::class, name = "direct"),
     JsonSubTypes.Type(value = ServerToolCaller::class, name = "code_execution_20250825"),
-    JsonSubTypes.Type(value = ServerToolCaller20260120::class, name = "code_execution_20260120")
+    JsonSubTypes.Type(value = ServerToolCaller20260120::class, name = "code_execution_20260120"),
 )
 sealed interface ResponseWebFetchToolResultBlockCaller {
-    /** A [ResponseWebFetchToolResultBlockCaller] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ResponseWebFetchToolResultBlockCaller {
+    /**
+     * A [ResponseWebFetchToolResultBlockCaller] whose `type` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ResponseWebFetchToolResultBlockCaller {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Required API value serialized in the `content` wire field.
- */
+/** Required API value serialized in the `content` wire field. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ResponseWebFetchToolResultBlockContent.Unknown::class
+    defaultImpl = ResponseWebFetchToolResultBlockContent.Unknown::class,
 )
 @JsonSubTypes(
-    JsonSubTypes.Type(value = ResponseWebFetchToolResultError::class, name = "web_fetch_tool_result_error"),
-    JsonSubTypes.Type(value = ResponseWebFetchResultBlock::class, name = "web_fetch_result")
+    JsonSubTypes.Type(
+        value = ResponseWebFetchToolResultError::class,
+        name = "web_fetch_tool_result_error",
+    ),
+    JsonSubTypes.Type(value = ResponseWebFetchResultBlock::class, name = "web_fetch_result"),
 )
 sealed interface ResponseWebFetchToolResultBlockContent {
-    /** A [ResponseWebFetchToolResultBlockContent] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ResponseWebFetchToolResultBlockContent {
+    /**
+     * A [ResponseWebFetchToolResultBlockContent] whose `type` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ResponseWebFetchToolResultBlockContent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Typed representation of the `ResponseWebFetchToolResultError` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `ResponseWebFetchToolResultError` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseWebFetchToolResultError(
-    /**
-     * Required enumerated value serialized in the `error_code` wire field.
-     */
+    /** Required enumerated value serialized in the `error_code` wire field. */
     @JsonProperty("error_code") val errorCode: WebFetchToolResultErrorCode,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: ResponseWebFetchToolResultErrorTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: ResponseWebFetchToolResultErrorTypeEnum,
 ) : SdkResource(), ResponseWebFetchToolResultBlockContent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ResponseWebFetchToolResultErrorTypeEnum(@JsonValue val value: String) {
     WEB_FETCH_TOOL_RESULT_ERROR("web_fetch_tool_result_error");
 
@@ -134,40 +125,27 @@ enum class ResponseWebFetchToolResultErrorTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `ResponseWebSearchResultBlock` API schema.
- */
+/** Typed representation of the `ResponseWebSearchResultBlock` API schema. */
 data class ResponseWebSearchResultBlock(
-    /**
-     * Required `string` value serialized in the `encrypted_content` wire field.
-     */
+    /** Required `string` value serialized in the `encrypted_content` wire field. */
     @JsonProperty("encrypted_content") val encryptedContent: String,
-    /**
-     * Required `string` value serialized in the `page_age` wire field.
-     */
+    /** Required `string` value serialized in the `page_age` wire field. */
     @get:JsonInclude @JsonProperty("page_age") val pageAge: String?,
-    /**
-     * Required `string` value serialized in the `title` wire field.
-     */
+    /** Required `string` value serialized in the `title` wire field. */
     val title: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: ResponseWebSearchResultBlockTypeEnum,
-    /**
-     * Required `string` value serialized in the `url` wire field.
-     */
-    val url: String
+    /** Required `string` value serialized in the `url` wire field. */
+    val url: String,
 ) : SdkResource()
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ResponseWebSearchResultBlockTypeEnum(@JsonValue val value: String) {
     WEB_SEARCH_RESULT("web_search_result");
 
@@ -176,39 +154,41 @@ enum class ResponseWebSearchResultBlockTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Required API value serialized in the `caller` wire field.
- */
+/** Required API value serialized in the `caller` wire field. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ResponseWebSearchToolResultBlockCaller.Unknown::class
+    defaultImpl = ResponseWebSearchToolResultBlockCaller.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = DirectCaller::class, name = "direct"),
     JsonSubTypes.Type(value = ServerToolCaller::class, name = "code_execution_20250825"),
-    JsonSubTypes.Type(value = ServerToolCaller20260120::class, name = "code_execution_20260120")
+    JsonSubTypes.Type(value = ServerToolCaller20260120::class, name = "code_execution_20260120"),
 )
 sealed interface ResponseWebSearchToolResultBlockCaller {
-    /** A [ResponseWebSearchToolResultBlockCaller] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ResponseWebSearchToolResultBlockCaller {
+    /**
+     * A [ResponseWebSearchToolResultBlockCaller] whose `type` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ResponseWebSearchToolResultBlockCaller {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Required API value serialized in the `content` wire field.
- */
+/** Required API value serialized in the `content` wire field. */
 @JsonDeserialize(using = ResponseWebSearchToolResultBlockContent.Deserializer::class)
 sealed interface ResponseWebSearchToolResultBlockContent {
     /** Chooses the branch this payload is shaped like. */
@@ -219,9 +199,11 @@ sealed interface ResponseWebSearchToolResultBlockContent {
         ): ResponseWebSearchToolResultBlockContent {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = ResponseWebSearchToolResultBlockContentOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
+            val ownedType =
+                ResponseWebSearchToolResultBlockContentOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
             if (ownedType != null) {
                 try {
                     return mapper.convertValue(node, ownedType)
@@ -229,9 +211,8 @@ sealed interface ResponseWebSearchToolResultBlockContent {
                     // Tried with the other branches below.
                 }
             }
-            val objectTypes: List<Class<out ResponseWebSearchToolResultBlockContent>> = listOf(
-                ResponseWebSearchToolResultError::class.java
-            )
+            val objectTypes: List<Class<out ResponseWebSearchToolResultBlockContent>> =
+                listOf(ResponseWebSearchToolResultError::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -240,50 +221,49 @@ sealed interface ResponseWebSearchToolResultBlockContent {
                 }
             }
             return when {
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<ResponseWebSearchResultBlock>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ResponseWebSearchToolResultBlockContent::class.java,
-                    "no ResponseWebSearchToolResultBlockContent branch accepts this payload")
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<ResponseWebSearchResultBlock>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ResponseWebSearchToolResultBlockContent::class.java,
+                        "no ResponseWebSearchToolResultBlockContent branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(
-        @get:JsonValue val value: List<ResponseWebSearchResultBlock>
-    ) : ResponseWebSearchToolResultBlockContent
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<ResponseWebSearchResultBlock>) :
+        ResponseWebSearchToolResultBlockContent
 
     companion object {
-        fun of(value: List<ResponseWebSearchResultBlock>): ResponseWebSearchToolResultBlockContent = ListValue(value)
+        fun of(value: List<ResponseWebSearchResultBlock>): ResponseWebSearchToolResultBlockContent =
+            ListValue(value)
     }
 }
 
-internal val ResponseWebSearchToolResultBlockContentOwnedTypes: List<Pair<List<String>, Class<out ResponseWebSearchToolResultBlockContent>>> =
-    listOf(
-    listOf("error_code", "type") to ResponseWebSearchToolResultError::class.java,
-)
+internal val ResponseWebSearchToolResultBlockContentOwnedTypes:
+    List<Pair<List<String>, Class<out ResponseWebSearchToolResultBlockContent>>> =
+    listOf(listOf("error_code", "type") to ResponseWebSearchToolResultError::class.java)
 
-/**
- * Typed representation of the `ResponseWebSearchToolResultError` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `ResponseWebSearchToolResultError` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseWebSearchToolResultError(
-    /**
-     * Required enumerated value serialized in the `error_code` wire field.
-     */
+    /** Required enumerated value serialized in the `error_code` wire field. */
     @JsonProperty("error_code") val errorCode: WebSearchToolResultErrorCode,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: ResponseWebSearchToolResultErrorTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: ResponseWebSearchToolResultErrorTypeEnum,
 ) : SdkResource(), ResponseWebSearchToolResultBlockContent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class ResponseWebSearchToolResultErrorTypeEnum(@JsonValue val value: String) {
     WEB_SEARCH_TOOL_RESULT_ERROR("web_search_tool_result_error");
 
@@ -292,7 +272,8 @@ enum class ResponseWebSearchToolResultErrorTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

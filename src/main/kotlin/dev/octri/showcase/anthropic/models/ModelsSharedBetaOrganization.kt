@@ -7,48 +7,38 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Typed representation of the `BetaOrganizationTunnel` API schema.
- */
+/** Typed representation of the `BetaOrganizationTunnel` API schema. */
 data class BetaOrganizationTunnel(
     /**
-     * RFC 3339 datetime string indicating when the Tunnel was archived, or `null` if it is not archived.
+     * RFC 3339 datetime string indicating when the Tunnel was archived, or `null` if it is not
+     * archived.
      */
     @get:JsonInclude @JsonProperty("archived_at") val archivedAt: String?,
-    /**
-     * RFC 3339 datetime string indicating when the Tunnel was created.
-     */
+    /** RFC 3339 datetime string indicating when the Tunnel was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * Human-readable name for the Tunnel (1–255 characters), or `null` if unset.
-     */
+    /** Human-readable name for the Tunnel (1–255 characters), or `null` if unset. */
     @get:JsonInclude @JsonProperty("display_name") val displayName: String?,
     /**
-     * Anthropic-assigned hostname for the Tunnel. MCP server URLs whose host is a subdomain of this value are routed
-     * through the Tunnel. Globally unique and never reused, even after the Tunnel is archived.
+     * Anthropic-assigned hostname for the Tunnel. MCP server URLs whose host is a subdomain of this
+     * value are routed through the Tunnel. Globally unique and never reused, even after the Tunnel
+     * is archived.
      */
     val domain: String,
-    /**
-     * ID of the Tunnel.
-     */
+    /** ID of the Tunnel. */
     val id: String,
-    /**
-     * Object type. Always `tunnel` for Tunnels.
-     */
+    /** Object type. Always `tunnel` for Tunnels. */
     val type: BetaOrganizationTunnelTypeEnum,
     /**
-     * ID of the Workspace this Tunnel belongs to, or `null` for the default Workspace. Immutable after creation.
+     * ID of the Workspace this Tunnel belongs to, or `null` for the default Workspace. Immutable
+     * after creation.
      */
-    @get:JsonInclude @JsonProperty("workspace_id") val workspaceId: String?
+    @get:JsonInclude @JsonProperty("workspace_id") val workspaceId: String?,
 ) : SdkResource()
 
-/**
- * Object type. Always `tunnel` for Tunnels.
- */
+/** Object type. Always `tunnel` for Tunnels. */
 enum class BetaOrganizationTunnelTypeEnum(@JsonValue val value: String) {
     TUNNEL("tunnel");
 
@@ -57,48 +47,37 @@ enum class BetaOrganizationTunnelTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaOrganizationTunnelCertificate` API schema.
- */
+/** Typed representation of the `BetaOrganizationTunnelCertificate` API schema. */
 data class BetaOrganizationTunnelCertificate(
     /**
-     * RFC 3339 datetime string indicating when the certificate was archived, or `null` if it is not archived.
+     * RFC 3339 datetime string indicating when the certificate was archived, or `null` if it is not
+     * archived.
      */
     @get:JsonInclude @JsonProperty("archived_at") val archivedAt: String?,
-    /**
-     * RFC 3339 datetime string indicating when the certificate was registered.
-     */
+    /** RFC 3339 datetime string indicating when the certificate was registered. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     /**
-     * RFC 3339 datetime string indicating when the certificate expires, or `null` if it does not expire.
+     * RFC 3339 datetime string indicating when the certificate expires, or `null` if it does not
+     * expire.
      */
     @get:JsonInclude @JsonProperty("expires_at") val expiresAt: String?,
-    /**
-     * The certificate's SHA-256 fingerprint, as a lowercase hex string.
-     */
+    /** The certificate's SHA-256 fingerprint, as a lowercase hex string. */
     val fingerprint: String,
-    /**
-     * ID of the Tunnel Certificate.
-     */
+    /** ID of the Tunnel Certificate. */
     val id: String,
-    /**
-     * ID of the Tunnel this certificate is registered against.
-     */
+    /** ID of the Tunnel this certificate is registered against. */
     @JsonProperty("tunnel_id") val tunnelId: String,
-    /**
-     * Object type. Always `tunnel_certificate` for Tunnel Certificates.
-     */
-    val type: BetaOrganizationTunnelCertificateTypeEnum
+    /** Object type. Always `tunnel_certificate` for Tunnel Certificates. */
+    val type: BetaOrganizationTunnelCertificateTypeEnum,
 ) : SdkResource()
 
-/**
- * Object type. Always `tunnel_certificate` for Tunnel Certificates.
- */
+/** Object type. Always `tunnel_certificate` for Tunnel Certificates. */
 enum class BetaOrganizationTunnelCertificateTypeEnum(@JsonValue val value: String) {
     TUNNEL_CERTIFICATE("tunnel_certificate");
 
@@ -107,32 +86,23 @@ enum class BetaOrganizationTunnelCertificateTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaOrganizationTunnelToken` API schema.
- */
+/** Typed representation of the `BetaOrganizationTunnelToken` API schema. */
 data class BetaOrganizationTunnelToken(
-    /**
-     * Stable identifier for the current token value. Changes when the token is rotated.
-     */
+    /** Stable identifier for the current token value. Changes when the token is rotated. */
     val id: String,
-    /**
-     * The tunnel's connection token.
-     */
+    /** The tunnel's connection token. */
     @JsonProperty("tunnel_token") val tunnelToken: String,
-    /**
-     * Object type. Always `tunnel_token` for Tunnel Tokens.
-     */
-    val type: BetaOrganizationTunnelTokenTypeEnum
+    /** Object type. Always `tunnel_token` for Tunnel Tokens. */
+    val type: BetaOrganizationTunnelTokenTypeEnum,
 ) : SdkResource()
 
-/**
- * Object type. Always `tunnel_token` for Tunnel Tokens.
- */
+/** Object type. Always `tunnel_token` for Tunnel Tokens. */
 enum class BetaOrganizationTunnelTokenTypeEnum(@JsonValue val value: String) {
     TUNNEL_TOKEN("tunnel_token");
 
@@ -141,7 +111,8 @@ enum class BetaOrganizationTunnelTokenTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

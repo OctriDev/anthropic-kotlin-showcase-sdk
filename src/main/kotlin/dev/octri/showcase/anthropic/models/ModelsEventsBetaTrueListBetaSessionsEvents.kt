@@ -4,19 +4,12 @@
 package dev.octri.showcase.anthropic.models
 
 import com.fasterxml.jackson.annotation.JsonProperty
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Paginated list of events for a `session`.
- */
+/** Paginated list of events for a `session`. */
 data class BetaManagedAgentsListSessionEvents(
-    /**
-     * Events for the session, ordered by `processed_at`.
-     */
+    /** Events for the session, ordered by `processed_at`. */
     val data: List<BetaManagedAgentsSessionEvent>? = null,
-    /**
-     * Opaque cursor for the next page. Null when no more results.
-     */
-    @JsonProperty("next_page") val nextPage: String? = null
+    /** Opaque cursor for the next page. Null when no more results. */
+    @JsonProperty("next_page") val nextPage: String? = null,
 ) : SdkResource()

@@ -18,48 +18,45 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
- * The caller's browser state after a browser toolset member call — the full inventory of open tabs, which tab is
- * active, and any side effects (tabs opened, download state changes) the call produced. At most one per `tool_result`,
- * only on a non-error result answering a browser toolset member `tool_use`. The server renders the model-visible text
- * from it; the model never sees the raw fields.
+ * The caller's browser state after a browser toolset member call — the full inventory of open tabs,
+ * which tab is active, and any side effects (tabs opened, download state changes) the call
+ * produced. At most one per `tool_result`, only on a non-error result answering a browser toolset
+ * member `tool_use`. The server renders the model-visible text from it; the model never sees the
+ * raw fields.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RequestBrowserStateBlock(
     /**
-     * All tabs open in the browser after this call — the full inventory, not a delta. May be empty. Whenever non-empty,
-     * exactly one entry carries `active: true`.
+     * All tabs open in the browser after this call — the full inventory, not a delta. May be empty.
+     * Whenever non-empty, exactly one entry carries `active: true`.
      */
     val tabs: List<BrowserStateTabEntry>,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: RequestBrowserStateBlockTypeEnum,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: CacheControlEphemeral? = null,
     /**
-     * Tabs opened and download state changes during this call. "Nothing to report" is expressed by omitting the field,
-     * never by an empty list.
+     * Tabs opened and download state changes during this call. "Nothing to report" is expressed by
+     * omitting the field, never by an empty list.
      */
-    @JsonProperty("state_changes") val stateChanges: List<RequestBrowserStateBlockStateChangesItem>? = null,
-    /** The fields to send as null, such as `RequestBrowserStateBlock::cacheControl`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<RequestBrowserStateBlock, Any?>> = emptySet()
+    @JsonProperty("state_changes")
+    val stateChanges: List<RequestBrowserStateBlockStateChangesItem>? = null,
+    /**
+     * The fields to send as null, such as `RequestBrowserStateBlock::cacheControl`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<RequestBrowserStateBlock, Any?>> = emptySet(),
 ) : SdkResource(), RequestToolResultBlockContentItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class RequestBrowserStateBlockTypeEnum(@JsonValue val value: String) {
     BROWSER_STATE("browser_state");
 
@@ -68,39 +65,32 @@ enum class RequestBrowserStateBlockTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Tool reference block that can be included in tool_result content.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Tool reference block that can be included in tool_result content. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RequestToolReferenceBlock(
-    /**
-     * Required `string` value serialized in the `tool_name` wire field.
-     */
+    /** Required `string` value serialized in the `tool_name` wire field. */
     @JsonProperty("tool_name") val toolName: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: RequestToolReferenceBlockTypeEnum,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: CacheControlEphemeral? = null,
-    /** The fields to send as null, such as `RequestToolReferenceBlock::cacheControl`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<RequestToolReferenceBlock, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `RequestToolReferenceBlock::cacheControl`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<RequestToolReferenceBlock, Any?>> = emptySet(),
 ) : SdkResource(), RequestToolResultBlockContentItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class RequestToolReferenceBlockTypeEnum(@JsonValue val value: String) {
     TOOL_REFERENCE("tool_reference");
 
@@ -109,14 +99,13 @@ enum class RequestToolReferenceBlockTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Optional API value serialized in the `content` wire field.
- */
+/** Optional API value serialized in the `content` wire field. */
 @JsonDeserialize(using = RequestToolResultBlockContent.Deserializer::class)
 sealed interface RequestToolResultBlockContent {
     /** Chooses the branch this payload is shaped like. */
@@ -128,40 +117,48 @@ sealed interface RequestToolResultBlockContent {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<RequestToolResultBlockContentItem>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    RequestToolResultBlockContent::class.java,
-                    "no RequestToolResultBlockContent branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<RequestToolResultBlockContentItem>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        RequestToolResultBlockContent::class.java,
+                        "no RequestToolResultBlockContent branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : RequestToolResultBlockContent
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(
-        @get:JsonValue val value: List<RequestToolResultBlockContentItem>
-    ) : RequestToolResultBlockContent
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<RequestToolResultBlockContentItem>) :
+        RequestToolResultBlockContent
 
     companion object {
         fun of(value: String): RequestToolResultBlockContent = StringValue(value)
-        fun of(value: List<RequestToolResultBlockContentItem>): RequestToolResultBlockContent = ListValue(value)
+
+        fun of(value: List<RequestToolResultBlockContentItem>): RequestToolResultBlockContent =
+            ListValue(value)
     }
 }
 
-/**
- * Required API value serialized in the `content[]` wire field.
- */
+/** Required API value serialized in the `content[]` wire field. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = RequestToolResultBlockContentItem.Unknown::class
+    defaultImpl = RequestToolResultBlockContentItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = RequestTextBlock::class, name = "text"),
@@ -169,78 +166,83 @@ sealed interface RequestToolResultBlockContent {
     JsonSubTypes.Type(value = RequestSearchResultBlock::class, name = "search_result"),
     JsonSubTypes.Type(value = RequestDocumentBlock::class, name = "document"),
     JsonSubTypes.Type(value = RequestToolReferenceBlock::class, name = "tool_reference"),
-    JsonSubTypes.Type(value = RequestBrowserStateBlock::class, name = "browser_state")
+    JsonSubTypes.Type(value = RequestBrowserStateBlock::class, name = "browser_state"),
 )
 sealed interface RequestToolResultBlockContentItem {
-    /** A [RequestToolResultBlockContentItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : RequestToolResultBlockContentItem {
+    /**
+     * A [RequestToolResultBlockContentItem] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : RequestToolResultBlockContentItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Required API value serialized in the `content` wire field.
- */
+/** Required API value serialized in the `content` wire field. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = RequestToolSearchToolResultBlockContent.Unknown::class
+    defaultImpl = RequestToolSearchToolResultBlockContent.Unknown::class,
 )
 @JsonSubTypes(
-    JsonSubTypes.Type(value = RequestToolSearchToolResultError::class, name = "tool_search_tool_result_error"),
-    JsonSubTypes.Type(value = RequestToolSearchToolSearchResultBlock::class, name = "tool_search_tool_search_result")
+    JsonSubTypes.Type(
+        value = RequestToolSearchToolResultError::class,
+        name = "tool_search_tool_result_error",
+    ),
+    JsonSubTypes.Type(
+        value = RequestToolSearchToolSearchResultBlock::class,
+        name = "tool_search_tool_search_result",
+    ),
 )
 sealed interface RequestToolSearchToolResultBlockContent {
-    /** A [RequestToolSearchToolResultBlockContent] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : RequestToolSearchToolResultBlockContent {
+    /**
+     * A [RequestToolSearchToolResultBlockContent] whose `type` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : RequestToolSearchToolResultBlockContent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Typed representation of the `RequestToolSearchToolResultError` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `RequestToolSearchToolResultError` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RequestToolSearchToolResultError(
-    /**
-     * Required enumerated value serialized in the `error_code` wire field.
-     */
+    /** Required enumerated value serialized in the `error_code` wire field. */
     @JsonProperty("error_code") val errorCode: ToolSearchToolResultErrorCode,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: RequestToolSearchToolResultErrorTypeEnum,
-    /**
-     * Optional `string` value serialized in the `error_message` wire field.
-     */
+    /** Optional `string` value serialized in the `error_message` wire field. */
     @JsonProperty("error_message") val errorMessage: String? = null,
     /**
-     * The fields to send as null, such as `RequestToolSearchToolResultError::errorMessage`. Any other null is left out.
+     * The fields to send as null, such as `RequestToolSearchToolResultError::errorMessage`. Any
+     * other null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<RequestToolSearchToolResultError, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<RequestToolSearchToolResultError, Any?>> = emptySet(),
 ) : SdkResource(), RequestToolSearchToolResultBlockContent {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Typed representation of the `ToolSearchToolResultErrorCode` API schema.
- */
-class ToolSearchToolResultErrorCode private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ToolSearchToolResultErrorCode && value == other.value
+/** Typed representation of the `ToolSearchToolResultErrorCode` API schema. */
+class ToolSearchToolResultErrorCode private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ToolSearchToolResultErrorCode && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -248,16 +250,16 @@ class ToolSearchToolResultErrorCode private constructor(
         @JvmField val INVALID_TOOL_INPUT = ToolSearchToolResultErrorCode("invalid_tool_input")
         @JvmField val UNAVAILABLE = ToolSearchToolResultErrorCode("unavailable")
         @JvmField val TOO_MANY_REQUESTS = ToolSearchToolResultErrorCode("too_many_requests")
-        @JvmField val EXECUTION_TIME_EXCEEDED = ToolSearchToolResultErrorCode("execution_time_exceeded")
+        @JvmField
+        val EXECUTION_TIME_EXCEEDED = ToolSearchToolResultErrorCode("execution_time_exceeded")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ToolSearchToolResultErrorCode(value)
+        @JvmStatic
+        fun fromValue(value: String) = ToolSearchToolResultErrorCode(value)
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class RequestToolSearchToolResultErrorTypeEnum(@JsonValue val value: String) {
     TOOL_SEARCH_TOOL_RESULT_ERROR("tool_search_tool_result_error");
 
@@ -266,29 +268,23 @@ enum class RequestToolSearchToolResultErrorTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `RequestToolSearchToolSearchResultBlock` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `RequestToolSearchToolSearchResultBlock` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RequestToolSearchToolSearchResultBlock(
-    /**
-     * Required array value serialized in the `tool_references` wire field.
-     */
+    /** Required array value serialized in the `tool_references` wire field. */
     @JsonProperty("tool_references") val toolReferences: List<RequestToolReferenceBlock>,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: RequestToolSearchToolSearchResultBlockTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: RequestToolSearchToolSearchResultBlockTypeEnum,
 ) : SdkResource(), RequestToolSearchToolResultBlockContent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class RequestToolSearchToolSearchResultBlockTypeEnum(@JsonValue val value: String) {
     TOOL_SEARCH_TOOL_SEARCH_RESULT("tool_search_tool_search_result");
 
@@ -297,32 +293,35 @@ enum class RequestToolSearchToolSearchResultBlockTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Optional API value serialized in the `caller` wire field.
- */
+/** Optional API value serialized in the `caller` wire field. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = RequestToolUseBlockCaller.Unknown::class
+    defaultImpl = RequestToolUseBlockCaller.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = DirectCaller::class, name = "direct"),
     JsonSubTypes.Type(value = ServerToolCaller::class, name = "code_execution_20250825"),
-    JsonSubTypes.Type(value = ServerToolCaller20260120::class, name = "code_execution_20260120")
+    JsonSubTypes.Type(value = ServerToolCaller20260120::class, name = "code_execution_20260120"),
 )
 sealed interface RequestToolUseBlockCaller {
-    /** A [RequestToolUseBlockCaller] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : RequestToolUseBlockCaller {
+    /**
+     * A [RequestToolUseBlockCaller] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : RequestToolUseBlockCaller {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

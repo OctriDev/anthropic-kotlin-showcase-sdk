@@ -18,45 +18,32 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaRequestWebFetchResultBlock` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaRequestWebFetchResultBlock` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestWebFetchResultBlock(
-    /**
-     * Required object value serialized in the `content` wire field.
-     */
+    /** Required object value serialized in the `content` wire field. */
     val content: BetaRequestDocumentBlock,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: BetaRequestWebFetchResultBlockTypeEnum,
-    /**
-     * Fetched content URL
-     */
+    /** Fetched content URL */
     val url: String,
-    /**
-     * ISO 8601 timestamp when the content was retrieved
-     */
+    /** ISO 8601 timestamp when the content was retrieved */
     @JsonProperty("retrieved_at") val retrievedAt: String? = null,
     /**
-     * The fields to send as null, such as `BetaRequestWebFetchResultBlock::retrievedAt`. Any other null is left out.
+     * The fields to send as null, such as `BetaRequestWebFetchResultBlock::retrievedAt`. Any other
+     * null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaRequestWebFetchResultBlock, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaRequestWebFetchResultBlock, Any?>> = emptySet(),
 ) : SdkResource(), BetaRequestWebFetchToolResultBlockContent {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaRequestWebFetchResultBlockTypeEnum(@JsonValue val value: String) {
     WEB_FETCH_RESULT("web_fetch_result");
 
@@ -65,83 +52,90 @@ enum class BetaRequestWebFetchResultBlockTypeEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Optional API value serialized in the `caller` wire field.
- */
+/** Optional API value serialized in the `caller` wire field. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaRequestWebFetchToolResultBlockCaller.Unknown::class
+    defaultImpl = BetaRequestWebFetchToolResultBlockCaller.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaDirectCaller::class, name = "direct"),
     JsonSubTypes.Type(value = BetaServerToolCaller::class, name = "code_execution_20250825"),
-    JsonSubTypes.Type(value = BetaServerToolCaller20260120::class, name = "code_execution_20260120")
+    JsonSubTypes.Type(
+        value = BetaServerToolCaller20260120::class,
+        name = "code_execution_20260120",
+    ),
 )
 sealed interface BetaRequestWebFetchToolResultBlockCaller {
-    /** A [BetaRequestWebFetchToolResultBlockCaller] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaRequestWebFetchToolResultBlockCaller {
+    /**
+     * A [BetaRequestWebFetchToolResultBlockCaller] whose `type` names no branch this SDK knows,
+     * kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaRequestWebFetchToolResultBlockCaller {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Required API value serialized in the `content` wire field.
- */
+/** Required API value serialized in the `content` wire field. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaRequestWebFetchToolResultBlockContent.Unknown::class
+    defaultImpl = BetaRequestWebFetchToolResultBlockContent.Unknown::class,
 )
 @JsonSubTypes(
-    JsonSubTypes.Type(value = BetaRequestWebFetchToolResultError::class, name = "web_fetch_tool_result_error"),
-    JsonSubTypes.Type(value = BetaRequestWebFetchResultBlock::class, name = "web_fetch_result")
+    JsonSubTypes.Type(
+        value = BetaRequestWebFetchToolResultError::class,
+        name = "web_fetch_tool_result_error",
+    ),
+    JsonSubTypes.Type(value = BetaRequestWebFetchResultBlock::class, name = "web_fetch_result"),
 )
 sealed interface BetaRequestWebFetchToolResultBlockContent {
-    /** A [BetaRequestWebFetchToolResultBlockContent] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaRequestWebFetchToolResultBlockContent {
+    /**
+     * A [BetaRequestWebFetchToolResultBlockContent] whose `type` names no branch this SDK knows,
+     * kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaRequestWebFetchToolResultBlockContent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Typed representation of the `BetaRequestWebFetchToolResultError` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaRequestWebFetchToolResultError` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestWebFetchToolResultError(
-    /**
-     * Required enumerated value serialized in the `error_code` wire field.
-     */
+    /** Required enumerated value serialized in the `error_code` wire field. */
     @JsonProperty("error_code") val errorCode: BetaWebFetchToolResultErrorCode,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: BetaRequestWebFetchToolResultErrorTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: BetaRequestWebFetchToolResultErrorTypeEnum,
 ) : SdkResource(), BetaRequestWebFetchToolResultBlockContent
 
-/**
- * Typed representation of the `BetaWebFetchToolResultErrorCode` API schema.
- */
-class BetaWebFetchToolResultErrorCode private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaWebFetchToolResultErrorCode && value == other.value
+/** Typed representation of the `BetaWebFetchToolResultErrorCode` API schema. */
+class BetaWebFetchToolResultErrorCode private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaWebFetchToolResultErrorCode && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -149,21 +143,22 @@ class BetaWebFetchToolResultErrorCode private constructor(
         @JvmField val INVALID_TOOL_INPUT = BetaWebFetchToolResultErrorCode("invalid_tool_input")
         @JvmField val URL_TOO_LONG = BetaWebFetchToolResultErrorCode("url_too_long")
         @JvmField val URL_NOT_ALLOWED = BetaWebFetchToolResultErrorCode("url_not_allowed")
-        @JvmField val URL_NOT_IN_PRIOR_CONTEXT = BetaWebFetchToolResultErrorCode("url_not_in_prior_context")
+        @JvmField
+        val URL_NOT_IN_PRIOR_CONTEXT = BetaWebFetchToolResultErrorCode("url_not_in_prior_context")
         @JvmField val URL_NOT_ACCESSIBLE = BetaWebFetchToolResultErrorCode("url_not_accessible")
-        @JvmField val UNSUPPORTED_CONTENT_TYPE = BetaWebFetchToolResultErrorCode("unsupported_content_type")
+        @JvmField
+        val UNSUPPORTED_CONTENT_TYPE = BetaWebFetchToolResultErrorCode("unsupported_content_type")
         @JvmField val TOO_MANY_REQUESTS = BetaWebFetchToolResultErrorCode("too_many_requests")
         @JvmField val MAX_USES_EXCEEDED = BetaWebFetchToolResultErrorCode("max_uses_exceeded")
         @JvmField val UNAVAILABLE = BetaWebFetchToolResultErrorCode("unavailable")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaWebFetchToolResultErrorCode(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaWebFetchToolResultErrorCode(value)
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaRequestWebFetchToolResultErrorTypeEnum(@JsonValue val value: String) {
     WEB_FETCH_TOOL_RESULT_ERROR("web_fetch_tool_result_error");
 
@@ -172,46 +167,34 @@ enum class BetaRequestWebFetchToolResultErrorTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaRequestWebSearchResultBlock` API schema.
- */
+/** Typed representation of the `BetaRequestWebSearchResultBlock` API schema. */
 data class BetaRequestWebSearchResultBlock(
-    /**
-     * Required `string` value serialized in the `encrypted_content` wire field.
-     */
+    /** Required `string` value serialized in the `encrypted_content` wire field. */
     @JsonProperty("encrypted_content") val encryptedContent: String,
-    /**
-     * Required `string` value serialized in the `title` wire field.
-     */
+    /** Required `string` value serialized in the `title` wire field. */
     val title: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
+    /** Required `string` value serialized in the `type` wire field. */
     val type: BetaRequestWebSearchResultBlockTypeEnum,
-    /**
-     * Required `string` value serialized in the `url` wire field.
-     */
+    /** Required `string` value serialized in the `url` wire field. */
     val url: String,
-    /**
-     * Optional `string` value serialized in the `page_age` wire field.
-     */
+    /** Optional `string` value serialized in the `page_age` wire field. */
     @JsonProperty("page_age") val pageAge: String? = null,
-    /** The fields to send as null, such as `BetaRequestWebSearchResultBlock::pageAge`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaRequestWebSearchResultBlock, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaRequestWebSearchResultBlock::pageAge`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaRequestWebSearchResultBlock, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaRequestWebSearchResultBlockTypeEnum(@JsonValue val value: String) {
     WEB_SEARCH_RESULT("web_search_result");
 
@@ -220,39 +203,44 @@ enum class BetaRequestWebSearchResultBlockTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Optional API value serialized in the `caller` wire field.
- */
+/** Optional API value serialized in the `caller` wire field. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaRequestWebSearchToolResultBlockCaller.Unknown::class
+    defaultImpl = BetaRequestWebSearchToolResultBlockCaller.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaDirectCaller::class, name = "direct"),
     JsonSubTypes.Type(value = BetaServerToolCaller::class, name = "code_execution_20250825"),
-    JsonSubTypes.Type(value = BetaServerToolCaller20260120::class, name = "code_execution_20260120")
+    JsonSubTypes.Type(
+        value = BetaServerToolCaller20260120::class,
+        name = "code_execution_20260120",
+    ),
 )
 sealed interface BetaRequestWebSearchToolResultBlockCaller {
-    /** A [BetaRequestWebSearchToolResultBlockCaller] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaRequestWebSearchToolResultBlockCaller {
+    /**
+     * A [BetaRequestWebSearchToolResultBlockCaller] whose `type` names no branch this SDK knows,
+     * kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaRequestWebSearchToolResultBlockCaller {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Required API value serialized in the `content` wire field.
- */
+/** Required API value serialized in the `content` wire field. */
 @JsonDeserialize(using = BetaRequestWebSearchToolResultBlockContent.Deserializer::class)
 sealed interface BetaRequestWebSearchToolResultBlockContent {
     /** Chooses the branch this payload is shaped like. */
@@ -263,9 +251,11 @@ sealed interface BetaRequestWebSearchToolResultBlockContent {
         ): BetaRequestWebSearchToolResultBlockContent {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = BetaRequestWebSearchToolResultBlockContentOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
+            val ownedType =
+                BetaRequestWebSearchToolResultBlockContentOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
             if (ownedType != null) {
                 try {
                     return mapper.convertValue(node, ownedType)
@@ -273,9 +263,8 @@ sealed interface BetaRequestWebSearchToolResultBlockContent {
                     // Tried with the other branches below.
                 }
             }
-            val objectTypes: List<Class<out BetaRequestWebSearchToolResultBlockContent>> = listOf(
-                BetaRequestWebSearchToolResultError::class.java
-            )
+            val objectTypes: List<Class<out BetaRequestWebSearchToolResultBlockContent>> =
+                listOf(BetaRequestWebSearchToolResultError::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -284,21 +273,27 @@ sealed interface BetaRequestWebSearchToolResultBlockContent {
                 }
             }
             return when {
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<BetaRequestWebSearchResultBlock>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    BetaRequestWebSearchToolResultBlockContent::class.java,
-                    "no BetaRequestWebSearchToolResultBlockContent branch accepts this payload")
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<BetaRequestWebSearchResultBlock>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaRequestWebSearchToolResultBlockContent::class.java,
+                        "no BetaRequestWebSearchToolResultBlockContent branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(
-        @get:JsonValue val value: List<BetaRequestWebSearchResultBlock>
-    ) : BetaRequestWebSearchToolResultBlockContent
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<BetaRequestWebSearchResultBlock>) :
+        BetaRequestWebSearchToolResultBlockContent
 
     companion object {
         fun of(
@@ -307,34 +302,27 @@ sealed interface BetaRequestWebSearchToolResultBlockContent {
     }
 }
 
-internal val BetaRequestWebSearchToolResultBlockContentOwnedTypes: List<Pair<List<String>, Class<out BetaRequestWebSearchToolResultBlockContent>>> =
-    listOf(
-    listOf("error_code", "type") to BetaRequestWebSearchToolResultError::class.java,
-)
+internal val BetaRequestWebSearchToolResultBlockContentOwnedTypes:
+    List<Pair<List<String>, Class<out BetaRequestWebSearchToolResultBlockContent>>> =
+    listOf(listOf("error_code", "type") to BetaRequestWebSearchToolResultError::class.java)
 
-/**
- * Typed representation of the `BetaRequestWebSearchToolResultError` API schema.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Typed representation of the `BetaRequestWebSearchToolResultError` API schema. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestWebSearchToolResultError(
-    /**
-     * Required enumerated value serialized in the `error_code` wire field.
-     */
+    /** Required enumerated value serialized in the `error_code` wire field. */
     @JsonProperty("error_code") val errorCode: BetaWebSearchToolResultErrorCode,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
-    val type: BetaRequestWebSearchToolResultErrorTypeEnum
+    /** Required `string` value serialized in the `type` wire field. */
+    val type: BetaRequestWebSearchToolResultErrorTypeEnum,
 ) : SdkResource(), BetaRequestWebSearchToolResultBlockContent
 
-/**
- * Typed representation of the `BetaWebSearchToolResultErrorCode` API schema.
- */
-class BetaWebSearchToolResultErrorCode private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaWebSearchToolResultErrorCode && value == other.value
+/** Typed representation of the `BetaWebSearchToolResultErrorCode` API schema. */
+class BetaWebSearchToolResultErrorCode private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaWebSearchToolResultErrorCode && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -347,13 +335,12 @@ class BetaWebSearchToolResultErrorCode private constructor(
         @JvmField val REQUEST_TOO_LARGE = BetaWebSearchToolResultErrorCode("request_too_large")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaWebSearchToolResultErrorCode(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaWebSearchToolResultErrorCode(value)
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
+/** Required `string` value serialized in the `type` wire field. */
 enum class BetaRequestWebSearchToolResultErrorTypeEnum(@JsonValue val value: String) {
     WEB_SEARCH_TOOL_RESULT_ERROR("web_search_tool_result_error");
 
@@ -362,7 +349,8 @@ enum class BetaRequestWebSearchToolResultErrorTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

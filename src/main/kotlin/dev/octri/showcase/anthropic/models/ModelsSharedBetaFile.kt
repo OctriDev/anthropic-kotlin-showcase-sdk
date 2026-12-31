@@ -6,56 +6,36 @@ package dev.octri.showcase.anthropic.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Typed representation of the `BetaFileMetadataSchema` API schema.
- */
+/** Typed representation of the `BetaFileMetadataSchema` API schema. */
 data class BetaFileMetadataSchema(
-    /**
-     * RFC 3339 datetime string representing when the file was created.
-     */
+    /** RFC 3339 datetime string representing when the file was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * Original filename of the uploaded file.
-     */
+    /** Original filename of the uploaded file. */
     val filename: String,
-    /**
-     * Unique object identifier. The format and length of IDs may change over time.
-     */
+    /** Unique object identifier. The format and length of IDs may change over time. */
     val id: String,
-    /**
-     * MIME type of the file.
-     */
+    /** MIME type of the file. */
     @JsonProperty("mime_type") val mimeType: String,
-    /**
-     * Size of the file in bytes.
-     */
+    /** Size of the file in bytes. */
     @JsonProperty("size_bytes") val sizeBytes: Long,
-    /**
-     * Object type. For files, this is always `"file"`.
-     */
+    /** Object type. For files, this is always `"file"`. */
     val type: BetaFileMetadataSchemaTypeEnum,
-    /**
-     * Whether the file can be downloaded.
-     */
+    /** Whether the file can be downloaded. */
     val downloadable: Boolean? = null,
     /**
-     * RFC 3339 datetime string representing when the file will expire and become unavailable for download. Null if the
-     * file does not expire. For files uploaded with `expires_in_seconds`, this is the upload time plus that value.
+     * RFC 3339 datetime string representing when the file will expire and become unavailable for
+     * download. Null if the file does not expire. For files uploaded with `expires_in_seconds`,
+     * this is the upload time plus that value.
      */
     @JsonProperty("expires_at") val expiresAt: String? = null,
-    /**
-     * The scope of this file, indicating the context in which it was created (e.g., a session).
-     */
-    val scope: BetaFileScope? = null
+    /** The scope of this file, indicating the context in which it was created (e.g., a session). */
+    val scope: BetaFileScope? = null,
 ) : SdkResource()
 
-/**
- * Object type. For files, this is always `"file"`.
- */
+/** Object type. For files, this is always `"file"`. */
 enum class BetaFileMetadataSchemaTypeEnum(@JsonValue val value: String) {
     FILE("file");
 
@@ -64,28 +44,21 @@ enum class BetaFileMetadataSchemaTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaFileScope` API schema.
- */
+/** Typed representation of the `BetaFileScope` API schema. */
 data class BetaFileScope(
-    /**
-     * The ID of the scoping resource (e.g., the session ID).
-     */
+    /** The ID of the scoping resource (e.g., the session ID). */
     val id: String,
-    /**
-     * The type of scope (e.g., `"session"`).
-     */
-    val type: BetaFileScopeTypeEnum
+    /** The type of scope (e.g., `"session"`). */
+    val type: BetaFileScopeTypeEnum,
 ) : SdkResource()
 
-/**
- * The type of scope (e.g., `"session"`).
- */
+/** The type of scope (e.g., `"session"`). */
 enum class BetaFileScopeTypeEnum(@JsonValue val value: String) {
     SESSION("session");
 
@@ -94,7 +67,8 @@ enum class BetaFileScopeTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -6,30 +6,21 @@ package dev.octri.showcase.anthropic.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaDeleteRbacGroupMemberResponse` API schema.
- */
+/** Typed representation of the `BetaDeleteRbacGroupMemberResponse` API schema. */
 data class BetaDeleteRbacGroupMemberResponse(
-    /**
-     * ID of the RBAC Group.
-     */
+    /** ID of the RBAC Group. */
     @JsonProperty("group_id") val groupId: String,
     /**
      * Deleted object type. For RBAC Group Members, this is always `"rbac_group_member_deleted"`.
      */
     val type: BetaDeleteRbacGroupMemberResponseTypeEnum,
-    /**
-     * ID of the User.
-     */
-    @JsonProperty("user_id") val userId: String
+    /** ID of the User. */
+    @JsonProperty("user_id") val userId: String,
 ) : SdkResource()
 
-/**
- * Deleted object type. For RBAC Group Members, this is always `"rbac_group_member_deleted"`.
- */
+/** Deleted object type. For RBAC Group Members, this is always `"rbac_group_member_deleted"`. */
 enum class BetaDeleteRbacGroupMemberResponseTypeEnum(@JsonValue val value: String) {
     RBAC_GROUP_MEMBER_DELETED("rbac_group_member_deleted");
 
@@ -38,32 +29,23 @@ enum class BetaDeleteRbacGroupMemberResponseTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaDeleteWorkspaceMemberResponse` API schema.
- */
+/** Typed representation of the `BetaDeleteWorkspaceMemberResponse` API schema. */
 data class BetaDeleteWorkspaceMemberResponse(
-    /**
-     * Deleted object type. For Workspace Members, this is always `"workspace_member_deleted"`.
-     */
+    /** Deleted object type. For Workspace Members, this is always `"workspace_member_deleted"`. */
     val type: BetaDeleteWorkspaceMemberResponseTypeEnum,
-    /**
-     * ID of the User.
-     */
+    /** ID of the User. */
     @JsonProperty("user_id") val userId: String,
-    /**
-     * ID of the Workspace.
-     */
-    @JsonProperty("workspace_id") val workspaceId: String
+    /** ID of the Workspace. */
+    @JsonProperty("workspace_id") val workspaceId: String,
 ) : SdkResource()
 
-/**
- * Deleted object type. For Workspace Members, this is always `"workspace_member_deleted"`.
- */
+/** Deleted object type. For Workspace Members, this is always `"workspace_member_deleted"`. */
 enum class BetaDeleteWorkspaceMemberResponseTypeEnum(@JsonValue val value: String) {
     WORKSPACE_MEMBER_DELETED("workspace_member_deleted");
 
@@ -72,29 +54,25 @@ enum class BetaDeleteWorkspaceMemberResponseTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Typed representation of the `BetaUpdateWorkspaceMemberParams` API schema.
- */
+/** Typed representation of the `BetaUpdateWorkspaceMemberParams` API schema. */
 data class BetaUpdateWorkspaceMemberParams(
-    /**
-     * New workspace role for the User.
-     */
+    /** New workspace role for the User. */
     @JsonProperty("workspace_role") val workspaceRole: BetaWorkspaceRoleSchema
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaWorkspaceRoleSchema` API schema.
- */
-class BetaWorkspaceRoleSchema private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaWorkspaceRoleSchema && value == other.value
+/** Typed representation of the `BetaWorkspaceRoleSchema` API schema. */
+class BetaWorkspaceRoleSchema private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaWorkspaceRoleSchema && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -102,10 +80,13 @@ class BetaWorkspaceRoleSchema private constructor(
         @JvmField val WORKSPACE_ADMIN = BetaWorkspaceRoleSchema("workspace_admin")
         @JvmField val WORKSPACE_BILLING = BetaWorkspaceRoleSchema("workspace_billing")
         @JvmField val WORKSPACE_DEVELOPER = BetaWorkspaceRoleSchema("workspace_developer")
-        @JvmField val WORKSPACE_RESTRICTED_DEVELOPER = BetaWorkspaceRoleSchema("workspace_restricted_developer")
+        @JvmField
+        val WORKSPACE_RESTRICTED_DEVELOPER =
+            BetaWorkspaceRoleSchema("workspace_restricted_developer")
         @JvmField val WORKSPACE_USER = BetaWorkspaceRoleSchema("workspace_user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaWorkspaceRoleSchema(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaWorkspaceRoleSchema(value)
     }
 }

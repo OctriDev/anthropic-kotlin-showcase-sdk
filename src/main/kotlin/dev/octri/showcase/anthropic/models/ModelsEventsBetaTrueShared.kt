@@ -11,7 +11,6 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
 /**
@@ -20,9 +19,6 @@ import dev.octri.showcase.anthropic.SdkResource
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAgentCustomToolUseEvent(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsAgentCustomToolUseEventTypeEnum,
     /**
      * Unique identifier for this event.
@@ -51,9 +47,6 @@ BetaManagedAgentsSessionEvent,
 BetaManagedAgentsStreamSessionEvents,
 BetaManagedAgentsStreamSessionThreadEvents
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsAgentCustomToolUseEventTypeEnum(@JsonValue val value: String) {
     AGENT_CUSTOM_TOOL_USE("agent.custom_tool_use");
 
@@ -72,9 +65,6 @@ enum class BetaManagedAgentsAgentCustomToolUseEventTypeEnum(@JsonValue val value
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAgentMcpToolResultEvent(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsAgentMcpToolResultEventTypeEnum,
     /**
      * Unique identifier for this event.
@@ -101,9 +91,6 @@ BetaManagedAgentsSessionEvent,
 BetaManagedAgentsStreamSessionEvents,
 BetaManagedAgentsStreamSessionThreadEvents
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsAgentMcpToolResultEventTypeEnum(@JsonValue val value: String) {
     AGENT_MCP_TOOL_RESULT("agent.mcp_tool_result");
 
@@ -122,9 +109,6 @@ enum class BetaManagedAgentsAgentMcpToolResultEventTypeEnum(@JsonValue val value
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAgentMcpToolUseEvent(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsAgentMcpToolUseEventTypeEnum,
     /**
      * Unique identifier for this event.
@@ -161,9 +145,6 @@ BetaManagedAgentsSessionEvent,
 BetaManagedAgentsStreamSessionEvents,
 BetaManagedAgentsStreamSessionThreadEvents
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsAgentMcpToolUseEventTypeEnum(@JsonValue val value: String) {
     AGENT_MCP_TOOL_USE("agent.mcp_tool_use");
 
@@ -204,9 +185,6 @@ class BetaManagedAgentsAgentEvaluatedPermission private constructor(
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAgentMessageEvent(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsAgentMessageEventTypeEnum,
     /**
      * Unique identifier for this event.
@@ -225,9 +203,6 @@ BetaManagedAgentsSessionEvent,
 BetaManagedAgentsStreamSessionEvents,
 BetaManagedAgentsStreamSessionThreadEvents
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsAgentMessageEventTypeEnum(@JsonValue val value: String) {
     AGENT_MESSAGE("agent.message");
 
@@ -246,9 +221,6 @@ enum class BetaManagedAgentsAgentMessageEventTypeEnum(@JsonValue val value: Stri
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAgentThinkingEvent(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsAgentThinkingEventTypeEnum,
     /**
      * Unique identifier for this event.
@@ -263,9 +235,6 @@ BetaManagedAgentsSessionEvent,
 BetaManagedAgentsStreamSessionEvents,
 BetaManagedAgentsStreamSessionThreadEvents
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsAgentThinkingEventTypeEnum(@JsonValue val value: String) {
     AGENT_THINKING("agent.thinking");
 
@@ -284,9 +253,6 @@ enum class BetaManagedAgentsAgentThinkingEventTypeEnum(@JsonValue val value: Str
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAgentThreadContextCompactedEvent(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsAgentThreadContextCompactedEventTypeEnum,
     /**
      * Unique identifier for this event.
@@ -301,9 +267,6 @@ BetaManagedAgentsSessionEvent,
 BetaManagedAgentsStreamSessionEvents,
 BetaManagedAgentsStreamSessionThreadEvents
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsAgentThreadContextCompactedEventTypeEnum(@JsonValue val value: String) {
     AGENT_THREAD_CONTEXT_COMPACTED("agent.thread_context_compacted");
 
@@ -322,9 +285,6 @@ enum class BetaManagedAgentsAgentThreadContextCompactedEventTypeEnum(@JsonValue 
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAgentThreadMessageReceivedEvent(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsAgentThreadMessageReceivedEventTypeEnum,
     /**
      * Unique identifier for this event.
@@ -351,9 +311,6 @@ BetaManagedAgentsSessionEvent,
 BetaManagedAgentsStreamSessionEvents,
 BetaManagedAgentsStreamSessionThreadEvents
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsAgentThreadMessageReceivedEventTypeEnum(@JsonValue val value: String) {
     AGENT_THREAD_MESSAGE_RECEIVED("agent.thread_message_received");
 
@@ -372,9 +329,6 @@ enum class BetaManagedAgentsAgentThreadMessageReceivedEventTypeEnum(@JsonValue v
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAgentThreadMessageSentEvent(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsAgentThreadMessageSentEventTypeEnum,
     /**
      * Unique identifier for this event.
@@ -401,9 +355,6 @@ BetaManagedAgentsSessionEvent,
 BetaManagedAgentsStreamSessionEvents,
 BetaManagedAgentsStreamSessionThreadEvents
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsAgentThreadMessageSentEventTypeEnum(@JsonValue val value: String) {
     AGENT_THREAD_MESSAGE_SENT("agent.thread_message_sent");
 
@@ -422,9 +373,6 @@ enum class BetaManagedAgentsAgentThreadMessageSentEventTypeEnum(@JsonValue val v
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAgentToolResultEvent(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsAgentToolResultEventTypeEnum,
     /**
      * Unique identifier for this event.
@@ -451,9 +399,6 @@ BetaManagedAgentsSessionEvent,
 BetaManagedAgentsStreamSessionEvents,
 BetaManagedAgentsStreamSessionThreadEvents
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsAgentToolResultEventTypeEnum(@JsonValue val value: String) {
     AGENT_TOOL_RESULT("agent.tool_result");
 
@@ -472,9 +417,6 @@ enum class BetaManagedAgentsAgentToolResultEventTypeEnum(@JsonValue val value: S
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAgentToolUseEvent(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsAgentToolUseEventTypeEnum,
     /**
      * Unique identifier for this event.
@@ -507,9 +449,6 @@ BetaManagedAgentsSessionEvent,
 BetaManagedAgentsStreamSessionEvents,
 BetaManagedAgentsStreamSessionThreadEvents
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsAgentToolUseEventTypeEnum(@JsonValue val value: String) {
     AGENT_TOOL_USE("agent.tool_use");
 
@@ -529,9 +468,6 @@ enum class BetaManagedAgentsAgentToolUseEventTypeEnum(@JsonValue val value: Stri
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsSessionDeletedEvent(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsSessionDeletedEventTypeEnum,
     /**
      * Unique identifier for this event.
@@ -546,9 +482,6 @@ BetaManagedAgentsSessionEvent,
 BetaManagedAgentsStreamSessionEvents,
 BetaManagedAgentsStreamSessionThreadEvents
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsSessionDeletedEventTypeEnum(@JsonValue val value: String) {
     SESSION_DELETED("session.deleted");
 
@@ -567,9 +500,6 @@ enum class BetaManagedAgentsSessionDeletedEventTypeEnum(@JsonValue val value: St
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsSessionErrorEvent(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsSessionErrorEventTypeEnum,
     /**
      * Unique identifier for this event.
@@ -579,18 +509,12 @@ data class BetaManagedAgentsSessionErrorEvent(
      * Timestamp when the error occurred.
      */
     @JsonProperty("processed_at") val processedAt: BetaTimestamp,
-    /**
-     * Required object value serialized in the `error` wire field.
-     */
     val error: BetaManagedAgentsSessionErrorEventError
 ) : SdkResource(),
 BetaManagedAgentsSessionEvent,
 BetaManagedAgentsStreamSessionEvents,
 BetaManagedAgentsStreamSessionThreadEvents
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsSessionErrorEventTypeEnum(@JsonValue val value: String) {
     SESSION_ERROR("session.error");
 
@@ -696,9 +620,6 @@ sealed interface BetaManagedAgentsSessionEvent {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsSessionStatusIdleEvent(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsSessionStatusIdleEventTypeEnum,
     /**
      * Unique identifier for this event.
@@ -708,11 +629,85 @@ data class BetaManagedAgentsSessionStatusIdleEvent(
      * Timestamp of status change.
      */
     @JsonProperty("processed_at") val processedAt: BetaTimestamp,
-    /**
-     * Required object value serialized in the `stop_reason` wire field.
-     */
     @JsonProperty("stop_reason") val stopReason: BetaManagedAgentsSessionStatusIdleEventStopReason
 ) : SdkResource(),
 BetaManagedAgentsSessionEvent,
 BetaManagedAgentsStreamSessionEvents,
 BetaManagedAgentsStreamSessionThreadEvents
+
+enum class BetaManagedAgentsSessionStatusIdleEventTypeEnum(@JsonValue val value: String) {
+    SESSION_STATUS_IDLE("session.status_idle");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+/**
+ * Indicates the session is recovering from an error state and is rescheduled for execution.
+ */
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaManagedAgentsSessionStatusRescheduledEvent(
+    val type: BetaManagedAgentsSessionStatusRescheduledEventTypeEnum,
+    /**
+     * Unique identifier for this event.
+     */
+    val id: String,
+    /**
+     * Timestamp of status change.
+     */
+    @JsonProperty("processed_at") val processedAt: BetaTimestamp
+) : SdkResource(),
+BetaManagedAgentsSessionEvent,
+BetaManagedAgentsStreamSessionEvents,
+BetaManagedAgentsStreamSessionThreadEvents
+
+enum class BetaManagedAgentsSessionStatusRescheduledEventTypeEnum(@JsonValue val value: String) {
+    SESSION_STATUS_RESCHEDULED("session.status_rescheduled");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+/**
+ * Indicates the session is actively running and the agent is working.
+ */
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaManagedAgentsSessionStatusRunningEvent(
+    val type: BetaManagedAgentsSessionStatusRunningEventTypeEnum,
+    /**
+     * Unique identifier for this event.
+     */
+    val id: String,
+    /**
+     * Timestamp of status change.
+     */
+    @JsonProperty("processed_at") val processedAt: BetaTimestamp
+) : SdkResource(),
+BetaManagedAgentsSessionEvent,
+BetaManagedAgentsStreamSessionEvents,
+BetaManagedAgentsStreamSessionThreadEvents
+
+enum class BetaManagedAgentsSessionStatusRunningEventTypeEnum(@JsonValue val value: String) {
+    SESSION_STATUS_RUNNING("session.status_running");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}

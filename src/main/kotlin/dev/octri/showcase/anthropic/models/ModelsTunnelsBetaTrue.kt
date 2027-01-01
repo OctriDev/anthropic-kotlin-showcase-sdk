@@ -7,10 +7,9 @@ import com.fasterxml.jackson.annotation.JsonAnyGetter
 import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
  * Request parameters for creating a tunnel.
@@ -42,13 +41,7 @@ data class BetaListTunnelsResponse(
     @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaTunnelListResponse` API schema.
- */
 data class BetaTunnelListResponse(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
     val data: List<BetaOrganizationTunnel>,
     /**
      * Opaque cursor for the next page, or `null` if there are no more results.

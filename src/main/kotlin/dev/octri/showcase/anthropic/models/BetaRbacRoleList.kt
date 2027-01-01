@@ -5,16 +5,9 @@ package dev.octri.showcase.anthropic.models
 
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaRbacRoleList` API schema.
- */
 data class BetaRbacRoleList(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
     val data: List<BetaRbacRole>,
     /**
      * Indicates whether there are more results beyond this page.

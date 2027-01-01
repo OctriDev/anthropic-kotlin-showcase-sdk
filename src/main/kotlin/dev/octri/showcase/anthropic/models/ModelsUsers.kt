@@ -5,12 +5,8 @@ package dev.octri.showcase.anthropic.models
 
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaDeleteUserResponse` API schema.
- */
 data class BetaDeleteUserResponse(
     /**
      * ID of the User.
@@ -38,9 +34,6 @@ enum class BetaDeleteUserResponseTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaUpdateUserParams` API schema.
- */
 data class BetaUpdateUserParams(
     /**
      * New role for the User. The accepted values depend on the organization type. Console and API organizations accept

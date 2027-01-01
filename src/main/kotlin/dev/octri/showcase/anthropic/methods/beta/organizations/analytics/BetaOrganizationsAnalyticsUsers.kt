@@ -3,19 +3,19 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations.analytics
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.BetaAnalyticsUserActivity
 import dev.octri.showcase.anthropic.models.BetaAnalyticsUsersResponse
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
-import dev.octri.showcase.anthropic.ClientConfig
 import dev.octri.showcase.anthropic.models.ListBetaOrganizationsAnalyticsUsersGroupBy
 import dev.octri.showcase.anthropic.models.ListBetaOrganizationsAnalyticsUsersOrderPresetEnum
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object BetaOrganizationsAnalyticsUsers {
 
@@ -94,7 +94,6 @@ object BetaOrganizationsAnalyticsUsers {
         ).data
     }
 
-
     /**
      * [listBetaOrganizationsAnalyticsUsers], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -114,11 +113,11 @@ object BetaOrganizationsAnalyticsUsers {
     ): SdkResponse<BetaAnalyticsUsersResponse> {
         if (groupBy != null) {
             Validation.validateItems("group_by[]", groupBy, Validation.LengthOpts(max = 100))
-}
+        }
 
         if (filter != null) {
             Validation.validateItems("filter[]", filter, Validation.LengthOpts(max = 100))
-}
+        }
 
         return SdkClient.request<BetaAnalyticsUsersResponse>(
             SdkClient.RequestSpec(
@@ -159,11 +158,6 @@ object BetaOrganizationsAnalyticsUsers {
             )
         )
     }
-
-
-
-
-
 
     /**
      * Get per-user activity for a given day, with cursor-based pagination. Returns activity metrics for each user in
@@ -273,8 +267,5 @@ object BetaOrganizationsAnalyticsUsers {
         val next = answer.nextPage?.takeIf { it.isNotEmpty() }
         Triple(answer, found, next)
     }
-
-
-
 
 }

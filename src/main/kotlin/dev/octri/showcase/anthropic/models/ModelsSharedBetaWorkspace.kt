@@ -7,13 +7,9 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Typed representation of the `BetaWorkspace` API schema.
- */
 data class BetaWorkspace(
     /**
      * RFC 3339 datetime string indicating when the Workspace was archived, or `null` if the Workspace is not archived.
@@ -81,9 +77,6 @@ enum class BetaWorkspaceTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaWorkspaceMemberSchema` API schema.
- */
 data class BetaWorkspaceMemberSchema(
     /**
      * Object type. For Workspace Members, this is always `"workspace_member"`.

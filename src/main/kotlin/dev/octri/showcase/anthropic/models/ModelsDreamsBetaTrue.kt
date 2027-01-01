@@ -17,30 +17,14 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaCreateDreamRequest` API schema.
- */
 data class BetaCreateDreamRequest(
-    /**
-     * Required array value serialized in the `inputs` wire field.
-     */
     val inputs: List<BetaDreamInput>,
-    /**
-     * Required API value serialized in the `model` wire field.
-     */
     val model: BetaDreamModelParams,
-    /**
-     * Optional API value serialized in the `instructions` wire field.
-     */
     val instructions: String? = null,
-    /**
-     * Optional object value serialized in the `output_behavior` wire field.
-     */
     @JsonProperty("output_behavior") val outputBehavior: BetaOutputBehavior? = null,
     /** The fields to send as null, such as `BetaCreateDreamRequest::instructions`. Any other null is left out. */
     @get:JsonIgnore
@@ -71,9 +55,6 @@ data class BetaDreamModelConfigParams(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Typed representation of the `BetaDreamModelParams` API schema.
- */
 @JsonDeserialize(using = BetaDreamModelParams.Deserializer::class)
 sealed interface BetaDreamModelParams {
     /** Chooses the branch this payload is shaped like. */
@@ -108,16 +89,7 @@ sealed interface BetaDreamModelParams {
     }
 }
 
-/**
- * Typed representation of the `BetaListDreamsResponse` API schema.
- */
 data class BetaListDreamsResponse(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
     val data: List<BetaDream>,
-    /**
-     * Required `string` value serialized in the `next_page` wire field.
-     */
     @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
 ) : SdkResource()

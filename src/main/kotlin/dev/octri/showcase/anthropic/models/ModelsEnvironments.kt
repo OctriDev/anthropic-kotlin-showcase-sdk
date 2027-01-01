@@ -12,10 +12,9 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
  * Request params for `cloud` environment configuration. Fields default to null; on update, omitted fields preserve the
@@ -127,9 +126,6 @@ data class BetaPublicEnvironmentUpdateRequest(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Optional enumerated value serialized in the `scope` wire field.
- */
 class BetaPublicEnvironmentUpdateRequestScopePresetEnum private constructor(
     @get:JsonValue val value: String,
 ) {

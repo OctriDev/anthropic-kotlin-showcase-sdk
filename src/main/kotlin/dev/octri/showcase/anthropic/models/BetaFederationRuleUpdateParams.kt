@@ -6,10 +6,9 @@ package dev.octri.showcase.anthropic.models
 import com.fasterxml.jackson.annotation.JsonAnyGetter
 import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonProperty
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
  * Partial update. Set fields are applied; omitted fields are unchanged. `issuer_id` is immutable. `match` and `target`

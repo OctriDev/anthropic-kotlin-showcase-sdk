@@ -3,12 +3,12 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations
 
-import dev.octri.showcase.anthropic.models.BetaErrorResponse
-import dev.octri.showcase.anthropic.models.BetaOrganizationSchema
 import dev.octri.showcase.anthropic.ClientConfig
 import dev.octri.showcase.anthropic.RequestOptions
 import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.models.BetaErrorResponse
+import dev.octri.showcase.anthropic.models.BetaOrganizationSchema
 
 object BetaOrganizationsMe {
 
@@ -21,7 +21,6 @@ object BetaOrganizationsMe {
     ): BetaOrganizationSchema {
         return retrieveBetaOrganizationsMeWithRawResponse(clientConfig, options).data
     }
-
 
     /**
      * [retrieveBetaOrganizationsMe], returning the [SdkResponse] envelope: status code, headers, request ID and
@@ -59,11 +58,5 @@ object BetaOrganizationsMe {
             )
         )
     }
-
-
-
-
-
-
 
 }

@@ -6,7 +6,6 @@ package dev.octri.showcase.anthropic.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 
 /**
@@ -22,9 +21,6 @@ data class BetaValidateExternalKeyResponse(
      * `success` — encrypt/decrypt roundtrip succeeded. `failure` — the roundtrip failed or timed out; see `error`.
      */
     val status: BetaValidateExternalKeyResponseStatusEnum,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaValidateExternalKeyResponseTypeEnum
 ) : SdkResource()
 
@@ -49,9 +45,6 @@ class BetaValidateExternalKeyResponseStatusEnum private constructor(
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaValidateExternalKeyResponseTypeEnum(@JsonValue val value: String) {
     EXTERNAL_KEY_VALIDATION("external_key_validation");
 

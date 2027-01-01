@@ -14,9 +14,6 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 
-/**
- * Required API value serialized in the `content` wire field.
- */
 @JsonDeserialize(using = BetaResponseMCPToolResultBlockContent.Deserializer::class)
 sealed interface BetaResponseMCPToolResultBlockContent {
     /** Chooses the branch this payload is shaped like. */

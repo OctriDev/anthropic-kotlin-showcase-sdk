@@ -71,9 +71,17 @@ tasks.register<JavaExec>("ktfmtCheck") {
 kotlin {
     jvmToolchain(21)
     compilerOptions {
+        // Built with a newer JDK, and usable from Java 17.
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+        freeCompilerArgs.add("-Xjdk-release=17")
         allWarningsAsErrors.set(true)
         freeCompilerArgs.add("-Xmetadata-version=1.9.0")
     }
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
 }
 
 // Copies all runtime JARs into build/dependency/ for use by external tooling

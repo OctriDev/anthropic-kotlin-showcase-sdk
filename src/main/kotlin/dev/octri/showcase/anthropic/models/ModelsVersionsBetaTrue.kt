@@ -5,12 +5,8 @@ package dev.octri.showcase.anthropic.models
 
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaBody_create_skill_version_v1_skills__skill_id__versions_post` API schema.
- */
 data class BetaBodyCreateSkillVersionV1SkillsSkillIdVersionsPost(
     /**
      * Files to upload for the skill. All files must be in the same top-level directory and must include a SKILL.md file
@@ -19,9 +15,6 @@ data class BetaBodyCreateSkillVersionV1SkillsSkillIdVersionsPost(
     val files: List<ByteArray>
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaListSkillVersionsResponse` API schema.
- */
 data class BetaListSkillVersionsResponse(
     /**
      * List of skills.

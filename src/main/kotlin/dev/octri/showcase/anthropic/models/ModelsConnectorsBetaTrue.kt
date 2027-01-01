@@ -5,7 +5,6 @@ package dev.octri.showcase.anthropic.models
 
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
-
 import dev.octri.showcase.anthropic.SdkResource
 
 /**
@@ -179,9 +178,6 @@ data class BetaAnalyticsConnectorOfficeProductMetrics(
  * Response for GET /v1/organizations/analytics/connectors.
  */
 data class BetaAnalyticsConnectorsResponse(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
     val data: List<BetaAnalyticsConnectorActivity>,
     /**
      * Opaque cursor for the next page, or null if no more results

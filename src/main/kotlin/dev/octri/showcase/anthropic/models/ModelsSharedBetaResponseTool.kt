@@ -12,26 +12,13 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaResponseToolReferenceBlock` API schema.
- */
 data class BetaResponseToolReferenceBlock(
-    /**
-     * Required `string` value serialized in the `tool_name` wire field.
-     */
     @JsonProperty("tool_name") val toolName: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaResponseToolReferenceBlockTypeEnum
 ) : SdkResource()
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaResponseToolReferenceBlockTypeEnum(@JsonValue val value: String) {
     TOOL_REFERENCE("tool_reference");
 
@@ -45,9 +32,6 @@ enum class BetaResponseToolReferenceBlockTypeEnum(@JsonValue val value: String) 
     }
 }
 
-/**
- * Required API value serialized in the `content` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -74,28 +58,13 @@ sealed interface BetaResponseToolSearchToolResultBlockContent {
     }
 }
 
-/**
- * Typed representation of the `BetaResponseToolSearchToolResultError` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseToolSearchToolResultError(
-    /**
-     * Required enumerated value serialized in the `error_code` wire field.
-     */
     @JsonProperty("error_code") val errorCode: BetaToolSearchToolResultErrorCode,
-    /**
-     * Required `string` value serialized in the `error_message` wire field.
-     */
     @get:JsonInclude @JsonProperty("error_message") val errorMessage: String?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaResponseToolSearchToolResultErrorTypeEnum
 ) : SdkResource(), BetaResponseToolSearchToolResultBlockContent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaResponseToolSearchToolResultErrorTypeEnum(@JsonValue val value: String) {
     TOOL_SEARCH_TOOL_RESULT_ERROR("tool_search_tool_result_error");
 
@@ -109,24 +78,12 @@ enum class BetaResponseToolSearchToolResultErrorTypeEnum(@JsonValue val value: S
     }
 }
 
-/**
- * Typed representation of the `BetaResponseToolSearchToolSearchResultBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseToolSearchToolSearchResultBlock(
-    /**
-     * Required array value serialized in the `tool_references` wire field.
-     */
     @JsonProperty("tool_references") val toolReferences: List<BetaResponseToolReferenceBlock>,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaResponseToolSearchToolSearchResultBlockTypeEnum
 ) : SdkResource(), BetaResponseToolSearchToolResultBlockContent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaResponseToolSearchToolSearchResultBlockTypeEnum(@JsonValue val value: String) {
     TOOL_SEARCH_TOOL_SEARCH_RESULT("tool_search_tool_search_result");
 
@@ -140,9 +97,6 @@ enum class BetaResponseToolSearchToolSearchResultBlockTypeEnum(@JsonValue val va
     }
 }
 
-/**
- * Optional API value serialized in the `caller` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",

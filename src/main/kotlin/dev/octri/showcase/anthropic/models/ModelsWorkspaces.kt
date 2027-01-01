@@ -8,14 +8,10 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaDataResidencyUpdateParams` API schema.
- */
 data class BetaDataResidencyUpdateParams(
     /**
      * Permitted inference geo values. Use 'unrestricted' to allow all geos, or a list of specific geos.
@@ -37,9 +33,6 @@ data class BetaDataResidencyUpdateParams(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Typed representation of the `BetaAllowedInferenceGeo` API schema.
- */
 class BetaAllowedInferenceGeo private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -57,17 +50,11 @@ class BetaAllowedInferenceGeo private constructor(
     }
 }
 
-/**
- * Typed representation of the `BetaRemoveFederationRuleWorkspaceResponse` API schema.
- */
 data class BetaRemoveFederationRuleWorkspaceResponse(
     /**
      * Tagged ID of the federation rule.
      */
     @JsonProperty("federation_rule_id") val federationRuleId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaRemoveFederationRuleWorkspaceResponseTypeEnum,
     /**
      * Tagged ID of the workspace named in the delete request. Removal is idempotent.
@@ -75,9 +62,6 @@ data class BetaRemoveFederationRuleWorkspaceResponse(
     @JsonProperty("workspace_id") val workspaceId: String
 ) : SdkResource()
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaRemoveFederationRuleWorkspaceResponseTypeEnum(@JsonValue val value: String) {
     FEDERATION_RULE_WORKSPACE_DELETED("federation_rule_workspace_deleted");
 

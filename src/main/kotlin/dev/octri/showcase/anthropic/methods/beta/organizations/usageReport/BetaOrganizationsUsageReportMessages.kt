@@ -3,6 +3,12 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations.usageReport
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaGetMessagesUsageReportResponse
@@ -13,14 +19,8 @@ import dev.octri.showcase.anthropic.models.BetaMessagesUsageReportTimeBucket
 import dev.octri.showcase.anthropic.models.BetaMessagesUsageReportTimeBucketWidth
 import dev.octri.showcase.anthropic.models.BetaSpeed
 import dev.octri.showcase.anthropic.models.BetaUsageReportServiceTier
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 import java.time.OffsetDateTime
 
 object BetaOrganizationsUsageReportMessages {
@@ -104,7 +104,6 @@ object BetaOrganizationsUsageReportMessages {
         ).data
     }
 
-
     /**
      * [listBetaOrganizationsUsageReportMessages], returning the [SdkResponse] envelope: status code, headers, request
      * ID and latency.
@@ -131,54 +130,52 @@ object BetaOrganizationsUsageReportMessages {
     ): SdkResponse<BetaGetMessagesUsageReportResponse> {
         Validation.validateDateTime("starting_at", startingAt)
 
-        return SdkClient.request<BetaGetMessagesUsageReportResponse>(SdkClient.RequestSpec(
-            "GET",
-            "/v1/organizations/usage_report/messages?beta=true",
-            config = clientConfig,
-            query = mapOf("starting_at" to
-        SdkClient.queryValue(startingAt, format = "date-time"),
-        "limit" to SdkClient.queryValue(limit),
-        "page" to SdkClient.queryValue(page),
-        "ending_at" to SdkClient.queryValue(endingAt),
-        "api_key_ids[]" to SdkClient.queryValue(apiKeyIds),
-        "workspace_ids[]" to SdkClient.queryValue(workspaceIds),
-        "account_ids[]" to SdkClient.queryValue(accountIds),
-        "service_account_ids[]" to
-        SdkClient.queryValue(serviceAccountIds),
-        "models[]" to SdkClient.queryValue(models),
-        "service_tiers[]" to SdkClient.queryValue(serviceTiers),
-        "context_window[]" to SdkClient.queryValue(contextWindow),
-        "inference_geos[]" to SdkClient.queryValue(inferenceGeos),
-        "speeds[]" to SdkClient.queryValue(speeds),
-        "group_by[]" to SdkClient.queryValue(groupBy),
-        "bucket_width" to SdkClient.queryValue(bucketWidth)),
-        operationId = "listBetaOrganizationsUsageReportMessages",
-        extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
-        options = options,
-        errors = mapOf(
-            "400" to BetaErrorResponse::class.java,
-            "401" to BetaErrorResponse::class.java,
-            "403" to BetaErrorResponse::class.java,
-            "404" to BetaErrorResponse::class.java,
-            "408" to BetaErrorResponse::class.java,
-            "409" to BetaErrorResponse::class.java,
-            "412" to BetaErrorResponse::class.java,
-            "413" to BetaErrorResponse::class.java,
-            "429" to BetaErrorResponse::class.java,
-            "431" to BetaErrorResponse::class.java,
-            "499" to BetaErrorResponse::class.java,
-            "500" to BetaErrorResponse::class.java,
-            "501" to BetaErrorResponse::class.java,
-            "503" to BetaErrorResponse::class.java,
-            "504" to BetaErrorResponse::class.java,
-            "529" to BetaErrorResponse::class.java
-        )))
+        return SdkClient.request<BetaGetMessagesUsageReportResponse>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/organizations/usage_report/messages?beta=true",
+                config = clientConfig,
+                query = mapOf("starting_at" to
+                        SdkClient.queryValue(startingAt, format = "date-time"),
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                        "ending_at" to SdkClient.queryValue(endingAt),
+                        "api_key_ids[]" to SdkClient.queryValue(apiKeyIds),
+                        "workspace_ids[]" to SdkClient.queryValue(workspaceIds),
+                        "account_ids[]" to SdkClient.queryValue(accountIds),
+                        "service_account_ids[]" to
+                        SdkClient.queryValue(serviceAccountIds),
+                        "models[]" to SdkClient.queryValue(models),
+                        "service_tiers[]" to SdkClient.queryValue(serviceTiers),
+                        "context_window[]" to SdkClient.queryValue(contextWindow),
+                        "inference_geos[]" to SdkClient.queryValue(inferenceGeos),
+                        "speeds[]" to SdkClient.queryValue(speeds),
+                        "group_by[]" to SdkClient.queryValue(groupBy),
+                        "bucket_width" to SdkClient.queryValue(bucketWidth)),
+                operationId = "listBetaOrganizationsUsageReportMessages",
+                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Retrieves time-bucketed Messages usage data for the organization. Use `starting_at` and optionally `ending_at` to
@@ -307,8 +304,5 @@ object BetaOrganizationsUsageReportMessages {
         val next = if (answer.hasMore) answer.nextPage?.takeIf { it.isNotEmpty() } else null
         Triple(answer, found, next)
     }
-
-
-
 
 }

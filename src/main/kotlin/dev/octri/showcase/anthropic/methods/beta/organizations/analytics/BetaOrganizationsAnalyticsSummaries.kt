@@ -3,13 +3,13 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations.analytics
 
-import dev.octri.showcase.anthropic.models.BetaAnalyticsActivitySummaryResponse
-import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.ClientConfig
 import dev.octri.showcase.anthropic.RequestOptions
 import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.SdkResponse
 import dev.octri.showcase.anthropic.Validation
+import dev.octri.showcase.anthropic.models.BetaAnalyticsActivitySummaryResponse
+import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import java.time.LocalDate
 
 object BetaOrganizationsAnalyticsSummaries {
@@ -54,7 +54,6 @@ object BetaOrganizationsAnalyticsSummaries {
         ).data
     }
 
-
     /**
      * [listBetaOrganizationsAnalyticsSummaries], returning the [SdkResponse] envelope: status code, headers, request ID
      * and latency.
@@ -70,42 +69,39 @@ object BetaOrganizationsAnalyticsSummaries {
 
         if (filter != null) {
             Validation.validateItems("filter[]", filter, Validation.LengthOpts(max = 100))
-}
+        }
 
-        return SdkClient.request<BetaAnalyticsActivitySummaryResponse>(SdkClient.RequestSpec(
-            "GET",
-            "/v1/organizations/analytics/summaries?beta=true",
-            config = clientConfig,
-            query = mapOf("starting_date" to
-        SdkClient.queryValue(startingDate, format = "date"),
-        "ending_date" to SdkClient.queryValue(endingDate),
-        "filter[]" to SdkClient.queryValue(filter)),
-        operationId = "listBetaOrganizationsAnalyticsSummaries",
-        options = options,
-        errors = mapOf(
-            "400" to BetaErrorResponse::class.java,
-            "401" to BetaErrorResponse::class.java,
-            "403" to BetaErrorResponse::class.java,
-            "404" to BetaErrorResponse::class.java,
-            "408" to BetaErrorResponse::class.java,
-            "409" to BetaErrorResponse::class.java,
-            "412" to BetaErrorResponse::class.java,
-            "413" to BetaErrorResponse::class.java,
-            "429" to BetaErrorResponse::class.java,
-            "431" to BetaErrorResponse::class.java,
-            "499" to BetaErrorResponse::class.java,
-            "500" to BetaErrorResponse::class.java,
-            "501" to BetaErrorResponse::class.java,
-            "503" to BetaErrorResponse::class.java,
-            "504" to BetaErrorResponse::class.java,
-            "529" to BetaErrorResponse::class.java
-        )))
+        return SdkClient.request<BetaAnalyticsActivitySummaryResponse>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/organizations/analytics/summaries?beta=true",
+                config = clientConfig,
+                query = mapOf("starting_date" to
+                        SdkClient.queryValue(startingDate, format = "date"),
+                        "ending_date" to SdkClient.queryValue(endingDate),
+                        "filter[]" to SdkClient.queryValue(filter)),
+                operationId = "listBetaOrganizationsAnalyticsSummaries",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
-
 
 }

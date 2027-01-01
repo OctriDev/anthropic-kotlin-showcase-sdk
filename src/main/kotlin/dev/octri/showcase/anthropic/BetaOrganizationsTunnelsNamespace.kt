@@ -8,6 +8,7 @@ import dev.octri.showcase.anthropic.models.BetaOrganizationTunnel
 import dev.octri.showcase.anthropic.models.BetaOrganizationTunnelToken
 import dev.octri.showcase.anthropic.models.BetaRotateTunnelTokenParams
 import dev.octri.showcase.anthropic.models.BetaTunnelListResponse
+import kotlin.Deprecated
 
 class BetaOrganizationsTunnelsNamespace(private val clientConfig: ClientConfig) {
     val certificates: BetaOrganizationsTunnelsCertificatesNamespace
@@ -24,6 +25,8 @@ class BetaOrganizationsTunnelsNamespace(private val clientConfig: ClientConfig) 
      * @deprecated This operation is deprecated and may be removed in a future
      *   release.
      */
+    @Deprecated("This operation is deprecated and may be removed in a future release.")
+    @Suppress("DEPRECATION")
     fun list(
         anthropicBeta: List<AnthropicBeta>,
         page: String? = null,
@@ -53,6 +56,8 @@ class BetaOrganizationsTunnelsNamespace(private val clientConfig: ClientConfig) 
      * @deprecated This operation is deprecated and may be removed in a future
      *   release.
      */
+    @Deprecated("This operation is deprecated and may be removed in a future release.")
+    @Suppress("DEPRECATION")
     fun listPaginated(
         anthropicBeta: List<AnthropicBeta>,
         page: String? = null,
@@ -82,6 +87,8 @@ class BetaOrganizationsTunnelsNamespace(private val clientConfig: ClientConfig) 
      * @deprecated This operation is deprecated and may be removed in a future
      *   release.
      */
+    @Deprecated("This operation is deprecated and may be removed in a future release.")
+    @Suppress("DEPRECATION")
     fun listPages(
         anthropicBeta: List<AnthropicBeta>,
         page: String? = null,
@@ -111,6 +118,8 @@ class BetaOrganizationsTunnelsNamespace(private val clientConfig: ClientConfig) 
      * @deprecated This operation is deprecated and may be removed in a future
      *   release.
      */
+    @Deprecated("This operation is deprecated and may be removed in a future release.")
+    @Suppress("DEPRECATION")
     fun retrieve(
         tunnelId: String,
         anthropicBeta: List<AnthropicBeta>,
@@ -134,6 +143,8 @@ class BetaOrganizationsTunnelsNamespace(private val clientConfig: ClientConfig) 
      * @deprecated This operation is deprecated and may be removed in a future
      *   release.
      */
+    @Deprecated("This operation is deprecated and may be removed in a future release.")
+    @Suppress("DEPRECATION")
     fun archive(
         tunnelId: String,
         anthropicBeta: List<AnthropicBeta>,
@@ -157,6 +168,8 @@ class BetaOrganizationsTunnelsNamespace(private val clientConfig: ClientConfig) 
      * @deprecated This operation is deprecated and may be removed in a future
      *   release.
      */
+    @Deprecated("This operation is deprecated and may be removed in a future release.")
+    @Suppress("DEPRECATION")
     fun revealToken(
         tunnelId: String,
         anthropicBeta: List<AnthropicBeta>,
@@ -186,6 +199,8 @@ class BetaOrganizationsTunnelsNamespace(private val clientConfig: ClientConfig) 
      * @deprecated This operation is deprecated and may be removed in a future
      *   release.
      */
+    @Deprecated("This operation is deprecated and may be removed in a future release.")
+    @Suppress("DEPRECATION")
     fun rotateToken(
         tunnelId: String,
         anthropicBeta: List<AnthropicBeta>,
@@ -218,6 +233,8 @@ class BetaOrganizationsTunnelsNamespace(private val clientConfig: ClientConfig) 
          * @deprecated This operation is deprecated and may be removed in a future
          *   release.
          */
+        @Deprecated("This operation is deprecated and may be removed in a future release.")
+        @Suppress("DEPRECATION")
         fun list(
             anthropicBeta: List<AnthropicBeta>,
             page: String? = null,
@@ -247,6 +264,8 @@ class BetaOrganizationsTunnelsNamespace(private val clientConfig: ClientConfig) 
          * @deprecated This operation is deprecated and may be removed in a future
          *   release.
          */
+        @Deprecated("This operation is deprecated and may be removed in a future release.")
+        @Suppress("DEPRECATION")
         fun retrieve(
             tunnelId: String,
             anthropicBeta: List<AnthropicBeta>,
@@ -270,6 +289,8 @@ class BetaOrganizationsTunnelsNamespace(private val clientConfig: ClientConfig) 
          * @deprecated This operation is deprecated and may be removed in a future
          *   release.
          */
+        @Deprecated("This operation is deprecated and may be removed in a future release.")
+        @Suppress("DEPRECATION")
         fun archive(
             tunnelId: String,
             anthropicBeta: List<AnthropicBeta>,
@@ -293,6 +314,8 @@ class BetaOrganizationsTunnelsNamespace(private val clientConfig: ClientConfig) 
          * @deprecated This operation is deprecated and may be removed in a future
          *   release.
          */
+        @Deprecated("This operation is deprecated and may be removed in a future release.")
+        @Suppress("DEPRECATION")
         fun revealToken(
             tunnelId: String,
             anthropicBeta: List<AnthropicBeta>,
@@ -322,6 +345,8 @@ class BetaOrganizationsTunnelsNamespace(private val clientConfig: ClientConfig) 
          * @deprecated This operation is deprecated and may be removed in a future
          *   release.
          */
+        @Deprecated("This operation is deprecated and may be removed in a future release.")
+        @Suppress("DEPRECATION")
         fun rotateToken(
             tunnelId: String,
             anthropicBeta: List<AnthropicBeta>,

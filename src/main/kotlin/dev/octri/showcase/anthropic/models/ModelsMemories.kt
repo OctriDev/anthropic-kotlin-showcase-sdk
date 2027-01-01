@@ -13,10 +13,9 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
  * Optimistic-concurrency precondition: the update applies only if the memory's stored `content_sha256` equals the
@@ -26,9 +25,6 @@ import dev.octri.showcase.anthropic.sdkNulls
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsContentSha256Precondition(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsContentSha256PreconditionTypeEnum,
     /**
      * Expected `content_sha256` of the stored memory (64 lowercase hexadecimal characters). Typically the
@@ -38,9 +34,6 @@ data class BetaManagedAgentsContentSha256Precondition(
     @JsonProperty("content_sha256") val contentSha256: String? = null
 ) : SdkResource(), BetaManagedAgentsPrecondition
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsContentSha256PreconditionTypeEnum(@JsonValue val value: String) {
     CONTENT_SHA256("content_sha256");
 
@@ -60,9 +53,6 @@ enum class BetaManagedAgentsContentSha256PreconditionTypeEnum(@JsonValue val val
  * period after it was written, unless the store itself is deleted).
  */
 data class BetaManagedAgentsDeletedMemory(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsDeletedMemoryTypeEnum,
     /**
      * ID of the deleted memory (a `mem_...` value).
@@ -70,9 +60,6 @@ data class BetaManagedAgentsDeletedMemory(
     val id: String
 ) : SdkResource()
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 class BetaManagedAgentsDeletedMemoryTypeEnum private constructor(
     @get:JsonValue val value: String,
 ) {

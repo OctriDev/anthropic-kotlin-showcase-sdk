@@ -12,7 +12,6 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
@@ -76,9 +75,6 @@ data class BetaFederationIssuer(
      * temporarily unavailable or polling has not started yet.
      */
     @get:JsonInclude @JsonProperty("poll_status") val pollStatus: BetaIssuerPollStatus?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaFederationIssuerTypeEnum,
     /**
      * When this issuer was last updated.
@@ -90,9 +86,6 @@ data class BetaFederationIssuer(
     @get:JsonInclude @JsonProperty("updated_by_actor_id") val updatedByActorId: String?
 ) : SdkResource()
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaFederationIssuerTypeEnum(@JsonValue val value: String) {
     FEDERATION_ISSUER("federation_issuer");
 
@@ -201,9 +194,6 @@ data class BetaFederationRule(
      * × remaining assertion validity))` seconds.
      */
     @JsonProperty("token_lifetime_seconds") val tokenLifetimeSeconds: Long,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaFederationRuleTypeEnum,
     /**
      * When this rule was last updated.
@@ -226,9 +216,6 @@ data class BetaFederationRule(
     @JsonProperty("workspace_ids") val workspaceIds: List<String>
 ) : SdkResource()
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaFederationRuleTypeEnum(@JsonValue val value: String) {
     FEDERATION_RULE("federation_rule");
 

@@ -12,19 +12,15 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
  * Confirmation that a `memory_store` was deleted.
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsDeletedMemoryStore(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsDeletedMemoryStoreTypeEnum,
     /**
      * ID of the deleted memory store (a `memstore_...` identifier). The store and all its memories and versions are no
@@ -33,9 +29,6 @@ data class BetaManagedAgentsDeletedMemoryStore(
     val id: String
 ) : SdkResource(), BetaManagedAgentsDeleteMemoryStoreResponse
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsDeletedMemoryStoreTypeEnum(@JsonValue val value: String) {
     MEMORY_STORE_DELETED("memory_store_deleted");
 
@@ -95,9 +88,6 @@ sealed interface BetaManagedAgentsGetMemoryStoreResponse {
     }
 }
 
-/**
- * Typed representation of the `BetaManagedAgentsUpdateMemoryStoreRequestBody` API schema.
- */
 data class BetaManagedAgentsUpdateMemoryStoreRequestBody(
     /**
      * New human-readable name for the store. 1–255 characters; no control characters. Renaming changes the slug used

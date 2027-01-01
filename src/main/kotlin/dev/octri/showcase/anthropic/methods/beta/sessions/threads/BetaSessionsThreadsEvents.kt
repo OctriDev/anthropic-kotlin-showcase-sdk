@@ -3,17 +3,17 @@
 
 package dev.octri.showcase.anthropic.methods.beta.sessions.threads
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
 import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaManagedAgentsListSessionThreadEvents
 import dev.octri.showcase.anthropic.models.BetaManagedAgentsSessionEvent
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
 
 object BetaSessionsThreadsEvents {
 
@@ -53,7 +53,6 @@ object BetaSessionsThreadsEvents {
         ).data
     }
 
-
     /**
      * [listBetaSessionsThreadsEvents], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -68,42 +67,40 @@ object BetaSessionsThreadsEvents {
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaManagedAgentsListSessionThreadEvents> {
-        return SdkClient.request<BetaManagedAgentsListSessionThreadEvents>(SdkClient.RequestSpec(
-            "GET",
-            "/v1/sessions/${SdkClient.encodePathSegment(sessionId, name = "session_id")}" +
-    "/threads/${SdkClient.encodePathSegment(threadId, name = "thread_id")}" +
-    "/events?beta=true",
-    config = clientConfig,
-    query = mapOf("limit" to SdkClient.queryValue(limit), "page" to SdkClient.queryValue(page)),
-    operationId = "listBetaSessionsThreadsEvents",
-    extraHeaders = SdkClient.headers(
-        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-        "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-    ),
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaManagedAgentsListSessionThreadEvents>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/sessions/${SdkClient.encodePathSegment(sessionId, name = "session_id")}" +
+                    "/threads/${SdkClient.encodePathSegment(threadId, name = "thread_id")}" +
+                    "/events?beta=true",
+                config = clientConfig,
+                query = mapOf("limit" to SdkClient.queryValue(limit), "page" to SdkClient.queryValue(page)),
+                operationId = "listBetaSessionsThreadsEvents",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Lists events for a specific execution thread, ordered by `processed_at`. Use `page` to continue from a previous
@@ -169,8 +166,5 @@ object BetaSessionsThreadsEvents {
         val next = answer.nextPage?.takeIf { it.isNotEmpty() }
         Triple(answer, found, next)
     }
-
-
-
 
 }

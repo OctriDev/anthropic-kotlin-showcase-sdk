@@ -13,10 +13,9 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
  * Updated authentication details for a credential.
@@ -47,9 +46,6 @@ sealed interface BetaManagedAgentsCredentialUpdateAuth {
  * Confirmation of a deleted credential.
  */
 data class BetaManagedAgentsDeletedCredential(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsDeletedCredentialTypeEnum,
     /**
      * Unique identifier of the deleted credential.
@@ -57,9 +53,6 @@ data class BetaManagedAgentsDeletedCredential(
     val id: String
 ) : SdkResource()
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 class BetaManagedAgentsDeletedCredentialTypeEnum private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -82,9 +75,6 @@ class BetaManagedAgentsDeletedCredentialTypeEnum private constructor(
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsEnvironmentVariableUpdateParams(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsEnvironmentVariableUpdateParamsTypeEnum,
     /**
      * Updated secret value.
@@ -109,9 +99,6 @@ data class BetaManagedAgentsEnvironmentVariableUpdateParams(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsEnvironmentVariableUpdateParamsTypeEnum(@JsonValue val value: String) {
     ENVIRONMENT_VARIABLE("environment_variable");
 
@@ -151,9 +138,6 @@ data class BetaManagedAgentsMcpOauthRefreshUpdateParams(
      * Updated OAuth scope for the refresh request.
      */
     val scope: String? = null,
-    /**
-     * Optional object value serialized in the `token_endpoint_auth` wire field.
-     */
     @JsonProperty("token_endpoint_auth")
     val tokenEndpointAuth: BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuth? = null,
     /**
@@ -167,9 +151,6 @@ data class BetaManagedAgentsMcpOauthRefreshUpdateParams(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Optional object value serialized in the `token_endpoint_auth` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -199,17 +180,11 @@ sealed interface BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuth {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsMcpOauthUpdateParams(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsMcpOauthUpdateParamsTypeEnum,
     /**
      * Updated OAuth access token.
      */
     @JsonProperty("access_token") val accessToken: String? = null,
-    /**
-     * Optional API value serialized in the `expires_at` wire field.
-     */
     @JsonProperty("expires_at") val expiresAt: BetaTimestamp? = null,
     /**
      * Updated refresh token configuration.
@@ -226,9 +201,6 @@ data class BetaManagedAgentsMcpOauthUpdateParams(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsMcpOauthUpdateParamsTypeEnum(@JsonValue val value: String) {
     MCP_OAUTH("mcp_oauth");
 
@@ -247,9 +219,6 @@ enum class BetaManagedAgentsMcpOauthUpdateParamsTypeEnum(@JsonValue val value: S
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsStaticBearerUpdateParams(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsStaticBearerUpdateParamsTypeEnum,
     /**
      * Updated static bearer token value.
@@ -266,9 +235,6 @@ data class BetaManagedAgentsStaticBearerUpdateParams(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsStaticBearerUpdateParamsTypeEnum(@JsonValue val value: String) {
     STATIC_BEARER("static_bearer");
 
@@ -287,9 +253,6 @@ enum class BetaManagedAgentsStaticBearerUpdateParamsTypeEnum(@JsonValue val valu
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsTokenEndpointAuthBasicUpdateParam(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsTokenEndpointAuthBasicUpdateParamTypeEnum,
     /**
      * Updated OAuth client secret.
@@ -306,9 +269,6 @@ data class BetaManagedAgentsTokenEndpointAuthBasicUpdateParam(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsTokenEndpointAuthBasicUpdateParamTypeEnum(@JsonValue val value: String) {
     CLIENT_SECRET_BASIC("client_secret_basic");
 
@@ -327,9 +287,6 @@ enum class BetaManagedAgentsTokenEndpointAuthBasicUpdateParamTypeEnum(@JsonValue
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsTokenEndpointAuthPostUpdateParam(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsTokenEndpointAuthPostUpdateParamTypeEnum,
     /**
      * Updated OAuth client secret.
@@ -346,9 +303,6 @@ data class BetaManagedAgentsTokenEndpointAuthPostUpdateParam(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsTokenEndpointAuthPostUpdateParamTypeEnum(@JsonValue val value: String) {
     CLIENT_SECRET_POST("client_secret_post");
 
@@ -362,9 +316,6 @@ enum class BetaManagedAgentsTokenEndpointAuthPostUpdateParamTypeEnum(@JsonValue 
     }
 }
 
-/**
- * Typed representation of the `BetaManagedAgentsUpdateCredentialRequestBody` API schema.
- */
 data class BetaManagedAgentsUpdateCredentialRequestBody(
     /**
      * Updated human-readable name for the credential. 1-255 characters.

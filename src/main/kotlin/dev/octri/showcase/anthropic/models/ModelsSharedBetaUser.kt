@@ -8,15 +8,11 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
 import java.time.OffsetDateTime
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaUser` API schema.
- */
 data class BetaUser(
     /**
      * RFC 3339 datetime string indicating when the User joined the Organization.
@@ -60,13 +56,7 @@ enum class BetaUserTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaUserLocation` API schema.
- */
 data class BetaUserLocation(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaUserLocationTypeEnum,
     /**
      * The city of the user.
@@ -92,9 +82,6 @@ data class BetaUserLocation(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaUserLocationTypeEnum(@JsonValue val value: String) {
     APPROXIMATE("approximate");
 
@@ -108,9 +95,6 @@ enum class BetaUserLocationTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaUserProfile` API schema.
- */
 data class BetaUserProfile(
     /**
      * Unique identifier for this user profile, prefixed `uprof_`.
@@ -200,9 +184,6 @@ class BetaUserProfileAccessType private constructor(
     }
 }
 
-/**
- * Typed representation of the `BetaUserProfileTrustGrant` API schema.
- */
 data class BetaUserProfileTrustGrant(
     /**
      * Status of the trust grant.

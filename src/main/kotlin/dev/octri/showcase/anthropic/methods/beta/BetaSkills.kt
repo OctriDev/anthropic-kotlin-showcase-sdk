@@ -3,19 +3,19 @@
 
 package dev.octri.showcase.anthropic.methods.beta
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.models.BetaDeletedSkill
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaListSkillsResponse
 import dev.octri.showcase.anthropic.models.BetaSkill
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object BetaSkills {
 
@@ -56,7 +56,6 @@ object BetaSkills {
             options
         ).data
     }
-
 
     /** [createBetaSkills], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun createBetaSkillsWithRawResponse(
@@ -102,11 +101,6 @@ object BetaSkills {
         )
     }
 
-
-
-
-
-
     /**
      * Lists skills available in the selected workspace, with cursor-based pagination and optional filtering by source.
      * Pass `page` from a previous response to continue, and use `source` to return only custom or Anthropic-created
@@ -149,7 +143,6 @@ object BetaSkills {
         ).data
     }
 
-
     /** [listBetaSkills], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun listBetaSkillsWithRawResponse(
         clientConfig: ClientConfig,
@@ -162,7 +155,7 @@ object BetaSkills {
     ): SdkResponse<BetaListSkillsResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
-}
+        }
 
         return SdkClient.request<BetaListSkillsResponse>(
             SdkClient.RequestSpec(
@@ -201,11 +194,6 @@ object BetaSkills {
             )
         )
     }
-
-
-
-
-
 
     /**
      * Lists skills available in the selected workspace, with cursor-based pagination and optional filtering by source.
@@ -257,8 +245,6 @@ object BetaSkills {
         Triple(answer, found, next)
     }
 
-
-
     /**
      * Retrieves a skill by its unique identifier. Use `skill_id` to select the skill; the response includes its display
      * name, source, latest version identifier, and timestamps.
@@ -289,7 +275,6 @@ object BetaSkills {
             options
         ).data
     }
-
 
     /** [retrieveBetaSkills], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun retrieveBetaSkillsWithRawResponse(
@@ -332,11 +317,6 @@ object BetaSkills {
         )
     }
 
-
-
-
-
-
     /**
      * Deletes a skill from the workspace. Supply the skill's `skill_id` to identify the skill to remove; the response
      * confirms deletion with the deleted skill's identifier.
@@ -361,7 +341,6 @@ object BetaSkills {
     ): BetaDeletedSkill {
         return deleteBetaSkillsWithRawResponse(clientConfig, skillId, anthropicBeta, anthropicWorkspaceId, options).data
     }
-
 
     /** [deleteBetaSkills], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun deleteBetaSkillsWithRawResponse(
@@ -403,11 +382,5 @@ object BetaSkills {
             )
         )
     }
-
-
-
-
-
-
 
 }

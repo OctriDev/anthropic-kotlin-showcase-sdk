@@ -5,12 +5,8 @@ package dev.octri.showcase.anthropic.models
 
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaCreateRbacGroupParams` API schema.
- */
 data class BetaCreateRbacGroupParams(
     /**
      * Name of the RBAC Group. Not uniqueness-enforced.
@@ -18,13 +14,7 @@ data class BetaCreateRbacGroupParams(
     val name: String
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaRbacGroupList` API schema.
- */
 data class BetaRbacGroupList(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
     val data: List<BetaRbacGroup>,
     /**
      * Indicates if there are more results in the requested page direction.

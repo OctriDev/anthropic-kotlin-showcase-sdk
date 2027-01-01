@@ -3,15 +3,15 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkResponse
 import dev.octri.showcase.anthropic.models.BetaDeleteSpendLimitResponse
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaSetSpendLimitParamsPeriodEnum
 import dev.octri.showcase.anthropic.models.BetaSpendLimit
 import dev.octri.showcase.anthropic.models.BetaUserScope
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
-import dev.octri.showcase.anthropic.SdkResponse
 
 object BetaOrganizationsSpendLimits {
 
@@ -31,7 +31,6 @@ object BetaOrganizationsSpendLimits {
         return retrieveBetaOrganizationsSpendLimitsWithRawResponse(clientConfig, spendLimitId, options).data
     }
 
-
     /**
      * [retrieveBetaOrganizationsSpendLimits], returning the [SdkResponse] envelope: status code, headers, request ID
      * and latency.
@@ -41,35 +40,35 @@ object BetaOrganizationsSpendLimits {
         spendLimitId: String,
         options: RequestOptions? = null
     ): SdkResponse<BetaSpendLimit> {
-        return SdkClient.request<BetaSpendLimit>(SdkClient.RequestSpec("GET", "/v1/organizations/spend_limits" +
-"/${SdkClient.encodePathSegment(spendLimitId, name = "spend_limit_id")}?beta=true",
-config = clientConfig,
-operationId = "retrieveBetaOrganizationsSpendLimits",
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaSpendLimit>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/organizations/spend_limits" +
+                    "/${SdkClient.encodePathSegment(spendLimitId, name = "spend_limit_id")}?beta=true",
+                config = clientConfig,
+                operationId = "retrieveBetaOrganizationsSpendLimits",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Delete a per-user spend limit override. The member falls back to any inherited spend limit at that period.
@@ -85,7 +84,6 @@ errors = mapOf(
         return deleteBetaOrganizationsSpendLimitsWithRawResponse(clientConfig, spendLimitId, options).data
     }
 
-
     /**
      * [deleteBetaOrganizationsSpendLimits], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -95,37 +93,35 @@ errors = mapOf(
         spendLimitId: String,
         options: RequestOptions? = null
     ): SdkResponse<BetaDeleteSpendLimitResponse> {
-        return SdkClient.request<BetaDeleteSpendLimitResponse>(SdkClient.RequestSpec(
-            "DELETE",
-            "/v1/organizations/spend_limits" +
-    "/${SdkClient.encodePathSegment(spendLimitId, name = "spend_limit_id")}?beta=true",
-    config = clientConfig,
-    operationId = "deleteBetaOrganizationsSpendLimits",
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java,
-        "529" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaDeleteSpendLimitResponse>(
+            SdkClient.RequestSpec(
+                "DELETE",
+                "/v1/organizations/spend_limits" +
+                    "/${SdkClient.encodePathSegment(spendLimitId, name = "spend_limit_id")}?beta=true",
+                config = clientConfig,
+                operationId = "deleteBetaOrganizationsSpendLimits",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Creates or replaces a per-user spend limit override keyed by `scope` and `period`. Supply `amount` and a user
@@ -142,7 +138,6 @@ errors = mapOf(
      *   only — each period resolves independently, so caps for other periods still
      *   apply.
      * @param scope Scope selecting a single member of the organization.
-     * @param period Optional enumerated value serialized in the `period` wire field.
      */
     fun createBetaOrganizationsSpendLimits(
         clientConfig: ClientConfig,
@@ -153,7 +148,6 @@ errors = mapOf(
     ): BetaSpendLimit {
         return createBetaOrganizationsSpendLimitsWithRawResponse(clientConfig, amount, scope, period, options).data
     }
-
 
     /**
      * [createBetaOrganizationsSpendLimits], returning the [SdkResponse] envelope: status code, headers, request ID and
@@ -199,11 +193,5 @@ errors = mapOf(
             )
         )
     }
-
-
-
-
-
-
 
 }

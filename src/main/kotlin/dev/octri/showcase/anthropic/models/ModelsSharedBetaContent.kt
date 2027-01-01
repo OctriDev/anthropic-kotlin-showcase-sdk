@@ -18,14 +18,10 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaContentBlock` API schema.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -68,9 +64,6 @@ sealed interface BetaContentBlock {
     }
 }
 
-/**
- * Required API value serialized in the `content` wire field.
- */
 @JsonDeserialize(using = BetaContentBlockSourceContent.Deserializer::class)
 sealed interface BetaContentBlockSourceContent {
     /** Chooses the branch this payload is shaped like. */
@@ -108,9 +101,6 @@ sealed interface BetaContentBlockSourceContent {
     }
 }
 
-/**
- * Required API value serialized in the `content[]` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -132,18 +122,9 @@ sealed interface BetaContentBlockSourceContentItem {
     }
 }
 
-/**
- * Typed representation of the `BetaRequestImageBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestImageBlock(
-    /**
-     * Required API value serialized in the `source` wire field.
-     */
     val source: BetaRequestImageBlockSource,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaRequestImageBlockTypeEnum,
     /**
      * Create a cache control breakpoint at this content block.
@@ -163,9 +144,6 @@ data class BetaRequestImageBlock(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaRequestImageBlockTypeEnum(@JsonValue val value: String) {
     IMAGE("image");
 
@@ -179,26 +157,14 @@ enum class BetaRequestImageBlockTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaRequestTextBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestTextBlock(
-    /**
-     * Required `string` value serialized in the `text` wire field.
-     */
     val text: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaRequestTextBlockTypeEnum,
     /**
      * Create a cache control breakpoint at this content block.
      */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
-    /**
-     * Optional array value serialized in the `citations` wire field.
-     */
     val citations: List<BetaRequestTextBlockCitationsItem>? = null,
     /** The fields to send as null, such as `BetaRequestTextBlock::cacheControl`. Any other null is left out. */
     @get:JsonIgnore
@@ -208,9 +174,6 @@ data class BetaRequestTextBlock(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaRequestTextBlockTypeEnum(@JsonValue val value: String) {
     TEXT("text");
 

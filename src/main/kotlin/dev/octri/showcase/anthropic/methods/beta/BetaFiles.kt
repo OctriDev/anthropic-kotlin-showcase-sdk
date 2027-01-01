@@ -3,19 +3,19 @@
 
 package dev.octri.showcase.anthropic.methods.beta
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaFileDeleteResponse
 import dev.octri.showcase.anthropic.models.BetaFileListResponse
 import dev.octri.showcase.anthropic.models.BetaFileMetadataSchema
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object BetaFiles {
 
@@ -57,7 +57,6 @@ object BetaFiles {
         ).data
     }
 
-
     /** [uploadBetaFiles], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun uploadBetaFilesWithRawResponse(
         clientConfig: ClientConfig,
@@ -73,45 +72,43 @@ object BetaFiles {
                 expiresInSeconds,
                 Validation.RangeOpts(min = 3600.0, max = 7776000.0)
             )
-}
+        }
 
-        return SdkClient.request<BetaFileMetadataSchema>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/files?beta=true",
-            config = clientConfig,
-            body = SdkClient.bodyMap("file" to file, "expires_in_seconds" to
-        SdkClient.omitIfNull(expiresInSeconds)),
-        contentType = "multipart/form-data",
-        operationId = "uploadBetaFiles",
-        extraHeaders = SdkClient.headers(
-            "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-            "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-        ),
-        options = options,
-        errors = mapOf(
-            "400" to BetaErrorResponse::class.java,
-            "401" to BetaErrorResponse::class.java,
-            "403" to BetaErrorResponse::class.java,
-            "404" to BetaErrorResponse::class.java,
-            "408" to BetaErrorResponse::class.java,
-            "409" to BetaErrorResponse::class.java,
-            "412" to BetaErrorResponse::class.java,
-            "413" to BetaErrorResponse::class.java,
-            "429" to BetaErrorResponse::class.java,
-            "431" to BetaErrorResponse::class.java,
-            "499" to BetaErrorResponse::class.java,
-            "500" to BetaErrorResponse::class.java,
-            "501" to BetaErrorResponse::class.java,
-            "503" to BetaErrorResponse::class.java,
-            "504" to BetaErrorResponse::class.java,
-            "529" to BetaErrorResponse::class.java
-        )))
+        return SdkClient.request<BetaFileMetadataSchema>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/files?beta=true",
+                config = clientConfig,
+                body = SdkClient.bodyMap("file" to file, "expires_in_seconds" to
+                        SdkClient.omitIfNull(expiresInSeconds)),
+                contentType = "multipart/form-data",
+                operationId = "uploadBetaFiles",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Lists file metadata, with optional filtering by file IDs or scope. Use the `page` cursor and `limit` to paginate,
@@ -159,7 +156,6 @@ object BetaFiles {
         ).data
     }
 
-
     /** [listBetaFiles], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun listBetaFilesWithRawResponse(
         clientConfig: ClientConfig,
@@ -173,7 +169,7 @@ object BetaFiles {
     ): SdkResponse<BetaFileListResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
-}
+        }
 
         return SdkClient.request<BetaFileListResponse>(
             SdkClient.RequestSpec(
@@ -213,11 +209,6 @@ object BetaFiles {
             )
         )
     }
-
-
-
-
-
 
     /**
      * Lists file metadata, with optional filtering by file IDs or scope. Use the `page` cursor and `limit` to paginate,
@@ -284,8 +275,6 @@ object BetaFiles {
         Triple(answer, found, next)
     }
 
-
-
     /**
      * Retrieves metadata for a specific file. Use `file_id` to identify the file whose metadata you need. The response
      * includes file details such as its filename, MIME type, size, and expiration time.
@@ -309,7 +298,6 @@ object BetaFiles {
     ): BetaFileMetadataSchema {
         return retrieveBetaFilesWithRawResponse(clientConfig, fileId, anthropicBeta, anthropicWorkspaceId, options).data
     }
-
 
     /** [retrieveBetaFiles], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun retrieveBetaFilesWithRawResponse(
@@ -352,11 +340,6 @@ object BetaFiles {
         )
     }
 
-
-
-
-
-
     /**
      * Deletes a file from the Files API. Supply `file_id` to identify the file to delete. A successful response
      * confirms deletion by returning the deleted file's ID.
@@ -380,7 +363,6 @@ object BetaFiles {
     ): BetaFileDeleteResponse {
         return deleteBetaFilesWithRawResponse(clientConfig, fileId, anthropicBeta, anthropicWorkspaceId, options).data
     }
-
 
     /** [deleteBetaFiles], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun deleteBetaFilesWithRawResponse(
@@ -423,11 +405,6 @@ object BetaFiles {
         )
     }
 
-
-
-
-
-
     /**
      * Downloads the contents of a specific file. Supply `file_id` to identify which file's bytes to retrieve. The
      * successful response contains the file data as an octet stream.
@@ -452,7 +429,6 @@ object BetaFiles {
         return downloadBetaFilesWithRawResponse(clientConfig, fileId, anthropicBeta, anthropicWorkspaceId, options).data
     }
 
-
     /** [downloadBetaFiles], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun downloadBetaFilesWithRawResponse(
         clientConfig: ClientConfig,
@@ -461,24 +437,21 @@ object BetaFiles {
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<ByteArray> {
-        return SdkClient.request<ByteArray>(SdkClient.RequestSpec(
-            "GET",
-            "/v1/files/${SdkClient.encodePathSegment(fileId, name = "file_id")}" +
-    "/content?beta=true",
-    config = clientConfig,
-    operationId = "downloadBetaFiles",
-    decoder = SdkClient.ResponseDecoder.BYTES,
-    extraHeaders = SdkClient.headers(
-        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-        "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-    ),
-    options = options))
+        return SdkClient.request<ByteArray>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/files/${SdkClient.encodePathSegment(fileId, name = "file_id")}" +
+                    "/content?beta=true",
+                config = clientConfig,
+                operationId = "downloadBetaFiles",
+                decoder = SdkClient.ResponseDecoder.BYTES,
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options
+            )
+        )
     }
-
-
-
-
-
-
 
 }

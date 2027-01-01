@@ -11,34 +11,21 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `ResponseDocumentBlock` API schema.
- */
 data class ResponseDocumentBlock(
     /**
      * Citation configuration for the document
      */
     @get:JsonInclude val citations: ResponseCitationsConfig?,
-    /**
-     * Required API value serialized in the `source` wire field.
-     */
     val source: ResponseDocumentBlockSource,
     /**
      * The title of the document
      */
     @get:JsonInclude val title: String?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: ResponseDocumentBlockTypeEnum
 ) : SdkResource()
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class ResponseDocumentBlockTypeEnum(@JsonValue val value: String) {
     DOCUMENT("document");
 
@@ -52,9 +39,6 @@ enum class ResponseDocumentBlockTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Required API value serialized in the `source` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",

@@ -7,13 +7,9 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Typed representation of the `BetaDeletedSkillVersion` API schema.
- */
 data class BetaDeletedSkillVersion(
     /**
      * Unique identifier for this Skill Version. The id addresses the version in paths and pins it in references.
@@ -41,9 +37,6 @@ enum class BetaDeletedSkillVersionTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `Body_create_skill_version_v1_skills__skill_id__versions_post` API schema.
- */
 data class BodyCreateSkillVersionV1SkillsSkillIdVersionsPost(
     /**
      * Files to upload for the skill. All files must be in the same top-level directory and must include a SKILL.md file
@@ -52,9 +45,6 @@ data class BodyCreateSkillVersionV1SkillsSkillIdVersionsPost(
     val files: List<ByteArray>
 ) : SdkResource()
 
-/**
- * Typed representation of the `DeletedSkillVersion` API schema.
- */
 data class DeletedSkillVersion(
     /**
      * Unique identifier for this Skill Version. The id addresses the version in paths and pins it in references.
@@ -82,9 +72,6 @@ enum class DeletedSkillVersionTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `ListSkillVersionsResponse` API schema.
- */
 data class ListSkillVersionsResponse(
     /**
      * List of skills.
@@ -97,9 +84,6 @@ data class ListSkillVersionsResponse(
     @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
 ) : SdkResource()
 
-/**
- * Typed representation of the `SkillVersion` API schema.
- */
 data class SkillVersion(
     /**
      * ISO 8601 timestamp of when the skill was created.

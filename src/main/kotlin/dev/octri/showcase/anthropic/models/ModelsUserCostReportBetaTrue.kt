@@ -7,12 +7,8 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaAnalyticsCostUsersItem` API schema.
- */
 data class BetaAnalyticsCostUsersItem(
     /**
      * The user this row's usage or cost is attributed to. Always a `user_actor`.
@@ -112,9 +108,6 @@ enum class BetaAnalyticsCostUsersItemCurrencyEnum(@JsonValue val value: String) 
     }
 }
 
-/**
- * Required enumerated value serialized in the `speed` wire field.
- */
 class BetaAnalyticsCostUsersItemSpeedPresetEnum private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -133,9 +126,6 @@ class BetaAnalyticsCostUsersItemSpeedPresetEnum private constructor(
     }
 }
 
-/**
- * Typed representation of the `BetaAnalyticsCostUsersResponse` API schema.
- */
 data class BetaAnalyticsCostUsersResponse(
     /**
      * Rows for this page, ranked by `order_by` in the `order` direction. One row per user, or several per user when

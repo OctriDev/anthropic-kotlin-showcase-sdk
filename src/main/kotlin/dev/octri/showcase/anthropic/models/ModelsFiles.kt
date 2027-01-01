@@ -6,13 +6,9 @@ package dev.octri.showcase.anthropic.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Typed representation of the `BetaFileDeleteResponse` API schema.
- */
 data class BetaFileDeleteResponse(
     /**
      * ID of the deleted file.
@@ -40,9 +36,6 @@ enum class BetaFileDeleteResponseTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `FileDeleteResponse` API schema.
- */
 data class FileDeleteResponse(
     /**
      * ID of the deleted file.
@@ -70,9 +63,6 @@ enum class FileDeleteResponseTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `FileListResponse` API schema.
- */
 data class FileListResponse(
     /**
      * List of file metadata objects.
@@ -84,9 +74,6 @@ data class FileListResponse(
     @JsonProperty("next_page") val nextPage: String? = null
 ) : SdkResource()
 
-/**
- * Typed representation of the `FileMetadataSchema` API schema.
- */
 data class FileMetadataSchema(
     /**
      * RFC 3339 datetime string representing when the file was created.

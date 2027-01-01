@@ -7,13 +7,9 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Typed representation of the `BetaGetMessagesUsageReportResponse` API schema.
- */
 data class BetaGetMessagesUsageReportResponse(
     /**
      * List of time buckets for this page, oldest first: one per `bucket_width` interval, including intervals with no
@@ -31,9 +27,6 @@ data class BetaGetMessagesUsageReportResponse(
     @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaMessagesUsageReportItem` API schema.
- */
 data class BetaMessagesUsageReportItem(
     /**
      * The number of uncached input tokens processed.
@@ -92,9 +85,6 @@ data class BetaMessagesUsageReportItem(
     @get:JsonInclude @JsonProperty("inference_geo") val inferenceGeo: BetaInferenceGeoFilter?
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaUsageReportServiceTier` API schema.
- */
 class BetaUsageReportServiceTier private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -116,9 +106,6 @@ class BetaUsageReportServiceTier private constructor(
     }
 }
 
-/**
- * Typed representation of the `BetaMessagesUsageReportTimeBucket` API schema.
- */
 data class BetaMessagesUsageReportTimeBucket(
     /**
      * Start of the time bucket (inclusive) in RFC 3339 format.

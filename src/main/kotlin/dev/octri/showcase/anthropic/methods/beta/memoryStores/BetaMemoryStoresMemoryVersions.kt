@@ -3,6 +3,12 @@
 
 package dev.octri.showcase.anthropic.methods.beta.memoryStores
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.models.BetaManagedAgentsErrorResponse
 import dev.octri.showcase.anthropic.models.BetaManagedAgentsListMemoryVersionsResult
@@ -10,14 +16,8 @@ import dev.octri.showcase.anthropic.models.BetaManagedAgentsMemoryVersion
 import dev.octri.showcase.anthropic.models.BetaManagedAgentsMemoryVersionOperation
 import dev.octri.showcase.anthropic.models.BetaManagedAgentsMemoryView
 import dev.octri.showcase.anthropic.models.BetaTimestamp
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object BetaMemoryStoresMemoryVersions {
 
@@ -80,7 +80,6 @@ object BetaMemoryStoresMemoryVersions {
         ).data
     }
 
-
     /**
      * [listBetaMemoryStoresMemoryVersions], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -104,56 +103,58 @@ object BetaMemoryStoresMemoryVersions {
     ): SdkResponse<BetaManagedAgentsListMemoryVersionsResult> {
         if (createdAtGte != null) {
             Validation.validateDateTime("created_at[gte]", createdAtGte)
-}
+        }
 
         if (createdAtLte != null) {
             Validation.validateDateTime("created_at[lte]", createdAtLte)
-}
+        }
 
-        return SdkClient.request<BetaManagedAgentsListMemoryVersionsResult>(SdkClient.RequestSpec(
-            "GET",
-            "/v1/memory_stores" +
-    "/${SdkClient.encodePathSegment(memoryStoreId, name = "memory_store_id")}" +
-    "/memory_versions?beta=true", config = clientConfig, query = mapOf(
-        "memory_id" to SdkClient.queryValue(memoryId),
-        "session_id" to SdkClient.queryValue(sessionId),
-        "api_key_id" to SdkClient.queryValue(apiKeyId),
-        "service_account_id" to
-        SdkClient.queryValue(serviceAccountId), "operation" to SdkClient.queryValue(operation), "created_at[gte]" to
-        SdkClient.queryValue(createdAtGte, format = "date-time"), "created_at[lte]" to
-        SdkClient.queryValue(createdAtLte, format = "date-time"),
-        "limit" to SdkClient.queryValue(limit),
-        "page" to SdkClient.queryValue(page),
-        "view" to SdkClient.queryValue(view)),
-        operationId = "listBetaMemoryStoresMemoryVersions",
-        extraHeaders = SdkClient.headers(
-            "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-            "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-        ),
-        options = options,
-        errors = mapOf(
-            "400" to BetaManagedAgentsErrorResponse::class.java,
-            "401" to BetaManagedAgentsErrorResponse::class.java,
-            "403" to BetaManagedAgentsErrorResponse::class.java,
-            "404" to BetaManagedAgentsErrorResponse::class.java,
-            "408" to BetaManagedAgentsErrorResponse::class.java,
-            "409" to BetaManagedAgentsErrorResponse::class.java,
-            "412" to BetaManagedAgentsErrorResponse::class.java,
-            "413" to BetaManagedAgentsErrorResponse::class.java,
-            "429" to BetaManagedAgentsErrorResponse::class.java,
-            "431" to BetaManagedAgentsErrorResponse::class.java,
-            "499" to BetaManagedAgentsErrorResponse::class.java,
-            "500" to BetaManagedAgentsErrorResponse::class.java,
-            "501" to BetaManagedAgentsErrorResponse::class.java,
-            "503" to BetaManagedAgentsErrorResponse::class.java,
-            "504" to BetaManagedAgentsErrorResponse::class.java
-        )))
+        return SdkClient.request<BetaManagedAgentsListMemoryVersionsResult>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/memory_stores" +
+                    "/${SdkClient.encodePathSegment(memoryStoreId, name = "memory_store_id")}" +
+                    "/memory_versions?beta=true",
+                config = clientConfig,
+                query = mapOf(
+                    "memory_id" to SdkClient.queryValue(memoryId),
+                    "session_id" to SdkClient.queryValue(sessionId),
+                    "api_key_id" to SdkClient.queryValue(apiKeyId),
+                    "service_account_id" to
+                            SdkClient.queryValue(serviceAccountId),
+                            "operation" to SdkClient.queryValue(operation),
+                            "created_at[gte]" to
+                            SdkClient.queryValue(createdAtGte, format = "date-time"), "created_at[lte]" to
+                            SdkClient.queryValue(createdAtLte, format = "date-time"),
+                            "limit" to SdkClient.queryValue(limit),
+                            "page" to SdkClient.queryValue(page),
+                            "view" to SdkClient.queryValue(view)),
+                operationId = "listBetaMemoryStoresMemoryVersions",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaManagedAgentsErrorResponse::class.java,
+                    "401" to BetaManagedAgentsErrorResponse::class.java,
+                    "403" to BetaManagedAgentsErrorResponse::class.java,
+                    "404" to BetaManagedAgentsErrorResponse::class.java,
+                    "408" to BetaManagedAgentsErrorResponse::class.java,
+                    "409" to BetaManagedAgentsErrorResponse::class.java,
+                    "412" to BetaManagedAgentsErrorResponse::class.java,
+                    "413" to BetaManagedAgentsErrorResponse::class.java,
+                    "429" to BetaManagedAgentsErrorResponse::class.java,
+                    "431" to BetaManagedAgentsErrorResponse::class.java,
+                    "499" to BetaManagedAgentsErrorResponse::class.java,
+                    "500" to BetaManagedAgentsErrorResponse::class.java,
+                    "501" to BetaManagedAgentsErrorResponse::class.java,
+                    "503" to BetaManagedAgentsErrorResponse::class.java,
+                    "504" to BetaManagedAgentsErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Lists a memory store's version history, with optional filters for memory, actor, operation, and creation time.
@@ -257,8 +258,6 @@ object BetaMemoryStoresMemoryVersions {
         Triple(answer, found, next)
     }
 
-
-
     /**
      * Retrieves a specific immutable memory-version record from a memory store. Use `view` to choose whether the
      * response includes the version's content; deleted or redacted versions can have content and related fields set to
@@ -293,7 +292,6 @@ object BetaMemoryStoresMemoryVersions {
         ).data
     }
 
-
     /**
      * [retrieveBetaMemoryStoresMemoryVersions], returning the [SdkResponse] envelope: status code, headers, request ID
      * and latency.
@@ -307,41 +305,41 @@ object BetaMemoryStoresMemoryVersions {
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaManagedAgentsMemoryVersion> {
-        return SdkClient.request<BetaManagedAgentsMemoryVersion>(SdkClient.RequestSpec("GET", "/v1/memory_stores" +
-"/${SdkClient.encodePathSegment(memoryStoreId, name = "memory_store_id")}" +
-"/memory_versions" +
-"/${SdkClient.encodePathSegment(memoryVersionId, name = "memory_version_id")}?beta=true",
-config = clientConfig,
-query = mapOf("view" to SdkClient.queryValue(view)),
-operationId = "retrieveBetaMemoryStoresMemoryVersions",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaManagedAgentsErrorResponse::class.java,
-    "401" to BetaManagedAgentsErrorResponse::class.java,
-    "403" to BetaManagedAgentsErrorResponse::class.java,
-    "404" to BetaManagedAgentsErrorResponse::class.java,
-    "408" to BetaManagedAgentsErrorResponse::class.java,
-    "409" to BetaManagedAgentsErrorResponse::class.java,
-    "412" to BetaManagedAgentsErrorResponse::class.java,
-    "413" to BetaManagedAgentsErrorResponse::class.java,
-    "429" to BetaManagedAgentsErrorResponse::class.java,
-    "431" to BetaManagedAgentsErrorResponse::class.java,
-    "499" to BetaManagedAgentsErrorResponse::class.java,
-    "500" to BetaManagedAgentsErrorResponse::class.java,
-    "501" to BetaManagedAgentsErrorResponse::class.java,
-    "503" to BetaManagedAgentsErrorResponse::class.java,
-    "504" to BetaManagedAgentsErrorResponse::class.java
-)))
+        return SdkClient.request<BetaManagedAgentsMemoryVersion>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/memory_stores" +
+                    "/${SdkClient.encodePathSegment(memoryStoreId, name = "memory_store_id")}" +
+                    "/memory_versions" +
+                    "/${SdkClient.encodePathSegment(memoryVersionId, name = "memory_version_id")}?beta=true",
+                config = clientConfig,
+                query = mapOf("view" to SdkClient.queryValue(view)),
+                operationId = "retrieveBetaMemoryStoresMemoryVersions",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaManagedAgentsErrorResponse::class.java,
+                    "401" to BetaManagedAgentsErrorResponse::class.java,
+                    "403" to BetaManagedAgentsErrorResponse::class.java,
+                    "404" to BetaManagedAgentsErrorResponse::class.java,
+                    "408" to BetaManagedAgentsErrorResponse::class.java,
+                    "409" to BetaManagedAgentsErrorResponse::class.java,
+                    "412" to BetaManagedAgentsErrorResponse::class.java,
+                    "413" to BetaManagedAgentsErrorResponse::class.java,
+                    "429" to BetaManagedAgentsErrorResponse::class.java,
+                    "431" to BetaManagedAgentsErrorResponse::class.java,
+                    "499" to BetaManagedAgentsErrorResponse::class.java,
+                    "500" to BetaManagedAgentsErrorResponse::class.java,
+                    "501" to BetaManagedAgentsErrorResponse::class.java,
+                    "503" to BetaManagedAgentsErrorResponse::class.java,
+                    "504" to BetaManagedAgentsErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Redacts a memory version in a memory store, removing its content and path-related data from the version record.
@@ -374,7 +372,6 @@ errors = mapOf(
         ).data
     }
 
-
     /**
      * [redactBetaMemoryStoresMemoryVersions], returning the [SdkResponse] envelope: status code, headers, request ID
      * and latency.
@@ -387,41 +384,40 @@ errors = mapOf(
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaManagedAgentsMemoryVersion> {
-        return SdkClient.request<BetaManagedAgentsMemoryVersion>(SdkClient.RequestSpec("POST", "/v1/memory_stores" +
-"/${SdkClient.encodePathSegment(memoryStoreId, name = "memory_store_id")}" +
-"/memory_versions" +
-"/${SdkClient.encodePathSegment(memoryVersionId, name = "memory_version_id")}" +
-"/redact?beta=true",
-config = clientConfig,
-operationId = "redactBetaMemoryStoresMemoryVersions",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaManagedAgentsErrorResponse::class.java,
-    "401" to BetaManagedAgentsErrorResponse::class.java,
-    "403" to BetaManagedAgentsErrorResponse::class.java,
-    "404" to BetaManagedAgentsErrorResponse::class.java,
-    "408" to BetaManagedAgentsErrorResponse::class.java,
-    "409" to BetaManagedAgentsErrorResponse::class.java,
-    "412" to BetaManagedAgentsErrorResponse::class.java,
-    "413" to BetaManagedAgentsErrorResponse::class.java,
-    "429" to BetaManagedAgentsErrorResponse::class.java,
-    "431" to BetaManagedAgentsErrorResponse::class.java,
-    "499" to BetaManagedAgentsErrorResponse::class.java,
-    "500" to BetaManagedAgentsErrorResponse::class.java,
-    "501" to BetaManagedAgentsErrorResponse::class.java,
-    "503" to BetaManagedAgentsErrorResponse::class.java,
-    "504" to BetaManagedAgentsErrorResponse::class.java
-)))
+        return SdkClient.request<BetaManagedAgentsMemoryVersion>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/memory_stores" +
+                    "/${SdkClient.encodePathSegment(memoryStoreId, name = "memory_store_id")}" +
+                    "/memory_versions" +
+                    "/${SdkClient.encodePathSegment(memoryVersionId, name = "memory_version_id")}" +
+                    "/redact?beta=true",
+                config = clientConfig,
+                operationId = "redactBetaMemoryStoresMemoryVersions",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaManagedAgentsErrorResponse::class.java,
+                    "401" to BetaManagedAgentsErrorResponse::class.java,
+                    "403" to BetaManagedAgentsErrorResponse::class.java,
+                    "404" to BetaManagedAgentsErrorResponse::class.java,
+                    "408" to BetaManagedAgentsErrorResponse::class.java,
+                    "409" to BetaManagedAgentsErrorResponse::class.java,
+                    "412" to BetaManagedAgentsErrorResponse::class.java,
+                    "413" to BetaManagedAgentsErrorResponse::class.java,
+                    "429" to BetaManagedAgentsErrorResponse::class.java,
+                    "431" to BetaManagedAgentsErrorResponse::class.java,
+                    "499" to BetaManagedAgentsErrorResponse::class.java,
+                    "500" to BetaManagedAgentsErrorResponse::class.java,
+                    "501" to BetaManagedAgentsErrorResponse::class.java,
+                    "503" to BetaManagedAgentsErrorResponse::class.java,
+                    "504" to BetaManagedAgentsErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
-
 
 }

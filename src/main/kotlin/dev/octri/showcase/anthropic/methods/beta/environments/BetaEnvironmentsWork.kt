@@ -3,20 +3,20 @@
 
 package dev.octri.showcase.anthropic.methods.beta.environments
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaSelfHostedWork
 import dev.octri.showcase.anthropic.models.BetaSelfHostedWorkHeartbeatResponse
 import dev.octri.showcase.anthropic.models.BetaSelfHostedWorkListResponse
 import dev.octri.showcase.anthropic.models.BetaSelfHostedWorkQueueStats
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object BetaEnvironmentsWork {
 
@@ -53,7 +53,6 @@ object BetaEnvironmentsWork {
         ).data
     }
 
-
     /**
      * [retrieveBetaEnvironmentsWorkStats], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -66,41 +65,41 @@ object BetaEnvironmentsWork {
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaSelfHostedWorkQueueStats> {
-        return SdkClient.request<BetaSelfHostedWorkQueueStats>(SdkClient.RequestSpec("GET", "/v1/environments" +
-"/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}/work" +
-"/stats?beta=true",
-config = clientConfig,
-operationId = "retrieveBetaEnvironmentsWorkStats",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "authorization" to SdkClient.headerValue(authorization, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaSelfHostedWorkQueueStats>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/environments" +
+                    "/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}/work" +
+                    "/stats?beta=true",
+                config = clientConfig,
+                operationId = "retrieveBetaEnvironmentsWorkStats",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "authorization" to SdkClient.headerValue(authorization, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Retrieves the next available work item from an environment's queue, optionally waiting for work to arrive. The
@@ -144,7 +143,6 @@ errors = mapOf(
         ).data
     }
 
-
     /**
      * [pollBetaEnvironmentsWork], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
      */
@@ -158,43 +156,43 @@ errors = mapOf(
         authorization: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaSelfHostedWork> {
-        return SdkClient.request<BetaSelfHostedWork>(SdkClient.RequestSpec("GET", "/v1/environments" +
-"/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}/work" +
-"/poll?beta=true", config = clientConfig, query = mapOf(
-    "block_ms" to SdkClient.queryValue(blockMs),
-    "reclaim_older_than_ms" to
-        SdkClient.queryValue(reclaimOlderThanMs)),
-        operationId = "pollBetaEnvironmentsWork",
-        extraHeaders = SdkClient.headers(
-            "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-            "Anthropic-Worker-ID" to SdkClient.headerValue(anthropicWorkerId, false),
-            "authorization" to SdkClient.headerValue(authorization, false)
-        ),
-        options = options,
-        errors = mapOf(
-            "400" to BetaErrorResponse::class.java,
-            "401" to BetaErrorResponse::class.java,
-            "403" to BetaErrorResponse::class.java,
-            "404" to BetaErrorResponse::class.java,
-            "408" to BetaErrorResponse::class.java,
-            "409" to BetaErrorResponse::class.java,
-            "412" to BetaErrorResponse::class.java,
-            "413" to BetaErrorResponse::class.java,
-            "429" to BetaErrorResponse::class.java,
-            "431" to BetaErrorResponse::class.java,
-            "499" to BetaErrorResponse::class.java,
-            "500" to BetaErrorResponse::class.java,
-            "501" to BetaErrorResponse::class.java,
-            "503" to BetaErrorResponse::class.java,
-            "504" to BetaErrorResponse::class.java,
-            "529" to BetaErrorResponse::class.java
-        )))
+        return SdkClient.request<BetaSelfHostedWork>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/environments" +
+                    "/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}/work" +
+                    "/poll?beta=true",
+                config = clientConfig,
+                query = mapOf("block_ms" to SdkClient.queryValue(blockMs), "reclaim_older_than_ms" to
+                        SdkClient.queryValue(reclaimOlderThanMs)),
+                operationId = "pollBetaEnvironmentsWork",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "Anthropic-Worker-ID" to SdkClient.headerValue(anthropicWorkerId, false),
+                    "authorization" to SdkClient.headerValue(authorization, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Acknowledges receipt of a work item, moving it from the queue into the starting state. The SDK and CLI
@@ -227,7 +225,6 @@ errors = mapOf(
         ).data
     }
 
-
     /**
      * [ackBetaEnvironmentsWork], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
      */
@@ -239,40 +236,40 @@ errors = mapOf(
         authorization: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaSelfHostedWork> {
-        return SdkClient.request<BetaSelfHostedWork>(SdkClient.RequestSpec("POST", "/v1/environments" +
-"/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}/work" +
-"/${SdkClient.encodePathSegment(workId, name = "work_id")}/ack?beta=true",
-config = clientConfig,
-operationId = "ackBetaEnvironmentsWork",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "authorization" to SdkClient.headerValue(authorization, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaSelfHostedWork>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/environments" +
+                    "/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}/work" +
+                    "/${SdkClient.encodePathSegment(workId, name = "work_id")}/ack?beta=true",
+                config = clientConfig,
+                operationId = "ackBetaEnvironmentsWork",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "authorization" to SdkClient.headerValue(authorization, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Records a heartbeat for a work item to maintain its lease in a self-hosted environment. The SDK and CLI
@@ -314,7 +311,6 @@ errors = mapOf(
         ).data
     }
 
-
     /**
      * [heartbeatBetaEnvironmentsWork], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -329,43 +325,43 @@ errors = mapOf(
         authorization: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaSelfHostedWorkHeartbeatResponse> {
-        return SdkClient.request<BetaSelfHostedWorkHeartbeatResponse>(SdkClient.RequestSpec("POST", "/v1/environments" +
-"/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}/work" +
-"/${SdkClient.encodePathSegment(workId, name = "work_id")}/heartbeat?beta=true",
-config = clientConfig,
-query = mapOf("desired_ttl_seconds" to
-    SdkClient.queryValue(desiredTtlSeconds), "expected_last_heartbeat" to
-    SdkClient.queryValue(expectedLastHeartbeat)),
-    operationId = "heartbeatBetaEnvironmentsWork",
-    extraHeaders = SdkClient.headers(
-        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-        "authorization" to SdkClient.headerValue(authorization, false)
-    ),
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java,
-        "529" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaSelfHostedWorkHeartbeatResponse>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/environments" +
+                    "/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}/work" +
+                    "/${SdkClient.encodePathSegment(workId, name = "work_id")}/heartbeat?beta=true",
+                config = clientConfig,
+                query = mapOf("desired_ttl_seconds" to
+                        SdkClient.queryValue(desiredTtlSeconds), "expected_last_heartbeat" to
+                        SdkClient.queryValue(expectedLastHeartbeat)),
+                operationId = "heartbeatBetaEnvironmentsWork",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "authorization" to SdkClient.headerValue(authorization, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Stops a work item in a self-hosted environment, initiating a graceful shutdown or an immediate stop. The SDK and
@@ -408,7 +404,6 @@ query = mapOf("desired_ttl_seconds" to
         ).data
     }
 
-
     /**
      * [stopBetaEnvironmentsWork], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
      */
@@ -422,42 +417,42 @@ query = mapOf("desired_ttl_seconds" to
         force: Boolean? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaSelfHostedWork> {
-        return SdkClient.request<BetaSelfHostedWork>(SdkClient.RequestSpec("POST", "/v1/environments" +
-"/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}/work" +
-"/${SdkClient.encodePathSegment(workId, name = "work_id")}/stop?beta=true",
-config = clientConfig,
-body = SdkClient.bodyMap("force" to SdkClient.omitIfNull(force)),
-operationId = "stopBetaEnvironmentsWork",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "authorization" to SdkClient.headerValue(authorization, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaSelfHostedWork>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/environments" +
+                    "/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}/work" +
+                    "/${SdkClient.encodePathSegment(workId, name = "work_id")}/stop?beta=true",
+                config = clientConfig,
+                body = SdkClient.bodyMap("force" to SdkClient.omitIfNull(force)),
+                operationId = "stopBetaEnvironmentsWork",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "authorization" to SdkClient.headerValue(authorization, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Retrieves detailed information about a specific work item in an environment. The SDK and CLI environment workers
@@ -494,7 +489,6 @@ errors = mapOf(
         ).data
     }
 
-
     /**
      * [retrieveBetaEnvironmentsWork], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -507,40 +501,40 @@ errors = mapOf(
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaSelfHostedWork> {
-        return SdkClient.request<BetaSelfHostedWork>(SdkClient.RequestSpec("GET", "/v1/environments" +
-"/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}/work" +
-"/${SdkClient.encodePathSegment(workId, name = "work_id")}?beta=true",
-config = clientConfig,
-operationId = "retrieveBetaEnvironmentsWork",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaSelfHostedWork>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/environments" +
+                    "/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}/work" +
+                    "/${SdkClient.encodePathSegment(workId, name = "work_id")}?beta=true",
+                config = clientConfig,
+                operationId = "retrieveBetaEnvironmentsWork",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Updates metadata on a work item in a self-hosted environment using merge semantics. Set metadata keys to strings
@@ -582,7 +576,6 @@ errors = mapOf(
         ).data
     }
 
-
     /**
      * [updateBetaEnvironmentsWork], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
      */
@@ -595,41 +588,41 @@ errors = mapOf(
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaSelfHostedWork> {
-        return SdkClient.request<BetaSelfHostedWork>(SdkClient.RequestSpec("POST", "/v1/environments" +
-"/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}/work" +
-"/${SdkClient.encodePathSegment(workId, name = "work_id")}?beta=true",
-config = clientConfig,
-body = SdkClient.bodyMap("metadata" to metadata),
-operationId = "updateBetaEnvironmentsWork",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaSelfHostedWork>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/environments" +
+                    "/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}/work" +
+                    "/${SdkClient.encodePathSegment(workId, name = "work_id")}?beta=true",
+                config = clientConfig,
+                body = SdkClient.bodyMap("metadata" to metadata),
+                operationId = "updateBetaEnvironmentsWork",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Lists work items in a self-hosted environment for the environment worker to execute. Use `limit` to set the page
@@ -666,7 +659,6 @@ errors = mapOf(
         ).data
     }
 
-
     /**
      * [listBetaEnvironmentsWork], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
      */
@@ -681,43 +673,43 @@ errors = mapOf(
     ): SdkResponse<BetaSelfHostedWorkListResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
-}
+        }
 
-        return SdkClient.request<BetaSelfHostedWorkListResponse>(SdkClient.RequestSpec("GET", "/v1/environments" +
-"/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}" +
-"/work?beta=true",
-config = clientConfig,
-query = mapOf("limit" to SdkClient.queryValue(limit), "page" to SdkClient.queryValue(page)),
-operationId = "listBetaEnvironmentsWork",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "authorization" to SdkClient.headerValue(authorization, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaSelfHostedWorkListResponse>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/environments" +
+                    "/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}" +
+                    "/work?beta=true",
+                config = clientConfig,
+                query = mapOf("limit" to SdkClient.queryValue(limit), "page" to SdkClient.queryValue(page)),
+                operationId = "listBetaEnvironmentsWork",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "authorization" to SdkClient.headerValue(authorization, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Lists work items in a self-hosted environment for the environment worker to execute. Use `limit` to set the page
@@ -779,8 +771,5 @@ errors = mapOf(
         val next = answer.nextPage?.takeIf { it.isNotEmpty() }
         Triple(answer, found, next)
     }
-
-
-
 
 }

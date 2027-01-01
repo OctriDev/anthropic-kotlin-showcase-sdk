@@ -6,12 +6,8 @@ package dev.octri.showcase.anthropic.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaSetSpendLimitParams` API schema.
- */
 data class BetaSetSpendLimitParams(
     /**
      * Limit amount as a non-negative integer decimal string in the minor unit of the organization's billing currency
@@ -23,15 +19,9 @@ data class BetaSetSpendLimitParams(
      * Scope selecting a single member of the organization.
      */
     val scope: BetaUserScope,
-    /**
-     * Optional enumerated value serialized in the `period` wire field.
-     */
     val period: BetaSetSpendLimitParamsPeriodEnum? = null
 ) : SdkResource()
 
-/**
- * Optional enumerated value serialized in the `period` wire field.
- */
 class BetaSetSpendLimitParamsPeriodEnum private constructor(
     @get:JsonValue val value: String,
 ) {

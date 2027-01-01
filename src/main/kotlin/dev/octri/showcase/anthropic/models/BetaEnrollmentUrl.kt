@@ -6,12 +6,8 @@ package dev.octri.showcase.anthropic.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaEnrollmentUrl` API schema.
- */
 data class BetaEnrollmentUrl(
     /**
      * Enrollment URL to send to the end user. Valid until `expires_at`.

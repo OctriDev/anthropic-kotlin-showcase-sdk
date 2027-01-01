@@ -5,7 +5,6 @@ package dev.octri.showcase.anthropic.models
 
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
-
 import dev.octri.showcase.anthropic.SdkResource
 
 /**
@@ -428,9 +427,6 @@ data class BetaAnalyticsUserActivity(
  * Response for GET /v1/organizations/analytics/users.
  */
 data class BetaAnalyticsUsersResponse(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
     val data: List<BetaAnalyticsUserActivity>,
     /**
      * Opaque cursor for the next page, or null if no more results
@@ -438,13 +434,7 @@ data class BetaAnalyticsUsersResponse(
     @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaListResponse_User_` API schema.
- */
 data class BetaListResponseUser(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
     val data: List<BetaUser>,
     /**
      * First ID in the `data` list. Can be used as the `before_id` for the previous page.

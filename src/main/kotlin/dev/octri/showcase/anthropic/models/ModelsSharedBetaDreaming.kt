@@ -10,27 +10,14 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaAPIError` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaAPIError(
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     val message: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaAPIErrorTypeEnum
 ) : SdkResource(), BetaManagedAgentsError, BetaDreamingError, BetaErrorResponseError
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaAPIErrorTypeEnum(@JsonValue val value: String) {
     API_ERROR("api_error");
 
@@ -44,24 +31,12 @@ enum class BetaAPIErrorTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaAuthenticationError` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaAuthenticationError(
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     val message: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaAuthenticationErrorTypeEnum
 ) : SdkResource(), BetaManagedAgentsError, BetaDreamingError, BetaErrorResponseError
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaAuthenticationErrorTypeEnum(@JsonValue val value: String) {
     AUTHENTICATION_ERROR("authentication_error");
 
@@ -75,24 +50,12 @@ enum class BetaAuthenticationErrorTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaBillingError` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaBillingError(
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     val message: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaBillingErrorTypeEnum
 ) : SdkResource(), BetaManagedAgentsError, BetaDreamingError, BetaErrorResponseError
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaBillingErrorTypeEnum(@JsonValue val value: String) {
     BILLING_ERROR("billing_error");
 
@@ -106,9 +69,6 @@ enum class BetaBillingErrorTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaDreamingError` API schema.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -138,17 +98,11 @@ sealed interface BetaDreamingError {
     }
 }
 
-/**
- * Typed representation of the `BetaDreamingErrorResponse` API schema.
- */
 data class BetaDreamingErrorResponse(
     /**
      * Always "error" for error responses
      */
     val type: BetaDreamingErrorResponseTypeEnum,
-    /**
-     * Required API value serialized in the `error` wire field.
-     */
     val error: BetaDreamingError
 ) : SdkResource(), dev.octri.showcase.anthropic.ErrorBody
 
@@ -168,24 +122,12 @@ enum class BetaDreamingErrorResponseTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaGatewayTimeoutError` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaGatewayTimeoutError(
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     val message: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaGatewayTimeoutErrorTypeEnum
 ) : SdkResource(), BetaManagedAgentsError, BetaDreamingError, BetaErrorResponseError
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaGatewayTimeoutErrorTypeEnum(@JsonValue val value: String) {
     TIMEOUT_ERROR("timeout_error");
 
@@ -199,24 +141,12 @@ enum class BetaGatewayTimeoutErrorTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaInvalidRequestError` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaInvalidRequestError(
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     val message: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaInvalidRequestErrorTypeEnum
 ) : SdkResource(), BetaManagedAgentsError, BetaDreamingError, BetaErrorResponseError
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaInvalidRequestErrorTypeEnum(@JsonValue val value: String) {
     INVALID_REQUEST_ERROR("invalid_request_error");
 
@@ -230,24 +160,12 @@ enum class BetaInvalidRequestErrorTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaNotFoundError` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaNotFoundError(
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     val message: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaNotFoundErrorTypeEnum
 ) : SdkResource(), BetaManagedAgentsError, BetaDreamingError, BetaErrorResponseError
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaNotFoundErrorTypeEnum(@JsonValue val value: String) {
     NOT_FOUND_ERROR("not_found_error");
 
@@ -261,24 +179,12 @@ enum class BetaNotFoundErrorTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaOverloadedError` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaOverloadedError(
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     val message: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaOverloadedErrorTypeEnum
 ) : SdkResource(), BetaManagedAgentsError, BetaDreamingError, BetaErrorResponseError
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaOverloadedErrorTypeEnum(@JsonValue val value: String) {
     OVERLOADED_ERROR("overloaded_error");
 
@@ -292,24 +198,12 @@ enum class BetaOverloadedErrorTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaPermissionError` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaPermissionError(
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     val message: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaPermissionErrorTypeEnum
 ) : SdkResource(), BetaManagedAgentsError, BetaDreamingError, BetaErrorResponseError
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaPermissionErrorTypeEnum(@JsonValue val value: String) {
     PERMISSION_ERROR("permission_error");
 
@@ -323,24 +217,12 @@ enum class BetaPermissionErrorTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaRateLimitError` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRateLimitError(
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     val message: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaRateLimitErrorTypeEnum
 ) : SdkResource(), BetaManagedAgentsError, BetaDreamingError, BetaErrorResponseError
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaRateLimitErrorTypeEnum(@JsonValue val value: String) {
     RATE_LIMIT_ERROR("rate_limit_error");
 
@@ -363,9 +245,6 @@ enum class BetaRateLimitErrorTypeEnum(@JsonValue val value: String) {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaTargetStoreHeldError(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaTargetStoreHeldErrorTypeEnum,
     /**
      * Human-readable description of the conflict, naming the dream that holds the target store when the server can
@@ -374,9 +253,6 @@ data class BetaTargetStoreHeldError(
     val message: String? = null
 ) : SdkResource(), BetaDreamingError
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaTargetStoreHeldErrorTypeEnum(@JsonValue val value: String) {
     CONFLICT_ERROR("conflict_error");
 

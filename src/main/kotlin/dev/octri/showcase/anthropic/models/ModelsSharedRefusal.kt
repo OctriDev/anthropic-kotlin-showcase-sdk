@@ -6,7 +6,6 @@ package dev.octri.showcase.anthropic.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 
 /**
@@ -22,9 +21,6 @@ data class RefusalStopDetails(
      * is available for the category.
      */
     @get:JsonInclude val explanation: String?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: RefusalStopDetailsTypeEnum
 ) : SdkResource()
 
@@ -51,9 +47,6 @@ class RefusalCategory private constructor(
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class RefusalStopDetailsTypeEnum(@JsonValue val value: String) {
     REFUSAL("refusal");
 

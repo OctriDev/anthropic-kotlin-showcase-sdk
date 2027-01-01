@@ -7,12 +7,8 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaCreateInviteParams` API schema.
- */
 data class BetaCreateInviteParams(
     /**
      * Email of the User.
@@ -56,13 +52,7 @@ class BetaCreateInviteParamsRoleEnum private constructor(
     }
 }
 
-/**
- * Typed representation of the `BetaListResponse_InviteSchema_` API schema.
- */
 data class BetaListResponseInviteSchema(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
     val data: List<BetaInviteSchema>,
     /**
      * First ID in the `data` list. Can be used as the `before_id` for the previous page.

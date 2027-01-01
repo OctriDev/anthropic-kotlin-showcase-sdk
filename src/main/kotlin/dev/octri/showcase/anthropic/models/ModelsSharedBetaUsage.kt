@@ -12,7 +12,6 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
 /**
@@ -217,9 +216,6 @@ enum class BetaMessageIterationUsageTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaUsage` API schema.
- */
 data class BetaUsage(
     /**
      * Breakdown of cached tokens by TTL
@@ -279,9 +275,6 @@ data class BetaUsage(
     @get:JsonInclude val speed: BetaSpeed?
 ) : SdkResource()
 
-/**
- * Required enumerated value serialized in the `service_tier` wire field.
- */
 class BetaUsageServiceTierPresetEnum private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -300,9 +293,6 @@ class BetaUsageServiceTierPresetEnum private constructor(
     }
 }
 
-/**
- * Required API value serialized in the `iterations[]` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",

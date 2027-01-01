@@ -3,20 +3,20 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaFederationRule
 import dev.octri.showcase.anthropic.models.BetaFederationRuleListResponse
 import dev.octri.showcase.anthropic.models.BetaRuleMatch
 import dev.octri.showcase.anthropic.models.BetaServiceAccountTarget
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object BetaOrganizationsFederationRules {
 
@@ -86,7 +86,6 @@ object BetaOrganizationsFederationRules {
         ).data
     }
 
-
     /**
      * [createBetaOrganizationsFederationRules], returning the [SdkResponse] envelope: status code, headers, request ID
      * and latency.
@@ -116,52 +115,50 @@ object BetaOrganizationsFederationRules {
                 tokenLifetimeSeconds,
                 Validation.RangeOpts(min = 60.0, max = 86400.0)
             )
-}
+        }
 
-        return SdkClient.request<BetaFederationRule>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/organizations/federation_rules?beta=true",
-            config = clientConfig,
-            body = SdkClient.bodyMap(
-                "issuer_id" to issuerId,
-                "match" to match,
-                "name" to name,
-                "oauth_scope" to oauthScope,
-                "target" to target,
-                "applies_to_all_workspaces" to
-            SdkClient.omitIfNull(appliesToAllWorkspaces),
-            "attributes" to SdkClient.omitIfNull(attributes),
-            "description" to SdkClient.omitIfNull(description),
-            "token_lifetime_seconds" to
-            SdkClient.omitIfNull(tokenLifetimeSeconds),
-            "workspace_id" to SdkClient.omitIfNull(workspaceId)),
-            operationId = "createBetaOrganizationsFederationRules",
-            extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
-            options = options,
-            errors = mapOf(
-                "400" to BetaErrorResponse::class.java,
-                "401" to BetaErrorResponse::class.java,
-                "403" to BetaErrorResponse::class.java,
-                "404" to BetaErrorResponse::class.java,
-                "408" to BetaErrorResponse::class.java,
-                "409" to BetaErrorResponse::class.java,
-                "412" to BetaErrorResponse::class.java,
-                "413" to BetaErrorResponse::class.java,
-                "429" to BetaErrorResponse::class.java,
-                "431" to BetaErrorResponse::class.java,
-                "499" to BetaErrorResponse::class.java,
-                "500" to BetaErrorResponse::class.java,
-                "501" to BetaErrorResponse::class.java,
-                "503" to BetaErrorResponse::class.java,
-                "504" to BetaErrorResponse::class.java,
-                "529" to BetaErrorResponse::class.java
-            )))
+        return SdkClient.request<BetaFederationRule>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/organizations/federation_rules?beta=true",
+                config = clientConfig,
+                body = SdkClient.bodyMap(
+                    "issuer_id" to issuerId,
+                    "match" to match,
+                    "name" to name,
+                    "oauth_scope" to oauthScope,
+                    "target" to target,
+                    "applies_to_all_workspaces" to
+                            SdkClient.omitIfNull(appliesToAllWorkspaces),
+                            "attributes" to SdkClient.omitIfNull(attributes),
+                            "description" to SdkClient.omitIfNull(description),
+                            "token_lifetime_seconds" to
+                            SdkClient.omitIfNull(tokenLifetimeSeconds),
+                            "workspace_id" to SdkClient.omitIfNull(workspaceId)),
+                operationId = "createBetaOrganizationsFederationRules",
+                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
@@ -197,7 +194,6 @@ object BetaOrganizationsFederationRules {
         ).data
     }
 
-
     /**
      * [listBetaOrganizationsFederationRules], returning the [SdkResponse] envelope: status code, headers, request ID
      * and latency.
@@ -213,7 +209,7 @@ object BetaOrganizationsFederationRules {
     ): SdkResponse<BetaFederationRuleListResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
-}
+        }
 
         return SdkClient.request<BetaFederationRuleListResponse>(
             SdkClient.RequestSpec(
@@ -250,11 +246,6 @@ object BetaOrganizationsFederationRules {
             )
         )
     }
-
-
-
-
-
 
     /**
      * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
@@ -316,8 +307,6 @@ object BetaOrganizationsFederationRules {
         Triple(answer, found, next)
     }
 
-
-
     /**
      * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
      * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Retrieve a
@@ -342,7 +331,6 @@ object BetaOrganizationsFederationRules {
         ).data
     }
 
-
     /**
      * [retrieveBetaOrganizationsFederationRules], returning the [SdkResponse] envelope: status code, headers, request
      * ID and latency.
@@ -353,36 +341,36 @@ object BetaOrganizationsFederationRules {
         anthropicBeta: List<AnthropicBeta>? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaFederationRule> {
-        return SdkClient.request<BetaFederationRule>(SdkClient.RequestSpec("GET", "/v1/organizations/federation_rules" +
-"/${SdkClient.encodePathSegment(federationRuleId, name = "federation_rule_id")}?beta=true",
-config = clientConfig,
-operationId = "retrieveBetaOrganizationsFederationRules",
-extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaFederationRule>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/organizations/federation_rules" +
+                    "/${SdkClient.encodePathSegment(federationRuleId, name = "federation_rule_id")}?beta=true",
+                config = clientConfig,
+                operationId = "retrieveBetaOrganizationsFederationRules",
+                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
@@ -454,7 +442,6 @@ errors = mapOf(
         ).data
     }
 
-
     /**
      * [updateBetaOrganizationsFederationRules], returning the [SdkResponse] envelope: status code, headers, request ID
      * and latency.
@@ -474,49 +461,47 @@ errors = mapOf(
         workspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaFederationRule> {
-        return SdkClient.request<BetaFederationRule>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/organizations/federation_rules" +
-    "/${SdkClient.encodePathSegment(federationRuleId, name = "federation_rule_id")}?beta=true",
-    config = clientConfig,
-    body = SdkClient.bodyMap("applies_to_all_workspaces" to
-        SdkClient.omitIfNull(appliesToAllWorkspaces),
-        "attributes" to SdkClient.omitIfNull(attributes),
-        "description" to SdkClient.omitIfNull(description),
-        "match" to SdkClient.omitIfNull(match),
-        "name" to SdkClient.omitIfNull(name),
-        "oauth_scope" to SdkClient.omitIfNull(oauthScope),
-        "target" to SdkClient.omitIfNull(target),
-        "token_lifetime_seconds" to
-        SdkClient.omitIfNull(tokenLifetimeSeconds),
-        "workspace_id" to SdkClient.omitIfNull(workspaceId)),
-        operationId = "updateBetaOrganizationsFederationRules",
-        extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
-        options = options,
-        errors = mapOf(
-            "400" to BetaErrorResponse::class.java,
-            "401" to BetaErrorResponse::class.java,
-            "403" to BetaErrorResponse::class.java,
-            "404" to BetaErrorResponse::class.java,
-            "408" to BetaErrorResponse::class.java,
-            "409" to BetaErrorResponse::class.java,
-            "412" to BetaErrorResponse::class.java,
-            "413" to BetaErrorResponse::class.java,
-            "429" to BetaErrorResponse::class.java,
-            "431" to BetaErrorResponse::class.java,
-            "499" to BetaErrorResponse::class.java,
-            "500" to BetaErrorResponse::class.java,
-            "501" to BetaErrorResponse::class.java,
-            "503" to BetaErrorResponse::class.java,
-            "504" to BetaErrorResponse::class.java,
-            "529" to BetaErrorResponse::class.java
-        )))
+        return SdkClient.request<BetaFederationRule>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/organizations/federation_rules" +
+                    "/${SdkClient.encodePathSegment(federationRuleId, name = "federation_rule_id")}?beta=true",
+                config = clientConfig,
+                body = SdkClient.bodyMap("applies_to_all_workspaces" to
+                        SdkClient.omitIfNull(appliesToAllWorkspaces),
+                        "attributes" to SdkClient.omitIfNull(attributes),
+                        "description" to SdkClient.omitIfNull(description),
+                        "match" to SdkClient.omitIfNull(match),
+                        "name" to SdkClient.omitIfNull(name),
+                        "oauth_scope" to SdkClient.omitIfNull(oauthScope),
+                        "target" to SdkClient.omitIfNull(target),
+                        "token_lifetime_seconds" to
+                        SdkClient.omitIfNull(tokenLifetimeSeconds),
+                        "workspace_id" to SdkClient.omitIfNull(workspaceId)),
+                operationId = "updateBetaOrganizationsFederationRules",
+                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
@@ -544,7 +529,6 @@ errors = mapOf(
         ).data
     }
 
-
     /**
      * [archiveBetaOrganizationsFederationRules], returning the [SdkResponse] envelope: status code, headers, request ID
      * and latency.
@@ -555,39 +539,36 @@ errors = mapOf(
         anthropicBeta: List<AnthropicBeta>? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaFederationRule> {
-        return SdkClient.request<BetaFederationRule>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/organizations/federation_rules" +
-    "/${SdkClient.encodePathSegment(federationRuleId, name = "federation_rule_id")}" +
-    "/archive?beta=true",
-    config = clientConfig,
-    operationId = "archiveBetaOrganizationsFederationRules",
-    extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java,
-        "529" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaFederationRule>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/organizations/federation_rules" +
+                    "/${SdkClient.encodePathSegment(federationRuleId, name = "federation_rule_id")}" +
+                    "/archive?beta=true",
+                config = clientConfig,
+                operationId = "archiveBetaOrganizationsFederationRules",
+                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
-
 
 }

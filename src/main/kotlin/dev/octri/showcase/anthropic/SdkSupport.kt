@@ -12,12 +12,6 @@ import java.nio.file.Path
 import java.nio.file.StandardCopyOption
 import kotlin.reflect.KProperty1
 
-
-
-
-
-
-
 /**
  * What the API sends bit by bit, each item as it arrives. Reading to the end closes the
  * connection. A caller that may stop earlier reads it in [use], which closes it then.
@@ -33,15 +27,16 @@ internal constructor(
     override fun close() = connection.close()
 }
 
-
-
 /**
  * What [event] holds. An event named `error` ends the stream, unless the API declares a model
  * for it.
  */
-private fun <T> eventValue(event: SdkClient.SdkStreamEvent, read: () -> T): T {
-    if (event.event != "error") return read()
-    val declared = runCatching(read).getOrNull()
+private fun <T> eventValue(event: SdkClient.SdkStreamEvent, errorFrames: Boolean, read: () -> T): T {
+
+    val isFrame = errorFrames && holdsError(event.data)
+    if (event.event != "error" && !isFrame) return read()
+    val declared = if (isFrame) null else runCatching(read).getOrNull()
+
     if (declared is SdkResource) return declared
     val body = runCatching { SdkClient.mapper.readTree(event.data) }.getOrNull()
     val error = body?.get("error")?.takeIf { it.isObject } ?: body
@@ -55,13 +50,22 @@ private fun <T> eventValue(event: SdkClient.SdkStreamEvent, read: () -> T): T {
     )
 }
 
+private fun holdsError(data: String): Boolean =
+    "\"error\"" in data && runCatching { SdkClient.mapper.readTree(data)["error"].isObject }.getOrDefault(false)
+
 // A stream event arrives inside a response that already succeeded.
 private const val EVENT_STATUS = 200
 
-/** The events of a stream up to its `[DONE]`, each as [read] decodes it. */
+/**
+ * The events of a stream up to its `[DONE]`, each as [read] decodes it. With [errorFrames], an event
+ * that holds an `error` object is the error that ended the stream.
+ */
 
 internal fun <T> sdkEvents(
     stream: SdkStream<SdkClient.SdkStreamEvent>,
+
+    errorFrames: Boolean = false,
+
     read: (SdkClient.SdkStreamEvent) -> T,
 ): SdkStream<T> =
     SdkStream(
@@ -69,15 +73,12 @@ internal fun <T> sdkEvents(
             stream.use { events ->
                 for (event in events) {
                     if (event.data == "[DONE]") break
-                    yield(eventValue(event) { read(event) })
+                    yield(eventValue(event, errorFrames) { read(event) })
                 }
             }
         },
         stream,
     )
-
-
-
 
 /** One page of a list: the answer as the API gave it, and its items. */
 data class SdkPage<out R, out T>(val data: R, val items: List<T>, val hasMore: Boolean)
@@ -102,10 +103,6 @@ internal fun <R, T, S : Any> sdkPages(
 
 internal fun <T> sdkItems(pages: Sequence<SdkPage<*, T>>): Sequence<T> = pages.flatMap { it.items }
 
-
-
-
-
 /** Writes [file] through [write]. It appears once it is complete, and not at all when that fails. */
 internal inline fun sdkSave(file: Path, write: (OutputStream) -> Unit) {
     val partial = file.resolveSibling("${file.fileName}.part-${java.util.UUID.randomUUID()}")
@@ -116,7 +113,6 @@ internal inline fun sdkSave(file: Path, write: (OutputStream) -> Unit) {
         Files.deleteIfExists(partial)
     }
 }
-
 
 /** The keys of the [fields] a caller clears on [model], each with a null to send. */
 internal fun <T : Any> sdkNulls(model: T, fields: Set<KProperty1<T, Any?>>): Map<String, Any?> {

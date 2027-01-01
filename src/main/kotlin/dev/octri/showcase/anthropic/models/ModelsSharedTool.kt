@@ -11,7 +11,6 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
 /**
@@ -41,9 +40,6 @@ sealed interface ToolChoice {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ToolChoiceAny(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: ToolChoiceAnyTypeEnum,
     /**
      * Whether to disable parallel tool use. Defaults to `false`. If set to `true`, the model will output exactly one
@@ -52,9 +48,6 @@ data class ToolChoiceAny(
     @JsonProperty("disable_parallel_tool_use") val disableParallelToolUse: Boolean? = null
 ) : SdkResource(), ToolChoice
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class ToolChoiceAnyTypeEnum(@JsonValue val value: String) {
     ANY("any");
 
@@ -73,9 +66,6 @@ enum class ToolChoiceAnyTypeEnum(@JsonValue val value: String) {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ToolChoiceAuto(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: ToolChoiceAutoTypeEnum,
     /**
      * Whether to disable parallel tool use. Defaults to `false`. If set to `true`, the model will output at most one
@@ -84,9 +74,6 @@ data class ToolChoiceAuto(
     @JsonProperty("disable_parallel_tool_use") val disableParallelToolUse: Boolean? = null
 ) : SdkResource(), ToolChoice
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class ToolChoiceAutoTypeEnum(@JsonValue val value: String) {
     AUTO("auto");
 
@@ -105,15 +92,9 @@ enum class ToolChoiceAutoTypeEnum(@JsonValue val value: String) {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ToolChoiceNone(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: ToolChoiceNoneTypeEnum
 ) : SdkResource(), ToolChoice
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class ToolChoiceNoneTypeEnum(@JsonValue val value: String) {
     NONE("none");
 
@@ -136,9 +117,6 @@ data class ToolChoiceTool(
      * The name of the tool to use.
      */
     val name: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: ToolChoiceToolTypeEnum,
     /**
      * Whether to disable parallel tool use. Defaults to `false`. If set to `true`, the model will output exactly one
@@ -147,9 +125,6 @@ data class ToolChoiceTool(
     @JsonProperty("disable_parallel_tool_use") val disableParallelToolUse: Boolean? = null
 ) : SdkResource(), ToolChoice
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class ToolChoiceToolTypeEnum(@JsonValue val value: String) {
     TOOL("tool");
 

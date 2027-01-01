@@ -18,10 +18,9 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
  * The caller's browser state after a browser toolset member call — the full inventory of open tabs, which tab is
@@ -36,9 +35,6 @@ data class RequestBrowserStateBlock(
      * exactly one entry carries `active: true`.
      */
     val tabs: List<BrowserStateTabEntry>,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: RequestBrowserStateBlockTypeEnum,
     /**
      * Create a cache control breakpoint at this content block.
@@ -57,9 +53,6 @@ data class RequestBrowserStateBlock(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class RequestBrowserStateBlockTypeEnum(@JsonValue val value: String) {
     BROWSER_STATE("browser_state");
 
@@ -78,13 +71,7 @@ enum class RequestBrowserStateBlockTypeEnum(@JsonValue val value: String) {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RequestToolReferenceBlock(
-    /**
-     * Required `string` value serialized in the `tool_name` wire field.
-     */
     @JsonProperty("tool_name") val toolName: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: RequestToolReferenceBlockTypeEnum,
     /**
      * Create a cache control breakpoint at this content block.
@@ -98,9 +85,6 @@ data class RequestToolReferenceBlock(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class RequestToolReferenceBlockTypeEnum(@JsonValue val value: String) {
     TOOL_REFERENCE("tool_reference");
 
@@ -114,9 +98,6 @@ enum class RequestToolReferenceBlockTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Optional API value serialized in the `content` wire field.
- */
 @JsonDeserialize(using = RequestToolResultBlockContent.Deserializer::class)
 sealed interface RequestToolResultBlockContent {
     /** Chooses the branch this payload is shaped like. */
@@ -154,9 +135,6 @@ sealed interface RequestToolResultBlockContent {
     }
 }
 
-/**
- * Required API value serialized in the `content[]` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -182,9 +160,6 @@ sealed interface RequestToolResultBlockContentItem {
     }
 }
 
-/**
- * Required API value serialized in the `content` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -206,22 +181,10 @@ sealed interface RequestToolSearchToolResultBlockContent {
     }
 }
 
-/**
- * Typed representation of the `RequestToolSearchToolResultError` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RequestToolSearchToolResultError(
-    /**
-     * Required enumerated value serialized in the `error_code` wire field.
-     */
     @JsonProperty("error_code") val errorCode: ToolSearchToolResultErrorCode,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: RequestToolSearchToolResultErrorTypeEnum,
-    /**
-     * Optional `string` value serialized in the `error_message` wire field.
-     */
     @JsonProperty("error_message") val errorMessage: String? = null,
     /**
      * The fields to send as null, such as `RequestToolSearchToolResultError::errorMessage`. Any other null is left out.
@@ -233,9 +196,6 @@ data class RequestToolSearchToolResultError(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Typed representation of the `ToolSearchToolResultErrorCode` API schema.
- */
 class ToolSearchToolResultErrorCode private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -255,9 +215,6 @@ class ToolSearchToolResultErrorCode private constructor(
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class RequestToolSearchToolResultErrorTypeEnum(@JsonValue val value: String) {
     TOOL_SEARCH_TOOL_RESULT_ERROR("tool_search_tool_result_error");
 
@@ -271,24 +228,12 @@ enum class RequestToolSearchToolResultErrorTypeEnum(@JsonValue val value: String
     }
 }
 
-/**
- * Typed representation of the `RequestToolSearchToolSearchResultBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RequestToolSearchToolSearchResultBlock(
-    /**
-     * Required array value serialized in the `tool_references` wire field.
-     */
     @JsonProperty("tool_references") val toolReferences: List<RequestToolReferenceBlock>,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: RequestToolSearchToolSearchResultBlockTypeEnum
 ) : SdkResource(), RequestToolSearchToolResultBlockContent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class RequestToolSearchToolSearchResultBlockTypeEnum(@JsonValue val value: String) {
     TOOL_SEARCH_TOOL_SEARCH_RESULT("tool_search_tool_search_result");
 
@@ -302,9 +247,6 @@ enum class RequestToolSearchToolSearchResultBlockTypeEnum(@JsonValue val value: 
     }
 }
 
-/**
- * Optional API value serialized in the `caller` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",

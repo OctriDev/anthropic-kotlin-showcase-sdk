@@ -14,14 +14,10 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaFederationIssuerCreateParams` API schema.
- */
 data class BetaFederationIssuerCreateParams(
     /**
      * The `iss` claim value to match against.
@@ -79,13 +75,7 @@ sealed interface BetaFederationIssuerCreateParamsJwks {
     }
 }
 
-/**
- * Typed representation of the `BetaFederationIssuerListResponse` API schema.
- */
 data class BetaFederationIssuerListResponse(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
     val data: List<BetaFederationIssuer>,
     /**
      * Opaque cursor for the next page, or null if no more results.

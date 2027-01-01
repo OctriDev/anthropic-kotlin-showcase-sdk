@@ -11,31 +11,15 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `Base64PDFSource` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class Base64PDFSource(
-    /**
-     * Required `byte`-formatted value serialized in the `data` wire field.
-     */
     val data: ByteArray,
-    /**
-     * Required `string` value serialized in the `media_type` wire field.
-     */
     @JsonProperty("media_type") val mediaType: Base64PDFSourceMediaTypeEnum,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: Base64PDFSourceTypeEnum
 ) : SdkResource(), ResponseDocumentBlockSource, RequestDocumentBlockSource
 
-/**
- * Required `string` value serialized in the `media_type` wire field.
- */
 enum class Base64PDFSourceMediaTypeEnum(@JsonValue val value: String) {
     APPLICATION_PDF("application/pdf");
 
@@ -49,9 +33,6 @@ enum class Base64PDFSourceMediaTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class Base64PDFSourceTypeEnum(@JsonValue val value: String) {
     BASE64("base64");
 
@@ -65,24 +46,12 @@ enum class Base64PDFSourceTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `ContentBlockSource` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ContentBlockSource(
-    /**
-     * Required API value serialized in the `content` wire field.
-     */
     val content: ContentBlockSourceContent,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: ContentBlockSourceTypeEnum
 ) : SdkResource(), RequestDocumentBlockSource
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class ContentBlockSourceTypeEnum(@JsonValue val value: String) {
     CONTENT("content");
 
@@ -96,24 +65,12 @@ enum class ContentBlockSourceTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `FileDocumentSource` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FileDocumentSource(
-    /**
-     * Required `string` value serialized in the `file_id` wire field.
-     */
     @JsonProperty("file_id") val fileId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: FileDocumentSourceTypeEnum
 ) : SdkResource(), RequestDocumentBlockSource
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class FileDocumentSourceTypeEnum(@JsonValue val value: String) {
     FILE("file");
 
@@ -127,28 +84,13 @@ enum class FileDocumentSourceTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `PlainTextSource` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PlainTextSource(
-    /**
-     * Required `string` value serialized in the `data` wire field.
-     */
     val data: String,
-    /**
-     * Required `string` value serialized in the `media_type` wire field.
-     */
     @JsonProperty("media_type") val mediaType: PlainTextSourceMediaTypeEnum,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: PlainTextSourceTypeEnum
 ) : SdkResource(), ResponseDocumentBlockSource, RequestDocumentBlockSource
 
-/**
- * Required `string` value serialized in the `media_type` wire field.
- */
 enum class PlainTextSourceMediaTypeEnum(@JsonValue val value: String) {
     TEXT_PLAIN("text/plain");
 
@@ -162,9 +104,6 @@ enum class PlainTextSourceMediaTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class PlainTextSourceTypeEnum(@JsonValue val value: String) {
     TEXT("text");
 
@@ -178,9 +117,6 @@ enum class PlainTextSourceTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Required API value serialized in the `source` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -205,24 +141,12 @@ sealed interface RequestDocumentBlockSource {
     }
 }
 
-/**
- * Typed representation of the `URLPDFSource` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class URLPDFSource(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: URLPDFSourceTypeEnum,
-    /**
-     * Required `string` value serialized in the `url` wire field.
-     */
     val url: String
 ) : SdkResource(), RequestDocumentBlockSource
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class URLPDFSourceTypeEnum(@JsonValue val value: String) {
     URL("url");
 

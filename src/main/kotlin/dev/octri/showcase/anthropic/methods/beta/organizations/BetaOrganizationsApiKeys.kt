@@ -3,16 +3,16 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations
 
-import dev.octri.showcase.anthropic.models.BetaApiKey
-import dev.octri.showcase.anthropic.models.BetaApiKeyUpdateParamsStatusPresetEnum
-import dev.octri.showcase.anthropic.models.BetaErrorResponse
-import dev.octri.showcase.anthropic.models.BetaListResponseApiKey
 import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.models.ListBetaOrganizationsApiKeysStatusPresetEnum
 import dev.octri.showcase.anthropic.RequestOptions
 import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.SdkResponse
 import dev.octri.showcase.anthropic.Validation
+import dev.octri.showcase.anthropic.models.BetaApiKey
+import dev.octri.showcase.anthropic.models.BetaApiKeyUpdateParamsStatusPresetEnum
+import dev.octri.showcase.anthropic.models.BetaErrorResponse
+import dev.octri.showcase.anthropic.models.BetaListResponseApiKey
+import dev.octri.showcase.anthropic.models.ListBetaOrganizationsApiKeysStatusPresetEnum
 
 object BetaOrganizationsApiKeys {
 
@@ -30,7 +30,6 @@ object BetaOrganizationsApiKeys {
         return retrieveBetaOrganizationsApiKeysWithRawResponse(clientConfig, apiKeyId, options).data
     }
 
-
     /**
      * [retrieveBetaOrganizationsApiKeys], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -40,35 +39,35 @@ object BetaOrganizationsApiKeys {
         apiKeyId: String,
         options: RequestOptions? = null
     ): SdkResponse<BetaApiKey> {
-        return SdkClient.request<BetaApiKey>(SdkClient.RequestSpec("GET", "/v1/organizations/api_keys" +
-"/${SdkClient.encodePathSegment(apiKeyId, name = "api_key_id")}?beta=true",
-config = clientConfig,
-operationId = "retrieveBetaOrganizationsApiKeys",
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaApiKey>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/organizations/api_keys" +
+                    "/${SdkClient.encodePathSegment(apiKeyId, name = "api_key_id")}?beta=true",
+                config = clientConfig,
+                operationId = "retrieveBetaOrganizationsApiKeys",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Updates an API key's name, status, or both. Include the fields you want to change; `name` can be a string or
@@ -89,7 +88,6 @@ errors = mapOf(
         return updateBetaOrganizationsApiKeysWithRawResponse(clientConfig, apiKeyId, name, status, options).data
     }
 
-
     /**
      * [updateBetaOrganizationsApiKeys], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -101,36 +99,39 @@ errors = mapOf(
         status: BetaApiKeyUpdateParamsStatusPresetEnum? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaApiKey> {
-        return SdkClient.request<BetaApiKey>(SdkClient.RequestSpec("POST", "/v1/organizations/api_keys" +
-"/${SdkClient.encodePathSegment(apiKeyId, name = "api_key_id")}?beta=true",
-config = clientConfig,
-body = SdkClient.bodyMap("name" to SdkClient.omitIfNull(name), "status" to SdkClient.omitIfNull(status)),
-operationId = "updateBetaOrganizationsApiKeys",
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaApiKey>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/organizations/api_keys" +
+                    "/${SdkClient.encodePathSegment(apiKeyId, name = "api_key_id")}?beta=true",
+                config = clientConfig,
+                body = SdkClient.bodyMap(
+                    "name" to SdkClient.omitIfNull(name),
+                    "status" to SdkClient.omitIfNull(status)
+                ),
+                operationId = "updateBetaOrganizationsApiKeys",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Lists API keys in the organization, with optional filters for status, workspace, and creator. Use `before_id` or
@@ -169,7 +170,6 @@ errors = mapOf(
         ).data
     }
 
-
     /**
      * [listBetaOrganizationsApiKeys], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -186,46 +186,43 @@ errors = mapOf(
     ): SdkResponse<BetaListResponseApiKey> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
-}
+        }
 
-        return SdkClient.request<BetaListResponseApiKey>(SdkClient.RequestSpec(
-            "GET",
-            "/v1/organizations/api_keys?beta=true",
-            config = clientConfig,
-            query = mapOf(
-                "before_id" to SdkClient.queryValue(beforeId),
-                "after_id" to SdkClient.queryValue(afterId),
-                "limit" to SdkClient.queryValue(limit),
-                "status" to SdkClient.queryValue(status),
-                "workspace_id" to SdkClient.queryValue(workspaceId),
-                "created_by_user_id" to
-            SdkClient.queryValue(createdByUserId)),
-            operationId = "listBetaOrganizationsApiKeys",
-            options = options,
-            errors = mapOf(
-                "400" to BetaErrorResponse::class.java,
-                "401" to BetaErrorResponse::class.java,
-                "403" to BetaErrorResponse::class.java,
-                "404" to BetaErrorResponse::class.java,
-                "408" to BetaErrorResponse::class.java,
-                "409" to BetaErrorResponse::class.java,
-                "412" to BetaErrorResponse::class.java,
-                "413" to BetaErrorResponse::class.java,
-                "429" to BetaErrorResponse::class.java,
-                "431" to BetaErrorResponse::class.java,
-                "499" to BetaErrorResponse::class.java,
-                "500" to BetaErrorResponse::class.java,
-                "501" to BetaErrorResponse::class.java,
-                "503" to BetaErrorResponse::class.java,
-                "504" to BetaErrorResponse::class.java,
-                "529" to BetaErrorResponse::class.java
-            )))
+        return SdkClient.request<BetaListResponseApiKey>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/organizations/api_keys?beta=true",
+                config = clientConfig,
+                query = mapOf(
+                    "before_id" to SdkClient.queryValue(beforeId),
+                    "after_id" to SdkClient.queryValue(afterId),
+                    "limit" to SdkClient.queryValue(limit),
+                    "status" to SdkClient.queryValue(status),
+                    "workspace_id" to SdkClient.queryValue(workspaceId),
+                    "created_by_user_id" to
+                            SdkClient.queryValue(createdByUserId)),
+                operationId = "listBetaOrganizationsApiKeys",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
-
 
 }

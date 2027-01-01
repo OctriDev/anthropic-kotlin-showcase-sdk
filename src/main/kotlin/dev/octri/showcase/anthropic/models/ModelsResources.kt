@@ -11,26 +11,16 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
 /**
  * Confirmation of resource deletion.
  */
 data class BetaManagedAgentsDeleteSessionResource(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsDeleteSessionResourceTypeEnum,
-    /**
-     * Required `string` value serialized in the `id` wire field.
-     */
     val id: String
 ) : SdkResource()
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 class BetaManagedAgentsDeleteSessionResourceTypeEnum private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -49,26 +39,11 @@ class BetaManagedAgentsDeleteSessionResourceTypeEnum private constructor(
     }
 }
 
-/**
- * Typed representation of the `BetaManagedAgentsFileResource` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsFileResource(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsFileResourceTypeEnum,
-    /**
-     * Required `string` value serialized in the `id` wire field.
-     */
     val id: String,
-    /**
-     * Required `string` value serialized in the `file_id` wire field.
-     */
     @JsonProperty("file_id") val fileId: String,
-    /**
-     * Required `string` value serialized in the `mount_path` wire field.
-     */
     @JsonProperty("mount_path") val mountPath: String,
     /**
      * A timestamp in RFC 3339 format
@@ -84,9 +59,6 @@ BetaManagedAgentsGetSessionResource,
 BetaManagedAgentsSessionResource,
 BetaManagedAgentsUpdateSessionResource
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsFileResourceTypeEnum(@JsonValue val value: String) {
     FILE("file");
 
@@ -125,26 +97,11 @@ sealed interface BetaManagedAgentsGetSessionResource {
     }
 }
 
-/**
- * Typed representation of the `BetaManagedAgentsGitHubRepositoryResource` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsGitHubRepositoryResource(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsGitHubRepositoryResourceTypeEnum,
-    /**
-     * Required `string` value serialized in the `id` wire field.
-     */
     val id: String,
-    /**
-     * Required `string` value serialized in the `url` wire field.
-     */
     val url: String,
-    /**
-     * Required `string` value serialized in the `mount_path` wire field.
-     */
     @JsonProperty("mount_path") val mountPath: String,
     /**
      * A timestamp in RFC 3339 format
@@ -154,18 +111,12 @@ data class BetaManagedAgentsGitHubRepositoryResource(
      * A timestamp in RFC 3339 format
      */
     @JsonProperty("updated_at") val updatedAt: BetaTimestamp,
-    /**
-     * Optional API value serialized in the `checkout` wire field.
-     */
     val checkout: BetaManagedAgentsRepositoryCheckout? = null
 ) : SdkResource(),
 BetaManagedAgentsGetSessionResource,
 BetaManagedAgentsSessionResource,
 BetaManagedAgentsUpdateSessionResource
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsGitHubRepositoryResourceTypeEnum(@JsonValue val value: String) {
     GITHUB_REPOSITORY("github_repository");
 
@@ -184,9 +135,6 @@ enum class BetaManagedAgentsGitHubRepositoryResourceTypeEnum(@JsonValue val valu
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsMemoryStoreResource(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsMemoryStoreResourceTypeEnum,
     /**
      * The memory store ID (memstore_...). Must belong to the caller's organization and workspace.
@@ -222,9 +170,6 @@ BetaManagedAgentsGetSessionResource,
 BetaManagedAgentsSessionResource,
 BetaManagedAgentsUpdateSessionResource
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsMemoryStoreResourceTypeEnum(@JsonValue val value: String) {
     MEMORY_STORE("memory_store");
 

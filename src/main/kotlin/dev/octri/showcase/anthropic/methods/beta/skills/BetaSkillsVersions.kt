@@ -3,18 +3,18 @@
 
 package dev.octri.showcase.anthropic.methods.beta.skills
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
 import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.models.BetaDeletedSkillVersion
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaListSkillVersionsResponse
 import dev.octri.showcase.anthropic.models.BetaSkillVersion
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
 
 object BetaSkillsVersions {
 
@@ -54,7 +54,6 @@ object BetaSkillsVersions {
         ).data
     }
 
-
     /**
      * [createBetaSkillsVersions], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
      */
@@ -66,43 +65,41 @@ object BetaSkillsVersions {
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaSkillVersion> {
-        return SdkClient.request<BetaSkillVersion>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/skills/${SdkClient.encodePathSegment(skillId, name = "skill_id")}" +
-    "/versions?beta=true",
-    config = clientConfig,
-    body = SdkClient.bodyMap("files" to files),
-    contentType = "multipart/form-data",
-    operationId = "createBetaSkillsVersions",
-    extraHeaders = SdkClient.headers(
-        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-        "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-    ),
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java,
-        "529" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaSkillVersion>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/skills/${SdkClient.encodePathSegment(skillId, name = "skill_id")}" +
+                    "/versions?beta=true",
+                config = clientConfig,
+                body = SdkClient.bodyMap("files" to files),
+                contentType = "multipart/form-data",
+                operationId = "createBetaSkillsVersions",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Lists versions for a specific skill, with cursor-based pagination. Use `skill_id` to select the skill and pass a
@@ -143,7 +140,6 @@ object BetaSkillsVersions {
         ).data
     }
 
-
     /** [listBetaSkillsVersions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun listBetaSkillsVersionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -154,42 +150,40 @@ object BetaSkillsVersions {
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaListSkillVersionsResponse> {
-        return SdkClient.request<BetaListSkillVersionsResponse>(SdkClient.RequestSpec(
-            "GET",
-            "/v1/skills/${SdkClient.encodePathSegment(skillId, name = "skill_id")}" +
-    "/versions?beta=true",
-    config = clientConfig,
-    query = mapOf("page" to SdkClient.queryValue(page), "limit" to SdkClient.queryValue(limit)),
-    operationId = "listBetaSkillsVersions",
-    extraHeaders = SdkClient.headers(
-        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-        "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-    ),
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java,
-        "529" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaListSkillVersionsResponse>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/skills/${SdkClient.encodePathSegment(skillId, name = "skill_id")}" +
+                    "/versions?beta=true",
+                config = clientConfig,
+                query = mapOf("page" to SdkClient.queryValue(page), "limit" to SdkClient.queryValue(limit)),
+                operationId = "listBetaSkillsVersions",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Lists versions for a specific skill, with cursor-based pagination. Use `skill_id` to select the skill and pass a
@@ -256,8 +250,6 @@ object BetaSkillsVersions {
         Triple(answer, found, next)
     }
 
-
-
     /**
      * Retrieves a specific version of a skill. Use `skill_id` to select the skill and `version` to identify a version,
      * or use `latest` to retrieve the most recent version.
@@ -295,7 +287,6 @@ object BetaSkillsVersions {
         ).data
     }
 
-
     /**
      * [retrieveBetaSkillsVersions], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
      */
@@ -307,41 +298,39 @@ object BetaSkillsVersions {
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaSkillVersion> {
-        return SdkClient.request<BetaSkillVersion>(SdkClient.RequestSpec(
-            "GET",
-            "/v1/skills/${SdkClient.encodePathSegment(skillId, name = "skill_id")}/versions" +
-    "/${SdkClient.encodePathSegment(version, name = "version")}?beta=true",
-    config = clientConfig,
-    operationId = "retrieveBetaSkillsVersions",
-    extraHeaders = SdkClient.headers(
-        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-        "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-    ),
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java,
-        "529" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaSkillVersion>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/skills/${SdkClient.encodePathSegment(skillId, name = "skill_id")}/versions" +
+                    "/${SdkClient.encodePathSegment(version, name = "version")}?beta=true",
+                config = clientConfig,
+                operationId = "retrieveBetaSkillsVersions",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Deletes a specific version of a skill. Supply `skill_id` and the version's identifier, or its Unix epoch
@@ -379,7 +368,6 @@ object BetaSkillsVersions {
         ).data
     }
 
-
     /**
      * [deleteBetaSkillsVersions], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
      */
@@ -391,41 +379,39 @@ object BetaSkillsVersions {
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaDeletedSkillVersion> {
-        return SdkClient.request<BetaDeletedSkillVersion>(SdkClient.RequestSpec(
-            "DELETE",
-            "/v1/skills/${SdkClient.encodePathSegment(skillId, name = "skill_id")}/versions" +
-    "/${SdkClient.encodePathSegment(version, name = "version")}?beta=true",
-    config = clientConfig,
-    operationId = "deleteBetaSkillsVersions",
-    extraHeaders = SdkClient.headers(
-        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-        "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-    ),
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java,
-        "529" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaDeletedSkillVersion>(
+            SdkClient.RequestSpec(
+                "DELETE",
+                "/v1/skills/${SdkClient.encodePathSegment(skillId, name = "skill_id")}/versions" +
+                    "/${SdkClient.encodePathSegment(version, name = "version")}?beta=true",
+                config = clientConfig,
+                operationId = "deleteBetaSkillsVersions",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Download a skill version's content as a zip archive.
@@ -462,7 +448,6 @@ object BetaSkillsVersions {
         ).data
     }
 
-
     /**
      * [downloadBetaSkillsVersions], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
      */
@@ -474,24 +459,21 @@ object BetaSkillsVersions {
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<ByteArray> {
-        return SdkClient.request<ByteArray>(SdkClient.RequestSpec(
-            "GET",
-            "/v1/skills/${SdkClient.encodePathSegment(skillId, name = "skill_id")}/versions" +
-    "/${SdkClient.encodePathSegment(version, name = "version")}/content?beta=true",
-    config = clientConfig,
-    operationId = "downloadBetaSkillsVersions",
-    decoder = SdkClient.ResponseDecoder.BYTES,
-    extraHeaders = SdkClient.headers(
-        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-        "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-    ),
-    options = options))
+        return SdkClient.request<ByteArray>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/skills/${SdkClient.encodePathSegment(skillId, name = "skill_id")}/versions" +
+                    "/${SdkClient.encodePathSegment(version, name = "version")}/content?beta=true",
+                config = clientConfig,
+                operationId = "downloadBetaSkillsVersions",
+                decoder = SdkClient.ResponseDecoder.BYTES,
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options
+            )
+        )
     }
-
-
-
-
-
-
 
 }

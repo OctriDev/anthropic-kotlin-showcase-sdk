@@ -6,13 +6,9 @@ package dev.octri.showcase.anthropic.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Typed representation of the `BetaFileMetadataSchema` API schema.
- */
 data class BetaFileMetadataSchema(
     /**
      * RFC 3339 datetime string representing when the file was created.
@@ -69,9 +65,6 @@ enum class BetaFileMetadataSchemaTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaFileScope` API schema.
- */
 data class BetaFileScope(
     /**
      * The ID of the scoping resource (e.g., the session ID).

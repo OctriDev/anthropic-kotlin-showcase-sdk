@@ -9,35 +9,200 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo
 import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaWebhookSessionStatusIdledEventData` API schema.
- */
+enum class BetaWebhookSessionBudgetReachedEventDataTypeEnum(@JsonValue val value: String) {
+    SESSION_BUDGET_REACHED("session.budget_reached");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaWebhookSessionCreatedEventData(
+    val type: BetaWebhookSessionCreatedEventDataTypeEnum,
+    /**
+     * ID of the session that triggered the event.
+     */
+    val id: String,
+    @JsonProperty("organization_id") val organizationId: String,
+    @JsonProperty("workspace_id") val workspaceId: String
+) : SdkResource(), BetaWebhookEventData
+
+enum class BetaWebhookSessionCreatedEventDataTypeEnum(@JsonValue val value: String) {
+    SESSION_CREATED("session.created");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaWebhookSessionDeletedEventData(
+    val type: BetaWebhookSessionDeletedEventDataTypeEnum,
+    /**
+     * ID of the session that triggered the event.
+     */
+    val id: String,
+    @JsonProperty("organization_id") val organizationId: String,
+    @JsonProperty("workspace_id") val workspaceId: String
+) : SdkResource(), BetaWebhookEventData
+
+enum class BetaWebhookSessionDeletedEventDataTypeEnum(@JsonValue val value: String) {
+    SESSION_DELETED("session.deleted");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaWebhookSessionIdledEventData(
+    val type: BetaWebhookSessionIdledEventDataTypeEnum,
+    /**
+     * ID of the session that triggered the event.
+     */
+    val id: String,
+    @JsonProperty("organization_id") val organizationId: String,
+    @JsonProperty("workspace_id") val workspaceId: String
+) : SdkResource(), BetaWebhookEventData
+
+enum class BetaWebhookSessionIdledEventDataTypeEnum(@JsonValue val value: String) {
+    SESSION_IDLED("session.idled");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaWebhookSessionOutcomeEvaluationEndedEventData(
+    val type: BetaWebhookSessionOutcomeEvaluationEndedEventDataTypeEnum,
+    /**
+     * ID of the session that triggered the event.
+     */
+    val id: String,
+    @JsonProperty("organization_id") val organizationId: String,
+    @JsonProperty("workspace_id") val workspaceId: String
+) : SdkResource(), BetaWebhookEventData
+
+enum class BetaWebhookSessionOutcomeEvaluationEndedEventDataTypeEnum(@JsonValue val value: String) {
+    SESSION_OUTCOME_EVALUATION_ENDED("session.outcome_evaluation_ended");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaWebhookSessionPendingEventData(
+    val type: BetaWebhookSessionPendingEventDataTypeEnum,
+    /**
+     * ID of the session that triggered the event.
+     */
+    val id: String,
+    @JsonProperty("organization_id") val organizationId: String,
+    @JsonProperty("workspace_id") val workspaceId: String
+) : SdkResource(), BetaWebhookEventData
+
+enum class BetaWebhookSessionPendingEventDataTypeEnum(@JsonValue val value: String) {
+    SESSION_PENDING("session.pending");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaWebhookSessionRequiresActionEventData(
+    val type: BetaWebhookSessionRequiresActionEventDataTypeEnum,
+    /**
+     * ID of the session that triggered the event.
+     */
+    val id: String,
+    @JsonProperty("organization_id") val organizationId: String,
+    @JsonProperty("workspace_id") val workspaceId: String
+) : SdkResource(), BetaWebhookEventData
+
+enum class BetaWebhookSessionRequiresActionEventDataTypeEnum(@JsonValue val value: String) {
+    SESSION_REQUIRES_ACTION("session.requires_action");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaWebhookSessionRunningEventData(
+    val type: BetaWebhookSessionRunningEventDataTypeEnum,
+    /**
+     * ID of the session that triggered the event.
+     */
+    val id: String,
+    @JsonProperty("organization_id") val organizationId: String,
+    @JsonProperty("workspace_id") val workspaceId: String
+) : SdkResource(), BetaWebhookEventData
+
+enum class BetaWebhookSessionRunningEventDataTypeEnum(@JsonValue val value: String) {
+    SESSION_RUNNING("session.running");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookSessionStatusIdledEventData(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaWebhookSessionStatusIdledEventDataTypeEnum,
     /**
      * ID of the session that triggered the event.
      */
     val id: String,
-    /**
-     * Required `string` value serialized in the `organization_id` wire field.
-     */
     @JsonProperty("organization_id") val organizationId: String,
-    /**
-     * Required `string` value serialized in the `workspace_id` wire field.
-     */
     @JsonProperty("workspace_id") val workspaceId: String
 ) : SdkResource(), BetaWebhookEventData
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaWebhookSessionStatusIdledEventDataTypeEnum(@JsonValue val value: String) {
     SESSION_STATUS_IDLED("session.status_idled");
 
@@ -51,32 +216,17 @@ enum class BetaWebhookSessionStatusIdledEventDataTypeEnum(@JsonValue val value: 
     }
 }
 
-/**
- * Typed representation of the `BetaWebhookSessionStatusRescheduledEventData` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookSessionStatusRescheduledEventData(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaWebhookSessionStatusRescheduledEventDataTypeEnum,
     /**
      * ID of the session that triggered the event.
      */
     val id: String,
-    /**
-     * Required `string` value serialized in the `organization_id` wire field.
-     */
     @JsonProperty("organization_id") val organizationId: String,
-    /**
-     * Required `string` value serialized in the `workspace_id` wire field.
-     */
     @JsonProperty("workspace_id") val workspaceId: String
 ) : SdkResource(), BetaWebhookEventData
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaWebhookSessionStatusRescheduledEventDataTypeEnum(@JsonValue val value: String) {
     SESSION_STATUS_RESCHEDULED("session.status_rescheduled");
 
@@ -90,32 +240,17 @@ enum class BetaWebhookSessionStatusRescheduledEventDataTypeEnum(@JsonValue val v
     }
 }
 
-/**
- * Typed representation of the `BetaWebhookSessionStatusRunStartedEventData` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookSessionStatusRunStartedEventData(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaWebhookSessionStatusRunStartedEventDataTypeEnum,
     /**
      * ID of the session that triggered the event.
      */
     val id: String,
-    /**
-     * Required `string` value serialized in the `organization_id` wire field.
-     */
     @JsonProperty("organization_id") val organizationId: String,
-    /**
-     * Required `string` value serialized in the `workspace_id` wire field.
-     */
     @JsonProperty("workspace_id") val workspaceId: String
 ) : SdkResource(), BetaWebhookEventData
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaWebhookSessionStatusRunStartedEventDataTypeEnum(@JsonValue val value: String) {
     SESSION_STATUS_RUN_STARTED("session.status_run_started");
 
@@ -129,32 +264,17 @@ enum class BetaWebhookSessionStatusRunStartedEventDataTypeEnum(@JsonValue val va
     }
 }
 
-/**
- * Typed representation of the `BetaWebhookSessionStatusTerminatedEventData` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookSessionStatusTerminatedEventData(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaWebhookSessionStatusTerminatedEventDataTypeEnum,
     /**
      * ID of the session that triggered the event.
      */
     val id: String,
-    /**
-     * Required `string` value serialized in the `organization_id` wire field.
-     */
     @JsonProperty("organization_id") val organizationId: String,
-    /**
-     * Required `string` value serialized in the `workspace_id` wire field.
-     */
     @JsonProperty("workspace_id") val workspaceId: String
 ) : SdkResource(), BetaWebhookEventData
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaWebhookSessionStatusTerminatedEventDataTypeEnum(@JsonValue val value: String) {
     SESSION_STATUS_TERMINATED("session.status_terminated");
 
@@ -168,26 +288,14 @@ enum class BetaWebhookSessionStatusTerminatedEventDataTypeEnum(@JsonValue val va
     }
 }
 
-/**
- * Typed representation of the `BetaWebhookSessionThreadCreatedEventData` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookSessionThreadCreatedEventData(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaWebhookSessionThreadCreatedEventDataTypeEnum,
     /**
      * ID of the session that triggered the event.
      */
     val id: String,
-    /**
-     * Required `string` value serialized in the `organization_id` wire field.
-     */
     @JsonProperty("organization_id") val organizationId: String,
-    /**
-     * Required `string` value serialized in the `workspace_id` wire field.
-     */
     @JsonProperty("workspace_id") val workspaceId: String,
     /**
      * ID of the session thread this event refers to.
@@ -195,9 +303,6 @@ data class BetaWebhookSessionThreadCreatedEventData(
     @JsonProperty("session_thread_id") val sessionThreadId: String
 ) : SdkResource(), BetaWebhookEventData
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaWebhookSessionThreadCreatedEventDataTypeEnum(@JsonValue val value: String) {
     SESSION_THREAD_CREATED("session.thread_created");
 
@@ -211,26 +316,14 @@ enum class BetaWebhookSessionThreadCreatedEventDataTypeEnum(@JsonValue val value
     }
 }
 
-/**
- * Typed representation of the `BetaWebhookSessionThreadIdledEventData` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookSessionThreadIdledEventData(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaWebhookSessionThreadIdledEventDataTypeEnum,
     /**
      * ID of the session that triggered the event.
      */
     val id: String,
-    /**
-     * Required `string` value serialized in the `organization_id` wire field.
-     */
     @JsonProperty("organization_id") val organizationId: String,
-    /**
-     * Required `string` value serialized in the `workspace_id` wire field.
-     */
     @JsonProperty("workspace_id") val workspaceId: String,
     /**
      * ID of the session thread this event refers to.
@@ -238,9 +331,6 @@ data class BetaWebhookSessionThreadIdledEventData(
     @JsonProperty("session_thread_id") val sessionThreadId: String
 ) : SdkResource(), BetaWebhookEventData
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaWebhookSessionThreadIdledEventDataTypeEnum(@JsonValue val value: String) {
     SESSION_THREAD_IDLED("session.thread_idled");
 
@@ -254,26 +344,14 @@ enum class BetaWebhookSessionThreadIdledEventDataTypeEnum(@JsonValue val value: 
     }
 }
 
-/**
- * Typed representation of the `BetaWebhookSessionThreadTerminatedEventData` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookSessionThreadTerminatedEventData(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaWebhookSessionThreadTerminatedEventDataTypeEnum,
     /**
      * ID of the session that triggered the event.
      */
     val id: String,
-    /**
-     * Required `string` value serialized in the `organization_id` wire field.
-     */
     @JsonProperty("organization_id") val organizationId: String,
-    /**
-     * Required `string` value serialized in the `workspace_id` wire field.
-     */
     @JsonProperty("workspace_id") val workspaceId: String,
     /**
      * ID of the session thread this event refers to.
@@ -281,9 +359,6 @@ data class BetaWebhookSessionThreadTerminatedEventData(
     @JsonProperty("session_thread_id") val sessionThreadId: String
 ) : SdkResource(), BetaWebhookEventData
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaWebhookSessionThreadTerminatedEventDataTypeEnum(@JsonValue val value: String) {
     SESSION_THREAD_TERMINATED("session.thread_terminated");
 
@@ -297,32 +372,17 @@ enum class BetaWebhookSessionThreadTerminatedEventDataTypeEnum(@JsonValue val va
     }
 }
 
-/**
- * Typed representation of the `BetaWebhookSessionUpdatedEventData` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookSessionUpdatedEventData(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaWebhookSessionUpdatedEventDataTypeEnum,
     /**
      * ID of the session that triggered the event.
      */
     val id: String,
-    /**
-     * Required `string` value serialized in the `organization_id` wire field.
-     */
     @JsonProperty("organization_id") val organizationId: String,
-    /**
-     * Required `string` value serialized in the `workspace_id` wire field.
-     */
     @JsonProperty("workspace_id") val workspaceId: String
 ) : SdkResource(), BetaWebhookEventData
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaWebhookSessionUpdatedEventDataTypeEnum(@JsonValue val value: String) {
     SESSION_UPDATED("session.updated");
 
@@ -336,32 +396,17 @@ enum class BetaWebhookSessionUpdatedEventDataTypeEnum(@JsonValue val value: Stri
     }
 }
 
-/**
- * Typed representation of the `BetaWebhookVaultArchivedEventData` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookVaultArchivedEventData(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaWebhookVaultArchivedEventDataTypeEnum,
     /**
      * ID of the vault that triggered the event.
      */
     val id: String,
-    /**
-     * Required `string` value serialized in the `organization_id` wire field.
-     */
     @JsonProperty("organization_id") val organizationId: String,
-    /**
-     * Required `string` value serialized in the `workspace_id` wire field.
-     */
     @JsonProperty("workspace_id") val workspaceId: String
 ) : SdkResource(), BetaWebhookEventData
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaWebhookVaultArchivedEventDataTypeEnum(@JsonValue val value: String) {
     VAULT_ARCHIVED("vault.archived");
 
@@ -375,32 +420,17 @@ enum class BetaWebhookVaultArchivedEventDataTypeEnum(@JsonValue val value: Strin
     }
 }
 
-/**
- * Typed representation of the `BetaWebhookVaultCreatedEventData` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookVaultCreatedEventData(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaWebhookVaultCreatedEventDataTypeEnum,
     /**
      * ID of the vault that triggered the event.
      */
     val id: String,
-    /**
-     * Required `string` value serialized in the `organization_id` wire field.
-     */
     @JsonProperty("organization_id") val organizationId: String,
-    /**
-     * Required `string` value serialized in the `workspace_id` wire field.
-     */
     @JsonProperty("workspace_id") val workspaceId: String
 ) : SdkResource(), BetaWebhookEventData
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaWebhookVaultCreatedEventDataTypeEnum(@JsonValue val value: String) {
     VAULT_CREATED("vault.created");
 
@@ -414,26 +444,14 @@ enum class BetaWebhookVaultCreatedEventDataTypeEnum(@JsonValue val value: String
     }
 }
 
-/**
- * Typed representation of the `BetaWebhookVaultCredentialArchivedEventData` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookVaultCredentialArchivedEventData(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaWebhookVaultCredentialArchivedEventDataTypeEnum,
     /**
      * ID of the vault credential that triggered the event.
      */
     val id: String,
-    /**
-     * Required `string` value serialized in the `organization_id` wire field.
-     */
     @JsonProperty("organization_id") val organizationId: String,
-    /**
-     * Required `string` value serialized in the `workspace_id` wire field.
-     */
     @JsonProperty("workspace_id") val workspaceId: String,
     /**
      * ID of the vault that owns this credential.
@@ -441,9 +459,6 @@ data class BetaWebhookVaultCredentialArchivedEventData(
     @JsonProperty("vault_id") val vaultId: String
 ) : SdkResource(), BetaWebhookEventData
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaWebhookVaultCredentialArchivedEventDataTypeEnum(@JsonValue val value: String) {
     VAULT_CREDENTIAL_ARCHIVED("vault_credential.archived");
 
@@ -457,26 +472,14 @@ enum class BetaWebhookVaultCredentialArchivedEventDataTypeEnum(@JsonValue val va
     }
 }
 
-/**
- * Typed representation of the `BetaWebhookVaultCredentialCreatedEventData` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookVaultCredentialCreatedEventData(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaWebhookVaultCredentialCreatedEventDataTypeEnum,
     /**
      * ID of the vault credential that triggered the event.
      */
     val id: String,
-    /**
-     * Required `string` value serialized in the `organization_id` wire field.
-     */
     @JsonProperty("organization_id") val organizationId: String,
-    /**
-     * Required `string` value serialized in the `workspace_id` wire field.
-     */
     @JsonProperty("workspace_id") val workspaceId: String,
     /**
      * ID of the vault that owns this credential.
@@ -484,9 +487,6 @@ data class BetaWebhookVaultCredentialCreatedEventData(
     @JsonProperty("vault_id") val vaultId: String
 ) : SdkResource(), BetaWebhookEventData
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaWebhookVaultCredentialCreatedEventDataTypeEnum(@JsonValue val value: String) {
     VAULT_CREDENTIAL_CREATED("vault_credential.created");
 
@@ -500,26 +500,14 @@ enum class BetaWebhookVaultCredentialCreatedEventDataTypeEnum(@JsonValue val val
     }
 }
 
-/**
- * Typed representation of the `BetaWebhookVaultCredentialDeletedEventData` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookVaultCredentialDeletedEventData(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaWebhookVaultCredentialDeletedEventDataTypeEnum,
     /**
      * ID of the vault credential that triggered the event.
      */
     val id: String,
-    /**
-     * Required `string` value serialized in the `organization_id` wire field.
-     */
     @JsonProperty("organization_id") val organizationId: String,
-    /**
-     * Required `string` value serialized in the `workspace_id` wire field.
-     */
     @JsonProperty("workspace_id") val workspaceId: String,
     /**
      * ID of the vault that owns this credential.
@@ -527,9 +515,6 @@ data class BetaWebhookVaultCredentialDeletedEventData(
     @JsonProperty("vault_id") val vaultId: String
 ) : SdkResource(), BetaWebhookEventData
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaWebhookVaultCredentialDeletedEventDataTypeEnum(@JsonValue val value: String) {
     VAULT_CREDENTIAL_DELETED("vault_credential.deleted");
 
@@ -543,26 +528,14 @@ enum class BetaWebhookVaultCredentialDeletedEventDataTypeEnum(@JsonValue val val
     }
 }
 
-/**
- * Typed representation of the `BetaWebhookVaultCredentialRefreshFailedEventData` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookVaultCredentialRefreshFailedEventData(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaWebhookVaultCredentialRefreshFailedEventDataTypeEnum,
     /**
      * ID of the vault credential that triggered the event.
      */
     val id: String,
-    /**
-     * Required `string` value serialized in the `organization_id` wire field.
-     */
     @JsonProperty("organization_id") val organizationId: String,
-    /**
-     * Required `string` value serialized in the `workspace_id` wire field.
-     */
     @JsonProperty("workspace_id") val workspaceId: String,
     /**
      * ID of the vault that owns this credential.
@@ -570,9 +543,6 @@ data class BetaWebhookVaultCredentialRefreshFailedEventData(
     @JsonProperty("vault_id") val vaultId: String
 ) : SdkResource(), BetaWebhookEventData
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaWebhookVaultCredentialRefreshFailedEventDataTypeEnum(@JsonValue val value: String) {
     VAULT_CREDENTIAL_REFRESH_FAILED("vault_credential.refresh_failed");
 
@@ -586,32 +556,17 @@ enum class BetaWebhookVaultCredentialRefreshFailedEventDataTypeEnum(@JsonValue v
     }
 }
 
-/**
- * Typed representation of the `BetaWebhookVaultDeletedEventData` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookVaultDeletedEventData(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaWebhookVaultDeletedEventDataTypeEnum,
     /**
      * ID of the vault that triggered the event.
      */
     val id: String,
-    /**
-     * Required `string` value serialized in the `organization_id` wire field.
-     */
     @JsonProperty("organization_id") val organizationId: String,
-    /**
-     * Required `string` value serialized in the `workspace_id` wire field.
-     */
     @JsonProperty("workspace_id") val workspaceId: String
 ) : SdkResource(), BetaWebhookEventData
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaWebhookVaultDeletedEventDataTypeEnum(@JsonValue val value: String) {
     VAULT_DELETED("vault.deleted");
 

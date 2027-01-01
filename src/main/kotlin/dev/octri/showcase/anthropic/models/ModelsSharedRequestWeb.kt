@@ -18,23 +18,13 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `RequestWebFetchResultBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RequestWebFetchResultBlock(
-    /**
-     * Required object value serialized in the `content` wire field.
-     */
     val content: RequestDocumentBlock,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: RequestWebFetchResultBlockTypeEnum,
     /**
      * Fetched content URL
@@ -52,9 +42,6 @@ data class RequestWebFetchResultBlock(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class RequestWebFetchResultBlockTypeEnum(@JsonValue val value: String) {
     WEB_FETCH_RESULT("web_fetch_result");
 
@@ -68,9 +55,6 @@ enum class RequestWebFetchResultBlockTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Optional API value serialized in the `caller` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -93,9 +77,6 @@ sealed interface RequestWebFetchToolResultBlockCaller {
     }
 }
 
-/**
- * Required API value serialized in the `content` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -117,24 +98,12 @@ sealed interface RequestWebFetchToolResultBlockContent {
     }
 }
 
-/**
- * Typed representation of the `RequestWebFetchToolResultError` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RequestWebFetchToolResultError(
-    /**
-     * Required enumerated value serialized in the `error_code` wire field.
-     */
     @JsonProperty("error_code") val errorCode: WebFetchToolResultErrorCode,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: RequestWebFetchToolResultErrorTypeEnum
 ) : SdkResource(), RequestWebFetchToolResultBlockContent
 
-/**
- * Typed representation of the `WebFetchToolResultErrorCode` API schema.
- */
 class WebFetchToolResultErrorCode private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -159,9 +128,6 @@ class WebFetchToolResultErrorCode private constructor(
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class RequestWebFetchToolResultErrorTypeEnum(@JsonValue val value: String) {
     WEB_FETCH_TOOL_RESULT_ERROR("web_fetch_tool_result_error");
 
@@ -175,29 +141,11 @@ enum class RequestWebFetchToolResultErrorTypeEnum(@JsonValue val value: String) 
     }
 }
 
-/**
- * Typed representation of the `RequestWebSearchResultBlock` API schema.
- */
 data class RequestWebSearchResultBlock(
-    /**
-     * Required `string` value serialized in the `encrypted_content` wire field.
-     */
     @JsonProperty("encrypted_content") val encryptedContent: String,
-    /**
-     * Required `string` value serialized in the `title` wire field.
-     */
     val title: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: RequestWebSearchResultBlockTypeEnum,
-    /**
-     * Required `string` value serialized in the `url` wire field.
-     */
     val url: String,
-    /**
-     * Optional `string` value serialized in the `page_age` wire field.
-     */
     @JsonProperty("page_age") val pageAge: String? = null,
     /** The fields to send as null, such as `RequestWebSearchResultBlock::pageAge`. Any other null is left out. */
     @get:JsonIgnore
@@ -207,9 +155,6 @@ data class RequestWebSearchResultBlock(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class RequestWebSearchResultBlockTypeEnum(@JsonValue val value: String) {
     WEB_SEARCH_RESULT("web_search_result");
 
@@ -223,9 +168,6 @@ enum class RequestWebSearchResultBlockTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Optional API value serialized in the `caller` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -248,9 +190,6 @@ sealed interface RequestWebSearchToolResultBlockCaller {
     }
 }
 
-/**
- * Required API value serialized in the `content` wire field.
- */
 @JsonDeserialize(using = RequestWebSearchToolResultBlockContent.Deserializer::class)
 sealed interface RequestWebSearchToolResultBlockContent {
     /** Chooses the branch this payload is shaped like. */
@@ -261,16 +200,6 @@ sealed interface RequestWebSearchToolResultBlockContent {
         ): RequestWebSearchToolResultBlockContent {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = RequestWebSearchToolResultBlockContentOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            if (ownedType != null) {
-                try {
-                    return mapper.convertValue(node, ownedType)
-                } catch (ignored: IllegalArgumentException) {
-                    // Tried with the other branches below.
-                }
-            }
             val objectTypes: List<Class<out RequestWebSearchToolResultBlockContent>> = listOf(
                 RequestWebSearchToolResultError::class.java
             )
@@ -303,29 +232,12 @@ sealed interface RequestWebSearchToolResultBlockContent {
     }
 }
 
-internal val RequestWebSearchToolResultBlockContentOwnedTypes: List<Pair<List<String>, Class<out RequestWebSearchToolResultBlockContent>>> =
-    listOf(
-    listOf("error_code", "type") to RequestWebSearchToolResultError::class.java,
-)
-
-/**
- * Typed representation of the `RequestWebSearchToolResultError` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RequestWebSearchToolResultError(
-    /**
-     * Required enumerated value serialized in the `error_code` wire field.
-     */
     @JsonProperty("error_code") val errorCode: WebSearchToolResultErrorCode,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: RequestWebSearchToolResultErrorTypeEnum
 ) : SdkResource(), RequestWebSearchToolResultBlockContent
 
-/**
- * Typed representation of the `WebSearchToolResultErrorCode` API schema.
- */
 class WebSearchToolResultErrorCode private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -347,9 +259,6 @@ class WebSearchToolResultErrorCode private constructor(
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class RequestWebSearchToolResultErrorTypeEnum(@JsonValue val value: String) {
     WEB_SEARCH_TOOL_RESULT_ERROR("web_search_tool_result_error");
 

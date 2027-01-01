@@ -3,23 +3,23 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations.analytics
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.BetaAnalyticsCostBucketedResponse
 import dev.octri.showcase.anthropic.models.BetaAnalyticsCostReportTimeBucket
 import dev.octri.showcase.anthropic.models.BetaAnalyticsProductFilter
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaInferenceGeoFilter
 import dev.octri.showcase.anthropic.models.BetaMessagesUsageReportContextWindow
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
 import dev.octri.showcase.anthropic.models.RetrieveBetaOrganizationsAnalyticsCostReportBucketWidth
 import dev.octri.showcase.anthropic.models.RetrieveBetaOrganizationsAnalyticsCostReportGroupBy
 import dev.octri.showcase.anthropic.models.RetrieveBetaOrganizationsAnalyticsCostReportSpeeds
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 import java.time.OffsetDateTime
 
 object BetaOrganizationsAnalyticsCostReport {
@@ -100,7 +100,6 @@ object BetaOrganizationsAnalyticsCostReport {
         ).data
     }
 
-
     /**
      * [retrieveBetaOrganizationsAnalyticsCostReport], returning the [SdkResponse] envelope: status code, headers,
      * request ID and latency.
@@ -127,86 +126,84 @@ object BetaOrganizationsAnalyticsCostReport {
 
         if (products != null) {
             Validation.validateItems("products[]", products, Validation.LengthOpts(max = 100))
-}
+        }
 
         if (models != null) {
             Validation.validateItems("models[]", models, Validation.LengthOpts(max = 100))
-}
+        }
 
         if (contextWindows != null) {
             Validation.validateItems("context_windows[]", contextWindows, Validation.LengthOpts(max = 100))
-}
+        }
 
         if (inferenceGeos != null) {
             Validation.validateItems("inference_geos[]", inferenceGeos, Validation.LengthOpts(max = 100))
-}
+        }
 
         if (speeds != null) {
             Validation.validateItems("speeds[]", speeds, Validation.LengthOpts(max = 100))
-}
+        }
 
         if (slackChannelIds != null) {
             Validation.validateItems("slack_channel_ids[]", slackChannelIds, Validation.LengthOpts(max = 100))
-}
+        }
 
         if (rbacGroupIds != null) {
             Validation.validateItems("rbac_group_ids[]", rbacGroupIds, Validation.LengthOpts(max = 100))
-}
+        }
 
         if (userIds != null) {
             Validation.validateItems("user_ids[]", userIds, Validation.LengthOpts(max = 100))
-}
+        }
 
         if (groupBy != null) {
             Validation.validateItems("group_by[]", groupBy, Validation.LengthOpts(max = 100))
-}
+        }
 
-        return SdkClient.request<BetaAnalyticsCostBucketedResponse>(SdkClient.RequestSpec(
-            "GET",
-            "/v1/organizations/analytics/cost_report?beta=true",
-            config = clientConfig,
-            query = mapOf("starting_at" to
-        SdkClient.queryValue(startingAt, format = "date-time"),
-        "ending_at" to SdkClient.queryValue(endingAt),
-        "bucket_width" to SdkClient.queryValue(bucketWidth),
-        "products[]" to SdkClient.queryValue(products),
-        "models[]" to SdkClient.queryValue(models),
-        "context_windows[]" to SdkClient.queryValue(contextWindows),
-        "inference_geos[]" to SdkClient.queryValue(inferenceGeos),
-        "speeds[]" to SdkClient.queryValue(speeds),
-        "slack_channel_ids[]" to
-        SdkClient.queryValue(slackChannelIds),
-        "rbac_group_ids[]" to SdkClient.queryValue(rbacGroupIds),
-        "user_ids[]" to SdkClient.queryValue(userIds),
-        "limit" to SdkClient.queryValue(limit),
-        "page" to SdkClient.queryValue(page),
-        "group_by[]" to SdkClient.queryValue(groupBy)),
-        operationId = "retrieveBetaOrganizationsAnalyticsCostReport",
-        options = options,
-        errors = mapOf(
-            "400" to BetaErrorResponse::class.java,
-            "401" to BetaErrorResponse::class.java,
-            "403" to BetaErrorResponse::class.java,
-            "404" to BetaErrorResponse::class.java,
-            "408" to BetaErrorResponse::class.java,
-            "409" to BetaErrorResponse::class.java,
-            "412" to BetaErrorResponse::class.java,
-            "413" to BetaErrorResponse::class.java,
-            "429" to BetaErrorResponse::class.java,
-            "431" to BetaErrorResponse::class.java,
-            "499" to BetaErrorResponse::class.java,
-            "500" to BetaErrorResponse::class.java,
-            "501" to BetaErrorResponse::class.java,
-            "503" to BetaErrorResponse::class.java,
-            "504" to BetaErrorResponse::class.java,
-            "529" to BetaErrorResponse::class.java
-        )))
+        return SdkClient.request<BetaAnalyticsCostBucketedResponse>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/organizations/analytics/cost_report?beta=true",
+                config = clientConfig,
+                query = mapOf("starting_at" to
+                        SdkClient.queryValue(startingAt, format = "date-time"),
+                        "ending_at" to SdkClient.queryValue(endingAt),
+                        "bucket_width" to SdkClient.queryValue(bucketWidth),
+                        "products[]" to SdkClient.queryValue(products),
+                        "models[]" to SdkClient.queryValue(models),
+                        "context_windows[]" to SdkClient.queryValue(contextWindows),
+                        "inference_geos[]" to SdkClient.queryValue(inferenceGeos),
+                        "speeds[]" to SdkClient.queryValue(speeds),
+                        "slack_channel_ids[]" to
+                        SdkClient.queryValue(slackChannelIds),
+                        "rbac_group_ids[]" to SdkClient.queryValue(rbacGroupIds),
+                        "user_ids[]" to SdkClient.queryValue(userIds),
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                        "group_by[]" to SdkClient.queryValue(groupBy)),
+                operationId = "retrieveBetaOrganizationsAnalyticsCostReport",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Get cost in USD over time across a date range. Returns cost bucketed by minute, hour, or day, optionally broken
@@ -328,8 +325,5 @@ object BetaOrganizationsAnalyticsCostReport {
         val next = if (answer.hasMore) answer.nextPage?.takeIf { it.isNotEmpty() } else null
         Triple(answer, found, next)
     }
-
-
-
 
 }

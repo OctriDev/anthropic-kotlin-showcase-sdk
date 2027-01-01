@@ -6,7 +6,6 @@ package dev.octri.showcase.anthropic
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import java.nio.file.Path
-
 import java.time.Duration
 import java.util.LinkedHashMap
 
@@ -154,21 +153,28 @@ private fun isPiiKey(key: Any?): Boolean {
     return PII_SEGMENTS.any { segment -> padded.contains(segment) }
 }
 
-/**
- * The first of [types] that decodes [node] and keeps every key it carries, else
- * the first that decodes at all: an untagged union prefers the branch that
- * drops nothing.
- */
+/** Of the [types] that decode [node], the one that knows the most of its keys, and the first of several. */
+
 internal fun <T : Any> sdkObjectBranch(
     mapper: ObjectMapper,
     node: JsonNode,
     types: List<Class<out T>>,
 ): T? {
-    val decoded = types.asSequence().mapNotNull { type -> sdkDecodeOrNull(mapper, node, type) }
-    return decoded.firstOrNull { branch ->
+    var closest: T? = null
+    var most = -1
+    for (type in types) {
+        val branch = sdkDecodeOrNull(mapper, node, type) ?: continue
         val kept = mapper.valueToTree<JsonNode>(branch)
-        node.fieldNames().asSequence().all { kept.has(it) }
-    } ?: decoded.firstOrNull()
+
+        val known = node.fieldNames().asSequence().count(kept::has)
+        if (known == node.size()) return branch
+        if (known > most) {
+
+            closest = branch
+            most = known
+        }
+    }
+    return closest
 }
 
 private fun <T : Any> sdkDecodeOrNull(
@@ -210,7 +216,6 @@ data class ClientAuthConfig(
     /** Says nothing about the credentials it holds. */
     override fun toString(): String = "ClientAuthConfig(***)"
 }
-
 
 /**
  * Error reporting. The endpoint/key/environment below are baked in from the

@@ -12,12 +12,8 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaAllConnectorsPermissionResource` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaAllConnectorsPermissionResource(
     /**
@@ -42,9 +38,6 @@ enum class BetaAllConnectorsPermissionResourceTypeEnum(@JsonValue val value: Str
     }
 }
 
-/**
- * Typed representation of the `BetaConnectorPermissionResource` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaConnectorPermissionResource(
     /**
@@ -73,9 +66,6 @@ enum class BetaConnectorPermissionResourceTypeEnum(@JsonValue val value: String)
     }
 }
 
-/**
- * Typed representation of the `BetaConnectorScopePermissionResource` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaConnectorScopePermissionResource(
     /**
@@ -111,9 +101,6 @@ enum class BetaConnectorScopePermissionResourceTypeEnum(@JsonValue val value: St
     }
 }
 
-/**
- * Typed representation of the `BetaConnectorToolPermissionResource` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaConnectorToolPermissionResource(
     /**
@@ -149,9 +136,6 @@ enum class BetaConnectorToolPermissionResourceTypeEnum(@JsonValue val value: Str
     }
 }
 
-/**
- * Typed representation of the `BetaOrganizationPermissionResource` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaOrganizationPermissionResource(
     /**
@@ -180,9 +164,6 @@ enum class BetaOrganizationPermissionResourceTypeEnum(@JsonValue val value: Stri
     }
 }
 
-/**
- * Typed representation of the `BetaRbacRolePermission` API schema.
- */
 data class BetaRbacRolePermission(
     /**
      * Action the permission grants on the resource. The vocabulary follows the resource: an `organization` grant
@@ -219,13 +200,7 @@ enum class BetaRbacRolePermissionTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaRbacRolePermissionList` API schema.
- */
 data class BetaRbacRolePermissionList(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
     val data: List<BetaRbacRolePermission>,
     /**
      * Indicates whether there are more results beyond this page.

@@ -14,19 +14,12 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaClearThinking20251015` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaClearThinking20251015(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaClearThinking20251015TypeEnum,
     /**
      * Number of most recent assistant turns to keep thinking blocks for. Older turns will have their thinking blocks
@@ -35,9 +28,6 @@ data class BetaClearThinking20251015(
     val keep: BetaClearThinking20251015Keep? = null
 ) : SdkResource(), BetaContextManagementConfigEditsItem
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaClearThinking20251015TypeEnum(@JsonValue val value: String) {
     CLEAR_THINKING_20251015("clear_thinking_20251015");
 
@@ -51,14 +41,8 @@ enum class BetaClearThinking20251015TypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaClearToolUses20250919` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaClearToolUses20250919(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaClearToolUses20250919TypeEnum,
     /**
      * Minimum number of tokens that must be cleared when triggered. Context will only be modified if at least this many
@@ -89,9 +73,6 @@ data class BetaClearToolUses20250919(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaClearToolUses20250919TypeEnum(@JsonValue val value: String) {
     CLEAR_TOOL_USES_20250919("clear_tool_uses_20250919");
 
@@ -110,9 +91,6 @@ enum class BetaClearToolUses20250919TypeEnum(@JsonValue val value: String) {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaCompact20260112(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaCompact20260112TypeEnum,
     /**
      * Additional instructions for summarization.
@@ -134,9 +112,6 @@ data class BetaCompact20260112(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaCompact20260112TypeEnum(@JsonValue val value: String) {
     COMPACT_20260112("compact_20260112");
 
@@ -172,9 +147,6 @@ data class BetaContextManagementCapability(
     val supported: Boolean
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaContextManagementConfig` API schema.
- */
 data class BetaContextManagementConfig(
     /**
      * List of context management edits to apply
@@ -182,9 +154,6 @@ data class BetaContextManagementConfig(
     val edits: List<BetaContextManagementConfigEditsItem>? = null
 ) : SdkResource()
 
-/**
- * Required API value serialized in the `edits[]` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",

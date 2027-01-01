@@ -13,27 +13,17 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaRequestAdvisorRedactedResultBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestAdvisorRedactedResultBlock(
     /**
      * Opaque blob produced by a prior response; must be round-tripped verbatim.
      */
     @JsonProperty("encrypted_content") val encryptedContent: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaRequestAdvisorRedactedResultBlockTypeEnum,
-    /**
-     * Optional `string` value serialized in the `stop_reason` wire field.
-     */
     @JsonProperty("stop_reason") val stopReason: String? = null,
     /**
      * The fields to send as null, such as `BetaRequestAdvisorRedactedResultBlock::stopReason`. Any other null is left
@@ -46,9 +36,6 @@ data class BetaRequestAdvisorRedactedResultBlock(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaRequestAdvisorRedactedResultBlockTypeEnum(@JsonValue val value: String) {
     ADVISOR_REDACTED_RESULT("advisor_redacted_result");
 
@@ -62,22 +49,10 @@ enum class BetaRequestAdvisorRedactedResultBlockTypeEnum(@JsonValue val value: S
     }
 }
 
-/**
- * Typed representation of the `BetaRequestAdvisorResultBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestAdvisorResultBlock(
-    /**
-     * Required `string` value serialized in the `text` wire field.
-     */
     val text: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaRequestAdvisorResultBlockTypeEnum,
-    /**
-     * Optional `string` value serialized in the `stop_reason` wire field.
-     */
     @JsonProperty("stop_reason") val stopReason: String? = null,
     /** The fields to send as null, such as `BetaRequestAdvisorResultBlock::stopReason`. Any other null is left out. */
     @get:JsonIgnore
@@ -87,9 +62,6 @@ data class BetaRequestAdvisorResultBlock(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaRequestAdvisorResultBlockTypeEnum(@JsonValue val value: String) {
     ADVISOR_RESULT("advisor_result");
 
@@ -103,9 +75,6 @@ enum class BetaRequestAdvisorResultBlockTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Required API value serialized in the `content` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -128,24 +97,12 @@ sealed interface BetaRequestAdvisorToolResultBlockContent {
     }
 }
 
-/**
- * Typed representation of the `BetaRequestAdvisorToolResultError` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestAdvisorToolResultError(
-    /**
-     * Required enumerated value serialized in the `error_code` wire field.
-     */
     @JsonProperty("error_code") val errorCode: BetaAdvisorToolResultErrorCode,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaRequestAdvisorToolResultErrorTypeEnum
 ) : SdkResource(), BetaRequestAdvisorToolResultBlockContent
 
-/**
- * Typed representation of the `BetaAdvisorToolResultErrorCode` API schema.
- */
 class BetaAdvisorToolResultErrorCode private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -168,9 +125,6 @@ class BetaAdvisorToolResultErrorCode private constructor(
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaRequestAdvisorToolResultErrorTypeEnum(@JsonValue val value: String) {
     ADVISOR_TOOL_RESULT_ERROR("advisor_tool_result_error");
 

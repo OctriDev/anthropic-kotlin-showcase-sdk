@@ -3,18 +3,18 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.BetaDeleteRbacGroupResponse
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaRbacGroup
 import dev.octri.showcase.anthropic.models.BetaRbacGroupList
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object BetaOrganizationsRbacGroups {
 
@@ -31,7 +31,6 @@ object BetaOrganizationsRbacGroups {
     ): BetaRbacGroup {
         return createBetaOrganizationsRbacGroupsWithRawResponse(clientConfig, name, options).data
     }
-
 
     /**
      * [createBetaOrganizationsRbacGroups], returning the [SdkResponse] envelope: status code, headers, request ID and
@@ -74,11 +73,6 @@ object BetaOrganizationsRbacGroups {
         )
     }
 
-
-
-
-
-
     /**
      * List RBAC Groups in the Claude Enterprise tenant. The RBAC Groups API is available to Claude Enterprise
      * organizations only.
@@ -97,7 +91,6 @@ object BetaOrganizationsRbacGroups {
         return listBetaOrganizationsRbacGroupsWithRawResponse(clientConfig, limit, page, options).data
     }
 
-
     /**
      * [listBetaOrganizationsRbacGroups], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -110,7 +103,7 @@ object BetaOrganizationsRbacGroups {
     ): SdkResponse<BetaRbacGroupList> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
-}
+        }
 
         return SdkClient.request<BetaRbacGroupList>(
             SdkClient.RequestSpec(
@@ -141,11 +134,6 @@ object BetaOrganizationsRbacGroups {
             )
         )
     }
-
-
-
-
-
 
     /**
      * List RBAC Groups in the Claude Enterprise tenant. The RBAC Groups API is available to Claude Enterprise
@@ -178,8 +166,6 @@ object BetaOrganizationsRbacGroups {
         Triple(answer, found, next)
     }
 
-
-
     /**
      * Update an RBAC Group's name. Groups provisioned by an identity provider (source type `"scim"`) cannot be modified
      * via the API while an organization in the tenant uses SCIM provisioning. The RBAC Groups API is available to
@@ -197,7 +183,6 @@ object BetaOrganizationsRbacGroups {
         return updateBetaOrganizationsRbacGroupsWithRawResponse(clientConfig, groupId, name, options).data
     }
 
-
     /**
      * [updateBetaOrganizationsRbacGroups], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -208,36 +193,36 @@ object BetaOrganizationsRbacGroups {
         name: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaRbacGroup> {
-        return SdkClient.request<BetaRbacGroup>(SdkClient.RequestSpec("POST", "/v1/organizations/rbac_groups" +
-"/${SdkClient.encodePathSegment(groupId, name = "group_id")}?beta=true",
-config = clientConfig,
-body = SdkClient.bodyMap("name" to SdkClient.omitIfNull(name)),
-operationId = "updateBetaOrganizationsRbacGroups",
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaRbacGroup>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/organizations/rbac_groups" +
+                    "/${SdkClient.encodePathSegment(groupId, name = "group_id")}?beta=true",
+                config = clientConfig,
+                body = SdkClient.bodyMap("name" to SdkClient.omitIfNull(name)),
+                operationId = "updateBetaOrganizationsRbacGroups",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the
@@ -254,7 +239,6 @@ errors = mapOf(
         return deleteBetaOrganizationsRbacGroupsWithRawResponse(clientConfig, groupId, options).data
     }
 
-
     /**
      * [deleteBetaOrganizationsRbacGroups], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -264,37 +248,35 @@ errors = mapOf(
         groupId: String,
         options: RequestOptions? = null
     ): SdkResponse<BetaDeleteRbacGroupResponse> {
-        return SdkClient.request<BetaDeleteRbacGroupResponse>(SdkClient.RequestSpec(
-            "DELETE",
-            "/v1/organizations/rbac_groups" +
-    "/${SdkClient.encodePathSegment(groupId, name = "group_id")}?beta=true",
-    config = clientConfig,
-    operationId = "deleteBetaOrganizationsRbacGroups",
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java,
-        "529" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaDeleteRbacGroupResponse>(
+            SdkClient.RequestSpec(
+                "DELETE",
+                "/v1/organizations/rbac_groups" +
+                    "/${SdkClient.encodePathSegment(groupId, name = "group_id")}?beta=true",
+                config = clientConfig,
+                operationId = "deleteBetaOrganizationsRbacGroups",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Retrieve an RBAC Group by ID. The RBAC Groups API is available to Claude Enterprise organizations only.
@@ -309,7 +291,6 @@ errors = mapOf(
         return retrieveBetaOrganizationsRbacGroupsWithRawResponse(clientConfig, groupId, options).data
     }
 
-
     /**
      * [retrieveBetaOrganizationsRbacGroups], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -319,35 +300,34 @@ errors = mapOf(
         groupId: String,
         options: RequestOptions? = null
     ): SdkResponse<BetaRbacGroup> {
-        return SdkClient.request<BetaRbacGroup>(SdkClient.RequestSpec("GET", "/v1/organizations/rbac_groups" +
-"/${SdkClient.encodePathSegment(groupId, name = "group_id")}?beta=true",
-config = clientConfig,
-operationId = "retrieveBetaOrganizationsRbacGroups",
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaRbacGroup>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/organizations/rbac_groups" +
+                    "/${SdkClient.encodePathSegment(groupId, name = "group_id")}?beta=true",
+                config = clientConfig,
+                operationId = "retrieveBetaOrganizationsRbacGroups",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
-
 
 }

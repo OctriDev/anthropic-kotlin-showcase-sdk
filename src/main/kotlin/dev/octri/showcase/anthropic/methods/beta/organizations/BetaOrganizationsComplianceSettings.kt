@@ -3,13 +3,13 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations
 
-import dev.octri.showcase.anthropic.models.BetaComplianceSettings
-import dev.octri.showcase.anthropic.models.BetaComplianceSettingsUpdateParamsState
-import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.ClientConfig
 import dev.octri.showcase.anthropic.RequestOptions
 import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.models.BetaComplianceSettings
+import dev.octri.showcase.anthropic.models.BetaComplianceSettingsUpdateParamsState
+import dev.octri.showcase.anthropic.models.BetaErrorResponse
 
 object BetaOrganizationsComplianceSettings {
 
@@ -24,7 +24,6 @@ object BetaOrganizationsComplianceSettings {
     ): BetaComplianceSettings {
         return listBetaOrganizationsComplianceSettingsWithRawResponse(clientConfig, options).data
     }
-
 
     /**
      * [listBetaOrganizationsComplianceSettings], returning the [SdkResponse] envelope: status code, headers, request ID
@@ -63,11 +62,6 @@ object BetaOrganizationsComplianceSettings {
         )
     }
 
-
-
-
-
-
     /**
      * Update your organization's Compliance Settings. Setting `state` to `enabled` turns on the Compliance API and
      * begins capturing organization activity events. Setting it to `disabled` turns both off. `state` reflects whether
@@ -86,7 +80,6 @@ object BetaOrganizationsComplianceSettings {
     ): BetaComplianceSettings {
         return createBetaOrganizationsComplianceSettingsWithRawResponse(clientConfig, state, options).data
     }
-
 
     /**
      * [createBetaOrganizationsComplianceSettings], returning the [SdkResponse] envelope: status code, headers, request
@@ -126,11 +119,5 @@ object BetaOrganizationsComplianceSettings {
             )
         )
     }
-
-
-
-
-
-
 
 }

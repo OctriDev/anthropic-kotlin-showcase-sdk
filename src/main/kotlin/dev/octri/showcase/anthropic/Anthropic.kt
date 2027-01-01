@@ -3,7 +3,6 @@
 
 package dev.octri.showcase.anthropic
 
-
 class Anthropic(private val clientConfig: ClientConfig) {
     val messages: MessagesNamespace
     val completions: CompletionsNamespace

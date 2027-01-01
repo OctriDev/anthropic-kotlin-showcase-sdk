@@ -9,10 +9,9 @@ import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
  * Per-skill activity data for a given day.
@@ -121,9 +120,6 @@ data class BetaAnalyticsSkillActivity(
     @JsonProperty("user_id") val userId: String? = null
 ) : SdkResource()
 
-/**
- * Optional `string` value serialized in the `currency` wire field.
- */
 enum class BetaAnalyticsSkillActivityCurrencyUsdEnum(@JsonValue val value: String) {
     USD("USD");
 
@@ -137,9 +133,6 @@ enum class BetaAnalyticsSkillActivityCurrencyUsdEnum(@JsonValue val value: Strin
     }
 }
 
-/**
- * Optional enumerated value serialized in the `share_status` wire field.
- */
 class BetaAnalyticsSkillActivityShareStatusPresetEnum private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -242,9 +235,6 @@ data class BetaAnalyticsSkillOfficeProductMetrics(
  * Response for GET /v1/organizations/analytics/skills.
  */
 data class BetaAnalyticsSkillsResponse(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
     val data: List<BetaAnalyticsSkillActivity>,
     /**
      * Opaque cursor for the next page, or null if no more results
@@ -252,9 +242,6 @@ data class BetaAnalyticsSkillsResponse(
     @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaBody_create_skill_v1_skills_post` API schema.
- */
 data class BetaBodyCreateSkillV1SkillsPost(
     /**
      * Files to upload for the skill. All files must be in the same top-level directory and must include a SKILL.md file
@@ -276,9 +263,6 @@ data class BetaBodyCreateSkillV1SkillsPost(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Typed representation of the `BetaListSkillsResponse` API schema.
- */
 data class BetaListSkillsResponse(
     /**
      * List of skills.

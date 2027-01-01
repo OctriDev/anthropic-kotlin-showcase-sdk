@@ -3,17 +3,17 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations.workspaces
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.BetaDeleteWorkspaceMemberResponse
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaListResponseWorkspaceMemberSchema
 import dev.octri.showcase.anthropic.models.BetaNoBillingWorkspaceRoleSchema
 import dev.octri.showcase.anthropic.models.BetaWorkspaceMemberSchema
 import dev.octri.showcase.anthropic.models.BetaWorkspaceRoleSchema
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object BetaOrganizationsWorkspacesMembers {
 
@@ -38,7 +38,6 @@ object BetaOrganizationsWorkspacesMembers {
         ).data
     }
 
-
     /**
      * [retrieveBetaOrganizationsWorkspacesMembers], returning the [SdkResponse] envelope: status code, headers, request
      * ID and latency.
@@ -49,38 +48,36 @@ object BetaOrganizationsWorkspacesMembers {
         userId: String,
         options: RequestOptions? = null
     ): SdkResponse<BetaWorkspaceMemberSchema> {
-        return SdkClient.request<BetaWorkspaceMemberSchema>(SdkClient.RequestSpec(
-            "GET",
-            "/v1/organizations/workspaces" +
-    "/${SdkClient.encodePathSegment(workspaceId, name = "workspace_id")}/members" +
-    "/${SdkClient.encodePathSegment(userId, name = "user_id")}?beta=true",
-    config = clientConfig,
-    operationId = "retrieveBetaOrganizationsWorkspacesMembers",
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java,
-        "529" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaWorkspaceMemberSchema>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/organizations/workspaces" +
+                    "/${SdkClient.encodePathSegment(workspaceId, name = "workspace_id")}/members" +
+                    "/${SdkClient.encodePathSegment(userId, name = "user_id")}?beta=true",
+                config = clientConfig,
+                operationId = "retrieveBetaOrganizationsWorkspacesMembers",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Updates a user's role in a workspace. Supply `workspace_role` with the new role and use the path parameters to
@@ -106,7 +103,6 @@ object BetaOrganizationsWorkspacesMembers {
         ).data
     }
 
-
     /**
      * [updateBetaOrganizationsWorkspacesMembers], returning the [SdkResponse] envelope: status code, headers, request
      * ID and latency.
@@ -118,39 +114,37 @@ object BetaOrganizationsWorkspacesMembers {
         workspaceRole: BetaWorkspaceRoleSchema,
         options: RequestOptions? = null
     ): SdkResponse<BetaWorkspaceMemberSchema> {
-        return SdkClient.request<BetaWorkspaceMemberSchema>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/organizations/workspaces" +
-    "/${SdkClient.encodePathSegment(workspaceId, name = "workspace_id")}/members" +
-    "/${SdkClient.encodePathSegment(userId, name = "user_id")}?beta=true",
-    config = clientConfig,
-    body = SdkClient.bodyMap("workspace_role" to workspaceRole),
-    operationId = "updateBetaOrganizationsWorkspacesMembers",
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java,
-        "529" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaWorkspaceMemberSchema>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/organizations/workspaces" +
+                    "/${SdkClient.encodePathSegment(workspaceId, name = "workspace_id")}/members" +
+                    "/${SdkClient.encodePathSegment(userId, name = "user_id")}?beta=true",
+                config = clientConfig,
+                body = SdkClient.bodyMap("workspace_role" to workspaceRole),
+                operationId = "updateBetaOrganizationsWorkspacesMembers",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Removes a user's membership from a workspace. Identify the membership with `workspace_id` and `user_id`, and
@@ -169,7 +163,6 @@ object BetaOrganizationsWorkspacesMembers {
         return deleteBetaOrganizationsWorkspacesMembersWithRawResponse(clientConfig, userId, workspaceId, options).data
     }
 
-
     /**
      * [deleteBetaOrganizationsWorkspacesMembers], returning the [SdkResponse] envelope: status code, headers, request
      * ID and latency.
@@ -180,38 +173,36 @@ object BetaOrganizationsWorkspacesMembers {
         workspaceId: String,
         options: RequestOptions? = null
     ): SdkResponse<BetaDeleteWorkspaceMemberResponse> {
-        return SdkClient.request<BetaDeleteWorkspaceMemberResponse>(SdkClient.RequestSpec(
-            "DELETE",
-            "/v1/organizations/workspaces" +
-    "/${SdkClient.encodePathSegment(workspaceId, name = "workspace_id")}/members" +
-    "/${SdkClient.encodePathSegment(userId, name = "user_id")}?beta=true",
-    config = clientConfig,
-    operationId = "deleteBetaOrganizationsWorkspacesMembers",
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java,
-        "529" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaDeleteWorkspaceMemberResponse>(
+            SdkClient.RequestSpec(
+                "DELETE",
+                "/v1/organizations/workspaces" +
+                    "/${SdkClient.encodePathSegment(workspaceId, name = "workspace_id")}/members" +
+                    "/${SdkClient.encodePathSegment(userId, name = "user_id")}?beta=true",
+                config = clientConfig,
+                operationId = "deleteBetaOrganizationsWorkspacesMembers",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Lists members of a specified workspace. Use `before_id` or `after_id` to navigate the results, and `limit` to
@@ -243,7 +234,6 @@ object BetaOrganizationsWorkspacesMembers {
         ).data
     }
 
-
     /**
      * [listBetaOrganizationsWorkspacesMembers], returning the [SdkResponse] envelope: status code, headers, request ID
      * and latency.
@@ -258,45 +248,43 @@ object BetaOrganizationsWorkspacesMembers {
     ): SdkResponse<BetaListResponseWorkspaceMemberSchema> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
-}
+        }
 
-        return SdkClient.request<BetaListResponseWorkspaceMemberSchema>(SdkClient.RequestSpec(
-            "GET",
-            "/v1/organizations/workspaces" +
-    "/${SdkClient.encodePathSegment(workspaceId, name = "workspace_id")}" +
-    "/members?beta=true",
-    config = clientConfig,
-    query = mapOf(
-        "before_id" to SdkClient.queryValue(beforeId),
-        "after_id" to SdkClient.queryValue(afterId),
-        "limit" to SdkClient.queryValue(limit)
-    ),
-    operationId = "listBetaOrganizationsWorkspacesMembers",
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java,
-        "529" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaListResponseWorkspaceMemberSchema>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/organizations/workspaces" +
+                    "/${SdkClient.encodePathSegment(workspaceId, name = "workspace_id")}" +
+                    "/members?beta=true",
+                config = clientConfig,
+                query = mapOf(
+                    "before_id" to SdkClient.queryValue(beforeId),
+                    "after_id" to SdkClient.queryValue(afterId),
+                    "limit" to SdkClient.queryValue(limit)
+                ),
+                operationId = "listBetaOrganizationsWorkspacesMembers",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Creates a membership for a user in a specified workspace. Supply `user_id` and `workspace_role`; the role must be
@@ -324,7 +312,6 @@ object BetaOrganizationsWorkspacesMembers {
         ).data
     }
 
-
     /**
      * [createBetaOrganizationsWorkspacesMembers], returning the [SdkResponse] envelope: status code, headers, request
      * ID and latency.
@@ -336,39 +323,36 @@ object BetaOrganizationsWorkspacesMembers {
         workspaceRole: BetaNoBillingWorkspaceRoleSchema,
         options: RequestOptions? = null
     ): SdkResponse<BetaWorkspaceMemberSchema> {
-        return SdkClient.request<BetaWorkspaceMemberSchema>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/organizations/workspaces" +
-    "/${SdkClient.encodePathSegment(workspaceId, name = "workspace_id")}" +
-    "/members?beta=true",
-    config = clientConfig,
-    body = SdkClient.bodyMap("user_id" to userId, "workspace_role" to workspaceRole),
-    operationId = "createBetaOrganizationsWorkspacesMembers",
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java,
-        "529" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaWorkspaceMemberSchema>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/organizations/workspaces" +
+                    "/${SdkClient.encodePathSegment(workspaceId, name = "workspace_id")}" +
+                    "/members?beta=true",
+                config = clientConfig,
+                body = SdkClient.bodyMap("user_id" to userId, "workspace_role" to workspaceRole),
+                operationId = "createBetaOrganizationsWorkspacesMembers",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
-
 
 }

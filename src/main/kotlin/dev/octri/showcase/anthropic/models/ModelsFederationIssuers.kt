@@ -13,10 +13,9 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
  * Partial update. Set fields are applied; omitted fields are unchanged. Setting `jwks` replaces the whole JWKS
@@ -92,9 +91,6 @@ sealed interface BetaFederationIssuerUpdateParamsJwks {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaJwksDiscovery(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaJwksDiscoveryTypeEnum,
     /**
      * Optional custom CA (PEM) for TLS verification of the JWKS fetch.
@@ -115,9 +111,6 @@ BetaFederationIssuerUpdateParamsJwks {
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaJwksDiscoveryTypeEnum(@JsonValue val value: String) {
     DISCOVERY("discovery");
 
@@ -136,9 +129,6 @@ enum class BetaJwksDiscoveryTypeEnum(@JsonValue val value: String) {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaJwksExplicitUrl(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaJwksExplicitUrlTypeEnum,
     /**
      * JWKS endpoint.
@@ -159,9 +149,6 @@ BetaFederationIssuerUpdateParamsJwks {
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaJwksExplicitUrlTypeEnum(@JsonValue val value: String) {
     EXPLICIT_URL("explicit_url");
 
@@ -184,15 +171,9 @@ data class BetaJwksInline(
      * Inline JWK objects.
      */
     val keys: List<Map<String, Any>>,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaJwksInlineTypeEnum
 ) : SdkResource(), BetaFederationIssuerJwks, BetaFederationIssuerCreateParamsJwks, BetaFederationIssuerUpdateParamsJwks
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaJwksInlineTypeEnum(@JsonValue val value: String) {
     INLINE("inline");
 

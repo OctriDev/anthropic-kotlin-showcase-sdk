@@ -3,19 +3,19 @@
 
 package dev.octri.showcase.anthropic.methods.beta
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaManagedAgentsDeletedVault
 import dev.octri.showcase.anthropic.models.BetaManagedAgentsListVaultsResponse
 import dev.octri.showcase.anthropic.models.BetaManagedAgentsVault
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object BetaVaults {
 
@@ -50,7 +50,6 @@ object BetaVaults {
             options
         ).data
     }
-
 
     /** [createBetaVaults], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun createBetaVaultsWithRawResponse(
@@ -96,11 +95,6 @@ object BetaVaults {
         )
     }
 
-
-
-
-
-
     /**
      * Lists vaults in the selected Workspace, with pagination for large result sets. Use `include_archived` to include
      * archived vaults and pass the returned `next_page` token to retrieve another page. The response includes vault
@@ -135,7 +129,6 @@ object BetaVaults {
             options
         ).data
     }
-
 
     /** [listBetaVaults], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun listBetaVaultsWithRawResponse(
@@ -183,11 +176,6 @@ object BetaVaults {
             )
         )
     }
-
-
-
-
-
 
     /**
      * Lists vaults in the selected Workspace, with pagination for large result sets. Use `include_archived` to include
@@ -250,8 +238,6 @@ object BetaVaults {
         Triple(answer, found, next)
     }
 
-
-
     /**
      * Retrieves a vault by its identifier. Use `vault_id` to select the vault whose display name, metadata, and archive
      * state you need. The response contains the vault record and its timestamps.
@@ -278,7 +264,6 @@ object BetaVaults {
             options
         ).data
     }
-
 
     /** [retrieveBetaVaults], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun retrieveBetaVaultsWithRawResponse(
@@ -320,11 +305,6 @@ object BetaVaults {
         )
     }
 
-
-
-
-
-
     /**
      * Updates a vault's display name or metadata. Supply `display_name` to change the name, or use `metadata` to add,
      * replace, or delete individual metadata keys; omitted keys are preserved. A 200 response returns the updated
@@ -360,7 +340,6 @@ object BetaVaults {
             options
         ).data
     }
-
 
     /** [updateBetaVaults], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun updateBetaVaultsWithRawResponse(
@@ -408,11 +387,6 @@ object BetaVaults {
         )
     }
 
-
-
-
-
-
     /**
      * Deletes a vault. Use the vault identifier to select the vault to remove; a successful response confirms the
      * deletion and includes the deleted vault's identifier.
@@ -433,7 +407,6 @@ object BetaVaults {
     ): BetaManagedAgentsDeletedVault {
         return deleteBetaVaultsWithRawResponse(clientConfig, vaultId, anthropicBeta, anthropicWorkspaceId, options).data
     }
-
 
     /** [deleteBetaVaults], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun deleteBetaVaultsWithRawResponse(
@@ -475,11 +448,6 @@ object BetaVaults {
         )
     }
 
-
-
-
-
-
     /**
      * Archives a vault that stores credentials for use by agents during sessions. Use the vault identifier to select
      * the vault to archive; the response returns the vault record, including its archive timestamp.
@@ -507,7 +475,6 @@ object BetaVaults {
         ).data
     }
 
-
     /** [archiveBetaVaults], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun archiveBetaVaultsWithRawResponse(
         clientConfig: ClientConfig,
@@ -516,40 +483,37 @@ object BetaVaults {
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaManagedAgentsVault> {
-        return SdkClient.request<BetaManagedAgentsVault>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/vaults/${SdkClient.encodePathSegment(vaultId, name = "vault_id")}" +
-    "/archive?beta=true",
-    config = clientConfig,
-    operationId = "archiveBetaVaults",
-    extraHeaders = SdkClient.headers(
-        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-        "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-    ),
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaManagedAgentsVault>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/vaults/${SdkClient.encodePathSegment(vaultId, name = "vault_id")}" +
+                    "/archive?beta=true",
+                config = clientConfig,
+                operationId = "archiveBetaVaults",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
-
 
 }

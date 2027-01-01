@@ -12,7 +12,6 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
 /**
@@ -59,9 +58,6 @@ data class BetaManagedAgentsListMemoriesResult(
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsMemory(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsMemoryTypeEnum,
     /**
      * Unique identifier for this memory (a `mem_...` value). Stable across renames; use this ID, not the path, to read,
@@ -109,9 +105,6 @@ data class BetaManagedAgentsMemory(
     val content: String? = null
 ) : SdkResource(), BetaManagedAgentsMemoryListItem
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsMemoryTypeEnum(@JsonValue val value: String) {
     MEMORY("memory");
 
@@ -157,9 +150,6 @@ sealed interface BetaManagedAgentsMemoryListItem {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsMemoryPrefix(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsMemoryPrefixTypeEnum,
     /**
      * The rolled-up path prefix, including a trailing `/` (e.g. `/projects/foo/`). Pass this value as `path_prefix` on
@@ -168,9 +158,6 @@ data class BetaManagedAgentsMemoryPrefix(
     val path: String
 ) : SdkResource(), BetaManagedAgentsMemoryListItem
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsMemoryPrefixTypeEnum(@JsonValue val value: String) {
     MEMORY_PREFIX("memory_prefix");
 

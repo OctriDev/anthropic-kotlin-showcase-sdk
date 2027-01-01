@@ -4,12 +4,8 @@
 package dev.octri.showcase.anthropic.models
 
 import com.fasterxml.jackson.annotation.JsonProperty
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaFileListResponse` API schema.
- */
 data class BetaFileListResponse(
     /**
      * List of file metadata objects.

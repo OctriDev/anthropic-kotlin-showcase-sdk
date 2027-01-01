@@ -3,17 +3,17 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations.workspaces
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaWorkspaceRateLimit
 import dev.octri.showcase.anthropic.models.BetaWorkspaceRateLimitListResponse
-import dev.octri.showcase.anthropic.ClientConfig
 import dev.octri.showcase.anthropic.models.ListBetaOrganizationsWorkspacesRateLimitsGroupTypePresetEnum
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
 
 object BetaOrganizationsWorkspacesRateLimits {
 
@@ -48,7 +48,6 @@ object BetaOrganizationsWorkspacesRateLimits {
         ).data
     }
 
-
     /**
      * [listBetaOrganizationsWorkspacesRateLimits], returning the [SdkResponse] envelope: status code, headers, request
      * ID and latency.
@@ -61,43 +60,41 @@ object BetaOrganizationsWorkspacesRateLimits {
         page: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaWorkspaceRateLimitListResponse> {
-        return SdkClient.request<BetaWorkspaceRateLimitListResponse>(SdkClient.RequestSpec(
-            "GET",
-            "/v1/organizations/workspaces" +
-    "/${SdkClient.encodePathSegment(workspaceId, name = "workspace_id")}" +
-    "/rate_limits?beta=true",
-    config = clientConfig,
-    query = mapOf(
-        "group_type" to SdkClient.queryValue(groupType),
-        "limit" to SdkClient.queryValue(limit),
-        "page" to SdkClient.queryValue(page)
-    ),
-    operationId = "listBetaOrganizationsWorkspacesRateLimits",
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java,
-        "529" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaWorkspaceRateLimitListResponse>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/organizations/workspaces" +
+                    "/${SdkClient.encodePathSegment(workspaceId, name = "workspace_id")}" +
+                    "/rate_limits?beta=true",
+                config = clientConfig,
+                query = mapOf(
+                    "group_type" to SdkClient.queryValue(groupType),
+                    "limit" to SdkClient.queryValue(limit),
+                    "page" to SdkClient.queryValue(page)
+                ),
+                operationId = "listBetaOrganizationsWorkspacesRateLimits",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * List rate-limit overrides configured for a workspace. Returns only the groups and limiter types that have a
@@ -146,8 +143,5 @@ object BetaOrganizationsWorkspacesRateLimits {
         val next = answer.nextPage?.takeIf { it.isNotEmpty() }
         Triple(answer, found, next)
     }
-
-
-
 
 }

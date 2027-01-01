@@ -13,10 +13,9 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
  * A file download that finished during this call, reported with the same `download_id` as its `download_started` — or
@@ -29,9 +28,6 @@ data class BrowserStateChangeDownloadCompleted(
      * The caller-assigned identifier for this download, stable across the state changes reporting it.
      */
     @JsonProperty("download_id") val downloadId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BrowserStateChangeDownloadCompletedTypeEnum,
     /**
      * The final post-redirect URL the download was served from.
@@ -54,9 +50,6 @@ data class BrowserStateChangeDownloadCompleted(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BrowserStateChangeDownloadCompletedTypeEnum(@JsonValue val value: String) {
     DOWNLOAD_COMPLETED("download_completed");
 
@@ -79,9 +72,6 @@ data class BrowserStateChangeDownloadFailed(
      * The caller-assigned identifier for this download, stable across the state changes reporting it.
      */
     @JsonProperty("download_id") val downloadId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BrowserStateChangeDownloadFailedTypeEnum,
     /**
      * The final post-redirect URL the download was served from.
@@ -99,9 +89,6 @@ data class BrowserStateChangeDownloadFailed(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BrowserStateChangeDownloadFailedTypeEnum(@JsonValue val value: String) {
     DOWNLOAD_FAILED("download_failed");
 
@@ -124,9 +111,6 @@ data class BrowserStateChangeDownloadStarted(
      * The caller-assigned identifier for this download, stable across the state changes reporting it.
      */
     @JsonProperty("download_id") val downloadId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BrowserStateChangeDownloadStartedTypeEnum,
     /**
      * The final post-redirect URL the download was served from.
@@ -134,9 +118,6 @@ data class BrowserStateChangeDownloadStarted(
     val url: String
 ) : SdkResource(), RequestBrowserStateBlockStateChangesItem
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BrowserStateChangeDownloadStartedTypeEnum(@JsonValue val value: String) {
     DOWNLOAD_STARTED("download_started");
 
@@ -162,15 +143,9 @@ data class BrowserStateChangeTabOpened(
      * The `tab_id` of the opened tab, present in `tabs`.
      */
     @JsonProperty("tab_id") val tabId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BrowserStateChangeTabOpenedTypeEnum
 ) : SdkResource(), RequestBrowserStateBlockStateChangesItem
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BrowserStateChangeTabOpenedTypeEnum(@JsonValue val value: String) {
     TAB_OPENED("tab_opened");
 
@@ -184,9 +159,6 @@ enum class BrowserStateChangeTabOpenedTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Required API value serialized in the `state_changes[]` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",

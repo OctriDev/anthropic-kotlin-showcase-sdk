@@ -6,14 +6,10 @@ package dev.octri.showcase.anthropic.models
 import com.fasterxml.jackson.annotation.JsonAnyGetter
 import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonProperty
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaUpdateUserProfileRequestBody` API schema.
- */
 data class BetaUpdateUserProfileRequestBody(
     /**
      * If present, replaces the stored external_id. Omit to leave unchanged. Maximum 255 characters.

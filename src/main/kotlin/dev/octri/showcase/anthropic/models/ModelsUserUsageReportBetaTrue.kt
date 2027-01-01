@@ -7,12 +7,8 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaAnalyticsUsageUsersItem` API schema.
- */
 data class BetaAnalyticsUsageUsersItem(
     /**
      * The user this row's usage or cost is attributed to. Always a `user_actor`.
@@ -99,9 +95,6 @@ data class BetaAnalyticsUsageUsersItem(
     @JsonProperty("uncached_input_tokens") val uncachedInputTokens: Long
 ) : SdkResource()
 
-/**
- * Required enumerated value serialized in the `speed` wire field.
- */
 class BetaAnalyticsUsageUsersItemSpeedPresetEnum private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -120,9 +113,6 @@ class BetaAnalyticsUsageUsersItemSpeedPresetEnum private constructor(
     }
 }
 
-/**
- * Typed representation of the `BetaAnalyticsUsageUsersResponse` API schema.
- */
 data class BetaAnalyticsUsageUsersResponse(
     /**
      * Rows for this page, ranked by `order_by` in the `order` direction. One row per user, or several per user when

@@ -3,17 +3,17 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaRateLimit
 import dev.octri.showcase.anthropic.models.BetaRateLimitListResponse
-import dev.octri.showcase.anthropic.ClientConfig
 import dev.octri.showcase.anthropic.models.ListBetaOrganizationsRateLimitsGroupTypePresetEnum
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
 
 object BetaOrganizationsRateLimits {
 
@@ -42,7 +42,6 @@ object BetaOrganizationsRateLimits {
     ): BetaRateLimitListResponse {
         return listBetaOrganizationsRateLimitsWithRawResponse(clientConfig, model, groupType, limit, page, options).data
     }
-
 
     /**
      * [listBetaOrganizationsRateLimits], returning the [SdkResponse] envelope: status code, headers, request ID and
@@ -91,11 +90,6 @@ object BetaOrganizationsRateLimits {
         )
     }
 
-
-
-
-
-
     /**
      * List Messages API rate limits for your organization. Each entry corresponds to one rate-limit group (either a
      * model family or an API-surface category such as the Files API or Message Batches) and contains the set of limiter
@@ -136,8 +130,5 @@ object BetaOrganizationsRateLimits {
         val next = answer.nextPage?.takeIf { it.isNotEmpty() }
         Triple(answer, found, next)
     }
-
-
-
 
 }

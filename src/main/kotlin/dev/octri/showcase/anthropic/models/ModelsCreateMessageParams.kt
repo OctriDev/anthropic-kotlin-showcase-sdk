@@ -17,10 +17,9 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
  * Container parameters with skills to be loaded.
@@ -43,9 +42,6 @@ data class ContainerParams(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Typed representation of the `CreateMessageParamsWithoutStream` API schema.
- */
 data class CreateMessageParamsWithoutStream(
     /**
      * The model that will complete your prompt. See models for additional details and options.
@@ -178,16 +174,6 @@ sealed interface CreateMessageParamsWithoutStreamContainer {
         ): CreateMessageParamsWithoutStreamContainer {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = CreateMessageParamsWithoutStreamContainerOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            if (ownedType != null) {
-                try {
-                    return mapper.convertValue(node, ownedType)
-                } catch (ignored: IllegalArgumentException) {
-                    // Tried with the other branches below.
-                }
-            }
             val objectTypes: List<Class<out CreateMessageParamsWithoutStreamContainer>> =
                 listOf(ContainerParams::class.java)
             for (objectType in objectTypes) {
@@ -214,11 +200,6 @@ sealed interface CreateMessageParamsWithoutStreamContainer {
         fun of(value: String): CreateMessageParamsWithoutStreamContainer = StringValue(value)
     }
 }
-
-internal val CreateMessageParamsWithoutStreamContainerOwnedTypes: List<Pair<List<String>, Class<out CreateMessageParamsWithoutStreamContainer>>> =
-    listOf(
-    listOf("id", "skills") to ContainerParams::class.java,
-)
 
 /**
  * System prompt. A system prompt is a way of providing context and instructions to Claude, such as specifying a
@@ -259,9 +240,6 @@ sealed interface CreateMessageParamsWithoutStreamSystem {
     }
 }
 
-/**
- * Required API value serialized in the `tools[]` wire field.
- */
 @JsonDeserialize(using = CreateMessageParamsWithoutStreamToolsItem.Deserializer::class)
 sealed interface CreateMessageParamsWithoutStreamToolsItem {
     /** Chooses the branch this payload is shaped like. */
@@ -275,13 +253,6 @@ sealed interface CreateMessageParamsWithoutStreamToolsItem {
             val ownedType = CreateMessageParamsWithoutStreamToolsItemOwnedTypes.firstOrNull {
                 (keys, _) -> keys.any(node::has)
             }?.second
-            if (ownedType != null) {
-                try {
-                    return mapper.convertValue(node, ownedType)
-                } catch (ignored: IllegalArgumentException) {
-                    // Tried with the other branches below.
-                }
-            }
             val objectTypes: List<Class<out CreateMessageParamsWithoutStreamToolsItem>> = listOf(
                 Tool::class.java,
                 BashTool20250124::class.java,
@@ -305,7 +276,11 @@ sealed interface CreateMessageParamsWithoutStreamToolsItem {
                 ToolSearchToolBM2520251119::class.java,
                 ToolSearchToolRegex20251119::class.java
             )
-            dev.octri.showcase.anthropic.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            dev.octri.showcase.anthropic.sdkObjectBranch(
+                mapper,
+                node,
+                listOfNotNull(ownedType) + objectTypes
+            )?.let { return it }
             return when {
                 else -> throw MismatchedInputException.from(
                     parser,

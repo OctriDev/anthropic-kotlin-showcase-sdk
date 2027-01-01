@@ -6,16 +6,9 @@ package dev.octri.showcase.anthropic.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaCacheControlEphemeral` API schema.
- */
 data class BetaCacheControlEphemeral(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaCacheControlEphemeralTypeEnum,
     /**
      * The time-to-live for the cache control breakpoint. This may be one the following values: - `5m`: 5 minutes -
@@ -24,9 +17,6 @@ data class BetaCacheControlEphemeral(
     val ttl: BetaCacheControlEphemeralTtlEnum? = null
 ) : SdkResource()
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaCacheControlEphemeralTypeEnum(@JsonValue val value: String) {
     EPHEMERAL("ephemeral");
 
@@ -61,9 +51,6 @@ class BetaCacheControlEphemeralTtlEnum private constructor(
     }
 }
 
-/**
- * Typed representation of the `BetaCacheCreation` API schema.
- */
 data class BetaCacheCreation(
     /**
      * The number of input tokens used to create the 1 hour cache entry.

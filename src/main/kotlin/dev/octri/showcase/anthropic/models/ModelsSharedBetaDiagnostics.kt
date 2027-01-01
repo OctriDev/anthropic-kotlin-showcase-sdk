@@ -14,14 +14,10 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaCacheMissMessagesChanged` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaCacheMissMessagesChanged(
     /**
@@ -29,15 +25,9 @@ data class BetaCacheMissMessagesChanged(
      * request.
      */
     @JsonProperty("cache_missed_input_tokens") val cacheMissedInputTokens: Long,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaCacheMissMessagesChangedTypeEnum
 ) : SdkResource(), BetaDiagnosticsCacheMissReason
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaCacheMissMessagesChangedTypeEnum(@JsonValue val value: String) {
     MESSAGES_CHANGED("messages_changed");
 
@@ -51,9 +41,6 @@ enum class BetaCacheMissMessagesChangedTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaCacheMissModelChanged` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaCacheMissModelChanged(
     /**
@@ -61,15 +48,9 @@ data class BetaCacheMissModelChanged(
      * request.
      */
     @JsonProperty("cache_missed_input_tokens") val cacheMissedInputTokens: Long,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaCacheMissModelChangedTypeEnum
 ) : SdkResource(), BetaDiagnosticsCacheMissReason
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaCacheMissModelChangedTypeEnum(@JsonValue val value: String) {
     MODEL_CHANGED("model_changed");
 
@@ -83,20 +64,11 @@ enum class BetaCacheMissModelChangedTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaCacheMissPreviousMessageNotFound` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaCacheMissPreviousMessageNotFound(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaCacheMissPreviousMessageNotFoundTypeEnum
 ) : SdkResource(), BetaDiagnosticsCacheMissReason
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaCacheMissPreviousMessageNotFoundTypeEnum(@JsonValue val value: String) {
     PREVIOUS_MESSAGE_NOT_FOUND("previous_message_not_found");
 
@@ -110,9 +82,6 @@ enum class BetaCacheMissPreviousMessageNotFoundTypeEnum(@JsonValue val value: St
     }
 }
 
-/**
- * Typed representation of the `BetaCacheMissSystemChanged` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaCacheMissSystemChanged(
     /**
@@ -120,15 +89,9 @@ data class BetaCacheMissSystemChanged(
      * request.
      */
     @JsonProperty("cache_missed_input_tokens") val cacheMissedInputTokens: Long,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaCacheMissSystemChangedTypeEnum
 ) : SdkResource(), BetaDiagnosticsCacheMissReason
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaCacheMissSystemChangedTypeEnum(@JsonValue val value: String) {
     SYSTEM_CHANGED("system_changed");
 
@@ -142,9 +105,6 @@ enum class BetaCacheMissSystemChangedTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaCacheMissToolsChanged` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaCacheMissToolsChanged(
     /**
@@ -152,15 +112,9 @@ data class BetaCacheMissToolsChanged(
      * request.
      */
     @JsonProperty("cache_missed_input_tokens") val cacheMissedInputTokens: Long,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaCacheMissToolsChangedTypeEnum
 ) : SdkResource(), BetaDiagnosticsCacheMissReason
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaCacheMissToolsChangedTypeEnum(@JsonValue val value: String) {
     TOOLS_CHANGED("tools_changed");
 
@@ -174,20 +128,11 @@ enum class BetaCacheMissToolsChangedTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaCacheMissUnavailable` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaCacheMissUnavailable(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaCacheMissUnavailableTypeEnum
 ) : SdkResource(), BetaDiagnosticsCacheMissReason
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaCacheMissUnavailableTypeEnum(@JsonValue val value: String) {
     UNAVAILABLE("unavailable");
 

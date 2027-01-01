@@ -6,10 +6,9 @@ package dev.octri.showcase.anthropic.models
 import com.fasterxml.jackson.annotation.JsonAnyGetter
 import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonProperty
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
  * ``close_tab``'s config overrides.
@@ -599,6 +598,52 @@ data class BrowserSwitchTabConfig(
     /** The fields to send as null, such as `BrowserSwitchTabConfig::deferLoading`. Any other null is left out. */
     @get:JsonIgnore
     val clear: Set<KProperty1<BrowserSwitchTabConfig, Any?>> = emptySet()
+) : SdkResource() {
+    @JsonAnyGetter
+    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+}
+
+/**
+ * Per-member configuration for ``browser_toolset_20260801``: one optional field per member tool, keyed by the member
+ * name — the same name the member's ``tool_use`` blocks carry. Every member is an accepted key, and a member's defaults
+ * apply wherever its key is absent. Unknown keys are rejected: the field set is this toolset version's complete member
+ * set.
+ */
+data class BrowserToolsetConfigs(
+    @JsonProperty("close_tab") val closeTab: BrowserCloseTabConfig? = null,
+    @JsonProperty("double_click") val doubleClick: BrowserDoubleClickConfig? = null,
+    @JsonProperty("file_upload") val fileUpload: BrowserFileUploadConfig? = null,
+    val find: BrowserFindConfig? = null,
+    @JsonProperty("form_input") val formInput: BrowserFormInputConfig? = null,
+    @JsonProperty("get_page_text") val getPageText: BrowserGetPageTextConfig? = null,
+    @JsonProperty("hold_key") val holdKey: BrowserHoldKeyConfig? = null,
+    val hover: BrowserHoverConfig? = null,
+    @JsonProperty("javascript_exec") val javascriptExec: BrowserJavascriptExecConfig? = null,
+    val key: BrowserKeyConfig? = null,
+    @JsonProperty("left_click") val leftClick: BrowserLeftClickConfig? = null,
+    @JsonProperty("left_click_drag") val leftClickDrag: BrowserLeftClickDragConfig? = null,
+    @JsonProperty("left_mouse_down") val leftMouseDown: BrowserLeftMouseDownConfig? = null,
+    @JsonProperty("left_mouse_up") val leftMouseUp: BrowserLeftMouseUpConfig? = null,
+    @JsonProperty("list_tabs") val listTabs: BrowserListTabsConfig? = null,
+    @JsonProperty("middle_click") val middleClick: BrowserMiddleClickConfig? = null,
+    @JsonProperty("mouse_move") val mouseMove: BrowserMouseMoveConfig? = null,
+    val navigate: BrowserNavigateConfig? = null,
+    @JsonProperty("new_tab") val newTab: BrowserNewTabConfig? = null,
+    @JsonProperty("read_console") val readConsole: BrowserReadConsoleConfig? = null,
+    @JsonProperty("read_network") val readNetwork: BrowserReadNetworkConfig? = null,
+    @JsonProperty("read_page") val readPage: BrowserReadPageConfig? = null,
+    @JsonProperty("right_click") val rightClick: BrowserRightClickConfig? = null,
+    val screenshot: BrowserScreenshotConfig? = null,
+    val scroll: BrowserScrollConfig? = null,
+    @JsonProperty("scroll_to") val scrollTo: BrowserScrollToConfig? = null,
+    @JsonProperty("switch_tab") val switchTab: BrowserSwitchTabConfig? = null,
+    @JsonProperty("triple_click") val tripleClick: BrowserTripleClickConfig? = null,
+    val type: BrowserTypeConfig? = null,
+    val wait: BrowserWaitConfig? = null,
+    val zoom: BrowserZoomConfig? = null,
+    /** The fields to send as null, such as `BrowserToolsetConfigs::closeTab`. Any other null is left out. */
+    @get:JsonIgnore
+    val clear: Set<KProperty1<BrowserToolsetConfigs, Any?>> = emptySet()
 ) : SdkResource() {
     @JsonAnyGetter
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)

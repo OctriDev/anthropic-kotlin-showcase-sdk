@@ -12,27 +12,14 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaCitationsDelta` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaCitationsDelta(
-    /**
-     * Required API value serialized in the `citation` wire field.
-     */
     val citation: BetaCitationsDeltaCitation,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaCitationsDeltaTypeEnum
 ) : SdkResource(), BetaContentBlockDeltaEventDelta
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaCitationsDeltaTypeEnum(@JsonValue val value: String) {
     CITATIONS_DELTA("citations_delta");
 
@@ -46,28 +33,16 @@ enum class BetaCitationsDeltaTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaCompactionContentBlockDelta` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaCompactionContentBlockDelta(
-    /**
-     * Required `string` value serialized in the `content` wire field.
-     */
     @get:JsonInclude val content: String?,
     /**
      * Opaque metadata from prior compaction, to be round-tripped verbatim
      */
     @get:JsonInclude @JsonProperty("encrypted_content") val encryptedContent: String?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaCompactionContentBlockDeltaTypeEnum
 ) : SdkResource(), BetaContentBlockDeltaEventDelta
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaCompactionContentBlockDeltaTypeEnum(@JsonValue val value: String) {
     COMPACTION_DELTA("compaction_delta");
 
@@ -81,9 +56,6 @@ enum class BetaCompactionContentBlockDeltaTypeEnum(@JsonValue val value: String)
     }
 }
 
-/**
- * Required API value serialized in the `delta` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -109,9 +81,6 @@ sealed interface BetaContentBlockDeltaEventDelta {
     }
 }
 
-/**
- * Required API value serialized in the `content_block` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -154,24 +123,12 @@ sealed interface BetaContentBlockStartEventContentBlock {
     }
 }
 
-/**
- * Typed representation of the `BetaInputJsonContentBlockDelta` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaInputJsonContentBlockDelta(
-    /**
-     * Required `string` value serialized in the `partial_json` wire field.
-     */
     @JsonProperty("partial_json") val partialJson: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaInputJsonContentBlockDeltaTypeEnum
 ) : SdkResource(), BetaContentBlockDeltaEventDelta
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaInputJsonContentBlockDeltaTypeEnum(@JsonValue val value: String) {
     INPUT_JSON_DELTA("input_json_delta");
 
@@ -185,28 +142,13 @@ enum class BetaInputJsonContentBlockDeltaTypeEnum(@JsonValue val value: String) 
     }
 }
 
-/**
- * Typed representation of the `BetaResponseAdvisorToolResultBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseAdvisorToolResultBlock(
-    /**
-     * Required API value serialized in the `content` wire field.
-     */
     val content: BetaResponseAdvisorToolResultBlockContent,
-    /**
-     * Required `string` value serialized in the `tool_use_id` wire field.
-     */
     @JsonProperty("tool_use_id") val toolUseId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaResponseAdvisorToolResultBlockTypeEnum
 ) : SdkResource(), BetaContentBlock, BetaContentBlockStartEventContentBlock
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaResponseAdvisorToolResultBlockTypeEnum(@JsonValue val value: String) {
     ADVISOR_TOOL_RESULT("advisor_tool_result");
 
@@ -220,28 +162,13 @@ enum class BetaResponseAdvisorToolResultBlockTypeEnum(@JsonValue val value: Stri
     }
 }
 
-/**
- * Typed representation of the `BetaResponseBashCodeExecutionToolResultBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseBashCodeExecutionToolResultBlock(
-    /**
-     * Required API value serialized in the `content` wire field.
-     */
     val content: BetaResponseBashCodeExecutionToolResultBlockContent,
-    /**
-     * Required `string` value serialized in the `tool_use_id` wire field.
-     */
     @JsonProperty("tool_use_id") val toolUseId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaResponseBashCodeExecutionToolResultBlockTypeEnum
 ) : SdkResource(), BetaContentBlock, BetaContentBlockStartEventContentBlock
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaResponseBashCodeExecutionToolResultBlockTypeEnum(@JsonValue val value: String) {
     BASH_CODE_EXECUTION_TOOL_RESULT("bash_code_execution_tool_result");
 
@@ -255,28 +182,13 @@ enum class BetaResponseBashCodeExecutionToolResultBlockTypeEnum(@JsonValue val v
     }
 }
 
-/**
- * Typed representation of the `BetaResponseCodeExecutionToolResultBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseCodeExecutionToolResultBlock(
-    /**
-     * Required API value serialized in the `content` wire field.
-     */
     val content: BetaResponseCodeExecutionToolResultBlockContent,
-    /**
-     * Required `string` value serialized in the `tool_use_id` wire field.
-     */
     @JsonProperty("tool_use_id") val toolUseId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaResponseCodeExecutionToolResultBlockTypeEnum
 ) : SdkResource(), BetaContentBlock, BetaContentBlockStartEventContentBlock
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaResponseCodeExecutionToolResultBlockTypeEnum(@JsonValue val value: String) {
     CODE_EXECUTION_TOOL_RESULT("code_execution_tool_result");
 
@@ -305,15 +217,9 @@ data class BetaResponseCompactionBlock(
      * Opaque metadata from prior compaction, to be round-tripped verbatim
      */
     @get:JsonInclude @JsonProperty("encrypted_content") val encryptedContent: String?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaResponseCompactionBlockTypeEnum
 ) : SdkResource(), BetaContentBlock, BetaContentBlockStartEventContentBlock
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaResponseCompactionBlockTypeEnum(@JsonValue val value: String) {
     COMPACTION("compaction");
 
@@ -332,19 +238,10 @@ enum class BetaResponseCompactionBlockTypeEnum(@JsonValue val value: String) {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseContainerUploadBlock(
-    /**
-     * Required `string` value serialized in the `file_id` wire field.
-     */
     @JsonProperty("file_id") val fileId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaResponseContainerUploadBlockTypeEnum
 ) : SdkResource(), BetaContentBlock, BetaContentBlockStartEventContentBlock
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaResponseContainerUploadBlockTypeEnum(@JsonValue val value: String) {
     CONTAINER_UPLOAD("container_upload");
 
@@ -381,15 +278,9 @@ data class BetaResponseFallbackBlock(
      * What caused the `from` model to hand over at this hop.
      */
     val trigger: BetaFallbackRefusalTrigger,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaResponseFallbackBlockTypeEnum
 ) : SdkResource(), BetaContentBlock, BetaContentBlockStartEventContentBlock
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaResponseFallbackBlockTypeEnum(@JsonValue val value: String) {
     FALLBACK("fallback");
 
@@ -403,32 +294,14 @@ enum class BetaResponseFallbackBlockTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaResponseMCPToolResultBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseMCPToolResultBlock(
-    /**
-     * Required API value serialized in the `content` wire field.
-     */
     val content: BetaResponseMCPToolResultBlockContent,
-    /**
-     * Required `boolean` value serialized in the `is_error` wire field.
-     */
     @JsonProperty("is_error") val isError: Boolean,
-    /**
-     * Required `string` value serialized in the `tool_use_id` wire field.
-     */
     @JsonProperty("tool_use_id") val toolUseId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaResponseMCPToolResultBlockTypeEnum
 ) : SdkResource(), BetaContentBlock, BetaContentBlockStartEventContentBlock
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaResponseMCPToolResultBlockTypeEnum(@JsonValue val value: String) {
     MCP_TOOL_RESULT("mcp_tool_result");
 
@@ -442,18 +315,9 @@ enum class BetaResponseMCPToolResultBlockTypeEnum(@JsonValue val value: String) 
     }
 }
 
-/**
- * Typed representation of the `BetaResponseMCPToolUseBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseMCPToolUseBlock(
-    /**
-     * Required `string` value serialized in the `id` wire field.
-     */
     val id: String,
-    /**
-     * Required object value serialized in the `input` wire field.
-     */
     val input: Map<String, Any>,
     /**
      * The name of the MCP tool
@@ -463,15 +327,9 @@ data class BetaResponseMCPToolUseBlock(
      * The name of the MCP server
      */
     @JsonProperty("server_name") val serverName: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaResponseMCPToolUseBlockTypeEnum
 ) : SdkResource(), BetaContentBlock, BetaContentBlockStartEventContentBlock
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaResponseMCPToolUseBlockTypeEnum(@JsonValue val value: String) {
     MCP_TOOL_USE("mcp_tool_use");
 
@@ -485,9 +343,6 @@ enum class BetaResponseMCPToolUseBlockTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaResponseRedactedThinkingBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseRedactedThinkingBlock(
     /**
@@ -496,15 +351,9 @@ data class BetaResponseRedactedThinkingBlock(
      * back to the API unchanged when continuing a multi-turn conversation. See extended thinking for details.
      */
     val data: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaResponseRedactedThinkingBlockTypeEnum
 ) : SdkResource(), BetaContentBlock, BetaContentBlockStartEventContentBlock
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaResponseRedactedThinkingBlockTypeEnum(@JsonValue val value: String) {
     REDACTED_THINKING("redacted_thinking");
 
@@ -518,36 +367,15 @@ enum class BetaResponseRedactedThinkingBlockTypeEnum(@JsonValue val value: Strin
     }
 }
 
-/**
- * Typed representation of the `BetaResponseServerToolUseBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseServerToolUseBlock(
-    /**
-     * Required `string` value serialized in the `id` wire field.
-     */
     val id: String,
-    /**
-     * Required object value serialized in the `input` wire field.
-     */
     val input: Map<String, Any>,
-    /**
-     * Required enumerated value serialized in the `name` wire field.
-     */
     val name: BetaResponseServerToolUseBlockNameEnum,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaResponseServerToolUseBlockTypeEnum,
-    /**
-     * Optional API value serialized in the `caller` wire field.
-     */
     val caller: BetaResponseServerToolUseBlockCaller? = null
 ) : SdkResource(), BetaContentBlock, BetaContentBlockStartEventContentBlock
 
-/**
- * Required enumerated value serialized in the `name` wire field.
- */
 class BetaResponseServerToolUseBlockNameEnum private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -571,9 +399,6 @@ class BetaResponseServerToolUseBlockNameEnum private constructor(
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaResponseServerToolUseBlockTypeEnum(@JsonValue val value: String) {
     SERVER_TOOL_USE("server_tool_use");
 
@@ -587,9 +412,6 @@ enum class BetaResponseServerToolUseBlockTypeEnum(@JsonValue val value: String) 
     }
 }
 
-/**
- * Typed representation of the `BetaResponseTextBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseTextBlock(
     /**
@@ -598,19 +420,10 @@ data class BetaResponseTextBlock(
      * results in `content_block_location`.
      */
     @get:JsonInclude val citations: List<BetaResponseTextBlockCitationsItem>?,
-    /**
-     * Required `string` value serialized in the `text` wire field.
-     */
     val text: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaResponseTextBlockTypeEnum
 ) : SdkResource(), BetaContentBlock, BetaContentBlockStartEventContentBlock
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaResponseTextBlockTypeEnum(@JsonValue val value: String) {
     TEXT("text");
 
@@ -624,30 +437,206 @@ enum class BetaResponseTextBlockTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaResponseTextEditorCodeExecutionToolResultBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseTextEditorCodeExecutionToolResultBlock(
-    /**
-     * Required API value serialized in the `content` wire field.
-     */
     val content: BetaResponseTextEditorCodeExecutionToolResultBlockContent,
-    /**
-     * Required `string` value serialized in the `tool_use_id` wire field.
-     */
     @JsonProperty("tool_use_id") val toolUseId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaResponseTextEditorCodeExecutionToolResultBlockTypeEnum
 ) : SdkResource(), BetaContentBlock, BetaContentBlockStartEventContentBlock
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaResponseTextEditorCodeExecutionToolResultBlockTypeEnum(@JsonValue val value: String) {
     TEXT_EDITOR_CODE_EXECUTION_TOOL_RESULT("text_editor_code_execution_tool_result");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaResponseThinkingBlock(
+    /**
+     * A value used to verify that this thinking block was generated by Claude when it is passed back to the API. This
+     * is an opaque field and should not be interpreted or parsed. When passing thinking blocks back to the API
+     * (required when using tools with extended thinking), pass them back exactly as received, with this field intact.
+     * See extended thinking for details.
+     */
+    val signature: String,
+    /**
+     * The text of Claude's thinking process for this block.
+     */
+    val thinking: String,
+    val type: BetaResponseThinkingBlockTypeEnum
+) : SdkResource(), BetaContentBlock, BetaContentBlockStartEventContentBlock
+
+enum class BetaResponseThinkingBlockTypeEnum(@JsonValue val value: String) {
+    THINKING("thinking");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaResponseToolSearchToolResultBlock(
+    val content: BetaResponseToolSearchToolResultBlockContent,
+    @JsonProperty("tool_use_id") val toolUseId: String,
+    val type: BetaResponseToolSearchToolResultBlockTypeEnum
+) : SdkResource(), BetaContentBlock, BetaContentBlockStartEventContentBlock
+
+enum class BetaResponseToolSearchToolResultBlockTypeEnum(@JsonValue val value: String) {
+    TOOL_SEARCH_TOOL_RESULT("tool_search_tool_result");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaResponseToolUseBlock(
+    val id: String,
+    val input: Map<String, Any>,
+    val name: String,
+    val type: BetaResponseToolUseBlockTypeEnum,
+    val caller: BetaResponseToolUseBlockCaller? = null,
+    /**
+     * For a toolset member tool_use, the toolset family.
+     */
+    @JsonProperty("toolset_name") val toolsetName: String? = null
+) : SdkResource(), BetaContentBlock, BetaContentBlockStartEventContentBlock
+
+enum class BetaResponseToolUseBlockTypeEnum(@JsonValue val value: String) {
+    TOOL_USE("tool_use");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaResponseWebFetchToolResultBlock(
+    val content: BetaResponseWebFetchToolResultBlockContent,
+    @JsonProperty("tool_use_id") val toolUseId: String,
+    val type: BetaResponseWebFetchToolResultBlockTypeEnum,
+    val caller: BetaResponseWebFetchToolResultBlockCaller? = null
+) : SdkResource(), BetaContentBlock, BetaContentBlockStartEventContentBlock
+
+enum class BetaResponseWebFetchToolResultBlockTypeEnum(@JsonValue val value: String) {
+    WEB_FETCH_TOOL_RESULT("web_fetch_tool_result");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaResponseWebSearchToolResultBlock(
+    val content: BetaResponseWebSearchToolResultBlockContent,
+    @JsonProperty("tool_use_id") val toolUseId: String,
+    val type: BetaResponseWebSearchToolResultBlockTypeEnum,
+    val caller: BetaResponseWebSearchToolResultBlockCaller? = null
+) : SdkResource(), BetaContentBlock, BetaContentBlockStartEventContentBlock
+
+enum class BetaResponseWebSearchToolResultBlockTypeEnum(@JsonValue val value: String) {
+    WEB_SEARCH_TOOL_RESULT("web_search_tool_result");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaSignatureContentBlockDelta(
+    /**
+     * The `signature` for this thinking block: an opaque value used to verify that the block was generated by Claude
+     * when it is passed back to the API. Delivered in a `signature_delta` event just before the block's
+     * `content_block_stop` event.
+     */
+    val signature: String,
+    val type: BetaSignatureContentBlockDeltaTypeEnum
+) : SdkResource(), BetaContentBlockDeltaEventDelta
+
+enum class BetaSignatureContentBlockDeltaTypeEnum(@JsonValue val value: String) {
+    SIGNATURE_DELTA("signature_delta");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaTextContentBlockDelta(
+    val text: String,
+    val type: BetaTextContentBlockDeltaTypeEnum
+) : SdkResource(), BetaContentBlockDeltaEventDelta
+
+enum class BetaTextContentBlockDeltaTypeEnum(@JsonValue val value: String) {
+    TEXT_DELTA("text_delta");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaThinkingContentBlockDelta(
+    /**
+     * Per-frame increment of a coarse, running estimate of the tokens this thinking block has produced so far. Present
+     * whenever the `thinking-token-count-2026-05-13` beta is set; `null` unless `thinking.display` resolves to
+     * `"omitted"` and a count is due this frame. Sum the increments across `thinking_delta` frames on this block for a
+     * progress indicator. Each increment is a non-negative multiple of a fixed quantum and the cadence is rate-limited,
+     * so this is a deliberately lossy…
+     */
+    @get:JsonInclude @JsonProperty("estimated_tokens") val estimatedTokens: Long?,
+    /**
+     * The incremental `thinking` text for this content block. Concatenate the `thinking` values of successive
+     * `thinking_delta` events to assemble the block's full `thinking` value.
+     */
+    val thinking: String,
+    val type: BetaThinkingContentBlockDeltaTypeEnum
+) : SdkResource(), BetaContentBlockDeltaEventDelta
+
+enum class BetaThinkingContentBlockDeltaTypeEnum(@JsonValue val value: String) {
+    THINKING_DELTA("thinking_delta");
 
     override fun toString() = value
 

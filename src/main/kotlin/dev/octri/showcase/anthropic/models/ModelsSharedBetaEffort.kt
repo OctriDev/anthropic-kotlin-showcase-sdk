@@ -4,7 +4,6 @@
 package dev.octri.showcase.anthropic.models
 
 import com.fasterxml.jackson.annotation.JsonInclude
-
 import dev.octri.showcase.anthropic.SdkResource
 
 /**

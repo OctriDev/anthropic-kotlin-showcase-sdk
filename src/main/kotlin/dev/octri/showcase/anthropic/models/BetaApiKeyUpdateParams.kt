@@ -7,14 +7,10 @@ import com.fasterxml.jackson.annotation.JsonAnyGetter
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonValue
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaApiKeyUpdateParams` API schema.
- */
 data class BetaApiKeyUpdateParams(
     /**
      * Name of the API key.
@@ -32,9 +28,6 @@ data class BetaApiKeyUpdateParams(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Optional enumerated value serialized in the `status` wire field.
- */
 class BetaApiKeyUpdateParamsStatusPresetEnum private constructor(
     @get:JsonValue val value: String,
 ) {

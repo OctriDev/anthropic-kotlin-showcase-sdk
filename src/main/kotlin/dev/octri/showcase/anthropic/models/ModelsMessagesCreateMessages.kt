@@ -12,27 +12,14 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `CitationsDelta` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CitationsDelta(
-    /**
-     * Required API value serialized in the `citation` wire field.
-     */
     val citation: CitationsDeltaCitation,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: CitationsDeltaTypeEnum
 ) : SdkResource(), ContentBlockDeltaEventDelta
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class CitationsDeltaTypeEnum(@JsonValue val value: String) {
     CITATIONS_DELTA("citations_delta");
 
@@ -46,9 +33,6 @@ enum class CitationsDeltaTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Required API value serialized in the `citation` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -73,28 +57,13 @@ sealed interface CitationsDeltaCitation {
     }
 }
 
-/**
- * Typed representation of the `ContentBlockDeltaEvent` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ContentBlockDeltaEvent(
-    /**
-     * Required API value serialized in the `delta` wire field.
-     */
     val delta: ContentBlockDeltaEventDelta,
-    /**
-     * Required `integer` value serialized in the `index` wire field.
-     */
     val index: Long,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: ContentBlockDeltaEventTypeEnum
 ) : SdkResource(), MessageStreamEvent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class ContentBlockDeltaEventTypeEnum(@JsonValue val value: String) {
     CONTENT_BLOCK_DELTA("content_block_delta");
 
@@ -108,9 +77,6 @@ enum class ContentBlockDeltaEventTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Required API value serialized in the `delta` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -135,28 +101,13 @@ sealed interface ContentBlockDeltaEventDelta {
     }
 }
 
-/**
- * Typed representation of the `ContentBlockStartEvent` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ContentBlockStartEvent(
-    /**
-     * Required API value serialized in the `content_block` wire field.
-     */
     @JsonProperty("content_block") val contentBlock: ContentBlockStartEventContentBlock,
-    /**
-     * Required `integer` value serialized in the `index` wire field.
-     */
     val index: Long,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: ContentBlockStartEventTypeEnum
 ) : SdkResource(), MessageStreamEvent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class ContentBlockStartEventTypeEnum(@JsonValue val value: String) {
     CONTENT_BLOCK_START("content_block_start");
 
@@ -170,9 +121,6 @@ enum class ContentBlockStartEventTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Required API value serialized in the `content_block` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -210,24 +158,12 @@ sealed interface ContentBlockStartEventContentBlock {
     }
 }
 
-/**
- * Typed representation of the `ContentBlockStopEvent` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ContentBlockStopEvent(
-    /**
-     * Required `integer` value serialized in the `index` wire field.
-     */
     val index: Long,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: ContentBlockStopEventTypeEnum
 ) : SdkResource(), MessageStreamEvent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class ContentBlockStopEventTypeEnum(@JsonValue val value: String) {
     CONTENT_BLOCK_STOP("content_block_stop");
 
@@ -241,24 +177,12 @@ enum class ContentBlockStopEventTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `InputJsonContentBlockDelta` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class InputJsonContentBlockDelta(
-    /**
-     * Required `string` value serialized in the `partial_json` wire field.
-     */
     @JsonProperty("partial_json") val partialJson: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: InputJsonContentBlockDeltaTypeEnum
 ) : SdkResource(), ContentBlockDeltaEventDelta
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class InputJsonContentBlockDeltaTypeEnum(@JsonValue val value: String) {
     INPUT_JSON_DELTA("input_json_delta");
 
@@ -272,9 +196,6 @@ enum class InputJsonContentBlockDeltaTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `MessageDelta` API schema.
- */
 data class MessageDelta(
     /**
      * Information about the container used in this request. This will be non-null if a container tool (e.g. code
@@ -286,19 +207,10 @@ data class MessageDelta(
      * detail to report.
      */
     @get:JsonInclude @JsonProperty("stop_details") val stopDetails: RefusalStopDetails?,
-    /**
-     * Required API value serialized in the `stop_reason` wire field.
-     */
     @get:JsonInclude @JsonProperty("stop_reason") val stopReason: StopReason?,
-    /**
-     * Required `string` value serialized in the `stop_sequence` wire field.
-     */
     @get:JsonInclude @JsonProperty("stop_sequence") val stopSequence: String?
 ) : SdkResource()
 
-/**
- * Typed representation of the `StopReason` API schema.
- */
 class StopReason private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -321,18 +233,9 @@ class StopReason private constructor(
     }
 }
 
-/**
- * Typed representation of the `MessageDeltaEvent` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class MessageDeltaEvent(
-    /**
-     * Required object value serialized in the `delta` wire field.
-     */
     val delta: MessageDelta,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: MessageDeltaEventTypeEnum,
     /**
      * Billing and rate-limit usage. Anthropic's API bills and rate-limits by token counts, as tokens represent the
@@ -344,9 +247,6 @@ data class MessageDeltaEvent(
     val usage: MessageDeltaUsage
 ) : SdkResource(), MessageStreamEvent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class MessageDeltaEventTypeEnum(@JsonValue val value: String) {
     MESSAGE_DELTA("message_delta");
 
@@ -360,9 +260,6 @@ enum class MessageDeltaEventTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `MessageDeltaUsage` API schema.
- */
 data class MessageDeltaUsage(
     /**
      * The cumulative number of input tokens used to create the cache entry.
@@ -392,24 +289,12 @@ data class MessageDeltaUsage(
     @get:JsonInclude @JsonProperty("server_tool_use") val serverToolUse: ServerToolUsage?
 ) : SdkResource()
 
-/**
- * Typed representation of the `MessageStartEvent` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class MessageStartEvent(
-    /**
-     * Required object value serialized in the `message` wire field.
-     */
     val message: Message,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: MessageStartEventTypeEnum
 ) : SdkResource(), MessageStreamEvent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class MessageStartEventTypeEnum(@JsonValue val value: String) {
     MESSAGE_START("message_start");
 
@@ -423,20 +308,11 @@ enum class MessageStartEventTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `MessageStopEvent` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class MessageStopEvent(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: MessageStopEventTypeEnum
 ) : SdkResource(), MessageStreamEvent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class MessageStopEventTypeEnum(@JsonValue val value: String) {
     MESSAGE_STOP("message_stop");
 
@@ -450,9 +326,6 @@ enum class MessageStopEventTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `MessageStreamEvent` API schema.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -478,9 +351,6 @@ sealed interface MessageStreamEvent {
     }
 }
 
-/**
- * Typed representation of the `SignatureContentBlockDelta` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SignatureContentBlockDelta(
     /**
@@ -489,15 +359,9 @@ data class SignatureContentBlockDelta(
      * `content_block_stop` event.
      */
     val signature: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: SignatureContentBlockDeltaTypeEnum
 ) : SdkResource(), ContentBlockDeltaEventDelta
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class SignatureContentBlockDeltaTypeEnum(@JsonValue val value: String) {
     SIGNATURE_DELTA("signature_delta");
 
@@ -511,24 +375,12 @@ enum class SignatureContentBlockDeltaTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `TextContentBlockDelta` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class TextContentBlockDelta(
-    /**
-     * Required `string` value serialized in the `text` wire field.
-     */
     val text: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: TextContentBlockDeltaTypeEnum
 ) : SdkResource(), ContentBlockDeltaEventDelta
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class TextContentBlockDeltaTypeEnum(@JsonValue val value: String) {
     TEXT_DELTA("text_delta");
 
@@ -542,9 +394,6 @@ enum class TextContentBlockDeltaTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `ThinkingContentBlockDelta` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ThinkingContentBlockDelta(
     /**
@@ -552,15 +401,9 @@ data class ThinkingContentBlockDelta(
      * `thinking_delta` events to assemble the block's full `thinking` value.
      */
     val thinking: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: ThinkingContentBlockDeltaTypeEnum
 ) : SdkResource(), ContentBlockDeltaEventDelta
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class ThinkingContentBlockDeltaTypeEnum(@JsonValue val value: String) {
     THINKING_DELTA("thinking_delta");
 

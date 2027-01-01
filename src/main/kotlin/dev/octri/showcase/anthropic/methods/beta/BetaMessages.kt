@@ -3,6 +3,11 @@
 
 package dev.octri.showcase.anthropic.methods.beta
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.models.BetaCacheControlEphemeral
 import dev.octri.showcase.anthropic.models.BetaContextManagementConfig
@@ -26,12 +31,7 @@ import dev.octri.showcase.anthropic.models.BetaRequestMCPServerURLDefinition
 import dev.octri.showcase.anthropic.models.BetaSpeed
 import dev.octri.showcase.anthropic.models.BetaThinkingConfigParam
 import dev.octri.showcase.anthropic.models.BetaToolChoice
-import dev.octri.showcase.anthropic.ClientConfig
 import dev.octri.showcase.anthropic.models.Model
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object BetaMessages {
 
@@ -205,7 +205,6 @@ object BetaMessages {
         ).data
     }
 
-
     /** [createBetaMessages], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun createBetaMessagesWithRawResponse(
         clientConfig: ClientConfig,
@@ -243,83 +242,81 @@ object BetaMessages {
 
         if (mcpServers != null) {
             Validation.validateItems("mcp_servers", mcpServers, Validation.LengthOpts(max = 20))
-}
+        }
 
         if (temperature != null) {
             Validation.validateRange("temperature", temperature, Validation.RangeOpts(min = 0.0, max = 1.0))
-}
+        }
 
         if (topK != null) {
             Validation.validateRange("top_k", topK, Validation.RangeOpts(min = 0.0))
-}
+        }
 
         if (topP != null) {
             Validation.validateRange("top_p", topP, Validation.RangeOpts(min = 0.0, max = 1.0))
-}
+        }
 
-        return SdkClient.request<BetaMessage>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/messages?beta=true",
-            config = clientConfig,
-            body = SdkClient.bodyMap(
-                "model" to model,
-                "messages" to messages,
-                "max_tokens" to maxTokens,
-                "cache_control" to SdkClient.omitIfNull(cacheControl),
-                "container" to SdkClient.omitIfNull(container),
-                "context_management" to
-            SdkClient.omitIfNull(contextManagement),
-            "diagnostics" to SdkClient.omitIfNull(diagnostics),
-            "fallback_credit_token" to
-            SdkClient.omitIfNull(fallbackCreditToken),
-            "fallbacks" to SdkClient.omitIfNull(fallbacks),
-            "inference_geo" to SdkClient.omitIfNull(inferenceGeo),
-            "mcp_servers" to SdkClient.omitIfNull(mcpServers),
-            "metadata" to SdkClient.omitIfNull(metadata),
-            "output_config" to SdkClient.omitIfNull(outputConfig),
-            "output_format" to SdkClient.omitIfNull(outputFormat),
-            "service_tier" to SdkClient.omitIfNull(serviceTier),
-            "speed" to SdkClient.omitIfNull(speed),
-            "stop_sequences" to SdkClient.omitIfNull(stopSequences),
-            "stream" to SdkClient.omitIfNull(stream),
-            "system" to SdkClient.omitIfNull(system),
-            "temperature" to SdkClient.omitIfNull(temperature),
-            "thinking" to SdkClient.omitIfNull(thinking),
-            "tool_choice" to SdkClient.omitIfNull(toolChoice),
-            "tools" to SdkClient.omitIfNull(tools),
-            "top_k" to SdkClient.omitIfNull(topK),
-            "top_p" to SdkClient.omitIfNull(topP)),
-            operationId = "createBetaMessages",
-            extraHeaders = SdkClient.headers(
-                "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-                "anthropic-user-profile-id" to SdkClient.headerValue(anthropicUserProfileId, false),
-                "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-            ),
-            options = options,
-            errors = mapOf(
-                "400" to BetaErrorResponse::class.java,
-                "401" to BetaErrorResponse::class.java,
-                "403" to BetaErrorResponse::class.java,
-                "404" to BetaErrorResponse::class.java,
-                "408" to BetaErrorResponse::class.java,
-                "409" to BetaErrorResponse::class.java,
-                "412" to BetaErrorResponse::class.java,
-                "413" to BetaErrorResponse::class.java,
-                "429" to BetaErrorResponse::class.java,
-                "431" to BetaErrorResponse::class.java,
-                "499" to BetaErrorResponse::class.java,
-                "500" to BetaErrorResponse::class.java,
-                "501" to BetaErrorResponse::class.java,
-                "503" to BetaErrorResponse::class.java,
-                "504" to BetaErrorResponse::class.java,
-                "529" to BetaErrorResponse::class.java
-            )))
+        return SdkClient.request<BetaMessage>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/messages?beta=true",
+                config = clientConfig,
+                body = SdkClient.bodyMap(
+                    "model" to model,
+                    "messages" to messages,
+                    "max_tokens" to maxTokens,
+                    "cache_control" to SdkClient.omitIfNull(cacheControl),
+                    "container" to SdkClient.omitIfNull(container),
+                    "context_management" to
+                            SdkClient.omitIfNull(contextManagement),
+                            "diagnostics" to SdkClient.omitIfNull(diagnostics),
+                            "fallback_credit_token" to
+                            SdkClient.omitIfNull(fallbackCreditToken),
+                            "fallbacks" to SdkClient.omitIfNull(fallbacks),
+                            "inference_geo" to SdkClient.omitIfNull(inferenceGeo),
+                            "mcp_servers" to SdkClient.omitIfNull(mcpServers),
+                            "metadata" to SdkClient.omitIfNull(metadata),
+                            "output_config" to SdkClient.omitIfNull(outputConfig),
+                            "output_format" to SdkClient.omitIfNull(outputFormat),
+                            "service_tier" to SdkClient.omitIfNull(serviceTier),
+                            "speed" to SdkClient.omitIfNull(speed),
+                            "stop_sequences" to SdkClient.omitIfNull(stopSequences),
+                            "stream" to SdkClient.omitIfNull(stream),
+                            "system" to SdkClient.omitIfNull(system),
+                            "temperature" to SdkClient.omitIfNull(temperature),
+                            "thinking" to SdkClient.omitIfNull(thinking),
+                            "tool_choice" to SdkClient.omitIfNull(toolChoice),
+                            "tools" to SdkClient.omitIfNull(tools),
+                            "top_k" to SdkClient.omitIfNull(topK),
+                            "top_p" to SdkClient.omitIfNull(topP)),
+                operationId = "createBetaMessages",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-user-profile-id" to SdkClient.headerValue(anthropicUserProfileId, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Count the number of tokens in a Message. The Token Count API can be used to count the number of tokens in a
@@ -417,7 +414,6 @@ object BetaMessages {
         ).data
     }
 
-
     /**
      * [countBetaMessagesTokens], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
      */
@@ -442,57 +438,54 @@ object BetaMessages {
     ): SdkResponse<BetaCountMessageTokensResponse> {
         if (mcpServers != null) {
             Validation.validateItems("mcp_servers", mcpServers, Validation.LengthOpts(max = 20))
-}
+        }
 
-        return SdkClient.request<BetaCountMessageTokensResponse>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/messages/count_tokens?beta=true",
-            config = clientConfig,
-            body = SdkClient.bodyMap(
-                "messages" to messages,
-                "model" to model,
-                "cache_control" to SdkClient.omitIfNull(cacheControl),
-                "context_management" to
-            SdkClient.omitIfNull(contextManagement),
-            "mcp_servers" to SdkClient.omitIfNull(mcpServers),
-            "output_config" to SdkClient.omitIfNull(outputConfig),
-            "output_format" to SdkClient.omitIfNull(outputFormat),
-            "speed" to SdkClient.omitIfNull(speed),
-            "system" to SdkClient.omitIfNull(system),
-            "thinking" to SdkClient.omitIfNull(thinking),
-            "tool_choice" to SdkClient.omitIfNull(toolChoice),
-            "tools" to SdkClient.omitIfNull(tools)),
-            operationId = "countBetaMessagesTokens",
-            extraHeaders = SdkClient.headers(
-                "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-                "anthropic-user-profile-id" to SdkClient.headerValue(anthropicUserProfileId, false),
-                "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-            ),
-            options = options,
-            errors = mapOf(
-                "400" to BetaErrorResponse::class.java,
-                "401" to BetaErrorResponse::class.java,
-                "403" to BetaErrorResponse::class.java,
-                "404" to BetaErrorResponse::class.java,
-                "408" to BetaErrorResponse::class.java,
-                "409" to BetaErrorResponse::class.java,
-                "412" to BetaErrorResponse::class.java,
-                "413" to BetaErrorResponse::class.java,
-                "429" to BetaErrorResponse::class.java,
-                "431" to BetaErrorResponse::class.java,
-                "499" to BetaErrorResponse::class.java,
-                "500" to BetaErrorResponse::class.java,
-                "501" to BetaErrorResponse::class.java,
-                "503" to BetaErrorResponse::class.java,
-                "504" to BetaErrorResponse::class.java,
-                "529" to BetaErrorResponse::class.java
-            )))
+        return SdkClient.request<BetaCountMessageTokensResponse>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/messages/count_tokens?beta=true",
+                config = clientConfig,
+                body = SdkClient.bodyMap(
+                    "messages" to messages,
+                    "model" to model,
+                    "cache_control" to SdkClient.omitIfNull(cacheControl),
+                    "context_management" to
+                            SdkClient.omitIfNull(contextManagement),
+                            "mcp_servers" to SdkClient.omitIfNull(mcpServers),
+                            "output_config" to SdkClient.omitIfNull(outputConfig),
+                            "output_format" to SdkClient.omitIfNull(outputFormat),
+                            "speed" to SdkClient.omitIfNull(speed),
+                            "system" to SdkClient.omitIfNull(system),
+                            "thinking" to SdkClient.omitIfNull(thinking),
+                            "tool_choice" to SdkClient.omitIfNull(toolChoice),
+                            "tools" to SdkClient.omitIfNull(tools)),
+                operationId = "countBetaMessagesTokens",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-user-profile-id" to SdkClient.headerValue(anthropicUserProfileId, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
-
 
 }

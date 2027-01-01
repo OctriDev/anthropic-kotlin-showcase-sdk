@@ -3,20 +3,20 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.BetaApproveSpendLimitIncreaseRequestParamsPeriodPresetEnum
 import dev.octri.showcase.anthropic.models.BetaApproveSpendLimitIncreaseRequestResponse
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaSpendLimitIncreaseRequestListResponse
 import dev.octri.showcase.anthropic.models.BetaSpendLimitIncreaseRequestSchema
-import dev.octri.showcase.anthropic.ClientConfig
 import dev.octri.showcase.anthropic.models.ListBetaOrganizationsSpendLimitIncreaseRequestsStatus
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object BetaOrganizationsSpendLimitIncreaseRequests {
 
@@ -38,7 +38,6 @@ object BetaOrganizationsSpendLimitIncreaseRequests {
         ).data
     }
 
-
     /**
      * [retrieveBetaOrganizationsSpendLimitIncreaseRequests], returning the [SdkResponse] envelope: status code,
      * headers, request ID and latency.
@@ -48,37 +47,35 @@ object BetaOrganizationsSpendLimitIncreaseRequests {
         spendLimitIncreaseRequestId: String,
         options: RequestOptions? = null
     ): SdkResponse<BetaSpendLimitIncreaseRequestSchema> {
-        return SdkClient.request<BetaSpendLimitIncreaseRequestSchema>(SdkClient.RequestSpec(
-            "GET",
-            "/v1/organizations/spend_limit_increase_requests" +
-    "/${SdkClient.encodePathSegment(spendLimitIncreaseRequestId, name = "spend_limit_increase_request_id")}?beta=true",
-    config = clientConfig,
-    operationId = "retrieveBetaOrganizationsSpendLimitIncreaseRequests",
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java,
-        "529" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaSpendLimitIncreaseRequestSchema>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/organizations/spend_limit_increase_requests" +
+                    "/${SdkClient.encodePathSegment(spendLimitIncreaseRequestId, name = "spend_limit_increase_request_id")}?beta=true",
+                config = clientConfig,
+                operationId = "retrieveBetaOrganizationsSpendLimitIncreaseRequests",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Denies a pending spend limit increase request and records the request as denied. Denying an already-denied
@@ -89,8 +86,6 @@ object BetaOrganizationsSpendLimitIncreaseRequests {
      * returns 400. Anthropic emails the requester unless `suppress_notification` is set.
      *
      * @param spendLimitIncreaseRequestId ID of the spend limit increase request.
-     * @param suppressNotification Optional `boolean` value serialized in the
-     *   `suppress_notification` wire field.
      */
     fun denyBetaOrganizationsSpendLimitIncreaseRequests(
         clientConfig: ClientConfig,
@@ -106,7 +101,6 @@ object BetaOrganizationsSpendLimitIncreaseRequests {
         ).data
     }
 
-
     /**
      * [denyBetaOrganizationsSpendLimitIncreaseRequests], returning the [SdkResponse] envelope: status code, headers,
      * request ID and latency.
@@ -117,38 +111,38 @@ object BetaOrganizationsSpendLimitIncreaseRequests {
         suppressNotification: Boolean? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaSpendLimitIncreaseRequestSchema> {
-        return SdkClient.request<BetaSpendLimitIncreaseRequestSchema>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/organizations/spend_limit_increase_requests" +
-    "/${SdkClient.encodePathSegment(spendLimitIncreaseRequestId, name = "spend_limit_increase_request_id")}" +
-    "/deny?beta=true", config = clientConfig, body = SdkClient.bodyMap("suppress_notification" to
-        SdkClient.omitIfNull(suppressNotification)),
-        operationId = "denyBetaOrganizationsSpendLimitIncreaseRequests",
-        options = options,
-        errors = mapOf(
-            "400" to BetaErrorResponse::class.java,
-            "401" to BetaErrorResponse::class.java,
-            "403" to BetaErrorResponse::class.java,
-            "404" to BetaErrorResponse::class.java,
-            "408" to BetaErrorResponse::class.java,
-            "409" to BetaErrorResponse::class.java,
-            "412" to BetaErrorResponse::class.java,
-            "413" to BetaErrorResponse::class.java,
-            "429" to BetaErrorResponse::class.java,
-            "431" to BetaErrorResponse::class.java,
-            "499" to BetaErrorResponse::class.java,
-            "500" to BetaErrorResponse::class.java,
-            "501" to BetaErrorResponse::class.java,
-            "503" to BetaErrorResponse::class.java,
-            "504" to BetaErrorResponse::class.java,
-            "529" to BetaErrorResponse::class.java
-        )))
+        return SdkClient.request<BetaSpendLimitIncreaseRequestSchema>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/organizations/spend_limit_increase_requests" +
+                    "/${SdkClient.encodePathSegment(spendLimitIncreaseRequestId, name = "spend_limit_increase_request_id")}" +
+                    "/deny?beta=true",
+                config = clientConfig,
+                body = SdkClient.bodyMap("suppress_notification" to
+                        SdkClient.omitIfNull(suppressNotification)),
+                operationId = "denyBetaOrganizationsSpendLimitIncreaseRequests",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Approves a pending spend limit increase request and creates a per-user spend limit for the requester. Supply
@@ -162,9 +156,6 @@ object BetaOrganizationsSpendLimitIncreaseRequests {
      * @param spendLimitIncreaseRequestId ID of the spend limit increase request.
      * @param amount New per-user spend limit as a non-negative integer decimal
      *   string (minor units).
-     * @param period Optional API value serialized in the `period` wire field.
-     * @param suppressNotification Optional `boolean` value serialized in the
-     *   `suppress_notification` wire field.
      */
     fun approveBetaOrganizationsSpendLimitIncreaseRequests(
         clientConfig: ClientConfig,
@@ -184,7 +175,6 @@ object BetaOrganizationsSpendLimitIncreaseRequests {
         ).data
     }
 
-
     /**
      * [approveBetaOrganizationsSpendLimitIncreaseRequests], returning the [SdkResponse] envelope: status code, headers,
      * request ID and latency.
@@ -197,41 +187,41 @@ object BetaOrganizationsSpendLimitIncreaseRequests {
         suppressNotification: Boolean? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaApproveSpendLimitIncreaseRequestResponse> {
-        return SdkClient.request<BetaApproveSpendLimitIncreaseRequestResponse>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/organizations/spend_limit_increase_requests" +
-    "/${SdkClient.encodePathSegment(spendLimitIncreaseRequestId, name = "spend_limit_increase_request_id")}" +
-    "/approve?beta=true", config = clientConfig, body = SdkClient.bodyMap(
-        "amount" to amount,
-        "period" to SdkClient.omitIfNull(period),
-        "suppress_notification" to
-        SdkClient.omitIfNull(suppressNotification)),
-        operationId = "approveBetaOrganizationsSpendLimitIncreaseRequests",
-        options = options,
-        errors = mapOf(
-            "400" to BetaErrorResponse::class.java,
-            "401" to BetaErrorResponse::class.java,
-            "403" to BetaErrorResponse::class.java,
-            "404" to BetaErrorResponse::class.java,
-            "408" to BetaErrorResponse::class.java,
-            "409" to BetaErrorResponse::class.java,
-            "412" to BetaErrorResponse::class.java,
-            "413" to BetaErrorResponse::class.java,
-            "429" to BetaErrorResponse::class.java,
-            "431" to BetaErrorResponse::class.java,
-            "499" to BetaErrorResponse::class.java,
-            "500" to BetaErrorResponse::class.java,
-            "501" to BetaErrorResponse::class.java,
-            "503" to BetaErrorResponse::class.java,
-            "504" to BetaErrorResponse::class.java,
-            "529" to BetaErrorResponse::class.java
-        )))
+        return SdkClient.request<BetaApproveSpendLimitIncreaseRequestResponse>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/organizations/spend_limit_increase_requests" +
+                    "/${SdkClient.encodePathSegment(spendLimitIncreaseRequestId, name = "spend_limit_increase_request_id")}" +
+                    "/approve?beta=true",
+                config = clientConfig,
+                body = SdkClient.bodyMap(
+                    "amount" to amount,
+                    "period" to SdkClient.omitIfNull(period),
+                    "suppress_notification" to
+                            SdkClient.omitIfNull(suppressNotification)),
+                operationId = "approveBetaOrganizationsSpendLimitIncreaseRequests",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Lists spend limit increase requests, ordered from most recent to oldest. Filter by request status or requester,
@@ -263,7 +253,6 @@ object BetaOrganizationsSpendLimitIncreaseRequests {
         ).data
     }
 
-
     /**
      * [listBetaOrganizationsSpendLimitIncreaseRequests], returning the [SdkResponse] envelope: status code, headers,
      * request ID and latency.
@@ -278,7 +267,7 @@ object BetaOrganizationsSpendLimitIncreaseRequests {
     ): SdkResponse<BetaSpendLimitIncreaseRequestListResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
-}
+        }
 
         return SdkClient.request<BetaSpendLimitIncreaseRequestListResponse>(
             SdkClient.RequestSpec(
@@ -314,11 +303,6 @@ object BetaOrganizationsSpendLimitIncreaseRequests {
             )
         )
     }
-
-
-
-
-
 
     /**
      * Lists spend limit increase requests, ordered from most recent to oldest. Filter by request status or requester,
@@ -367,8 +351,5 @@ object BetaOrganizationsSpendLimitIncreaseRequests {
         val next = answer.nextPage?.takeIf { it.isNotEmpty() }
         Triple(answer, found, next)
     }
-
-
-
 
 }

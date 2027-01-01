@@ -15,23 +15,13 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaAllThinkingTurns` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaAllThinkingTurns(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaAllThinkingTurnsTypeEnum
 ) : SdkResource(), BetaClearThinking20251015KeepChoice
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaAllThinkingTurnsTypeEnum(@JsonValue val value: String) {
     ALL("all");
 
@@ -87,9 +77,6 @@ sealed interface BetaClearThinking20251015Keep {
     }
 }
 
-/**
- * Optional API value serialized in the `keep` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -171,24 +158,12 @@ sealed interface BetaClearToolUses20250919Trigger {
     }
 }
 
-/**
- * Typed representation of the `BetaInputTokensTrigger` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaInputTokensTrigger(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaInputTokensTriggerTypeEnum,
-    /**
-     * Required `integer` value serialized in the `value` wire field.
-     */
     val value: Long
 ) : SdkResource(), BetaClearToolUses20250919Trigger
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaInputTokensTriggerTypeEnum(@JsonValue val value: String) {
     INPUT_TOKENS("input_tokens");
 
@@ -202,24 +177,12 @@ enum class BetaInputTokensTriggerTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaThinkingTurns` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaThinkingTurns(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaThinkingTurnsTypeEnum,
-    /**
-     * Required `integer` value serialized in the `value` wire field.
-     */
     val value: Long
 ) : SdkResource(), BetaClearThinking20251015KeepChoice
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaThinkingTurnsTypeEnum(@JsonValue val value: String) {
     THINKING_TURNS("thinking_turns");
 
@@ -233,24 +196,12 @@ enum class BetaThinkingTurnsTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaToolUsesTrigger` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaToolUsesTrigger(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaToolUsesTriggerTypeEnum,
-    /**
-     * Required `integer` value serialized in the `value` wire field.
-     */
     val value: Long
 ) : SdkResource(), BetaClearToolUses20250919Trigger
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaToolUsesTriggerTypeEnum(@JsonValue val value: String) {
     TOOL_USES("tool_uses");
 

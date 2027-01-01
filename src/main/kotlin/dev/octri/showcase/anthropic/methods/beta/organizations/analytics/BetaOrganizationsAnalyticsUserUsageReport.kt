@@ -3,6 +3,12 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations.analytics
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.BetaAnalyticsProductFilter
 import dev.octri.showcase.anthropic.models.BetaAnalyticsSortOrder
 import dev.octri.showcase.anthropic.models.BetaAnalyticsUsageUsersItem
@@ -11,17 +17,11 @@ import dev.octri.showcase.anthropic.models.BetaAnalyticsUsageUsersResponse
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaInferenceGeoFilter
 import dev.octri.showcase.anthropic.models.BetaMessagesUsageReportContextWindow
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
 import dev.octri.showcase.anthropic.models.RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPresetEnum
 import dev.octri.showcase.anthropic.models.RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy
 import dev.octri.showcase.anthropic.models.RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 import java.time.OffsetDateTime
 
 object BetaOrganizationsAnalyticsUserUsageReport {
@@ -120,7 +120,6 @@ object BetaOrganizationsAnalyticsUserUsageReport {
         ).data
     }
 
-
     /**
      * [retrieveBetaOrganizationsAnalyticsUserUsageReport], returning the [SdkResponse] envelope: status code, headers,
      * request ID and latency.
@@ -150,94 +149,92 @@ object BetaOrganizationsAnalyticsUserUsageReport {
 
         if (products != null) {
             Validation.validateItems("products[]", products, Validation.LengthOpts(max = 100))
-}
+        }
 
         if (models != null) {
             Validation.validateItems("models[]", models, Validation.LengthOpts(max = 100))
-}
+        }
 
         if (contextWindows != null) {
             Validation.validateItems("context_windows[]", contextWindows, Validation.LengthOpts(max = 100))
-}
+        }
 
         if (inferenceGeos != null) {
             Validation.validateItems("inference_geos[]", inferenceGeos, Validation.LengthOpts(max = 100))
-}
+        }
 
         if (speeds != null) {
             Validation.validateItems("speeds[]", speeds, Validation.LengthOpts(max = 100))
-}
+        }
 
         if (slackChannelIds != null) {
             Validation.validateItems("slack_channel_ids[]", slackChannelIds, Validation.LengthOpts(max = 100))
-}
+        }
 
         if (rbacGroupIds != null) {
             Validation.validateItems("rbac_group_ids[]", rbacGroupIds, Validation.LengthOpts(max = 100))
-}
+        }
 
         if (userIds != null) {
             Validation.validateItems("user_ids[]", userIds, Validation.LengthOpts(max = 100))
-}
+        }
 
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
-}
+        }
 
         if (groupBy != null) {
             Validation.validateItems("group_by[]", groupBy, Validation.LengthOpts(max = 100))
-}
+        }
 
-        return SdkClient.request<BetaAnalyticsUsageUsersResponse>(SdkClient.RequestSpec(
-            "GET",
-            "/v1/organizations/analytics/user_usage_report?beta=true",
-            config = clientConfig,
-            query = mapOf("starting_at" to
-        SdkClient.queryValue(startingAt, format = "date-time"),
-        "ending_at" to SdkClient.queryValue(endingAt),
-        "products[]" to SdkClient.queryValue(products),
-        "models[]" to SdkClient.queryValue(models),
-        "context_windows[]" to SdkClient.queryValue(contextWindows),
-        "inference_geos[]" to SdkClient.queryValue(inferenceGeos),
-        "speeds[]" to SdkClient.queryValue(speeds),
-        "slack_channel_ids[]" to
-        SdkClient.queryValue(slackChannelIds),
-        "rbac_group_ids[]" to SdkClient.queryValue(rbacGroupIds),
-        "user_ids[]" to SdkClient.queryValue(userIds),
-        "bucket_width" to SdkClient.queryValue(bucketWidth),
-        "order" to SdkClient.queryValue(order),
-        "exclude_deleted_users" to
-        SdkClient.queryValue(excludeDeletedUsers),
-        "limit" to SdkClient.queryValue(limit),
-        "page" to SdkClient.queryValue(page),
-        "order_by" to SdkClient.queryValue(orderBy),
-        "group_by[]" to SdkClient.queryValue(groupBy)),
-        operationId = "retrieveBetaOrganizationsAnalyticsUserUsageReport",
-        options = options,
-        errors = mapOf(
-            "400" to BetaErrorResponse::class.java,
-            "401" to BetaErrorResponse::class.java,
-            "403" to BetaErrorResponse::class.java,
-            "404" to BetaErrorResponse::class.java,
-            "408" to BetaErrorResponse::class.java,
-            "409" to BetaErrorResponse::class.java,
-            "412" to BetaErrorResponse::class.java,
-            "413" to BetaErrorResponse::class.java,
-            "429" to BetaErrorResponse::class.java,
-            "431" to BetaErrorResponse::class.java,
-            "499" to BetaErrorResponse::class.java,
-            "500" to BetaErrorResponse::class.java,
-            "501" to BetaErrorResponse::class.java,
-            "503" to BetaErrorResponse::class.java,
-            "504" to BetaErrorResponse::class.java,
-            "529" to BetaErrorResponse::class.java
-        )))
+        return SdkClient.request<BetaAnalyticsUsageUsersResponse>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/organizations/analytics/user_usage_report?beta=true",
+                config = clientConfig,
+                query = mapOf("starting_at" to
+                        SdkClient.queryValue(startingAt, format = "date-time"),
+                        "ending_at" to SdkClient.queryValue(endingAt),
+                        "products[]" to SdkClient.queryValue(products),
+                        "models[]" to SdkClient.queryValue(models),
+                        "context_windows[]" to SdkClient.queryValue(contextWindows),
+                        "inference_geos[]" to SdkClient.queryValue(inferenceGeos),
+                        "speeds[]" to SdkClient.queryValue(speeds),
+                        "slack_channel_ids[]" to
+                        SdkClient.queryValue(slackChannelIds),
+                        "rbac_group_ids[]" to SdkClient.queryValue(rbacGroupIds),
+                        "user_ids[]" to SdkClient.queryValue(userIds),
+                        "bucket_width" to SdkClient.queryValue(bucketWidth),
+                        "order" to SdkClient.queryValue(order),
+                        "exclude_deleted_users" to
+                        SdkClient.queryValue(excludeDeletedUsers),
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                        "order_by" to SdkClient.queryValue(orderBy),
+                        "group_by[]" to SdkClient.queryValue(groupBy)),
+                operationId = "retrieveBetaOrganizationsAnalyticsUserUsageReport",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Get per-user token usage across a date range. Returns one row per user, ranked by the chosen token metric. Use
@@ -382,8 +379,5 @@ object BetaOrganizationsAnalyticsUserUsageReport {
         val next = if (answer.hasMore) answer.nextPage?.takeIf { it.isNotEmpty() } else null
         Triple(answer, found, next)
     }
-
-
-
 
 }

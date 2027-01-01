@@ -7,13 +7,9 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Typed representation of the `BetaInviteSchema` API schema.
- */
 data class BetaInviteSchema(
     /**
      * RFC 3339 datetime string indicating when the Invite was accepted, or null.
@@ -54,9 +50,6 @@ data class BetaInviteSchema(
     val type: BetaInviteSchemaTypeEnum
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaOrganizationRoleSchema` API schema.
- */
 class BetaOrganizationRoleSchema private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -81,9 +74,6 @@ class BetaOrganizationRoleSchema private constructor(
     }
 }
 
-/**
- * Typed representation of the `BetaInviteStatusSchema` API schema.
- */
 class BetaInviteStatusSchema private constructor(
     @get:JsonValue val value: String,
 ) {

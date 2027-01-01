@@ -13,19 +13,12 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `ThinkingConfigAdaptive` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ThinkingConfigAdaptive(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: ThinkingConfigAdaptiveTypeEnum,
     /**
      * Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally.
@@ -41,9 +34,6 @@ data class ThinkingConfigAdaptive(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class ThinkingConfigAdaptiveTypeEnum(@JsonValue val value: String) {
     ADAPTIVE("adaptive");
 
@@ -57,9 +47,6 @@ enum class ThinkingConfigAdaptiveTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `ThinkingDisplayMode` API schema.
- */
 class ThinkingDisplayMode private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -77,20 +64,11 @@ class ThinkingDisplayMode private constructor(
     }
 }
 
-/**
- * Typed representation of the `ThinkingConfigDisabled` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ThinkingConfigDisabled(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: ThinkingConfigDisabledTypeEnum
 ) : SdkResource(), ThinkingConfigParam
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class ThinkingConfigDisabledTypeEnum(@JsonValue val value: String) {
     DISABLED("disabled");
 
@@ -104,9 +82,6 @@ enum class ThinkingConfigDisabledTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `ThinkingConfigEnabled` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ThinkingConfigEnabled(
     /**
@@ -115,9 +90,6 @@ data class ThinkingConfigEnabled(
      * extended thinking for details.
      */
     @JsonProperty("budget_tokens") val budgetTokens: Long,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: ThinkingConfigEnabledTypeEnum,
     /**
      * Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally.
@@ -133,9 +105,6 @@ data class ThinkingConfigEnabled(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class ThinkingConfigEnabledTypeEnum(@JsonValue val value: String) {
     ENABLED("enabled");
 

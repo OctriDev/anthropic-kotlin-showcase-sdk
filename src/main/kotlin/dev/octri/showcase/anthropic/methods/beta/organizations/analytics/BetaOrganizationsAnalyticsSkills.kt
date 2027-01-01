@@ -3,19 +3,19 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations.analytics
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.BetaAnalyticsSkillActivity
 import dev.octri.showcase.anthropic.models.BetaAnalyticsSkillsResponse
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
-import dev.octri.showcase.anthropic.ClientConfig
 import dev.octri.showcase.anthropic.models.ListBetaOrganizationsAnalyticsSkillsGroupBy
 import dev.octri.showcase.anthropic.models.ListBetaOrganizationsAnalyticsSkillsOrderPresetEnum
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object BetaOrganizationsAnalyticsSkills {
 
@@ -94,7 +94,6 @@ object BetaOrganizationsAnalyticsSkills {
         ).data
     }
 
-
     /**
      * [listBetaOrganizationsAnalyticsSkills], returning the [SdkResponse] envelope: status code, headers, request ID
      * and latency.
@@ -114,11 +113,11 @@ object BetaOrganizationsAnalyticsSkills {
     ): SdkResponse<BetaAnalyticsSkillsResponse> {
         if (groupBy != null) {
             Validation.validateItems("group_by[]", groupBy, Validation.LengthOpts(max = 100))
-}
+        }
 
         if (filter != null) {
             Validation.validateItems("filter[]", filter, Validation.LengthOpts(max = 100))
-}
+        }
 
         return SdkClient.request<BetaAnalyticsSkillsResponse>(
             SdkClient.RequestSpec(
@@ -159,11 +158,6 @@ object BetaOrganizationsAnalyticsSkills {
             )
         )
     }
-
-
-
-
-
 
     /**
      * Get per-skill usage for a given day, with cursor-based pagination. Returns skill usage metrics for the
@@ -273,8 +267,5 @@ object BetaOrganizationsAnalyticsSkills {
         val next = answer.nextPage?.takeIf { it.isNotEmpty() }
         Triple(answer, found, next)
     }
-
-
-
 
 }

@@ -3,18 +3,18 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations.spendLimits
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaListEffectiveSpendLimitsResponse
 import dev.octri.showcase.anthropic.models.BetaSpendSummary
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
 import dev.octri.showcase.anthropic.models.RetrieveBetaOrganizationsSpendLimitsEffectivePeriod
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object BetaOrganizationsSpendLimitsEffective {
 
@@ -49,7 +49,6 @@ object BetaOrganizationsSpendLimitsEffective {
         ).data
     }
 
-
     /**
      * [retrieveBetaOrganizationsSpendLimitsEffective], returning the [SdkResponse] envelope: status code, headers,
      * request ID and latency.
@@ -64,15 +63,15 @@ object BetaOrganizationsSpendLimitsEffective {
     ): SdkResponse<BetaListEffectiveSpendLimitsResponse> {
         if (userIds != null) {
             Validation.validateItems("user_ids[]", userIds, Validation.LengthOpts(max = 100))
-}
+        }
 
         if (period != null) {
             Validation.validateItems("period[]", period, Validation.LengthOpts(max = 3))
-}
+        }
 
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
-}
+        }
 
         return SdkClient.request<BetaListEffectiveSpendLimitsResponse>(
             SdkClient.RequestSpec(
@@ -108,11 +107,6 @@ object BetaOrganizationsSpendLimitsEffective {
             )
         )
     }
-
-
-
-
-
 
     /**
      * List each member's effective spend limit and period-to-date spend. Returns one row per (member, period) the
@@ -161,8 +155,5 @@ object BetaOrganizationsSpendLimitsEffective {
         val next = answer.nextPage?.takeIf { it.isNotEmpty() }
         Triple(answer, found, next)
     }
-
-
-
 
 }

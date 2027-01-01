@@ -13,10 +13,9 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
  * Controls for block binding: what happens when a thinking block this request sends back fails the conversation check.
@@ -105,9 +104,6 @@ sealed interface BetaThinkingConfigParam {
     }
 }
 
-/**
- * Typed representation of the `BetaThinkingDroppedInputTransformation` API schema.
- */
 data class BetaThinkingDroppedInputTransformation(
     /**
      * Where the removed block was in your request, as `messages.{i}.content.{j}`: `i` indexes the `messages` array you

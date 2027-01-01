@@ -13,10 +13,9 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
  * Union type for event parameters that can be sent to a session.
@@ -104,9 +103,6 @@ data class BetaManagedAgentsSendSessionEventsParams(
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsUserCustomToolResultEventParams(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsUserCustomToolResultEventParamsTypeEnum,
     /**
      * The id of the `agent.custom_tool_use` event this result corresponds to, which can be found in the last
@@ -132,9 +128,6 @@ data class BetaManagedAgentsUserCustomToolResultEventParams(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsUserCustomToolResultEventParamsTypeEnum(@JsonValue val value: String) {
     USER_CUSTOM_TOOL_RESULT("user.custom_tool_result");
 
@@ -153,9 +146,6 @@ enum class BetaManagedAgentsUserCustomToolResultEventParamsTypeEnum(@JsonValue v
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsUserInterruptEventParams(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsUserInterruptEventParamsTypeEnum,
     /**
      * If absent, interrupts every non-archived thread in a multiagent session (or the primary alone in a single-agent
@@ -173,9 +163,6 @@ data class BetaManagedAgentsUserInterruptEventParams(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsUserInterruptEventParamsTypeEnum(@JsonValue val value: String) {
     USER_INTERRUPT("user.interrupt");
 
@@ -194,9 +181,6 @@ enum class BetaManagedAgentsUserInterruptEventParamsTypeEnum(@JsonValue val valu
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsUserToolConfirmationEventParams(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsUserToolConfirmationEventParamsTypeEnum,
     /**
      * The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result corresponds to, which can be found in
@@ -222,9 +206,6 @@ data class BetaManagedAgentsUserToolConfirmationEventParams(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsUserToolConfirmationEventParamsTypeEnum(@JsonValue val value: String) {
     USER_TOOL_CONFIRMATION("user.tool_confirmation");
 
@@ -244,9 +225,6 @@ enum class BetaManagedAgentsUserToolConfirmationEventParamsTypeEnum(@JsonValue v
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsUserToolResultEventParams(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsUserToolResultEventParamsTypeEnum,
     /**
      * The id of the `agent.tool_use` event this result corresponds to, which can be found in the last
@@ -272,9 +250,6 @@ data class BetaManagedAgentsUserToolResultEventParams(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsUserToolResultEventParamsTypeEnum(@JsonValue val value: String) {
     USER_TOOL_RESULT("user.tool_result");
 

@@ -58,7 +58,7 @@ Keep credentials outside source control. The quickstart reads them from the envi
 ## Client behavior
 
 - Base URL: `https://api.anthropic.com`.
-- Transport: OkHttp.
+- Transport: OkHttp. It runs on Java 17 or later.
 - Timeout: 30,000 ms per attempt.
 - Retries: up to 3 attempts for status codes `408`, `425`, `429`, `500`, `502`, `503`, `504`, with 500–8,000 ms backoff. Only `GET`, `HEAD`, `PUT`, `DELETE` and `OPTIONS` requests retry on every listed status; other methods, such as `POST` and `PATCH`, retry only on `429` and `503`.
 - Idempotency: enabled for `POST`, `PATCH` using `Idempotency-Key`.
@@ -68,7 +68,7 @@ High-level operation methods return the typed response body directly. The low-le
 
 ## Examples
 
-They use the `client` of the quickstart. A bare name such as `messages` stands for a value of your own.
+They use the `client` of the quickstart.
 
 ### Read a list
 
@@ -82,7 +82,7 @@ for (item in client.files.listPaginated()) {
 
 ### Read a stream
 
-Each event arrives as it is sent. `use` ends the request when the block is left, also early.
+Each event arrives as it is sent. `use` ends the request when the block is left, also early. `model`, `messages` stand for values of your own.
 
 ```kotlin
 client.messages.createStream(model = model, messages = messages, maxTokens = 1024).use { events ->
@@ -100,9 +100,9 @@ import java.nio.file.Files
 import java.nio.file.Path
 
 val file = SdkClient.UploadFile(
-    data = Files.readAllBytes(Path.of("report.pdf")),
-    filename = "report.pdf",
-    contentType = "application/pdf",
+    data = Files.readAllBytes(Path.of("file.bin")),
+    filename = "file.bin",
+    contentType = "application/octet-stream",
 )
 client.files.upload(file = file)
 ```

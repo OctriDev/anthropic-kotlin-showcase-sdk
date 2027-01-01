@@ -3,16 +3,16 @@
 
 package dev.octri.showcase.anthropic.methods
 
-import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.models.CompletionResponse
-import dev.octri.showcase.anthropic.models.ErrorResponse
-import dev.octri.showcase.anthropic.models.Metadata
-import dev.octri.showcase.anthropic.models.Model
 import dev.octri.showcase.anthropic.RequestOptions
 import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.SdkResponse
 import dev.octri.showcase.anthropic.Validation
+import dev.octri.showcase.anthropic.models.AnthropicBeta
+import dev.octri.showcase.anthropic.models.CompletionResponse
+import dev.octri.showcase.anthropic.models.ErrorResponse
+import dev.octri.showcase.anthropic.models.Metadata
+import dev.octri.showcase.anthropic.models.Model
 
 object Completions {
 
@@ -91,7 +91,6 @@ object Completions {
         ).data
     }
 
-
     /** [createCompletions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun createCompletionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -114,15 +113,15 @@ object Completions {
 
         if (temperature != null) {
             Validation.validateRange("temperature", temperature, Validation.RangeOpts(min = 0.0, max = 1.0))
-}
+        }
 
         if (topP != null) {
             Validation.validateRange("top_p", topP, Validation.RangeOpts(min = 0.0, max = 1.0))
-}
+        }
 
         if (topK != null) {
             Validation.validateRange("top_k", topK, Validation.RangeOpts(min = 0.0))
-}
+        }
 
         return SdkClient.request<CompletionResponse>(
             SdkClient.RequestSpec(
@@ -167,11 +166,5 @@ object Completions {
             )
         )
     }
-
-
-
-
-
-
 
 }

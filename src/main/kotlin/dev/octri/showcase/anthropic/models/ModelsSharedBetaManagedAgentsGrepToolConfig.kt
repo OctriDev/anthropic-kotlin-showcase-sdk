@@ -13,14 +13,119 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
- * Required enumerated value serialized in the `type` wire field.
+ * Configuration for the grep tool.
  */
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaManagedAgentsGrepToolConfig(
+    val type: BetaManagedAgentsGrepToolConfigTypeEnum,
+    val name: BetaManagedAgentsGrepToolConfigNameEnum,
+    val enabled: Boolean,
+    /**
+     * Permission policy for tool execution.
+     */
+    @JsonProperty("permission_policy") val permissionPolicy: BetaManagedAgentsPermissionPolicy
+) : SdkResource(), BetaManagedAgentsAgentToolConfigUnion
+
+enum class BetaManagedAgentsGrepToolConfigTypeEnum(@JsonValue val value: String) {
+    GREP("grep");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+enum class BetaManagedAgentsGrepToolConfigNameEnum(@JsonValue val value: String) {
+    GREP("grep");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+/**
+ * Configuration override for the grep tool.
+ */
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaManagedAgentsGrepToolConfigParams(
+    /**
+     * Must be "grep".
+     */
+    val name: BetaManagedAgentsGrepToolConfigParamsNameEnum,
+    val type: BetaManagedAgentsGrepToolConfigParamsTypeEnum? = null,
+    /**
+     * Whether this tool is enabled and available to Claude. Overrides the default_config setting.
+     */
+    val enabled: Boolean? = null,
+    /**
+     * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
+     */
+    @JsonProperty("permission_policy") val permissionPolicy: BetaManagedAgentsPermissionPolicy? = null,
+    /**
+     * The fields to send as null, such as `BetaManagedAgentsGrepToolConfigParams::enabled`. Any other null is left out.
+     */
+    @get:JsonIgnore
+    val clear: Set<KProperty1<BetaManagedAgentsGrepToolConfigParams, Any?>> = emptySet()
+) : SdkResource(), BetaManagedAgentsAgentToolConfigUnionParams {
+    @JsonAnyGetter
+    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+}
+
+/**
+ * Must be "grep".
+ */
+enum class BetaManagedAgentsGrepToolConfigParamsNameEnum(@JsonValue val value: String) {
+    GREP("grep");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+enum class BetaManagedAgentsGrepToolConfigParamsTypeEnum(@JsonValue val value: String) {
+    GREP("grep");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+/**
+ * Image content specified directly as base64 data or as a reference via a URL.
+ */
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaManagedAgentsImageBlock(
+    val type: BetaManagedAgentsImageBlockTypeEnum,
+    /**
+     * The source of the image data.
+     */
+    val source: BetaManagedAgentsImageSource
+) : SdkResource(), BetaManagedAgentsToolResultContentBlock, BetaManagedAgentsUserContentBlock
+
 enum class BetaManagedAgentsImageBlockTypeEnum(@JsonValue val value: String) {
     IMAGE("image");
 
@@ -78,9 +183,6 @@ data class BetaManagedAgentsInjectionLocationResponse(
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsLimitedCredentialNetworkingParams(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsLimitedCredentialNetworkingParamsTypeEnum,
     /**
      * Hostnames on which the secret will be substituted. Each entry is a bare hostname (`api.example.com`), an IPv4
@@ -90,9 +192,6 @@ data class BetaManagedAgentsLimitedCredentialNetworkingParams(
     @JsonProperty("allowed_hosts") val allowedHosts: List<String>
 ) : SdkResource(), BetaManagedAgentsCredentialNetworkingParams
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsLimitedCredentialNetworkingParamsTypeEnum(@JsonValue val value: String) {
     LIMITED("limited");
 
@@ -111,9 +210,6 @@ enum class BetaManagedAgentsLimitedCredentialNetworkingParamsTypeEnum(@JsonValue
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsLimitedCredentialNetworkingResponse(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsLimitedCredentialNetworkingResponseTypeEnum,
     /**
      * Hostnames on which the secret will be substituted. An entry matches the request host exactly; a `*.`-prefixed
@@ -122,9 +218,6 @@ data class BetaManagedAgentsLimitedCredentialNetworkingResponse(
     @JsonProperty("allowed_hosts") val allowedHosts: List<String>
 ) : SdkResource(), BetaManagedAgentsCredentialNetworkingResponse
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsLimitedCredentialNetworkingResponseTypeEnum(@JsonValue val value: String) {
     LIMITED("limited");
 
@@ -143,15 +236,9 @@ enum class BetaManagedAgentsLimitedCredentialNetworkingResponseTypeEnum(@JsonVal
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsManualDeploymentPausedReason(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsManualDeploymentPausedReasonTypeEnum
 ) : SdkResource(), BetaManagedAgentsDeploymentPausedReason
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsManualDeploymentPausedReasonTypeEnum(@JsonValue val value: String) {
     MANUAL("manual");
 
@@ -170,15 +257,9 @@ enum class BetaManagedAgentsManualDeploymentPausedReasonTypeEnum(@JsonValue val 
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsManualTriggerContext(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsManualTriggerContextTypeEnum
 ) : SdkResource(), BetaManagedAgentsTriggerContext
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsManualTriggerContextTypeEnum(@JsonValue val value: String) {
     MANUAL("manual");
 
@@ -197,9 +278,6 @@ enum class BetaManagedAgentsManualTriggerContextTypeEnum(@JsonValue val value: S
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsMcpAuthenticationFailedError(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsMcpAuthenticationFailedErrorTypeEnum,
     /**
      * Human-readable error description.
@@ -215,9 +293,6 @@ data class BetaManagedAgentsMcpAuthenticationFailedError(
     @JsonProperty("mcp_server_name") val mcpServerName: String
 ) : SdkResource(), BetaManagedAgentsSessionErrorEventError
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsMcpAuthenticationFailedErrorTypeEnum(@JsonValue val value: String) {
     MCP_AUTHENTICATION_FAILED_ERROR("mcp_authentication_failed_error");
 
@@ -236,9 +311,6 @@ enum class BetaManagedAgentsMcpAuthenticationFailedErrorTypeEnum(@JsonValue val 
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsMcpConnectionFailedError(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsMcpConnectionFailedErrorTypeEnum,
     /**
      * Human-readable error description.
@@ -254,9 +326,6 @@ data class BetaManagedAgentsMcpConnectionFailedError(
     @JsonProperty("mcp_server_name") val mcpServerName: String
 ) : SdkResource(), BetaManagedAgentsSessionErrorEventError
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsMcpConnectionFailedErrorTypeEnum(@JsonValue val value: String) {
     MCP_CONNECTION_FAILED_ERROR("mcp_connection_failed_error");
 
@@ -275,15 +344,9 @@ enum class BetaManagedAgentsMcpConnectionFailedErrorTypeEnum(@JsonValue val valu
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonErrorTypeEnum
 ) : SdkResource(), BetaManagedAgentsDeploymentPausedReasonError
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonErrorTypeEnum(@JsonValue val value: String) {
     MCP_EGRESS_BLOCKED_ERROR("mcp_egress_blocked_error");
 
@@ -302,9 +365,6 @@ enum class BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonErrorTypeEnum(
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsMcpEgressBlockedRunError(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsMcpEgressBlockedRunErrorTypeEnum,
     /**
      * Human-readable error description.
@@ -312,9 +372,6 @@ data class BetaManagedAgentsMcpEgressBlockedRunError(
     val message: String
 ) : SdkResource(), BetaManagedAgentsRunError
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsMcpEgressBlockedRunErrorTypeEnum(@JsonValue val value: String) {
     MCP_EGRESS_BLOCKED_ERROR("mcp_egress_blocked_error");
 
@@ -333,17 +390,11 @@ enum class BetaManagedAgentsMcpEgressBlockedRunErrorTypeEnum(@JsonValue val valu
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsMcpOauthAuthResponse(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsMcpOauthAuthResponseTypeEnum,
     /**
      * URL of the MCP server this credential authenticates against.
      */
     @JsonProperty("mcp_server_url") val mcpServerUrl: String,
-    /**
-     * Optional API value serialized in the `expires_at` wire field.
-     */
     @JsonProperty("expires_at") val expiresAt: BetaTimestamp? = null,
     /**
      * Refresh token configuration, if the credential supports token refresh.
@@ -351,9 +402,6 @@ data class BetaManagedAgentsMcpOauthAuthResponse(
     val refresh: BetaManagedAgentsMcpOauthRefreshResponse? = null
 ) : SdkResource(), BetaManagedAgentsCredentialAuth
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsMcpOauthAuthResponseTypeEnum(@JsonValue val value: String) {
     MCP_OAUTH("mcp_oauth");
 
@@ -379,9 +427,6 @@ data class BetaManagedAgentsMcpOauthRefreshResponse(
      * OAuth client ID.
      */
     @JsonProperty("client_id") val clientId: String,
-    /**
-     * Required object value serialized in the `token_endpoint_auth` wire field.
-     */
     @JsonProperty("token_endpoint_auth")
     val tokenEndpointAuth: BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth,
     /**
@@ -394,9 +439,6 @@ data class BetaManagedAgentsMcpOauthRefreshResponse(
     val scope: String? = null
 ) : SdkResource()
 
-/**
- * Required object value serialized in the `token_endpoint_auth` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -473,23 +515,11 @@ sealed interface BetaManagedAgentsMCPServerParams {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsMCPServerURLDefinition(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsMCPServerURLDefinitionTypeEnum,
-    /**
-     * Required `string` value serialized in the `name` wire field.
-     */
     val name: String,
-    /**
-     * Required `string` value serialized in the `url` wire field.
-     */
     val url: String
 ) : SdkResource(), BetaManagedAgentsMCPServer
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsMCPServerURLDefinitionTypeEnum(@JsonValue val value: String) {
     URL("url");
 
@@ -507,13 +537,7 @@ enum class BetaManagedAgentsMCPServerURLDefinitionTypeEnum(@JsonValue val value:
  * Resolved configuration for a specific MCP tool.
  */
 data class BetaManagedAgentsMCPToolConfig(
-    /**
-     * Required `string` value serialized in the `name` wire field.
-     */
     val name: String,
-    /**
-     * Required `boolean` value serialized in the `enabled` wire field.
-     */
     val enabled: Boolean,
     /**
      * Permission policy for tool execution.
@@ -547,32 +571,17 @@ data class BetaManagedAgentsMCPToolConfigParams(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Typed representation of the `BetaManagedAgentsMCPToolset` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsMCPToolset(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsMCPToolsetTypeEnum,
-    /**
-     * Required `string` value serialized in the `mcp_server_name` wire field.
-     */
     @JsonProperty("mcp_server_name") val mcpServerName: String,
     /**
      * Resolved default configuration for all tools from an MCP server.
      */
     @JsonProperty("default_config") val defaultConfig: BetaManagedAgentsMCPToolsetDefaultConfig,
-    /**
-     * Required array value serialized in the `configs` wire field.
-     */
     val configs: List<BetaManagedAgentsMCPToolConfig>
 ) : SdkResource(), BetaManagedAgentsAgentTool
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsMCPToolsetTypeEnum(@JsonValue val value: String) {
     MCP_TOOLSET("mcp_toolset");
 
@@ -590,9 +599,6 @@ enum class BetaManagedAgentsMCPToolsetTypeEnum(@JsonValue val value: String) {
  * Resolved default configuration for all tools from an MCP server.
  */
 data class BetaManagedAgentsMCPToolsetDefaultConfig(
-    /**
-     * Required `boolean` value serialized in the `enabled` wire field.
-     */
     val enabled: Boolean,
     /**
      * Permission policy for tool execution.
@@ -628,9 +634,6 @@ data class BetaManagedAgentsMCPToolsetDefaultConfigParams(
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsMCPToolsetParams(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsMCPToolsetParamsTypeEnum,
     /**
      * Name of the MCP server. Must match a server name from the mcp_servers array. 1-255 characters.

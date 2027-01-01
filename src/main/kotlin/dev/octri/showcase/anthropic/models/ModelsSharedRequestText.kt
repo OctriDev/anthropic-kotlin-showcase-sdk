@@ -14,45 +14,20 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `RequestCharLocationCitation` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RequestCharLocationCitation(
-    /**
-     * Required `string` value serialized in the `cited_text` wire field.
-     */
     @JsonProperty("cited_text") val citedText: String,
-    /**
-     * Required `integer` value serialized in the `document_index` wire field.
-     */
     @JsonProperty("document_index") val documentIndex: Long,
-    /**
-     * Required API value serialized in the `document_title` wire field.
-     */
     @get:JsonInclude @JsonProperty("document_title") val documentTitle: String?,
-    /**
-     * Required `integer` value serialized in the `end_char_index` wire field.
-     */
     @JsonProperty("end_char_index") val endCharIndex: Long,
-    /**
-     * Required `integer` value serialized in the `start_char_index` wire field.
-     */
     @JsonProperty("start_char_index") val startCharIndex: Long,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: RequestCharLocationCitationTypeEnum
 ) : SdkResource(), RequestTextBlockCitationsItem
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class RequestCharLocationCitationTypeEnum(@JsonValue val value: String) {
     CHAR_LOCATION("char_location");
 
@@ -66,9 +41,6 @@ enum class RequestCharLocationCitationTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `RequestContentBlockLocationCitation` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RequestContentBlockLocationCitation(
     /**
@@ -78,13 +50,7 @@ data class RequestContentBlockLocationCitation(
      * tokens when sent back in subsequent turns.
      */
     @JsonProperty("cited_text") val citedText: String,
-    /**
-     * Required `integer` value serialized in the `document_index` wire field.
-     */
     @JsonProperty("document_index") val documentIndex: Long,
-    /**
-     * Required API value serialized in the `document_title` wire field.
-     */
     @get:JsonInclude @JsonProperty("document_title") val documentTitle: String?,
     /**
      * Exclusive 0-based end index of the cited block range in the source's `content` array. Always greater than
@@ -95,15 +61,9 @@ data class RequestContentBlockLocationCitation(
      * 0-based index of the first cited block in the source's `content` array.
      */
     @JsonProperty("start_block_index") val startBlockIndex: Long,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: RequestContentBlockLocationCitationTypeEnum
 ) : SdkResource(), RequestTextBlockCitationsItem
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class RequestContentBlockLocationCitationTypeEnum(@JsonValue val value: String) {
     CONTENT_BLOCK_LOCATION("content_block_location");
 
@@ -117,40 +77,16 @@ enum class RequestContentBlockLocationCitationTypeEnum(@JsonValue val value: Str
     }
 }
 
-/**
- * Typed representation of the `RequestPageLocationCitation` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RequestPageLocationCitation(
-    /**
-     * Required `string` value serialized in the `cited_text` wire field.
-     */
     @JsonProperty("cited_text") val citedText: String,
-    /**
-     * Required `integer` value serialized in the `document_index` wire field.
-     */
     @JsonProperty("document_index") val documentIndex: Long,
-    /**
-     * Required API value serialized in the `document_title` wire field.
-     */
     @get:JsonInclude @JsonProperty("document_title") val documentTitle: String?,
-    /**
-     * Required `integer` value serialized in the `end_page_number` wire field.
-     */
     @JsonProperty("end_page_number") val endPageNumber: Long,
-    /**
-     * Required `integer` value serialized in the `start_page_number` wire field.
-     */
     @JsonProperty("start_page_number") val startPageNumber: Long,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: RequestPageLocationCitationTypeEnum
 ) : SdkResource(), RequestTextBlockCitationsItem
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class RequestPageLocationCitationTypeEnum(@JsonValue val value: String) {
     PAGE_LOCATION("page_location");
 
@@ -164,9 +100,6 @@ enum class RequestPageLocationCitationTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `RequestSearchResultLocationCitation` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RequestSearchResultLocationCitation(
     /**
@@ -187,27 +120,15 @@ data class RequestSearchResultLocationCitation(
      * results are not included in this count.
      */
     @JsonProperty("search_result_index") val searchResultIndex: Long,
-    /**
-     * Required `string` value serialized in the `source` wire field.
-     */
     val source: String,
     /**
      * 0-based index of the first cited block in the source's `content` array.
      */
     @JsonProperty("start_block_index") val startBlockIndex: Long,
-    /**
-     * Required `string` value serialized in the `title` wire field.
-     */
     @get:JsonInclude val title: String?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: RequestSearchResultLocationCitationTypeEnum
 ) : SdkResource(), RequestTextBlockCitationsItem
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class RequestSearchResultLocationCitationTypeEnum(@JsonValue val value: String) {
     SEARCH_RESULT_LOCATION("search_result_location");
 
@@ -221,9 +142,6 @@ enum class RequestSearchResultLocationCitationTypeEnum(@JsonValue val value: Str
     }
 }
 
-/**
- * Required API value serialized in the `citations[]` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -248,24 +166,12 @@ sealed interface RequestTextBlockCitationsItem {
     }
 }
 
-/**
- * Typed representation of the `RequestTextEditorCodeExecutionCreateResultBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RequestTextEditorCodeExecutionCreateResultBlock(
-    /**
-     * Required `boolean` value serialized in the `is_file_update` wire field.
-     */
     @JsonProperty("is_file_update") val isFileUpdate: Boolean,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: RequestTextEditorCodeExecutionCreateResultBlockTypeEnum
 ) : SdkResource(), RequestTextEditorCodeExecutionToolResultBlockContent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class RequestTextEditorCodeExecutionCreateResultBlockTypeEnum(@JsonValue val value: String) {
     TEXT_EDITOR_CODE_EXECUTION_CREATE_RESULT("text_editor_code_execution_create_result");
 
@@ -279,34 +185,13 @@ enum class RequestTextEditorCodeExecutionCreateResultBlockTypeEnum(@JsonValue va
     }
 }
 
-/**
- * Typed representation of the `RequestTextEditorCodeExecutionStrReplaceResultBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RequestTextEditorCodeExecutionStrReplaceResultBlock(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: RequestTextEditorCodeExecutionStrReplaceResultBlockTypeEnum,
-    /**
-     * Optional array value serialized in the `lines` wire field.
-     */
     val lines: List<String>? = null,
-    /**
-     * Optional `integer` value serialized in the `new_lines` wire field.
-     */
     @JsonProperty("new_lines") val newLines: Long? = null,
-    /**
-     * Optional `integer` value serialized in the `new_start` wire field.
-     */
     @JsonProperty("new_start") val newStart: Long? = null,
-    /**
-     * Optional `integer` value serialized in the `old_lines` wire field.
-     */
     @JsonProperty("old_lines") val oldLines: Long? = null,
-    /**
-     * Optional `integer` value serialized in the `old_start` wire field.
-     */
     @JsonProperty("old_start") val oldStart: Long? = null,
     /**
      * The fields to send as null, such as `RequestTextEditorCodeExecutionStrReplaceResultBlock::lines`. Any other null
@@ -319,9 +204,6 @@ data class RequestTextEditorCodeExecutionStrReplaceResultBlock(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class RequestTextEditorCodeExecutionStrReplaceResultBlockTypeEnum(@JsonValue val value: String) {
     TEXT_EDITOR_CODE_EXECUTION_STR_REPLACE_RESULT("text_editor_code_execution_str_replace_result");
 
@@ -335,9 +217,6 @@ enum class RequestTextEditorCodeExecutionStrReplaceResultBlockTypeEnum(@JsonValu
     }
 }
 
-/**
- * Required API value serialized in the `content` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -376,22 +255,10 @@ sealed interface RequestTextEditorCodeExecutionToolResultBlockContent {
     }
 }
 
-/**
- * Typed representation of the `RequestTextEditorCodeExecutionToolResultError` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RequestTextEditorCodeExecutionToolResultError(
-    /**
-     * Required enumerated value serialized in the `error_code` wire field.
-     */
     @JsonProperty("error_code") val errorCode: TextEditorCodeExecutionToolResultErrorCode,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: RequestTextEditorCodeExecutionToolResultErrorTypeEnum,
-    /**
-     * Optional `string` value serialized in the `error_message` wire field.
-     */
     @JsonProperty("error_message") val errorMessage: String? = null,
     /**
      * The fields to send as null, such as `RequestTextEditorCodeExecutionToolResultError::errorMessage`. Any other null
@@ -404,9 +271,6 @@ data class RequestTextEditorCodeExecutionToolResultError(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Typed representation of the `TextEditorCodeExecutionToolResultErrorCode` API schema.
- */
 class TextEditorCodeExecutionToolResultErrorCode private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -428,9 +292,6 @@ class TextEditorCodeExecutionToolResultErrorCode private constructor(
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class RequestTextEditorCodeExecutionToolResultErrorTypeEnum(@JsonValue val value: String) {
     TEXT_EDITOR_CODE_EXECUTION_TOOL_RESULT_ERROR("text_editor_code_execution_tool_result_error");
 
@@ -444,34 +305,13 @@ enum class RequestTextEditorCodeExecutionToolResultErrorTypeEnum(@JsonValue val 
     }
 }
 
-/**
- * Typed representation of the `RequestTextEditorCodeExecutionViewResultBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RequestTextEditorCodeExecutionViewResultBlock(
-    /**
-     * Required `string` value serialized in the `content` wire field.
-     */
     val content: String,
-    /**
-     * Required enumerated value serialized in the `file_type` wire field.
-     */
     @JsonProperty("file_type") val fileType: RequestTextEditorCodeExecutionViewResultBlockFileTypeEnum,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: RequestTextEditorCodeExecutionViewResultBlockTypeEnum,
-    /**
-     * Optional `integer` value serialized in the `num_lines` wire field.
-     */
     @JsonProperty("num_lines") val numLines: Long? = null,
-    /**
-     * Optional `integer` value serialized in the `start_line` wire field.
-     */
     @JsonProperty("start_line") val startLine: Long? = null,
-    /**
-     * Optional `integer` value serialized in the `total_lines` wire field.
-     */
     @JsonProperty("total_lines") val totalLines: Long? = null,
     /**
      * The fields to send as null, such as `RequestTextEditorCodeExecutionViewResultBlock::numLines`. Any other null is
@@ -484,9 +324,6 @@ data class RequestTextEditorCodeExecutionViewResultBlock(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required enumerated value serialized in the `file_type` wire field.
- */
 class RequestTextEditorCodeExecutionViewResultBlockFileTypeEnum private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -506,9 +343,6 @@ class RequestTextEditorCodeExecutionViewResultBlockFileTypeEnum private construc
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class RequestTextEditorCodeExecutionViewResultBlockTypeEnum(@JsonValue val value: String) {
     TEXT_EDITOR_CODE_EXECUTION_VIEW_RESULT("text_editor_code_execution_view_result");
 
@@ -522,36 +356,15 @@ enum class RequestTextEditorCodeExecutionViewResultBlockTypeEnum(@JsonValue val 
     }
 }
 
-/**
- * Typed representation of the `RequestWebSearchResultLocationCitation` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RequestWebSearchResultLocationCitation(
-    /**
-     * Required `string` value serialized in the `cited_text` wire field.
-     */
     @JsonProperty("cited_text") val citedText: String,
-    /**
-     * Required `string` value serialized in the `encrypted_index` wire field.
-     */
     @JsonProperty("encrypted_index") val encryptedIndex: String,
-    /**
-     * Required API value serialized in the `title` wire field.
-     */
     @get:JsonInclude val title: String?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: RequestWebSearchResultLocationCitationTypeEnum,
-    /**
-     * Required `string` value serialized in the `url` wire field.
-     */
     val url: String
 ) : SdkResource(), RequestTextBlockCitationsItem
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class RequestWebSearchResultLocationCitationTypeEnum(@JsonValue val value: String) {
     WEB_SEARCH_RESULT_LOCATION("web_search_result_location");
 

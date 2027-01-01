@@ -12,12 +12,8 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Required API value serialized in the `citation` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -42,44 +38,17 @@ sealed interface BetaCitationsDeltaCitation {
     }
 }
 
-/**
- * Typed representation of the `BetaResponseCharLocationCitation` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseCharLocationCitation(
-    /**
-     * Required `string` value serialized in the `cited_text` wire field.
-     */
     @JsonProperty("cited_text") val citedText: String,
-    /**
-     * Required `integer` value serialized in the `document_index` wire field.
-     */
     @JsonProperty("document_index") val documentIndex: Long,
-    /**
-     * Required `string` value serialized in the `document_title` wire field.
-     */
     @get:JsonInclude @JsonProperty("document_title") val documentTitle: String?,
-    /**
-     * Required `integer` value serialized in the `end_char_index` wire field.
-     */
     @JsonProperty("end_char_index") val endCharIndex: Long,
-    /**
-     * Required `string` value serialized in the `file_id` wire field.
-     */
     @get:JsonInclude @JsonProperty("file_id") val fileId: String?,
-    /**
-     * Required `integer` value serialized in the `start_char_index` wire field.
-     */
     @JsonProperty("start_char_index") val startCharIndex: Long,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaResponseCharLocationCitationTypeEnum
 ) : SdkResource(), BetaCitationsDeltaCitation, BetaResponseTextBlockCitationsItem
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaResponseCharLocationCitationTypeEnum(@JsonValue val value: String) {
     CHAR_LOCATION("char_location");
 
@@ -93,9 +62,6 @@ enum class BetaResponseCharLocationCitationTypeEnum(@JsonValue val value: String
     }
 }
 
-/**
- * Typed representation of the `BetaResponseContentBlockLocationCitation` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseContentBlockLocationCitation(
     /**
@@ -105,36 +71,21 @@ data class BetaResponseContentBlockLocationCitation(
      * tokens when sent back in subsequent turns.
      */
     @JsonProperty("cited_text") val citedText: String,
-    /**
-     * Required `integer` value serialized in the `document_index` wire field.
-     */
     @JsonProperty("document_index") val documentIndex: Long,
-    /**
-     * Required `string` value serialized in the `document_title` wire field.
-     */
     @get:JsonInclude @JsonProperty("document_title") val documentTitle: String?,
     /**
      * Exclusive 0-based end index of the cited block range in the source's `content` array. Always greater than
      * `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
      */
     @JsonProperty("end_block_index") val endBlockIndex: Long,
-    /**
-     * Required `string` value serialized in the `file_id` wire field.
-     */
     @get:JsonInclude @JsonProperty("file_id") val fileId: String?,
     /**
      * 0-based index of the first cited block in the source's `content` array.
      */
     @JsonProperty("start_block_index") val startBlockIndex: Long,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaResponseContentBlockLocationCitationTypeEnum
 ) : SdkResource(), BetaCitationsDeltaCitation, BetaResponseTextBlockCitationsItem
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaResponseContentBlockLocationCitationTypeEnum(@JsonValue val value: String) {
     CONTENT_BLOCK_LOCATION("content_block_location");
 
@@ -148,44 +99,17 @@ enum class BetaResponseContentBlockLocationCitationTypeEnum(@JsonValue val value
     }
 }
 
-/**
- * Typed representation of the `BetaResponsePageLocationCitation` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponsePageLocationCitation(
-    /**
-     * Required `string` value serialized in the `cited_text` wire field.
-     */
     @JsonProperty("cited_text") val citedText: String,
-    /**
-     * Required `integer` value serialized in the `document_index` wire field.
-     */
     @JsonProperty("document_index") val documentIndex: Long,
-    /**
-     * Required `string` value serialized in the `document_title` wire field.
-     */
     @get:JsonInclude @JsonProperty("document_title") val documentTitle: String?,
-    /**
-     * Required `integer` value serialized in the `end_page_number` wire field.
-     */
     @JsonProperty("end_page_number") val endPageNumber: Long,
-    /**
-     * Required `string` value serialized in the `file_id` wire field.
-     */
     @get:JsonInclude @JsonProperty("file_id") val fileId: String?,
-    /**
-     * Required `integer` value serialized in the `start_page_number` wire field.
-     */
     @JsonProperty("start_page_number") val startPageNumber: Long,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaResponsePageLocationCitationTypeEnum
 ) : SdkResource(), BetaCitationsDeltaCitation, BetaResponseTextBlockCitationsItem
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaResponsePageLocationCitationTypeEnum(@JsonValue val value: String) {
     PAGE_LOCATION("page_location");
 
@@ -199,9 +123,6 @@ enum class BetaResponsePageLocationCitationTypeEnum(@JsonValue val value: String
     }
 }
 
-/**
- * Typed representation of the `BetaResponseSearchResultLocationCitation` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseSearchResultLocationCitation(
     /**
@@ -222,27 +143,15 @@ data class BetaResponseSearchResultLocationCitation(
      * results are not included in this count.
      */
     @JsonProperty("search_result_index") val searchResultIndex: Long,
-    /**
-     * Required `string` value serialized in the `source` wire field.
-     */
     val source: String,
     /**
      * 0-based index of the first cited block in the source's `content` array.
      */
     @JsonProperty("start_block_index") val startBlockIndex: Long,
-    /**
-     * Required `string` value serialized in the `title` wire field.
-     */
     @get:JsonInclude val title: String?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaResponseSearchResultLocationCitationTypeEnum
 ) : SdkResource(), BetaCitationsDeltaCitation, BetaResponseTextBlockCitationsItem
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaResponseSearchResultLocationCitationTypeEnum(@JsonValue val value: String) {
     SEARCH_RESULT_LOCATION("search_result_location");
 
@@ -256,36 +165,15 @@ enum class BetaResponseSearchResultLocationCitationTypeEnum(@JsonValue val value
     }
 }
 
-/**
- * Typed representation of the `BetaResponseWebSearchResultLocationCitation` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseWebSearchResultLocationCitation(
-    /**
-     * Required `string` value serialized in the `cited_text` wire field.
-     */
     @JsonProperty("cited_text") val citedText: String,
-    /**
-     * Required `string` value serialized in the `encrypted_index` wire field.
-     */
     @JsonProperty("encrypted_index") val encryptedIndex: String,
-    /**
-     * Required API value serialized in the `title` wire field.
-     */
     @get:JsonInclude val title: String?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaResponseWebSearchResultLocationCitationTypeEnum,
-    /**
-     * Required `string` value serialized in the `url` wire field.
-     */
     val url: String
 ) : SdkResource(), BetaCitationsDeltaCitation, BetaResponseTextBlockCitationsItem
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaResponseWebSearchResultLocationCitationTypeEnum(@JsonValue val value: String) {
     WEB_SEARCH_RESULT_LOCATION("web_search_result_location");
 

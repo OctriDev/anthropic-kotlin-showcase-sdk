@@ -15,10 +15,9 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
  * One entry in the `fallbacks` chain on a `/v1/messages` request. `model` is required. The override fields
@@ -30,21 +29,9 @@ data class BetaFallbackConfigV2(
      * The model that will complete your prompt. See models for additional details and options.
      */
     val model: Model,
-    /**
-     * Optional `integer` value serialized in the `max_tokens` wire field.
-     */
     @JsonProperty("max_tokens") val maxTokens: Long? = null,
-    /**
-     * Optional API value serialized in the `output_config` wire field.
-     */
     @JsonProperty("output_config") val outputConfig: BetaOutputConfig? = null,
-    /**
-     * Optional API value serialized in the `speed` wire field.
-     */
     val speed: BetaSpeed? = null,
-    /**
-     * Optional API value serialized in the `thinking` wire field.
-     */
     val thinking: BetaFallbackConfigV2Thinking? = null,
     /** The fields to send as null, such as `BetaFallbackConfigV2::maxTokens`. Any other null is left out. */
     @get:JsonIgnore
@@ -58,9 +45,6 @@ data class BetaFallbackConfigV2(
     internal fun clearedKeys(): Map<String, Any?> = additionalProperties + sdkNulls(this, clear)
 }
 
-/**
- * Optional API value serialized in the `thinking` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -93,9 +77,6 @@ data class BetaFallbackCreditNotApplied(
      * schema updates.
      */
     val reason: BetaFallbackCreditNotAppliedReasonEnum,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaFallbackCreditNotAppliedTypeEnum,
     /**
      * Request fields to remove before retrying, so the retry can redeem this token. Present exactly when `reason` is
@@ -138,9 +119,6 @@ class BetaFallbackCreditNotAppliedReasonEnum private constructor(
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaFallbackCreditNotAppliedTypeEnum(@JsonValue val value: String) {
     NOT_APPLIED("not_applied");
 
@@ -159,15 +137,9 @@ enum class BetaFallbackCreditNotAppliedTypeEnum(@JsonValue val value: String) {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaFallbackCreditRedeemed(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaFallbackCreditRedeemedTypeEnum
 ) : SdkResource(), BetaFallbackCreditUsageStatus
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaFallbackCreditRedeemedTypeEnum(@JsonValue val value: String) {
     REDEEMED("redeemed");
 
@@ -230,9 +202,6 @@ data class BetaFallbackRefusalTrigger(
      * a named category. Same vocabulary as `stop_details.category`.
      */
     @get:JsonInclude val category: BetaRefusalCategory?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaFallbackRefusalTriggerTypeEnum
 ) : SdkResource()
 
@@ -259,9 +228,6 @@ class BetaRefusalCategory private constructor(
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaFallbackRefusalTriggerTypeEnum(@JsonValue val value: String) {
     REFUSAL("refusal");
 
@@ -275,14 +241,8 @@ enum class BetaFallbackRefusalTriggerTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaThinkingConfigAdaptive` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaThinkingConfigAdaptive(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaThinkingConfigAdaptiveTypeEnum,
     /**
      * Controls for block binding: what happens when a thinking block this request sends back fails the conversation
@@ -303,9 +263,6 @@ data class BetaThinkingConfigAdaptive(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaThinkingConfigAdaptiveTypeEnum(@JsonValue val value: String) {
     ADAPTIVE("adaptive");
 
@@ -319,9 +276,6 @@ enum class BetaThinkingConfigAdaptiveTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaThinkingDisplayMode` API schema.
- */
 class BetaThinkingDisplayMode private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -340,20 +294,11 @@ class BetaThinkingDisplayMode private constructor(
     }
 }
 
-/**
- * Typed representation of the `BetaThinkingConfigDisabled` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaThinkingConfigDisabled(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaThinkingConfigDisabledTypeEnum
 ) : SdkResource(), BetaThinkingConfigParam, BetaFallbackConfigV2Thinking
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaThinkingConfigDisabledTypeEnum(@JsonValue val value: String) {
     DISABLED("disabled");
 
@@ -367,9 +312,6 @@ enum class BetaThinkingConfigDisabledTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaThinkingConfigEnabled` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaThinkingConfigEnabled(
     /**
@@ -378,9 +320,6 @@ data class BetaThinkingConfigEnabled(
      * extended thinking for details.
      */
     @JsonProperty("budget_tokens") val budgetTokens: Long,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaThinkingConfigEnabledTypeEnum,
     /**
      * Controls for block binding: what happens when a thinking block this request sends back fails the conversation
@@ -401,9 +340,6 @@ data class BetaThinkingConfigEnabled(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaThinkingConfigEnabledTypeEnum(@JsonValue val value: String) {
     ENABLED("enabled");
 

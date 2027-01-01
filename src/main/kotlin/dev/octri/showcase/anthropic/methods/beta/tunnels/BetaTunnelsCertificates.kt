@@ -3,18 +3,18 @@
 
 package dev.octri.showcase.anthropic.methods.beta.tunnels
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaListTunnelCertificatesResponse
 import dev.octri.showcase.anthropic.models.BetaTunnelCertificate
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object BetaTunnelsCertificates {
 
@@ -57,7 +57,6 @@ object BetaTunnelsCertificates {
         ).data
     }
 
-
     /**
      * [createBetaTunnelsCertificates], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -72,41 +71,39 @@ object BetaTunnelsCertificates {
     ): SdkResponse<BetaTunnelCertificate> {
         Validation.validateLength("ca_certificate_pem", caCertificatePem, Validation.LengthOpts(max = 8192))
 
-        return SdkClient.request<BetaTunnelCertificate>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/tunnels/${SdkClient.encodePathSegment(tunnelId, name = "tunnel_id")}" +
-    "/certificates?beta=true",
-    config = clientConfig,
-    body = SdkClient.bodyMap("ca_certificate_pem" to caCertificatePem),
-    operationId = "createBetaTunnelsCertificates",
-    extraHeaders = SdkClient.headers(
-        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-        "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-    ),
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaTunnelCertificate>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/tunnels/${SdkClient.encodePathSegment(tunnelId, name = "tunnel_id")}" +
+                    "/certificates?beta=true",
+                config = clientConfig,
+                body = SdkClient.bodyMap("ca_certificate_pem" to caCertificatePem),
+                operationId = "createBetaTunnelsCertificates",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Lists certificates registered on a tunnel, ordered from newest to oldest by creation time. Use `limit` and `page`
@@ -153,7 +150,6 @@ object BetaTunnelsCertificates {
         ).data
     }
 
-
     /**
      * [listBetaTunnelsCertificates], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -168,45 +164,43 @@ object BetaTunnelsCertificates {
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaListTunnelCertificatesResponse> {
-        return SdkClient.request<BetaListTunnelCertificatesResponse>(SdkClient.RequestSpec(
-            "GET",
-            "/v1/tunnels/${SdkClient.encodePathSegment(tunnelId, name = "tunnel_id")}" +
-    "/certificates?beta=true",
-    config = clientConfig,
-    query = mapOf(
-        "limit" to SdkClient.queryValue(limit),
-        "page" to SdkClient.queryValue(page),
-        "include_archived" to SdkClient.queryValue(includeArchived)
-    ),
-    operationId = "listBetaTunnelsCertificates",
-    extraHeaders = SdkClient.headers(
-        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-        "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-    ),
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaListTunnelCertificatesResponse>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/tunnels/${SdkClient.encodePathSegment(tunnelId, name = "tunnel_id")}" +
+                    "/certificates?beta=true",
+                config = clientConfig,
+                query = mapOf(
+                    "limit" to SdkClient.queryValue(limit),
+                    "page" to SdkClient.queryValue(page),
+                    "include_archived" to SdkClient.queryValue(includeArchived)
+                ),
+                operationId = "listBetaTunnelsCertificates",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Lists certificates registered on a tunnel, ordered from newest to oldest by creation time. Use `limit` and `page`
@@ -281,8 +275,6 @@ object BetaTunnelsCertificates {
         Triple(answer, found, next)
     }
 
-
-
     /**
      * Retrieves a certificate registered on a tunnel. Use `tunnel_id` and `certificate_id` to identify the certificate
      * and its tunnel, and send the `anthropic-beta` header with the research-preview value. The returned record
@@ -318,7 +310,6 @@ object BetaTunnelsCertificates {
         ).data
     }
 
-
     /**
      * [retrieveBetaTunnelsCertificates], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -331,41 +322,39 @@ object BetaTunnelsCertificates {
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaTunnelCertificate> {
-        return SdkClient.request<BetaTunnelCertificate>(SdkClient.RequestSpec(
-            "GET",
-            "/v1/tunnels/${SdkClient.encodePathSegment(tunnelId, name = "tunnel_id")}" +
-    "/certificates" +
-    "/${SdkClient.encodePathSegment(certificateId, name = "certificate_id")}?beta=true",
-    config = clientConfig,
-    operationId = "retrieveBetaTunnelsCertificates",
-    extraHeaders = SdkClient.headers(
-        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-        "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-    ),
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaTunnelCertificate>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/tunnels/${SdkClient.encodePathSegment(tunnelId, name = "tunnel_id")}" +
+                    "/certificates" +
+                    "/${SdkClient.encodePathSegment(certificateId, name = "certificate_id")}?beta=true",
+                config = clientConfig,
+                operationId = "retrieveBetaTunnelsCertificates",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Archives a tunnel certificate, removing it from the set of certificates trusted for the tunnel while retaining
@@ -404,7 +393,6 @@ object BetaTunnelsCertificates {
         ).data
     }
 
-
     /**
      * [archiveBetaTunnelsCertificates], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -417,42 +405,39 @@ object BetaTunnelsCertificates {
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaTunnelCertificate> {
-        return SdkClient.request<BetaTunnelCertificate>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/tunnels/${SdkClient.encodePathSegment(tunnelId, name = "tunnel_id")}" +
-    "/certificates" +
-    "/${SdkClient.encodePathSegment(certificateId, name = "certificate_id")}" +
-    "/archive?beta=true",
-    config = clientConfig,
-    operationId = "archiveBetaTunnelsCertificates",
-    extraHeaders = SdkClient.headers(
-        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-        "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-    ),
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaTunnelCertificate>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/tunnels/${SdkClient.encodePathSegment(tunnelId, name = "tunnel_id")}" +
+                    "/certificates" +
+                    "/${SdkClient.encodePathSegment(certificateId, name = "certificate_id")}" +
+                    "/archive?beta=true",
+                config = clientConfig,
+                operationId = "archiveBetaTunnelsCertificates",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
-
 
 }

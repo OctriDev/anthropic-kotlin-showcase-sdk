@@ -12,12 +12,8 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Required API value serialized in the `citations[]` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -42,24 +38,12 @@ sealed interface ResponseTextBlockCitationsItem {
     }
 }
 
-/**
- * Typed representation of the `ResponseTextEditorCodeExecutionCreateResultBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseTextEditorCodeExecutionCreateResultBlock(
-    /**
-     * Required `boolean` value serialized in the `is_file_update` wire field.
-     */
     @JsonProperty("is_file_update") val isFileUpdate: Boolean,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: ResponseTextEditorCodeExecutionCreateResultBlockTypeEnum
 ) : SdkResource(), ResponseTextEditorCodeExecutionToolResultBlockContent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class ResponseTextEditorCodeExecutionCreateResultBlockTypeEnum(@JsonValue val value: String) {
     TEXT_EDITOR_CODE_EXECUTION_CREATE_RESULT("text_editor_code_execution_create_result");
 
@@ -73,40 +57,16 @@ enum class ResponseTextEditorCodeExecutionCreateResultBlockTypeEnum(@JsonValue v
     }
 }
 
-/**
- * Typed representation of the `ResponseTextEditorCodeExecutionStrReplaceResultBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseTextEditorCodeExecutionStrReplaceResultBlock(
-    /**
-     * Required array value serialized in the `lines` wire field.
-     */
     @get:JsonInclude val lines: List<String>?,
-    /**
-     * Required `integer` value serialized in the `new_lines` wire field.
-     */
     @get:JsonInclude @JsonProperty("new_lines") val newLines: Long?,
-    /**
-     * Required `integer` value serialized in the `new_start` wire field.
-     */
     @get:JsonInclude @JsonProperty("new_start") val newStart: Long?,
-    /**
-     * Required `integer` value serialized in the `old_lines` wire field.
-     */
     @get:JsonInclude @JsonProperty("old_lines") val oldLines: Long?,
-    /**
-     * Required `integer` value serialized in the `old_start` wire field.
-     */
     @get:JsonInclude @JsonProperty("old_start") val oldStart: Long?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: ResponseTextEditorCodeExecutionStrReplaceResultBlockTypeEnum
 ) : SdkResource(), ResponseTextEditorCodeExecutionToolResultBlockContent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class ResponseTextEditorCodeExecutionStrReplaceResultBlockTypeEnum(@JsonValue val value: String) {
     TEXT_EDITOR_CODE_EXECUTION_STR_REPLACE_RESULT("text_editor_code_execution_str_replace_result");
 
@@ -120,9 +80,6 @@ enum class ResponseTextEditorCodeExecutionStrReplaceResultBlockTypeEnum(@JsonVal
     }
 }
 
-/**
- * Required API value serialized in the `content` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -161,28 +118,13 @@ sealed interface ResponseTextEditorCodeExecutionToolResultBlockContent {
     }
 }
 
-/**
- * Typed representation of the `ResponseTextEditorCodeExecutionToolResultError` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseTextEditorCodeExecutionToolResultError(
-    /**
-     * Required enumerated value serialized in the `error_code` wire field.
-     */
     @JsonProperty("error_code") val errorCode: TextEditorCodeExecutionToolResultErrorCode,
-    /**
-     * Required `string` value serialized in the `error_message` wire field.
-     */
     @get:JsonInclude @JsonProperty("error_message") val errorMessage: String?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: ResponseTextEditorCodeExecutionToolResultErrorTypeEnum
 ) : SdkResource(), ResponseTextEditorCodeExecutionToolResultBlockContent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class ResponseTextEditorCodeExecutionToolResultErrorTypeEnum(@JsonValue val value: String) {
     TEXT_EDITOR_CODE_EXECUTION_TOOL_RESULT_ERROR("text_editor_code_execution_tool_result_error");
 
@@ -196,40 +138,16 @@ enum class ResponseTextEditorCodeExecutionToolResultErrorTypeEnum(@JsonValue val
     }
 }
 
-/**
- * Typed representation of the `ResponseTextEditorCodeExecutionViewResultBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseTextEditorCodeExecutionViewResultBlock(
-    /**
-     * Required `string` value serialized in the `content` wire field.
-     */
     val content: String,
-    /**
-     * Required enumerated value serialized in the `file_type` wire field.
-     */
     @JsonProperty("file_type") val fileType: ResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum,
-    /**
-     * Required `integer` value serialized in the `num_lines` wire field.
-     */
     @get:JsonInclude @JsonProperty("num_lines") val numLines: Long?,
-    /**
-     * Required `integer` value serialized in the `start_line` wire field.
-     */
     @get:JsonInclude @JsonProperty("start_line") val startLine: Long?,
-    /**
-     * Required `integer` value serialized in the `total_lines` wire field.
-     */
     @get:JsonInclude @JsonProperty("total_lines") val totalLines: Long?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: ResponseTextEditorCodeExecutionViewResultBlockTypeEnum
 ) : SdkResource(), ResponseTextEditorCodeExecutionToolResultBlockContent
 
-/**
- * Required enumerated value serialized in the `file_type` wire field.
- */
 class ResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -249,9 +167,6 @@ class ResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum private constru
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class ResponseTextEditorCodeExecutionViewResultBlockTypeEnum(@JsonValue val value: String) {
     TEXT_EDITOR_CODE_EXECUTION_VIEW_RESULT("text_editor_code_execution_view_result");
 

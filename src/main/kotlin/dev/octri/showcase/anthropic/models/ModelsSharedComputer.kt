@@ -6,10 +6,9 @@ package dev.octri.showcase.anthropic.models
 import com.fasterxml.jackson.annotation.JsonAnyGetter
 import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonProperty
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
  * ``cursor_position``'s config overrides.
@@ -291,73 +290,22 @@ data class ComputerScrollConfig(
  * set.
  */
 data class ComputerToolsetConfigs(
-    /**
-     * Optional API value serialized in the `cursor_position` wire field.
-     */
     @JsonProperty("cursor_position") val cursorPosition: ComputerCursorPositionConfig? = null,
-    /**
-     * Optional API value serialized in the `double_click` wire field.
-     */
     @JsonProperty("double_click") val doubleClick: ComputerDoubleClickConfig? = null,
-    /**
-     * Optional API value serialized in the `hold_key` wire field.
-     */
     @JsonProperty("hold_key") val holdKey: ComputerHoldKeyConfig? = null,
-    /**
-     * Optional API value serialized in the `key` wire field.
-     */
     val key: ComputerKeyConfig? = null,
-    /**
-     * Optional API value serialized in the `left_click` wire field.
-     */
     @JsonProperty("left_click") val leftClick: ComputerLeftClickConfig? = null,
-    /**
-     * Optional API value serialized in the `left_click_drag` wire field.
-     */
     @JsonProperty("left_click_drag") val leftClickDrag: ComputerLeftClickDragConfig? = null,
-    /**
-     * Optional API value serialized in the `left_mouse_down` wire field.
-     */
     @JsonProperty("left_mouse_down") val leftMouseDown: ComputerLeftMouseDownConfig? = null,
-    /**
-     * Optional API value serialized in the `left_mouse_up` wire field.
-     */
     @JsonProperty("left_mouse_up") val leftMouseUp: ComputerLeftMouseUpConfig? = null,
-    /**
-     * Optional API value serialized in the `middle_click` wire field.
-     */
     @JsonProperty("middle_click") val middleClick: ComputerMiddleClickConfig? = null,
-    /**
-     * Optional API value serialized in the `mouse_move` wire field.
-     */
     @JsonProperty("mouse_move") val mouseMove: ComputerMouseMoveConfig? = null,
-    /**
-     * Optional API value serialized in the `right_click` wire field.
-     */
     @JsonProperty("right_click") val rightClick: ComputerRightClickConfig? = null,
-    /**
-     * Optional API value serialized in the `screenshot` wire field.
-     */
     val screenshot: ComputerScreenshotConfig? = null,
-    /**
-     * Optional API value serialized in the `scroll` wire field.
-     */
     val scroll: ComputerScrollConfig? = null,
-    /**
-     * Optional API value serialized in the `triple_click` wire field.
-     */
     @JsonProperty("triple_click") val tripleClick: ComputerTripleClickConfig? = null,
-    /**
-     * Optional API value serialized in the `type` wire field.
-     */
     val type: ComputerTypeConfig? = null,
-    /**
-     * Optional API value serialized in the `wait` wire field.
-     */
     val wait: ComputerWaitConfig? = null,
-    /**
-     * Optional API value serialized in the `zoom` wire field.
-     */
     val zoom: ComputerZoomConfig? = null,
     /** The fields to send as null, such as `ComputerToolsetConfigs::cursorPosition`. Any other null is left out. */
     @get:JsonIgnore

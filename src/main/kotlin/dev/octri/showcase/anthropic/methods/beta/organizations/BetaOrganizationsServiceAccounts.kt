@@ -3,20 +3,20 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaServiceAccount
 import dev.octri.showcase.anthropic.models.BetaServiceAccountCreateParamsOrganizationRoleEnum
 import dev.octri.showcase.anthropic.models.BetaServiceAccountListResponse
 import dev.octri.showcase.anthropic.models.BetaServiceAccountUpdateParamsOrganizationRolePresetEnum
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object BetaOrganizationsServiceAccounts {
 
@@ -53,7 +53,6 @@ object BetaOrganizationsServiceAccounts {
         ).data
     }
 
-
     /**
      * [createBetaOrganizationsServiceAccounts], returning the [SdkResponse] envelope: status code, headers, request ID
      * and latency.
@@ -68,39 +67,40 @@ object BetaOrganizationsServiceAccounts {
     ): SdkResponse<BetaServiceAccount> {
         Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 255))
 
-        return SdkClient.request<BetaServiceAccount>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/organizations/service_accounts?beta=true",
-            config = clientConfig,
-            body = SdkClient.bodyMap("name" to name, "description" to SdkClient.omitIfNull(description), "organization_role" to
-        SdkClient.omitIfNull(organizationRole)),
-        operationId = "createBetaOrganizationsServiceAccounts",
-        extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
-        options = options,
-        errors = mapOf(
-            "400" to BetaErrorResponse::class.java,
-            "401" to BetaErrorResponse::class.java,
-            "403" to BetaErrorResponse::class.java,
-            "404" to BetaErrorResponse::class.java,
-            "408" to BetaErrorResponse::class.java,
-            "409" to BetaErrorResponse::class.java,
-            "412" to BetaErrorResponse::class.java,
-            "413" to BetaErrorResponse::class.java,
-            "429" to BetaErrorResponse::class.java,
-            "431" to BetaErrorResponse::class.java,
-            "499" to BetaErrorResponse::class.java,
-            "500" to BetaErrorResponse::class.java,
-            "501" to BetaErrorResponse::class.java,
-            "503" to BetaErrorResponse::class.java,
-            "504" to BetaErrorResponse::class.java,
-            "529" to BetaErrorResponse::class.java
-        )))
+        return SdkClient.request<BetaServiceAccount>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/organizations/service_accounts?beta=true",
+                config = clientConfig,
+                body = SdkClient.bodyMap(
+                    "name" to name,
+                    "description" to SdkClient.omitIfNull(description),
+                    "organization_role" to
+                            SdkClient.omitIfNull(organizationRole)),
+                operationId = "createBetaOrganizationsServiceAccounts",
+                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
@@ -133,7 +133,6 @@ object BetaOrganizationsServiceAccounts {
         ).data
     }
 
-
     /**
      * [listBetaOrganizationsServiceAccounts], returning the [SdkResponse] envelope: status code, headers, request ID
      * and latency.
@@ -148,7 +147,7 @@ object BetaOrganizationsServiceAccounts {
     ): SdkResponse<BetaServiceAccountListResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
-}
+        }
 
         return SdkClient.request<BetaServiceAccountListResponse>(
             SdkClient.RequestSpec(
@@ -184,11 +183,6 @@ object BetaOrganizationsServiceAccounts {
             )
         )
     }
-
-
-
-
-
 
     /**
      * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
@@ -245,8 +239,6 @@ object BetaOrganizationsServiceAccounts {
         Triple(answer, found, next)
     }
 
-
-
     /**
      * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
      * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Retrieve a
@@ -271,7 +263,6 @@ object BetaOrganizationsServiceAccounts {
         ).data
     }
 
-
     /**
      * [retrieveBetaOrganizationsServiceAccounts], returning the [SdkResponse] envelope: status code, headers, request
      * ID and latency.
@@ -282,36 +273,36 @@ object BetaOrganizationsServiceAccounts {
         anthropicBeta: List<AnthropicBeta>? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaServiceAccount> {
-        return SdkClient.request<BetaServiceAccount>(SdkClient.RequestSpec("GET", "/v1/organizations/service_accounts" +
-"/${SdkClient.encodePathSegment(serviceAccountId, name = "service_account_id")}?beta=true",
-config = clientConfig,
-operationId = "retrieveBetaOrganizationsServiceAccounts",
-extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaServiceAccount>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/organizations/service_accounts" +
+                    "/${SdkClient.encodePathSegment(serviceAccountId, name = "service_account_id")}?beta=true",
+                config = clientConfig,
+                operationId = "retrieveBetaOrganizationsServiceAccounts",
+                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
@@ -347,7 +338,6 @@ errors = mapOf(
         ).data
     }
 
-
     /**
      * [updateBetaOrganizationsServiceAccounts], returning the [SdkResponse] envelope: status code, headers, request ID
      * and latency.
@@ -360,42 +350,38 @@ errors = mapOf(
         organizationRole: BetaServiceAccountUpdateParamsOrganizationRolePresetEnum? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaServiceAccount> {
-        return SdkClient.request<BetaServiceAccount>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/organizations/service_accounts" +
-    "/${SdkClient.encodePathSegment(serviceAccountId, name = "service_account_id")}?beta=true",
-    config = clientConfig,
-    body = SdkClient.bodyMap(
-        "description" to SdkClient.omitIfNull(description),
-        "organization_role" to
-        SdkClient.omitIfNull(organizationRole)),
-        operationId = "updateBetaOrganizationsServiceAccounts",
-        extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
-        options = options,
-        errors = mapOf(
-            "400" to BetaErrorResponse::class.java,
-            "401" to BetaErrorResponse::class.java,
-            "403" to BetaErrorResponse::class.java,
-            "404" to BetaErrorResponse::class.java,
-            "408" to BetaErrorResponse::class.java,
-            "409" to BetaErrorResponse::class.java,
-            "412" to BetaErrorResponse::class.java,
-            "413" to BetaErrorResponse::class.java,
-            "429" to BetaErrorResponse::class.java,
-            "431" to BetaErrorResponse::class.java,
-            "499" to BetaErrorResponse::class.java,
-            "500" to BetaErrorResponse::class.java,
-            "501" to BetaErrorResponse::class.java,
-            "503" to BetaErrorResponse::class.java,
-            "504" to BetaErrorResponse::class.java,
-            "529" to BetaErrorResponse::class.java
-        )))
+        return SdkClient.request<BetaServiceAccount>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/organizations/service_accounts" +
+                    "/${SdkClient.encodePathSegment(serviceAccountId, name = "service_account_id")}?beta=true",
+                config = clientConfig,
+                body = SdkClient.bodyMap("description" to SdkClient.omitIfNull(description), "organization_role" to
+                        SdkClient.omitIfNull(organizationRole)),
+                operationId = "updateBetaOrganizationsServiceAccounts",
+                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
@@ -423,7 +409,6 @@ errors = mapOf(
         ).data
     }
 
-
     /**
      * [archiveBetaOrganizationsServiceAccounts], returning the [SdkResponse] envelope: status code, headers, request ID
      * and latency.
@@ -434,39 +419,36 @@ errors = mapOf(
         anthropicBeta: List<AnthropicBeta>? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaServiceAccount> {
-        return SdkClient.request<BetaServiceAccount>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/organizations/service_accounts" +
-    "/${SdkClient.encodePathSegment(serviceAccountId, name = "service_account_id")}" +
-    "/archive?beta=true",
-    config = clientConfig,
-    operationId = "archiveBetaOrganizationsServiceAccounts",
-    extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java,
-        "529" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaServiceAccount>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/organizations/service_accounts" +
+                    "/${SdkClient.encodePathSegment(serviceAccountId, name = "service_account_id")}" +
+                    "/archive?beta=true",
+                config = clientConfig,
+                operationId = "archiveBetaOrganizationsServiceAccounts",
+                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
-
 
 }

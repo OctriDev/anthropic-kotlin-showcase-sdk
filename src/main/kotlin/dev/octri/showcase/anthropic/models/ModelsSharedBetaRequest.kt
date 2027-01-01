@@ -5,19 +5,10 @@ package dev.octri.showcase.anthropic.models
 
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaRequestCitationsConfig` API schema.
- */
 data class BetaRequestCitationsConfig(
-    /**
-     * Optional `boolean` value serialized in the `enabled` wire field.
-     */
     val enabled: Boolean? = null
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaRequestCounts` API schema.
- */
 data class BetaRequestCounts(
     /**
      * Number of requests in the Message Batch that have been canceled. This is zero until processing of the entire

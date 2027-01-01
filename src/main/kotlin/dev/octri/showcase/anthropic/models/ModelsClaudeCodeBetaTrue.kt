@@ -12,13 +12,9 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Typed representation of the `BetaApprovalMetrics` API schema.
- */
 data class BetaApprovalMetrics(
     /**
      * Number of tool action proposals that the user accepted.
@@ -30,9 +26,6 @@ data class BetaApprovalMetrics(
     val rejected: Long
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaClaudeCodeApiActor` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaClaudeCodeApiActor(
     /**
@@ -61,9 +54,6 @@ enum class BetaClaudeCodeApiActorTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaClaudeCodeUsageReportItem` API schema.
- */
 data class BetaClaudeCodeUsageReportItem(
     /**
      * The user or API key that performed the Claude Code actions.
@@ -108,9 +98,6 @@ data class BetaClaudeCodeUsageReportItem(
     @JsonProperty("subscription_type") val subscriptionType: BetaSubscriptionType? = null
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaCustomerType` API schema.
- */
 class BetaCustomerType private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -128,9 +115,6 @@ class BetaCustomerType private constructor(
     }
 }
 
-/**
- * Typed representation of the `BetaSubscriptionType` API schema.
- */
 class BetaSubscriptionType private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -172,9 +156,6 @@ sealed interface BetaClaudeCodeUsageReportItemActor {
     }
 }
 
-/**
- * Typed representation of the `BetaClaudeCodeUserActor` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaClaudeCodeUserActor(
     /**
@@ -203,9 +184,6 @@ enum class BetaClaudeCodeUserActorTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaCoreMetrics` API schema.
- */
 data class BetaCoreMetrics(
     /**
      * Number of git commits created through Claude Code's commit functionality.
@@ -225,9 +203,6 @@ data class BetaCoreMetrics(
     @JsonProperty("pull_requests_by_claude_code") val pullRequestsByClaudeCode: Long
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaEstimatedCost` API schema.
- */
 data class BetaEstimatedCost(
     /**
      * Estimated cost amount in minor currency units (e.g., cents for USD).
@@ -239,9 +214,6 @@ data class BetaEstimatedCost(
     val currency: String
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaGetClaudeCodeUsageReportResponse` API schema.
- */
 data class BetaGetClaudeCodeUsageReportResponse(
     /**
      * List of Claude Code usage records for the requested date.
@@ -257,9 +229,6 @@ data class BetaGetClaudeCodeUsageReportResponse(
     @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaLinesOfCode` API schema.
- */
 data class BetaLinesOfCode(
     /**
      * Total number of lines of code added across all files by Claude Code.
@@ -271,9 +240,6 @@ data class BetaLinesOfCode(
     val removed: Long
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaModelBreakdown` API schema.
- */
 data class BetaModelBreakdown(
     /**
      * Estimated cost for using this model
@@ -289,9 +255,6 @@ data class BetaModelBreakdown(
     val tokens: BetaTokenUsage
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaTokenUsage` API schema.
- */
 data class BetaTokenUsage(
     /**
      * Number of cache creation tokens consumed by this model.

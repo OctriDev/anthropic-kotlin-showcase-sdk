@@ -4,16 +4,16 @@
 package dev.octri.showcase.anthropic.methods.messages
 
 import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.DeleteMessageBatchResponse
 import dev.octri.showcase.anthropic.models.ErrorResponse
 import dev.octri.showcase.anthropic.models.ListResponseMessageBatch
 import dev.octri.showcase.anthropic.models.MessageBatch
 import dev.octri.showcase.anthropic.models.MessageBatchIndividualRequestParams
 import dev.octri.showcase.anthropic.models.MessageBatchIndividualResponse
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object MessagesBatches {
 
@@ -50,7 +50,6 @@ object MessagesBatches {
             options
         ).data
     }
-
 
     /** [createMessagesBatches], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun createMessagesBatchesWithRawResponse(
@@ -96,11 +95,6 @@ object MessagesBatches {
         )
     }
 
-
-
-
-
-
     /**
      * List all Message Batches within a Workspace. Most recently created batches are returned first. Learn more about
      * the Message Batches API in our user guide
@@ -135,7 +129,6 @@ object MessagesBatches {
         ).data
     }
 
-
     /** [listMessagesBatches], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun listMessagesBatchesWithRawResponse(
         clientConfig: ClientConfig,
@@ -147,7 +140,7 @@ object MessagesBatches {
     ): SdkResponse<ListResponseMessageBatch> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
-}
+        }
 
         return SdkClient.request<ListResponseMessageBatch>(
             SdkClient.RequestSpec(
@@ -186,11 +179,6 @@ object MessagesBatches {
         )
     }
 
-
-
-
-
-
     /**
      * This endpoint is idempotent and can be used to poll for Message Batch completion. To access the results of a
      * Message Batch, make a request to the `results_url` field in the response. Learn more about the Message Batches
@@ -212,7 +200,6 @@ object MessagesBatches {
         return retrieveMessagesBatchesWithRawResponse(clientConfig, messageBatchId, anthropicWorkspaceId, options).data
     }
 
-
     /**
      * [retrieveMessagesBatches], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
      */
@@ -222,36 +209,38 @@ object MessagesBatches {
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<MessageBatch> {
-        return SdkClient.request<MessageBatch>(SdkClient.RequestSpec("GET", "/v1/messages/batches" +
-"/${SdkClient.encodePathSegment(messageBatchId, name = "message_batch_id")}",
-config = clientConfig,
-operationId = "retrieveMessagesBatches",
-extraHeaders = SdkClient.headers("anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)),
-options = options,
-errors = mapOf(
-    "400" to ErrorResponse::class.java,
-    "401" to ErrorResponse::class.java,
-    "403" to ErrorResponse::class.java,
-    "404" to ErrorResponse::class.java,
-    "408" to ErrorResponse::class.java,
-    "409" to ErrorResponse::class.java,
-    "412" to ErrorResponse::class.java,
-    "413" to ErrorResponse::class.java,
-    "429" to ErrorResponse::class.java,
-    "431" to ErrorResponse::class.java,
-    "499" to ErrorResponse::class.java,
-    "500" to ErrorResponse::class.java,
-    "501" to ErrorResponse::class.java,
-    "503" to ErrorResponse::class.java,
-    "504" to ErrorResponse::class.java,
-    "529" to ErrorResponse::class.java
-)))
+        return SdkClient.request<MessageBatch>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/messages/batches" +
+                    "/${SdkClient.encodePathSegment(messageBatchId, name = "message_batch_id")}",
+                config = clientConfig,
+                operationId = "retrieveMessagesBatches",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to ErrorResponse::class.java,
+                    "401" to ErrorResponse::class.java,
+                    "403" to ErrorResponse::class.java,
+                    "404" to ErrorResponse::class.java,
+                    "408" to ErrorResponse::class.java,
+                    "409" to ErrorResponse::class.java,
+                    "412" to ErrorResponse::class.java,
+                    "413" to ErrorResponse::class.java,
+                    "429" to ErrorResponse::class.java,
+                    "431" to ErrorResponse::class.java,
+                    "499" to ErrorResponse::class.java,
+                    "500" to ErrorResponse::class.java,
+                    "501" to ErrorResponse::class.java,
+                    "503" to ErrorResponse::class.java,
+                    "504" to ErrorResponse::class.java,
+                    "529" to ErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Delete a Message Batch. Message Batches can only be deleted once they've finished processing. If you'd like to
@@ -273,7 +262,6 @@ errors = mapOf(
         return deleteMessagesBatchesWithRawResponse(clientConfig, messageBatchId, anthropicWorkspaceId, options).data
     }
 
-
     /** [deleteMessagesBatches], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun deleteMessagesBatchesWithRawResponse(
         clientConfig: ClientConfig,
@@ -281,36 +269,38 @@ errors = mapOf(
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<DeleteMessageBatchResponse> {
-        return SdkClient.request<DeleteMessageBatchResponse>(SdkClient.RequestSpec("DELETE", "/v1/messages/batches" +
-"/${SdkClient.encodePathSegment(messageBatchId, name = "message_batch_id")}",
-config = clientConfig,
-operationId = "deleteMessagesBatches",
-extraHeaders = SdkClient.headers("anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)),
-options = options,
-errors = mapOf(
-    "400" to ErrorResponse::class.java,
-    "401" to ErrorResponse::class.java,
-    "403" to ErrorResponse::class.java,
-    "404" to ErrorResponse::class.java,
-    "408" to ErrorResponse::class.java,
-    "409" to ErrorResponse::class.java,
-    "412" to ErrorResponse::class.java,
-    "413" to ErrorResponse::class.java,
-    "429" to ErrorResponse::class.java,
-    "431" to ErrorResponse::class.java,
-    "499" to ErrorResponse::class.java,
-    "500" to ErrorResponse::class.java,
-    "501" to ErrorResponse::class.java,
-    "503" to ErrorResponse::class.java,
-    "504" to ErrorResponse::class.java,
-    "529" to ErrorResponse::class.java
-)))
+        return SdkClient.request<DeleteMessageBatchResponse>(
+            SdkClient.RequestSpec(
+                "DELETE",
+                "/v1/messages/batches" +
+                    "/${SdkClient.encodePathSegment(messageBatchId, name = "message_batch_id")}",
+                config = clientConfig,
+                operationId = "deleteMessagesBatches",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to ErrorResponse::class.java,
+                    "401" to ErrorResponse::class.java,
+                    "403" to ErrorResponse::class.java,
+                    "404" to ErrorResponse::class.java,
+                    "408" to ErrorResponse::class.java,
+                    "409" to ErrorResponse::class.java,
+                    "412" to ErrorResponse::class.java,
+                    "413" to ErrorResponse::class.java,
+                    "429" to ErrorResponse::class.java,
+                    "431" to ErrorResponse::class.java,
+                    "499" to ErrorResponse::class.java,
+                    "500" to ErrorResponse::class.java,
+                    "501" to ErrorResponse::class.java,
+                    "503" to ErrorResponse::class.java,
+                    "504" to ErrorResponse::class.java,
+                    "529" to ErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Batches may be canceled any time before processing ends. Once cancellation is initiated, the batch enters a
@@ -335,7 +325,6 @@ errors = mapOf(
         return cancelMessagesBatchesWithRawResponse(clientConfig, messageBatchId, anthropicWorkspaceId, options).data
     }
 
-
     /** [cancelMessagesBatches], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun cancelMessagesBatchesWithRawResponse(
         clientConfig: ClientConfig,
@@ -343,37 +332,39 @@ errors = mapOf(
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<MessageBatch> {
-        return SdkClient.request<MessageBatch>(SdkClient.RequestSpec("POST", "/v1/messages/batches" +
-"/${SdkClient.encodePathSegment(messageBatchId, name = "message_batch_id")}" +
-"/cancel",
-config = clientConfig,
-operationId = "cancelMessagesBatches",
-extraHeaders = SdkClient.headers("anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)),
-options = options,
-errors = mapOf(
-    "400" to ErrorResponse::class.java,
-    "401" to ErrorResponse::class.java,
-    "403" to ErrorResponse::class.java,
-    "404" to ErrorResponse::class.java,
-    "408" to ErrorResponse::class.java,
-    "409" to ErrorResponse::class.java,
-    "412" to ErrorResponse::class.java,
-    "413" to ErrorResponse::class.java,
-    "429" to ErrorResponse::class.java,
-    "431" to ErrorResponse::class.java,
-    "499" to ErrorResponse::class.java,
-    "500" to ErrorResponse::class.java,
-    "501" to ErrorResponse::class.java,
-    "503" to ErrorResponse::class.java,
-    "504" to ErrorResponse::class.java,
-    "529" to ErrorResponse::class.java
-)))
+        return SdkClient.request<MessageBatch>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/messages/batches" +
+                    "/${SdkClient.encodePathSegment(messageBatchId, name = "message_batch_id")}" +
+                    "/cancel",
+                config = clientConfig,
+                operationId = "cancelMessagesBatches",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to ErrorResponse::class.java,
+                    "401" to ErrorResponse::class.java,
+                    "403" to ErrorResponse::class.java,
+                    "404" to ErrorResponse::class.java,
+                    "408" to ErrorResponse::class.java,
+                    "409" to ErrorResponse::class.java,
+                    "412" to ErrorResponse::class.java,
+                    "413" to ErrorResponse::class.java,
+                    "429" to ErrorResponse::class.java,
+                    "431" to ErrorResponse::class.java,
+                    "499" to ErrorResponse::class.java,
+                    "500" to ErrorResponse::class.java,
+                    "501" to ErrorResponse::class.java,
+                    "503" to ErrorResponse::class.java,
+                    "504" to ErrorResponse::class.java,
+                    "529" to ErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Streams the results of a Message Batch as a `.jsonl` file. Each line in the file is a JSON object containing the
@@ -397,7 +388,6 @@ errors = mapOf(
         return resultsMessagesBatchesWithRawResponse(clientConfig, messageBatchId, anthropicWorkspaceId, options).data
     }
 
-
     /** [resultsMessagesBatches], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun resultsMessagesBatchesWithRawResponse(
         clientConfig: ClientConfig,
@@ -405,37 +395,38 @@ errors = mapOf(
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<MessageBatchIndividualResponse> {
-        return SdkClient.request<MessageBatchIndividualResponse>(SdkClient.RequestSpec("GET", "/v1/messages/batches" +
-"/${SdkClient.encodePathSegment(messageBatchId, name = "message_batch_id")}" +
-"/results",
-config = clientConfig,
-operationId = "resultsMessagesBatches",
-extraHeaders = SdkClient.headers("anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)),
-options = options,
-errors = mapOf(
-    "400" to ErrorResponse::class.java,
-    "401" to ErrorResponse::class.java,
-    "403" to ErrorResponse::class.java,
-    "404" to ErrorResponse::class.java,
-    "408" to ErrorResponse::class.java,
-    "409" to ErrorResponse::class.java,
-    "412" to ErrorResponse::class.java,
-    "413" to ErrorResponse::class.java,
-    "429" to ErrorResponse::class.java,
-    "431" to ErrorResponse::class.java,
-    "499" to ErrorResponse::class.java,
-    "500" to ErrorResponse::class.java,
-    "501" to ErrorResponse::class.java,
-    "503" to ErrorResponse::class.java,
-    "504" to ErrorResponse::class.java,
-    "529" to ErrorResponse::class.java
-)))
+        return SdkClient.request<MessageBatchIndividualResponse>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/messages/batches" +
+                    "/${SdkClient.encodePathSegment(messageBatchId, name = "message_batch_id")}" +
+                    "/results",
+                config = clientConfig,
+                operationId = "resultsMessagesBatches",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to ErrorResponse::class.java,
+                    "401" to ErrorResponse::class.java,
+                    "403" to ErrorResponse::class.java,
+                    "404" to ErrorResponse::class.java,
+                    "408" to ErrorResponse::class.java,
+                    "409" to ErrorResponse::class.java,
+                    "412" to ErrorResponse::class.java,
+                    "413" to ErrorResponse::class.java,
+                    "429" to ErrorResponse::class.java,
+                    "431" to ErrorResponse::class.java,
+                    "499" to ErrorResponse::class.java,
+                    "500" to ErrorResponse::class.java,
+                    "501" to ErrorResponse::class.java,
+                    "503" to ErrorResponse::class.java,
+                    "504" to ErrorResponse::class.java,
+                    "529" to ErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
-
 
 }

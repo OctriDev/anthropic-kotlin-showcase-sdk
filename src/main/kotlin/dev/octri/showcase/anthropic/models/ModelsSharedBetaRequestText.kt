@@ -14,45 +14,20 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaRequestCharLocationCitation` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestCharLocationCitation(
-    /**
-     * Required `string` value serialized in the `cited_text` wire field.
-     */
     @JsonProperty("cited_text") val citedText: String,
-    /**
-     * Required `integer` value serialized in the `document_index` wire field.
-     */
     @JsonProperty("document_index") val documentIndex: Long,
-    /**
-     * Required API value serialized in the `document_title` wire field.
-     */
     @get:JsonInclude @JsonProperty("document_title") val documentTitle: String?,
-    /**
-     * Required `integer` value serialized in the `end_char_index` wire field.
-     */
     @JsonProperty("end_char_index") val endCharIndex: Long,
-    /**
-     * Required `integer` value serialized in the `start_char_index` wire field.
-     */
     @JsonProperty("start_char_index") val startCharIndex: Long,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaRequestCharLocationCitationTypeEnum
 ) : SdkResource(), BetaRequestTextBlockCitationsItem
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaRequestCharLocationCitationTypeEnum(@JsonValue val value: String) {
     CHAR_LOCATION("char_location");
 
@@ -66,9 +41,6 @@ enum class BetaRequestCharLocationCitationTypeEnum(@JsonValue val value: String)
     }
 }
 
-/**
- * Typed representation of the `BetaRequestContentBlockLocationCitation` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestContentBlockLocationCitation(
     /**
@@ -78,13 +50,7 @@ data class BetaRequestContentBlockLocationCitation(
      * tokens when sent back in subsequent turns.
      */
     @JsonProperty("cited_text") val citedText: String,
-    /**
-     * Required `integer` value serialized in the `document_index` wire field.
-     */
     @JsonProperty("document_index") val documentIndex: Long,
-    /**
-     * Required API value serialized in the `document_title` wire field.
-     */
     @get:JsonInclude @JsonProperty("document_title") val documentTitle: String?,
     /**
      * Exclusive 0-based end index of the cited block range in the source's `content` array. Always greater than
@@ -95,15 +61,9 @@ data class BetaRequestContentBlockLocationCitation(
      * 0-based index of the first cited block in the source's `content` array.
      */
     @JsonProperty("start_block_index") val startBlockIndex: Long,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaRequestContentBlockLocationCitationTypeEnum
 ) : SdkResource(), BetaRequestTextBlockCitationsItem
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaRequestContentBlockLocationCitationTypeEnum(@JsonValue val value: String) {
     CONTENT_BLOCK_LOCATION("content_block_location");
 
@@ -117,40 +77,16 @@ enum class BetaRequestContentBlockLocationCitationTypeEnum(@JsonValue val value:
     }
 }
 
-/**
- * Typed representation of the `BetaRequestPageLocationCitation` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestPageLocationCitation(
-    /**
-     * Required `string` value serialized in the `cited_text` wire field.
-     */
     @JsonProperty("cited_text") val citedText: String,
-    /**
-     * Required `integer` value serialized in the `document_index` wire field.
-     */
     @JsonProperty("document_index") val documentIndex: Long,
-    /**
-     * Required API value serialized in the `document_title` wire field.
-     */
     @get:JsonInclude @JsonProperty("document_title") val documentTitle: String?,
-    /**
-     * Required `integer` value serialized in the `end_page_number` wire field.
-     */
     @JsonProperty("end_page_number") val endPageNumber: Long,
-    /**
-     * Required `integer` value serialized in the `start_page_number` wire field.
-     */
     @JsonProperty("start_page_number") val startPageNumber: Long,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaRequestPageLocationCitationTypeEnum
 ) : SdkResource(), BetaRequestTextBlockCitationsItem
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaRequestPageLocationCitationTypeEnum(@JsonValue val value: String) {
     PAGE_LOCATION("page_location");
 
@@ -164,9 +100,6 @@ enum class BetaRequestPageLocationCitationTypeEnum(@JsonValue val value: String)
     }
 }
 
-/**
- * Typed representation of the `BetaRequestSearchResultLocationCitation` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestSearchResultLocationCitation(
     /**
@@ -187,27 +120,15 @@ data class BetaRequestSearchResultLocationCitation(
      * results are not included in this count.
      */
     @JsonProperty("search_result_index") val searchResultIndex: Long,
-    /**
-     * Required `string` value serialized in the `source` wire field.
-     */
     val source: String,
     /**
      * 0-based index of the first cited block in the source's `content` array.
      */
     @JsonProperty("start_block_index") val startBlockIndex: Long,
-    /**
-     * Required `string` value serialized in the `title` wire field.
-     */
     @get:JsonInclude val title: String?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaRequestSearchResultLocationCitationTypeEnum
 ) : SdkResource(), BetaRequestTextBlockCitationsItem
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaRequestSearchResultLocationCitationTypeEnum(@JsonValue val value: String) {
     SEARCH_RESULT_LOCATION("search_result_location");
 
@@ -221,9 +142,6 @@ enum class BetaRequestSearchResultLocationCitationTypeEnum(@JsonValue val value:
     }
 }
 
-/**
- * Required API value serialized in the `citations[]` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -248,24 +166,12 @@ sealed interface BetaRequestTextBlockCitationsItem {
     }
 }
 
-/**
- * Typed representation of the `BetaRequestTextEditorCodeExecutionCreateResultBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestTextEditorCodeExecutionCreateResultBlock(
-    /**
-     * Required `boolean` value serialized in the `is_file_update` wire field.
-     */
     @JsonProperty("is_file_update") val isFileUpdate: Boolean,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaRequestTextEditorCodeExecutionCreateResultBlockTypeEnum
 ) : SdkResource(), BetaRequestTextEditorCodeExecutionToolResultBlockContent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaRequestTextEditorCodeExecutionCreateResultBlockTypeEnum(@JsonValue val value: String) {
     TEXT_EDITOR_CODE_EXECUTION_CREATE_RESULT("text_editor_code_execution_create_result");
 
@@ -279,34 +185,13 @@ enum class BetaRequestTextEditorCodeExecutionCreateResultBlockTypeEnum(@JsonValu
     }
 }
 
-/**
- * Typed representation of the `BetaRequestTextEditorCodeExecutionStrReplaceResultBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestTextEditorCodeExecutionStrReplaceResultBlock(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaRequestTextEditorCodeExecutionStrReplaceResultBlockTypeEnum,
-    /**
-     * Optional array value serialized in the `lines` wire field.
-     */
     val lines: List<String>? = null,
-    /**
-     * Optional `integer` value serialized in the `new_lines` wire field.
-     */
     @JsonProperty("new_lines") val newLines: Long? = null,
-    /**
-     * Optional `integer` value serialized in the `new_start` wire field.
-     */
     @JsonProperty("new_start") val newStart: Long? = null,
-    /**
-     * Optional `integer` value serialized in the `old_lines` wire field.
-     */
     @JsonProperty("old_lines") val oldLines: Long? = null,
-    /**
-     * Optional `integer` value serialized in the `old_start` wire field.
-     */
     @JsonProperty("old_start") val oldStart: Long? = null,
     /**
      * The fields to send as null, such as `BetaRequestTextEditorCodeExecutionStrReplaceResultBlock::lines`. Any other
@@ -319,9 +204,6 @@ data class BetaRequestTextEditorCodeExecutionStrReplaceResultBlock(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaRequestTextEditorCodeExecutionStrReplaceResultBlockTypeEnum(@JsonValue val value: String) {
     TEXT_EDITOR_CODE_EXECUTION_STR_REPLACE_RESULT("text_editor_code_execution_str_replace_result");
 
@@ -335,9 +217,6 @@ enum class BetaRequestTextEditorCodeExecutionStrReplaceResultBlockTypeEnum(@Json
     }
 }
 
-/**
- * Required API value serialized in the `content` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -376,22 +255,10 @@ sealed interface BetaRequestTextEditorCodeExecutionToolResultBlockContent {
     }
 }
 
-/**
- * Typed representation of the `BetaRequestTextEditorCodeExecutionToolResultError` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestTextEditorCodeExecutionToolResultError(
-    /**
-     * Required enumerated value serialized in the `error_code` wire field.
-     */
     @JsonProperty("error_code") val errorCode: BetaTextEditorCodeExecutionToolResultErrorCode,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaRequestTextEditorCodeExecutionToolResultErrorTypeEnum,
-    /**
-     * Optional `string` value serialized in the `error_message` wire field.
-     */
     @JsonProperty("error_message") val errorMessage: String? = null,
     /**
      * The fields to send as null, such as `BetaRequestTextEditorCodeExecutionToolResultError::errorMessage`. Any other
@@ -404,9 +271,6 @@ data class BetaRequestTextEditorCodeExecutionToolResultError(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Typed representation of the `BetaTextEditorCodeExecutionToolResultErrorCode` API schema.
- */
 class BetaTextEditorCodeExecutionToolResultErrorCode private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -429,9 +293,6 @@ class BetaTextEditorCodeExecutionToolResultErrorCode private constructor(
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaRequestTextEditorCodeExecutionToolResultErrorTypeEnum(@JsonValue val value: String) {
     TEXT_EDITOR_CODE_EXECUTION_TOOL_RESULT_ERROR("text_editor_code_execution_tool_result_error");
 
@@ -445,34 +306,13 @@ enum class BetaRequestTextEditorCodeExecutionToolResultErrorTypeEnum(@JsonValue 
     }
 }
 
-/**
- * Typed representation of the `BetaRequestTextEditorCodeExecutionViewResultBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestTextEditorCodeExecutionViewResultBlock(
-    /**
-     * Required `string` value serialized in the `content` wire field.
-     */
     val content: String,
-    /**
-     * Required enumerated value serialized in the `file_type` wire field.
-     */
     @JsonProperty("file_type") val fileType: BetaRequestTextEditorCodeExecutionViewResultBlockFileTypeEnum,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaRequestTextEditorCodeExecutionViewResultBlockTypeEnum,
-    /**
-     * Optional `integer` value serialized in the `num_lines` wire field.
-     */
     @JsonProperty("num_lines") val numLines: Long? = null,
-    /**
-     * Optional `integer` value serialized in the `start_line` wire field.
-     */
     @JsonProperty("start_line") val startLine: Long? = null,
-    /**
-     * Optional `integer` value serialized in the `total_lines` wire field.
-     */
     @JsonProperty("total_lines") val totalLines: Long? = null,
     /**
      * The fields to send as null, such as `BetaRequestTextEditorCodeExecutionViewResultBlock::numLines`. Any other null
@@ -485,9 +325,6 @@ data class BetaRequestTextEditorCodeExecutionViewResultBlock(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required enumerated value serialized in the `file_type` wire field.
- */
 class BetaRequestTextEditorCodeExecutionViewResultBlockFileTypeEnum private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -507,9 +344,6 @@ class BetaRequestTextEditorCodeExecutionViewResultBlockFileTypeEnum private cons
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaRequestTextEditorCodeExecutionViewResultBlockTypeEnum(@JsonValue val value: String) {
     TEXT_EDITOR_CODE_EXECUTION_VIEW_RESULT("text_editor_code_execution_view_result");
 
@@ -523,36 +357,15 @@ enum class BetaRequestTextEditorCodeExecutionViewResultBlockTypeEnum(@JsonValue 
     }
 }
 
-/**
- * Typed representation of the `BetaRequestWebSearchResultLocationCitation` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestWebSearchResultLocationCitation(
-    /**
-     * Required `string` value serialized in the `cited_text` wire field.
-     */
     @JsonProperty("cited_text") val citedText: String,
-    /**
-     * Required `string` value serialized in the `encrypted_index` wire field.
-     */
     @JsonProperty("encrypted_index") val encryptedIndex: String,
-    /**
-     * Required API value serialized in the `title` wire field.
-     */
     @get:JsonInclude val title: String?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaRequestWebSearchResultLocationCitationTypeEnum,
-    /**
-     * Required `string` value serialized in the `url` wire field.
-     */
     val url: String
 ) : SdkResource(), BetaRequestTextBlockCitationsItem
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaRequestWebSearchResultLocationCitationTypeEnum(@JsonValue val value: String) {
     WEB_SEARCH_RESULT_LOCATION("web_search_result_location");
 

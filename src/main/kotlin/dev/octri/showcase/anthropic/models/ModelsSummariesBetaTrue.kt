@@ -5,7 +5,6 @@ package dev.octri.showcase.anthropic.models
 
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
-
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
@@ -13,9 +12,6 @@ import java.time.OffsetDateTime
  * Response for GET /v1/organizations/analytics/summaries.
  */
 data class BetaAnalyticsActivitySummaryResponse(
-    /**
-     * Required array value serialized in the `summaries` wire field.
-     */
     val summaries: List<BetaAnalyticsSingleDayActivitySummary>
 ) : SdkResource()
 

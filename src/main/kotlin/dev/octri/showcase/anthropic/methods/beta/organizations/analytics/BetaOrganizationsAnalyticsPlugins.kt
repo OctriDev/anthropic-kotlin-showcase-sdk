@@ -3,19 +3,19 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations.analytics
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.BetaAnalyticsPluginActivity
 import dev.octri.showcase.anthropic.models.BetaAnalyticsPluginsResponse
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
-import dev.octri.showcase.anthropic.ClientConfig
 import dev.octri.showcase.anthropic.models.ListBetaOrganizationAnalyticsPluginsGroupBy
 import dev.octri.showcase.anthropic.models.ListBetaOrganizationAnalyticsPluginsOrderPresetEnum
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object BetaOrganizationsAnalyticsPlugins {
 
@@ -96,7 +96,6 @@ object BetaOrganizationsAnalyticsPlugins {
         ).data
     }
 
-
     /**
      * [listBetaOrganizationAnalyticsPlugins], returning the [SdkResponse] envelope: status code, headers, request ID
      * and latency.
@@ -116,11 +115,11 @@ object BetaOrganizationsAnalyticsPlugins {
     ): SdkResponse<BetaAnalyticsPluginsResponse> {
         if (groupBy != null) {
             Validation.validateItems("group_by[]", groupBy, Validation.LengthOpts(max = 100))
-}
+        }
 
         if (filter != null) {
             Validation.validateItems("filter[]", filter, Validation.LengthOpts(max = 100))
-}
+        }
 
         return SdkClient.request<BetaAnalyticsPluginsResponse>(
             SdkClient.RequestSpec(
@@ -161,11 +160,6 @@ object BetaOrganizationsAnalyticsPlugins {
             )
         )
     }
-
-
-
-
-
 
     /**
      * Get per-plugin install + invocation usage for a given day, with pagination. Returns plugin usage metrics for the
@@ -277,8 +271,5 @@ object BetaOrganizationsAnalyticsPlugins {
         val next = answer.nextPage?.takeIf { it.isNotEmpty() }
         Triple(answer, found, next)
     }
-
-
-
 
 }

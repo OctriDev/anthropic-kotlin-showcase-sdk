@@ -11,23 +11,13 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaCanceledResult` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaCanceledResult(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaCanceledResultTypeEnum
 ) : SdkResource(), BetaMessageBatchIndividualResponseResult
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaCanceledResultTypeEnum(@JsonValue val value: String) {
     CANCELED("canceled");
 
@@ -41,24 +31,12 @@ enum class BetaCanceledResultTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaErroredResult` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaErroredResult(
-    /**
-     * Required object value serialized in the `error` wire field.
-     */
     val error: BetaErrorResponse,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaErroredResultTypeEnum
 ) : SdkResource(), BetaMessageBatchIndividualResponseResult
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaErroredResultTypeEnum(@JsonValue val value: String) {
     ERRORED("errored");
 
@@ -72,20 +50,11 @@ enum class BetaErroredResultTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaExpiredResult` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaExpiredResult(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaExpiredResultTypeEnum
 ) : SdkResource(), BetaMessageBatchIndividualResponseResult
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaExpiredResultTypeEnum(@JsonValue val value: String) {
     EXPIRED("expired");
 
@@ -142,24 +111,12 @@ sealed interface BetaMessageBatchIndividualResponseResult {
     }
 }
 
-/**
- * Typed representation of the `BetaSucceededResult` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaSucceededResult(
-    /**
-     * Required object value serialized in the `message` wire field.
-     */
     val message: BetaMessage,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaSucceededResultTypeEnum
 ) : SdkResource(), BetaMessageBatchIndividualResponseResult
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaSucceededResultTypeEnum(@JsonValue val value: String) {
     SUCCEEDED("succeeded");
 

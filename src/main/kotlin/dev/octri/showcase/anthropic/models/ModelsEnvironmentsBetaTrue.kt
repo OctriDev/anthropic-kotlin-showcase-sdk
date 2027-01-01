@@ -14,10 +14,9 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
  * Response when listing environments. This response model uses opaque cursor-based pagination. Use the `page` query
@@ -69,9 +68,6 @@ data class BetaPublicEnvironmentCreateRequest(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Optional enumerated value serialized in the `scope` wire field.
- */
 class BetaPublicEnvironmentCreateRequestScopePresetEnum private constructor(
     @get:JsonValue val value: String,
 ) {

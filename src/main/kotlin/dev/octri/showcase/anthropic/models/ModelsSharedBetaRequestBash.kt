@@ -11,26 +11,13 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaRequestBashCodeExecutionOutputBlock` API schema.
- */
 data class BetaRequestBashCodeExecutionOutputBlock(
-    /**
-     * Required `string` value serialized in the `file_id` wire field.
-     */
     @JsonProperty("file_id") val fileId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaRequestBashCodeExecutionOutputBlockTypeEnum
 ) : SdkResource()
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaRequestBashCodeExecutionOutputBlockTypeEnum(@JsonValue val value: String) {
     BASH_CODE_EXECUTION_OUTPUT("bash_code_execution_output");
 
@@ -44,36 +31,15 @@ enum class BetaRequestBashCodeExecutionOutputBlockTypeEnum(@JsonValue val value:
     }
 }
 
-/**
- * Typed representation of the `BetaRequestBashCodeExecutionResultBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestBashCodeExecutionResultBlock(
-    /**
-     * Required array value serialized in the `content` wire field.
-     */
     val content: List<BetaRequestBashCodeExecutionOutputBlock>,
-    /**
-     * Required `integer` value serialized in the `return_code` wire field.
-     */
     @JsonProperty("return_code") val returnCode: Long,
-    /**
-     * Required `string` value serialized in the `stderr` wire field.
-     */
     val stderr: String,
-    /**
-     * Required `string` value serialized in the `stdout` wire field.
-     */
     val stdout: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaRequestBashCodeExecutionResultBlockTypeEnum
 ) : SdkResource(), BetaRequestBashCodeExecutionToolResultBlockContent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaRequestBashCodeExecutionResultBlockTypeEnum(@JsonValue val value: String) {
     BASH_CODE_EXECUTION_RESULT("bash_code_execution_result");
 
@@ -87,9 +53,6 @@ enum class BetaRequestBashCodeExecutionResultBlockTypeEnum(@JsonValue val value:
     }
 }
 
-/**
- * Required API value serialized in the `content` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -117,24 +80,12 @@ sealed interface BetaRequestBashCodeExecutionToolResultBlockContent {
     }
 }
 
-/**
- * Typed representation of the `BetaRequestBashCodeExecutionToolResultError` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestBashCodeExecutionToolResultError(
-    /**
-     * Required enumerated value serialized in the `error_code` wire field.
-     */
     @JsonProperty("error_code") val errorCode: BetaBashCodeExecutionToolResultErrorCode,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaRequestBashCodeExecutionToolResultErrorTypeEnum
 ) : SdkResource(), BetaRequestBashCodeExecutionToolResultBlockContent
 
-/**
- * Typed representation of the `BetaBashCodeExecutionToolResultErrorCode` API schema.
- */
 class BetaBashCodeExecutionToolResultErrorCode private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -156,9 +107,6 @@ class BetaBashCodeExecutionToolResultErrorCode private constructor(
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaRequestBashCodeExecutionToolResultErrorTypeEnum(@JsonValue val value: String) {
     BASH_CODE_EXECUTION_TOOL_RESULT_ERROR("bash_code_execution_tool_result_error");
 

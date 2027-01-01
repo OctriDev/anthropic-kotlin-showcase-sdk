@@ -6,10 +6,9 @@ package dev.octri.showcase.anthropic.models
 import com.fasterxml.jackson.annotation.JsonAnyGetter
 import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonProperty
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
  * ``close_tab``'s config overrides.
@@ -605,6 +604,52 @@ data class BetaBrowserSwitchTabConfig(
     /** The fields to send as null, such as `BetaBrowserSwitchTabConfig::deferLoading`. Any other null is left out. */
     @get:JsonIgnore
     val clear: Set<KProperty1<BetaBrowserSwitchTabConfig, Any?>> = emptySet()
+) : SdkResource() {
+    @JsonAnyGetter
+    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+}
+
+/**
+ * Per-member configuration for ``browser_toolset_20260801``: one optional field per member tool, keyed by the member
+ * name — the same name the member's ``tool_use`` blocks carry. Every member is an accepted key, and a member's defaults
+ * apply wherever its key is absent. Unknown keys are rejected: the field set is this toolset version's complete member
+ * set.
+ */
+data class BetaBrowserToolsetConfigs(
+    @JsonProperty("close_tab") val closeTab: BetaBrowserCloseTabConfig? = null,
+    @JsonProperty("double_click") val doubleClick: BetaBrowserDoubleClickConfig? = null,
+    @JsonProperty("file_upload") val fileUpload: BetaBrowserFileUploadConfig? = null,
+    val find: BetaBrowserFindConfig? = null,
+    @JsonProperty("form_input") val formInput: BetaBrowserFormInputConfig? = null,
+    @JsonProperty("get_page_text") val getPageText: BetaBrowserGetPageTextConfig? = null,
+    @JsonProperty("hold_key") val holdKey: BetaBrowserHoldKeyConfig? = null,
+    val hover: BetaBrowserHoverConfig? = null,
+    @JsonProperty("javascript_exec") val javascriptExec: BetaBrowserJavascriptExecConfig? = null,
+    val key: BetaBrowserKeyConfig? = null,
+    @JsonProperty("left_click") val leftClick: BetaBrowserLeftClickConfig? = null,
+    @JsonProperty("left_click_drag") val leftClickDrag: BetaBrowserLeftClickDragConfig? = null,
+    @JsonProperty("left_mouse_down") val leftMouseDown: BetaBrowserLeftMouseDownConfig? = null,
+    @JsonProperty("left_mouse_up") val leftMouseUp: BetaBrowserLeftMouseUpConfig? = null,
+    @JsonProperty("list_tabs") val listTabs: BetaBrowserListTabsConfig? = null,
+    @JsonProperty("middle_click") val middleClick: BetaBrowserMiddleClickConfig? = null,
+    @JsonProperty("mouse_move") val mouseMove: BetaBrowserMouseMoveConfig? = null,
+    val navigate: BetaBrowserNavigateConfig? = null,
+    @JsonProperty("new_tab") val newTab: BetaBrowserNewTabConfig? = null,
+    @JsonProperty("read_console") val readConsole: BetaBrowserReadConsoleConfig? = null,
+    @JsonProperty("read_network") val readNetwork: BetaBrowserReadNetworkConfig? = null,
+    @JsonProperty("read_page") val readPage: BetaBrowserReadPageConfig? = null,
+    @JsonProperty("right_click") val rightClick: BetaBrowserRightClickConfig? = null,
+    val screenshot: BetaBrowserScreenshotConfig? = null,
+    val scroll: BetaBrowserScrollConfig? = null,
+    @JsonProperty("scroll_to") val scrollTo: BetaBrowserScrollToConfig? = null,
+    @JsonProperty("switch_tab") val switchTab: BetaBrowserSwitchTabConfig? = null,
+    @JsonProperty("triple_click") val tripleClick: BetaBrowserTripleClickConfig? = null,
+    val type: BetaBrowserTypeConfig? = null,
+    val wait: BetaBrowserWaitConfig? = null,
+    val zoom: BetaBrowserZoomConfig? = null,
+    /** The fields to send as null, such as `BetaBrowserToolsetConfigs::closeTab`. Any other null is left out. */
+    @get:JsonIgnore
+    val clear: Set<KProperty1<BetaBrowserToolsetConfigs, Any?>> = emptySet()
 ) : SdkResource() {
     @JsonAnyGetter
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)

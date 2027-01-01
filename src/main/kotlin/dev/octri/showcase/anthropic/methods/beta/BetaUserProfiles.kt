@@ -3,6 +3,11 @@
 
 package dev.octri.showcase.anthropic.methods.beta
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
 import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.models.BetaEnrollmentUrl
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
@@ -12,13 +17,8 @@ import dev.octri.showcase.anthropic.models.BetaUserProfile
 import dev.octri.showcase.anthropic.models.BetaUserProfileAccessType
 import dev.octri.showcase.anthropic.models.BetaUserProfileListOrder
 import dev.octri.showcase.anthropic.models.BetaUserProfileListOrderBy
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
 
 object BetaUserProfiles {
 
@@ -68,7 +68,6 @@ object BetaUserProfiles {
         ).data
     }
 
-
     /** [createBetaUserProfiles], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun createBetaUserProfilesWithRawResponse(
         clientConfig: ClientConfig,
@@ -80,43 +79,41 @@ object BetaUserProfiles {
         metadata: Map<String, String>? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaUserProfile> {
-        return SdkClient.request<BetaUserProfile>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/user_profiles?beta=true",
-            config = clientConfig,
-            body = SdkClient.bodyMap(
-                "external_id" to SdkClient.omitIfNull(externalId),
-                "name" to SdkClient.omitIfNull(name),
-                "access_type" to SdkClient.omitIfNull(accessType),
-                "external_user_onboarded_at" to
-            SdkClient.omitIfNull(externalUserOnboardedAt),
-            "metadata" to SdkClient.omitIfNull(metadata)),
-            operationId = "createBetaUserProfiles",
-            extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
-            options = options,
-            errors = mapOf(
-                "400" to BetaErrorResponse::class.java,
-                "401" to BetaErrorResponse::class.java,
-                "403" to BetaErrorResponse::class.java,
-                "404" to BetaErrorResponse::class.java,
-                "408" to BetaErrorResponse::class.java,
-                "409" to BetaErrorResponse::class.java,
-                "412" to BetaErrorResponse::class.java,
-                "413" to BetaErrorResponse::class.java,
-                "429" to BetaErrorResponse::class.java,
-                "431" to BetaErrorResponse::class.java,
-                "499" to BetaErrorResponse::class.java,
-                "500" to BetaErrorResponse::class.java,
-                "501" to BetaErrorResponse::class.java,
-                "503" to BetaErrorResponse::class.java,
-                "504" to BetaErrorResponse::class.java
-            )))
+        return SdkClient.request<BetaUserProfile>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/user_profiles?beta=true",
+                config = clientConfig,
+                body = SdkClient.bodyMap(
+                    "external_id" to SdkClient.omitIfNull(externalId),
+                    "name" to SdkClient.omitIfNull(name),
+                    "access_type" to SdkClient.omitIfNull(accessType),
+                    "external_user_onboarded_at" to
+                            SdkClient.omitIfNull(externalUserOnboardedAt),
+                            "metadata" to SdkClient.omitIfNull(metadata)),
+                operationId = "createBetaUserProfiles",
+                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Lists user profiles with cursor-based pagination. Use `order` and `order_by` to control result ordering, and pass
@@ -146,7 +143,6 @@ object BetaUserProfiles {
             options
         ).data
     }
-
 
     /** [listBetaUserProfiles], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun listBetaUserProfilesWithRawResponse(
@@ -193,11 +189,6 @@ object BetaUserProfiles {
         )
     }
 
-
-
-
-
-
     /**
      * Lists user profiles with cursor-based pagination. Use `order` and `order_by` to control result ordering, and pass
      * the returned `next_page` value as `page` to retrieve the next page.
@@ -235,8 +226,6 @@ object BetaUserProfiles {
         Triple(answer, found, next)
     }
 
-
-
     /**
      * Retrieves a user profile by its identifier. Use `user_profile_id` to select the profile and inspect its
      * represented entity, metadata, trust grants, and timestamps.
@@ -252,7 +241,6 @@ object BetaUserProfiles {
         return retrieveBetaUserProfilesWithRawResponse(clientConfig, userProfileId, anthropicBeta, options).data
     }
 
-
     /**
      * [retrieveBetaUserProfiles], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
      */
@@ -262,35 +250,35 @@ object BetaUserProfiles {
         anthropicBeta: List<AnthropicBeta>? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaUserProfile> {
-        return SdkClient.request<BetaUserProfile>(SdkClient.RequestSpec("GET", "/v1/user_profiles" +
-"/${SdkClient.encodePathSegment(userProfileId, name = "user_profile_id")}?beta=true",
-config = clientConfig,
-operationId = "retrieveBetaUserProfiles",
-extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaUserProfile>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/user_profiles" +
+                    "/${SdkClient.encodePathSegment(userProfileId, name = "user_profile_id")}?beta=true",
+                config = clientConfig,
+                operationId = "retrieveBetaUserProfiles",
+                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Updates the supplied attributes of a user profile while leaving omitted attributes unchanged. Use `metadata` to
@@ -337,7 +325,6 @@ errors = mapOf(
         ).data
     }
 
-
     /** [updateBetaUserProfiles], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun updateBetaUserProfilesWithRawResponse(
         clientConfig: ClientConfig,
@@ -350,42 +337,42 @@ errors = mapOf(
         externalUserOnboardedAt: BetaTimestamp? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaUserProfile> {
-        return SdkClient.request<BetaUserProfile>(SdkClient.RequestSpec("POST", "/v1/user_profiles" +
-"/${SdkClient.encodePathSegment(userProfileId, name = "user_profile_id")}?beta=true",
-config = clientConfig,
-body = SdkClient.bodyMap(
-    "external_id" to SdkClient.omitIfNull(externalId),
-    "metadata" to SdkClient.omitIfNull(metadata),
-    "name" to SdkClient.omitIfNull(name),
-    "access_type" to SdkClient.omitIfNull(accessType),
-    "external_user_onboarded_at" to
-        SdkClient.omitIfNull(externalUserOnboardedAt)),
-        operationId = "updateBetaUserProfiles",
-        extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
-        options = options,
-        errors = mapOf(
-            "400" to BetaErrorResponse::class.java,
-            "401" to BetaErrorResponse::class.java,
-            "403" to BetaErrorResponse::class.java,
-            "404" to BetaErrorResponse::class.java,
-            "408" to BetaErrorResponse::class.java,
-            "409" to BetaErrorResponse::class.java,
-            "412" to BetaErrorResponse::class.java,
-            "413" to BetaErrorResponse::class.java,
-            "429" to BetaErrorResponse::class.java,
-            "431" to BetaErrorResponse::class.java,
-            "499" to BetaErrorResponse::class.java,
-            "500" to BetaErrorResponse::class.java,
-            "501" to BetaErrorResponse::class.java,
-            "503" to BetaErrorResponse::class.java,
-            "504" to BetaErrorResponse::class.java
-        )))
+        return SdkClient.request<BetaUserProfile>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/user_profiles" +
+                    "/${SdkClient.encodePathSegment(userProfileId, name = "user_profile_id")}?beta=true",
+                config = clientConfig,
+                body = SdkClient.bodyMap(
+                    "external_id" to SdkClient.omitIfNull(externalId),
+                    "metadata" to SdkClient.omitIfNull(metadata),
+                    "name" to SdkClient.omitIfNull(name),
+                    "access_type" to SdkClient.omitIfNull(accessType),
+                    "external_user_onboarded_at" to
+                            SdkClient.omitIfNull(externalUserOnboardedAt)),
+                operationId = "updateBetaUserProfiles",
+                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Creates an enrollment URL for a user profile so you can send it to the represented end user. Use
@@ -407,7 +394,6 @@ body = SdkClient.bodyMap(
         ).data
     }
 
-
     /**
      * [createBetaUserProfilesEnrollmentUrl], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -418,36 +404,35 @@ body = SdkClient.bodyMap(
         anthropicBeta: List<AnthropicBeta>? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaEnrollmentUrl> {
-        return SdkClient.request<BetaEnrollmentUrl>(SdkClient.RequestSpec("POST", "/v1/user_profiles" +
-"/${SdkClient.encodePathSegment(userProfileId, name = "user_profile_id")}" +
-"/enrollment_url?beta=true",
-config = clientConfig,
-operationId = "createBetaUserProfilesEnrollmentUrl",
-extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaEnrollmentUrl>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/user_profiles" +
+                    "/${SdkClient.encodePathSegment(userProfileId, name = "user_profile_id")}" +
+                    "/enrollment_url?beta=true",
+                config = clientConfig,
+                operationId = "createBetaUserProfilesEnrollmentUrl",
+                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
-
 
 }

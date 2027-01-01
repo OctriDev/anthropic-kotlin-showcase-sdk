@@ -3,19 +3,19 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations.analytics.apps.chat
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.BetaAnalyticsProjectActivity
 import dev.octri.showcase.anthropic.models.BetaAnalyticsProjectsResponse
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
-import dev.octri.showcase.anthropic.ClientConfig
 import dev.octri.showcase.anthropic.models.ListBetaOrganizationsAnalyticsAppsChatProjectsGroupBy
 import dev.octri.showcase.anthropic.models.ListBetaOrganizationsAnalyticsAppsChatProjectsOrderPresetEnum
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object BetaOrganizationsAnalyticsAppsChatProjects {
 
@@ -94,7 +94,6 @@ object BetaOrganizationsAnalyticsAppsChatProjects {
         ).data
     }
 
-
     /**
      * [listBetaOrganizationsAnalyticsAppsChatProjects], returning the [SdkResponse] envelope: status code, headers,
      * request ID and latency.
@@ -114,11 +113,11 @@ object BetaOrganizationsAnalyticsAppsChatProjects {
     ): SdkResponse<BetaAnalyticsProjectsResponse> {
         if (groupBy != null) {
             Validation.validateItems("group_by[]", groupBy, Validation.LengthOpts(max = 100))
-}
+        }
 
         if (filter != null) {
             Validation.validateItems("filter[]", filter, Validation.LengthOpts(max = 100))
-}
+        }
 
         return SdkClient.request<BetaAnalyticsProjectsResponse>(
             SdkClient.RequestSpec(
@@ -159,11 +158,6 @@ object BetaOrganizationsAnalyticsAppsChatProjects {
             )
         )
     }
-
-
-
-
-
 
     /**
      * Get per-project activity for a given day, with cursor-based pagination. Returns activity metrics for each project
@@ -273,8 +267,5 @@ object BetaOrganizationsAnalyticsAppsChatProjects {
         val next = answer.nextPage?.takeIf { it.isNotEmpty() }
         Triple(answer, found, next)
     }
-
-
-
 
 }

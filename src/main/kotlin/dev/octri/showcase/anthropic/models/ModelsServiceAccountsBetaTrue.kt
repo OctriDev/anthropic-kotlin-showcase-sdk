@@ -9,14 +9,10 @@ import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaServiceAccountCreateParams` API schema.
- */
 data class BetaServiceAccountCreateParams(
     /**
      * Slug identifier (lowercase, digits, hyphens). Unique within the organization; a duplicate name returns 409.
@@ -61,13 +57,7 @@ class BetaServiceAccountCreateParamsOrganizationRoleEnum private constructor(
     }
 }
 
-/**
- * Typed representation of the `BetaServiceAccountListResponse` API schema.
- */
 data class BetaServiceAccountListResponse(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
     val data: List<BetaServiceAccount>,
     /**
      * Opaque cursor for the next page, or null if no more results.
@@ -75,9 +65,6 @@ data class BetaServiceAccountListResponse(
     @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaServiceAccountWorkspaceMemberCreateParams` API schema.
- */
 data class BetaServiceAccountWorkspaceMemberCreateParams(
     /**
      * Tagged service account ID to add.

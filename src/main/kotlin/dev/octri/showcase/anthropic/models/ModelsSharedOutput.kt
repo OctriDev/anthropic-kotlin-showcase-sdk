@@ -8,14 +8,10 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `OutputConfig` API schema.
- */
 data class OutputConfig(
     /**
      * How much effort the model should put into its response. Higher effort levels may result in more thorough analysis
@@ -57,9 +53,6 @@ class EffortLevel private constructor(
     }
 }
 
-/**
- * Typed representation of the `OutputTokensDetails` API schema.
- */
 data class OutputTokensDetails(
     /**
      * Number of output tokens the model generated as internal reasoning, including the thinking-block delimiter tokens.

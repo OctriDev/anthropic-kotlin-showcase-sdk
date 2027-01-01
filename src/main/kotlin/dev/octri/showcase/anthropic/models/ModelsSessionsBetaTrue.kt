@@ -18,10 +18,9 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
  * Specification for an Agent. Provide a specific `version` or use the short-form `agent="agent_id"` for the most recent
@@ -29,9 +28,6 @@ import dev.octri.showcase.anthropic.sdkNulls
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAgentParams(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsAgentParamsTypeEnum,
     /**
      * The `agent` ID.
@@ -46,9 +42,6 @@ BetaManagedAgentsAgentUnionParams,
 BetaManagedAgentsCreateSessionAgentUnionParamsChoice,
 BetaManagedAgentsMultiagentRosterEntryParamsChoice
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsAgentParamsTypeEnum(@JsonValue val value: String) {
     AGENT("agent");
 
@@ -68,9 +61,6 @@ enum class BetaManagedAgentsAgentParamsTypeEnum(@JsonValue val value: String) {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAgentWithOverridesParams(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsAgentWithOverridesParamsTypeEnum,
     /**
      * The `agent` ID.
@@ -116,9 +106,6 @@ data class BetaManagedAgentsAgentWithOverridesParams(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsAgentWithOverridesParamsTypeEnum(@JsonValue val value: String) {
     AGENT_WITH_OVERRIDES("agent_with_overrides");
 
@@ -132,9 +119,6 @@ enum class BetaManagedAgentsAgentWithOverridesParamsTypeEnum(@JsonValue val valu
     }
 }
 
-/**
- * Typed representation of the `BetaManagedAgentsCreateSessionAgentUnionParams` API schema.
- */
 @JsonDeserialize(using = BetaManagedAgentsCreateSessionAgentUnionParams.Deserializer::class)
 sealed interface BetaManagedAgentsCreateSessionAgentUnionParams {
     /** Chooses the branch this payload is shaped like. */
@@ -173,9 +157,6 @@ sealed interface BetaManagedAgentsCreateSessionAgentUnionParams {
     }
 }
 
-/**
- * Required API value serialized in the `agent` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",

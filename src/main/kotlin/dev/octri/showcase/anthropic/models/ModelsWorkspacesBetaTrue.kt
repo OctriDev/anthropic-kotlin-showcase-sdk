@@ -9,15 +9,11 @@ import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
 import java.time.OffsetDateTime
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaAddFederationRuleWorkspaceParams` API schema.
- */
 data class BetaAddFederationRuleWorkspaceParams(
     /**
      * Tagged ID of the workspace to enable this rule for.
@@ -25,9 +21,6 @@ data class BetaAddFederationRuleWorkspaceParams(
     @JsonProperty("workspace_id") val workspaceId: String
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaDataResidencyCreateParams` API schema.
- */
 data class BetaDataResidencyCreateParams(
     /**
      * Permitted inference geo values. Defaults to 'unrestricted' if omitted, which allows all geos. Use the string
@@ -54,9 +47,6 @@ data class BetaDataResidencyCreateParams(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Typed representation of the `BetaWorkspaceGeo` API schema.
- */
 class BetaWorkspaceGeo private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -73,9 +63,6 @@ class BetaWorkspaceGeo private constructor(
     }
 }
 
-/**
- * Typed representation of the `BetaFederationRuleWorkspace` API schema.
- */
 data class BetaFederationRuleWorkspace(
     /**
      * When this workspace was enabled for the rule.
@@ -89,9 +76,6 @@ data class BetaFederationRuleWorkspace(
      * Tagged ID of the federation rule.
      */
     @JsonProperty("federation_rule_id") val federationRuleId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaFederationRuleWorkspaceTypeEnum,
     /**
      * Tagged ID of the workspace this rule is enabled for.
@@ -103,9 +87,6 @@ data class BetaFederationRuleWorkspace(
     @get:JsonInclude @JsonProperty("workspace_name") val workspaceName: String?
 ) : SdkResource()
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaFederationRuleWorkspaceTypeEnum(@JsonValue val value: String) {
     FEDERATION_RULE_WORKSPACE("federation_rule_workspace");
 
@@ -119,13 +100,7 @@ enum class BetaFederationRuleWorkspaceTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaFederationRuleWorkspaceListResponse` API schema.
- */
 data class BetaFederationRuleWorkspaceListResponse(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
     val data: List<BetaFederationRuleWorkspace>,
     /**
      * Opaque cursor for the next page; null when there are no more results.
@@ -133,13 +108,7 @@ data class BetaFederationRuleWorkspaceListResponse(
     @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaListResponse_Workspace_` API schema.
- */
 data class BetaListResponseWorkspace(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
     val data: List<BetaWorkspace>,
     /**
      * First ID in the `data` list. Can be used as the `before_id` for the previous page.
@@ -155,9 +124,6 @@ data class BetaListResponseWorkspace(
     @get:JsonInclude @JsonProperty("last_id") val lastId: String?
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaServiceAccountWorkspaceMemberCreateFromSAParams` API schema.
- */
 data class BetaServiceAccountWorkspaceMemberCreateFromSAParams(
     /**
      * Tagged workspace ID to add the service account to.
@@ -169,9 +135,6 @@ data class BetaServiceAccountWorkspaceMemberCreateFromSAParams(
     @JsonProperty("workspace_role") val workspaceRole: BetaNoBillingWorkspaceRoleSchema
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaWorkspaceCreateParams` API schema.
- */
 data class BetaWorkspaceCreateParams(
     /**
      * Name of the Workspace.

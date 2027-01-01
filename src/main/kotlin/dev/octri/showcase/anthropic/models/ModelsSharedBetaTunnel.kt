@@ -7,16 +7,12 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 
 /**
  * An MCP tunnel.
  */
 data class BetaTunnel(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaTunnelTypeEnum,
     /**
      * Unique identifier for the tunnel, prefixed with `tnl_`.
@@ -41,9 +37,6 @@ data class BetaTunnel(
     @get:JsonInclude @JsonProperty("archived_at") val archivedAt: BetaTimestamp?
 ) : SdkResource()
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaTunnelTypeEnum(@JsonValue val value: String) {
     TUNNEL("tunnel");
 
@@ -61,9 +54,6 @@ enum class BetaTunnelTypeEnum(@JsonValue val value: String) {
  * A CA certificate attached to a tunnel.
  */
 data class BetaTunnelCertificate(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaTunnelCertificateTypeEnum,
     /**
      * Unique identifier for the certificate, prefixed with `tcrt_`.
@@ -91,9 +81,6 @@ data class BetaTunnelCertificate(
     @get:JsonInclude @JsonProperty("archived_at") val archivedAt: BetaTimestamp?
 ) : SdkResource()
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaTunnelCertificateTypeEnum(@JsonValue val value: String) {
     TUNNEL_CERTIFICATE("tunnel_certificate");
 
@@ -111,9 +98,6 @@ enum class BetaTunnelCertificateTypeEnum(@JsonValue val value: String) {
  * A tunnel's connector token.
  */
 data class BetaTunnelToken(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaTunnelTokenTypeEnum,
     /**
      * Stable identifier for the current token value. Changes when the token is rotated.
@@ -125,9 +109,6 @@ data class BetaTunnelToken(
     @JsonProperty("tunnel_token") val tunnelToken: String
 ) : SdkResource()
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaTunnelTokenTypeEnum(@JsonValue val value: String) {
     TUNNEL_TOKEN("tunnel_token");
 

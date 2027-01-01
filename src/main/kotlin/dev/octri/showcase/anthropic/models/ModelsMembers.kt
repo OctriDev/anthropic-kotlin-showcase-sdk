@@ -6,12 +6,8 @@ package dev.octri.showcase.anthropic.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaDeleteRbacGroupMemberResponse` API schema.
- */
 data class BetaDeleteRbacGroupMemberResponse(
     /**
      * ID of the RBAC Group.
@@ -43,9 +39,6 @@ enum class BetaDeleteRbacGroupMemberResponseTypeEnum(@JsonValue val value: Strin
     }
 }
 
-/**
- * Typed representation of the `BetaDeleteWorkspaceMemberResponse` API schema.
- */
 data class BetaDeleteWorkspaceMemberResponse(
     /**
      * Deleted object type. For Workspace Members, this is always `"workspace_member_deleted"`.
@@ -77,9 +70,6 @@ enum class BetaDeleteWorkspaceMemberResponseTypeEnum(@JsonValue val value: Strin
     }
 }
 
-/**
- * Typed representation of the `BetaUpdateWorkspaceMemberParams` API schema.
- */
 data class BetaUpdateWorkspaceMemberParams(
     /**
      * New workspace role for the User.
@@ -87,9 +77,6 @@ data class BetaUpdateWorkspaceMemberParams(
     @JsonProperty("workspace_role") val workspaceRole: BetaWorkspaceRoleSchema
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaWorkspaceRoleSchema` API schema.
- */
 class BetaWorkspaceRoleSchema private constructor(
     @get:JsonValue val value: String,
 ) {

@@ -12,12 +12,8 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Required API value serialized in the `citations[]` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -42,24 +38,12 @@ sealed interface BetaResponseTextBlockCitationsItem {
     }
 }
 
-/**
- * Typed representation of the `BetaResponseTextEditorCodeExecutionCreateResultBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseTextEditorCodeExecutionCreateResultBlock(
-    /**
-     * Required `boolean` value serialized in the `is_file_update` wire field.
-     */
     @JsonProperty("is_file_update") val isFileUpdate: Boolean,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaResponseTextEditorCodeExecutionCreateResultBlockTypeEnum
 ) : SdkResource(), BetaResponseTextEditorCodeExecutionToolResultBlockContent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaResponseTextEditorCodeExecutionCreateResultBlockTypeEnum(@JsonValue val value: String) {
     TEXT_EDITOR_CODE_EXECUTION_CREATE_RESULT("text_editor_code_execution_create_result");
 
@@ -73,40 +57,16 @@ enum class BetaResponseTextEditorCodeExecutionCreateResultBlockTypeEnum(@JsonVal
     }
 }
 
-/**
- * Typed representation of the `BetaResponseTextEditorCodeExecutionStrReplaceResultBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseTextEditorCodeExecutionStrReplaceResultBlock(
-    /**
-     * Required array value serialized in the `lines` wire field.
-     */
     @get:JsonInclude val lines: List<String>?,
-    /**
-     * Required `integer` value serialized in the `new_lines` wire field.
-     */
     @get:JsonInclude @JsonProperty("new_lines") val newLines: Long?,
-    /**
-     * Required `integer` value serialized in the `new_start` wire field.
-     */
     @get:JsonInclude @JsonProperty("new_start") val newStart: Long?,
-    /**
-     * Required `integer` value serialized in the `old_lines` wire field.
-     */
     @get:JsonInclude @JsonProperty("old_lines") val oldLines: Long?,
-    /**
-     * Required `integer` value serialized in the `old_start` wire field.
-     */
     @get:JsonInclude @JsonProperty("old_start") val oldStart: Long?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaResponseTextEditorCodeExecutionStrReplaceResultBlockTypeEnum
 ) : SdkResource(), BetaResponseTextEditorCodeExecutionToolResultBlockContent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaResponseTextEditorCodeExecutionStrReplaceResultBlockTypeEnum(@JsonValue val value: String) {
     TEXT_EDITOR_CODE_EXECUTION_STR_REPLACE_RESULT("text_editor_code_execution_str_replace_result");
 
@@ -120,9 +80,6 @@ enum class BetaResponseTextEditorCodeExecutionStrReplaceResultBlockTypeEnum(@Jso
     }
 }
 
-/**
- * Required API value serialized in the `content` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -161,28 +118,13 @@ sealed interface BetaResponseTextEditorCodeExecutionToolResultBlockContent {
     }
 }
 
-/**
- * Typed representation of the `BetaResponseTextEditorCodeExecutionToolResultError` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseTextEditorCodeExecutionToolResultError(
-    /**
-     * Required enumerated value serialized in the `error_code` wire field.
-     */
     @JsonProperty("error_code") val errorCode: BetaTextEditorCodeExecutionToolResultErrorCode,
-    /**
-     * Required `string` value serialized in the `error_message` wire field.
-     */
     @get:JsonInclude @JsonProperty("error_message") val errorMessage: String?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaResponseTextEditorCodeExecutionToolResultErrorTypeEnum
 ) : SdkResource(), BetaResponseTextEditorCodeExecutionToolResultBlockContent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaResponseTextEditorCodeExecutionToolResultErrorTypeEnum(@JsonValue val value: String) {
     TEXT_EDITOR_CODE_EXECUTION_TOOL_RESULT_ERROR("text_editor_code_execution_tool_result_error");
 
@@ -196,40 +138,16 @@ enum class BetaResponseTextEditorCodeExecutionToolResultErrorTypeEnum(@JsonValue
     }
 }
 
-/**
- * Typed representation of the `BetaResponseTextEditorCodeExecutionViewResultBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseTextEditorCodeExecutionViewResultBlock(
-    /**
-     * Required `string` value serialized in the `content` wire field.
-     */
     val content: String,
-    /**
-     * Required enumerated value serialized in the `file_type` wire field.
-     */
     @JsonProperty("file_type") val fileType: BetaResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum,
-    /**
-     * Required `integer` value serialized in the `num_lines` wire field.
-     */
     @get:JsonInclude @JsonProperty("num_lines") val numLines: Long?,
-    /**
-     * Required `integer` value serialized in the `start_line` wire field.
-     */
     @get:JsonInclude @JsonProperty("start_line") val startLine: Long?,
-    /**
-     * Required `integer` value serialized in the `total_lines` wire field.
-     */
     @get:JsonInclude @JsonProperty("total_lines") val totalLines: Long?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaResponseTextEditorCodeExecutionViewResultBlockTypeEnum
 ) : SdkResource(), BetaResponseTextEditorCodeExecutionToolResultBlockContent
 
-/**
- * Required enumerated value serialized in the `file_type` wire field.
- */
 class BetaResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -249,9 +167,6 @@ class BetaResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum private con
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaResponseTextEditorCodeExecutionViewResultBlockTypeEnum(@JsonValue val value: String) {
     TEXT_EDITOR_CODE_EXECUTION_VIEW_RESULT("text_editor_code_execution_view_result");
 

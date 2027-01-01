@@ -13,14 +13,10 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaManagedAgentsCreateCredentialRequestBody` API schema.
- */
 data class BetaManagedAgentsCreateCredentialRequestBody(
     /**
      * Authentication configuration for the credential.
@@ -76,9 +72,6 @@ sealed interface BetaManagedAgentsCredentialCreateAuth {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsEnvironmentVariableCreateParams(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsEnvironmentVariableCreateParamsTypeEnum,
     /**
      * Name of the environment variable. Immutable after create.
@@ -98,9 +91,6 @@ data class BetaManagedAgentsEnvironmentVariableCreateParams(
     @JsonProperty("injection_location") val injectionLocation: BetaManagedAgentsInjectionLocationParams? = null
 ) : SdkResource(), BetaManagedAgentsCredentialCreateAuth
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsEnvironmentVariableCreateParamsTypeEnum(@JsonValue val value: String) {
     ENVIRONMENT_VARIABLE("environment_variable");
 
@@ -147,9 +137,6 @@ data class BetaManagedAgentsListCredentialsResponse(
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsMcpOauthCreateParams(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsMcpOauthCreateParamsTypeEnum,
     /**
      * URL of the MCP server this credential authenticates against.
@@ -159,9 +146,6 @@ data class BetaManagedAgentsMcpOauthCreateParams(
      * OAuth access token.
      */
     @JsonProperty("access_token") val accessToken: String,
-    /**
-     * Optional API value serialized in the `expires_at` wire field.
-     */
     @JsonProperty("expires_at") val expiresAt: BetaTimestamp? = null,
     /**
      * Refresh token configuration, if the credential supports token refresh.
@@ -178,9 +162,6 @@ data class BetaManagedAgentsMcpOauthCreateParams(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsMcpOauthCreateParamsTypeEnum(@JsonValue val value: String) {
     MCP_OAUTH("mcp_oauth");
 
@@ -210,9 +191,6 @@ data class BetaManagedAgentsMcpOauthRefreshParams(
      * OAuth client ID.
      */
     @JsonProperty("client_id") val clientId: String,
-    /**
-     * Required object value serialized in the `token_endpoint_auth` wire field.
-     */
     @JsonProperty("token_endpoint_auth") val tokenEndpointAuth: BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth,
     /**
      * OAuth scope for the refresh request.
@@ -232,9 +210,6 @@ data class BetaManagedAgentsMcpOauthRefreshParams(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required object value serialized in the `token_endpoint_auth` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -265,9 +240,6 @@ sealed interface BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsStaticBearerCreateParams(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsStaticBearerCreateParamsTypeEnum,
     /**
      * Static bearer token value.
@@ -279,9 +251,6 @@ data class BetaManagedAgentsStaticBearerCreateParams(
     @JsonProperty("mcp_server_url") val mcpServerUrl: String
 ) : SdkResource(), BetaManagedAgentsCredentialCreateAuth
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsStaticBearerCreateParamsTypeEnum(@JsonValue val value: String) {
     STATIC_BEARER("static_bearer");
 
@@ -300,9 +269,6 @@ enum class BetaManagedAgentsStaticBearerCreateParamsTypeEnum(@JsonValue val valu
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsTokenEndpointAuthBasicParam(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsTokenEndpointAuthBasicParamTypeEnum,
     /**
      * OAuth client secret.
@@ -310,9 +276,6 @@ data class BetaManagedAgentsTokenEndpointAuthBasicParam(
     @JsonProperty("client_secret") val clientSecret: String
 ) : SdkResource(), BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsTokenEndpointAuthBasicParamTypeEnum(@JsonValue val value: String) {
     CLIENT_SECRET_BASIC("client_secret_basic");
 
@@ -331,15 +294,9 @@ enum class BetaManagedAgentsTokenEndpointAuthBasicParamTypeEnum(@JsonValue val v
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsTokenEndpointAuthNoneParam(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsTokenEndpointAuthNoneParamTypeEnum
 ) : SdkResource(), BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsTokenEndpointAuthNoneParamTypeEnum(@JsonValue val value: String) {
     NONE("none");
 
@@ -358,9 +315,6 @@ enum class BetaManagedAgentsTokenEndpointAuthNoneParamTypeEnum(@JsonValue val va
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsTokenEndpointAuthPostParam(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsTokenEndpointAuthPostParamTypeEnum,
     /**
      * OAuth client secret.
@@ -368,9 +322,6 @@ data class BetaManagedAgentsTokenEndpointAuthPostParam(
     @JsonProperty("client_secret") val clientSecret: String
 ) : SdkResource(), BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsTokenEndpointAuthPostParamTypeEnum(@JsonValue val value: String) {
     CLIENT_SECRET_POST("client_secret_post");
 

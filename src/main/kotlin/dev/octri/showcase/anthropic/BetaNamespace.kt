@@ -3,7 +3,6 @@
 
 package dev.octri.showcase.anthropic
 
-
 class BetaNamespace(clientConfig: ClientConfig) {
     val messages: BetaMessagesNamespace
     val models: BetaModelsNamespace

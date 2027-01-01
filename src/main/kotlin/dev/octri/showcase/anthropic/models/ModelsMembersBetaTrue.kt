@@ -7,13 +7,9 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Typed representation of the `BetaAddRbacGroupMemberParams` API schema.
- */
 data class BetaAddRbacGroupMemberParams(
     /**
      * ID of the User.
@@ -21,9 +17,6 @@ data class BetaAddRbacGroupMemberParams(
     @JsonProperty("user_id") val userId: String
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaCreateWorkspaceMemberParams` API schema.
- */
 data class BetaCreateWorkspaceMemberParams(
     /**
      * ID of the User.
@@ -35,9 +28,6 @@ data class BetaCreateWorkspaceMemberParams(
     @JsonProperty("workspace_role") val workspaceRole: BetaNoBillingWorkspaceRoleSchema
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaNoBillingWorkspaceRoleSchema` API schema.
- */
 class BetaNoBillingWorkspaceRoleSchema private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -58,13 +48,7 @@ class BetaNoBillingWorkspaceRoleSchema private constructor(
     }
 }
 
-/**
- * Typed representation of the `BetaListResponse_WorkspaceMemberSchema_` API schema.
- */
 data class BetaListResponseWorkspaceMemberSchema(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
     val data: List<BetaWorkspaceMemberSchema>,
     /**
      * First ID in the `data` list. Can be used as the `before_id` for the previous page.
@@ -80,9 +64,6 @@ data class BetaListResponseWorkspaceMemberSchema(
     @get:JsonInclude @JsonProperty("last_id") val lastId: String?
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaRbacGroupMember` API schema.
- */
 data class BetaRbacGroupMember(
     /**
      * RFC 3339 timestamp of when the User was added to the RBAC Group.
@@ -122,13 +103,7 @@ enum class BetaRbacGroupMemberTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaRbacGroupMemberList` API schema.
- */
 data class BetaRbacGroupMemberList(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
     val data: List<BetaRbacGroupMember>,
     /**
      * Indicates if there are more results in the requested page direction.

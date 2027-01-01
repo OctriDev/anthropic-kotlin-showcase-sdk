@@ -19,10 +19,9 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
  * Identifies who performed a write or redact operation. Captured at write time on the `memory_version` row. The API key
@@ -57,9 +56,6 @@ sealed interface BetaManagedAgentsActor {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAdvisor(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsAdvisorTypeEnum,
     /**
      * The advisor model id.
@@ -70,9 +66,6 @@ BetaManagedAgentsMultiagentRosterEntry,
 BetaManagedAgentsSessionRosterEntry,
 BetaManagedAgentsSessionThreadAgentEntry
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsAdvisorTypeEnum(@JsonValue val value: String) {
     ADVISOR("advisor");
 
@@ -92,9 +85,6 @@ enum class BetaManagedAgentsAdvisorTypeEnum(@JsonValue val value: String) {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAdvisorParams(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsAdvisorParamsTypeEnum,
     /**
      * A Claude model id. The model must be permitted as an advisor for this agent's model — see the
@@ -103,9 +93,6 @@ data class BetaManagedAgentsAdvisorParams(
     val model: String
 ) : SdkResource(), BetaManagedAgentsMultiagentRosterEntryParamsChoice
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsAdvisorParamsTypeEnum(@JsonValue val value: String) {
     ADVISOR("advisor");
 
@@ -123,49 +110,22 @@ enum class BetaManagedAgentsAdvisorParamsTypeEnum(@JsonValue val value: String) 
  * A Managed Agents `agent`.
  */
 data class BetaManagedAgentsAgent(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsAgentTypeEnum,
-    /**
-     * Required `string` value serialized in the `id` wire field.
-     */
     val id: String,
     /**
      * The agent's current version. Starts at 1 and increments when the agent is modified.
      */
     val version: Int,
-    /**
-     * Required `string` value serialized in the `name` wire field.
-     */
     val name: String,
-    /**
-     * Required `string` value serialized in the `description` wire field.
-     */
     @get:JsonInclude val description: String?,
     /**
      * Model identifier and configuration.
      */
     val model: BetaManagedAgentsModelConfig,
-    /**
-     * Required `string` value serialized in the `system` wire field.
-     */
     @get:JsonInclude val system: String?,
-    /**
-     * Required array value serialized in the `tools` wire field.
-     */
     val tools: List<BetaManagedAgentsAgentTool>,
-    /**
-     * Required array value serialized in the `mcp_servers` wire field.
-     */
     @JsonProperty("mcp_servers") val mcpServers: List<BetaManagedAgentsMCPServer>,
-    /**
-     * Required array value serialized in the `skills` wire field.
-     */
     val skills: List<BetaManagedAgentsSkill>,
-    /**
-     * Required object value serialized in the `metadata` wire field.
-     */
     val metadata: Map<String, String>,
     /**
      * A timestamp in RFC 3339 format
@@ -185,9 +145,6 @@ data class BetaManagedAgentsAgent(
     @get:JsonInclude val multiagent: BetaManagedAgentsMultiagent?
 ) : SdkResource()
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 class BetaManagedAgentsAgentTypeEnum private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -209,15 +166,9 @@ class BetaManagedAgentsAgentTypeEnum private constructor(
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAgentArchivedDeploymentPausedReasonError(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsAgentArchivedDeploymentPausedReasonErrorTypeEnum
 ) : SdkResource(), BetaManagedAgentsDeploymentPausedReasonError
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsAgentArchivedDeploymentPausedReasonErrorTypeEnum(@JsonValue val value: String) {
     AGENT_ARCHIVED_ERROR("agent_archived_error");
 
@@ -236,9 +187,6 @@ enum class BetaManagedAgentsAgentArchivedDeploymentPausedReasonErrorTypeEnum(@Js
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAgentArchivedRunError(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsAgentArchivedRunErrorTypeEnum,
     /**
      * Human-readable error description.
@@ -246,9 +194,6 @@ data class BetaManagedAgentsAgentArchivedRunError(
     val message: String
 ) : SdkResource(), BetaManagedAgentsRunError
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsAgentArchivedRunErrorTypeEnum(@JsonValue val value: String) {
     AGENT_ARCHIVED_ERROR("agent_archived_error");
 
@@ -291,23 +236,11 @@ sealed interface BetaManagedAgentsAgentMessageContentBlock {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAgentReference(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsAgentReferenceTypeEnum,
-    /**
-     * Required `string` value serialized in the `id` wire field.
-     */
     val id: String,
-    /**
-     * Required `int32`-formatted value serialized in the `version` wire field.
-     */
     val version: Int
 ) : SdkResource(), BetaManagedAgentsMultiagentRosterEntry
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsAgentReferenceTypeEnum(@JsonValue val value: String) {
     AGENT("agent");
 
@@ -433,28 +366,16 @@ sealed interface BetaManagedAgentsAgentToolParams {
     }
 }
 
-/**
- * Typed representation of the `BetaManagedAgentsAgentToolset20260401` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAgentToolset20260401(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsAgentToolset20260401TypeEnum,
     /**
      * Resolved default configuration for agent tools.
      */
     @JsonProperty("default_config") val defaultConfig: BetaManagedAgentsAgentToolsetDefaultConfig,
-    /**
-     * Required array value serialized in the `configs` wire field.
-     */
     val configs: List<BetaManagedAgentsAgentToolConfigUnion>
 ) : SdkResource(), BetaManagedAgentsAgentTool
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsAgentToolset20260401TypeEnum(@JsonValue val value: String) {
     AGENT_TOOLSET_20260401("agent_toolset_20260401");
 
@@ -473,9 +394,6 @@ enum class BetaManagedAgentsAgentToolset20260401TypeEnum(@JsonValue val value: S
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAgentToolset20260401Params(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsAgentToolset20260401ParamsTypeEnum,
     /**
      * Default configuration applied to all tools in this set.
@@ -496,9 +414,6 @@ data class BetaManagedAgentsAgentToolset20260401Params(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsAgentToolset20260401ParamsTypeEnum(@JsonValue val value: String) {
     AGENT_TOOLSET_20260401("agent_toolset_20260401");
 
@@ -516,9 +431,6 @@ enum class BetaManagedAgentsAgentToolset20260401ParamsTypeEnum(@JsonValue val va
  * Resolved default configuration for agent tools.
  */
 data class BetaManagedAgentsAgentToolsetDefaultConfig(
-    /**
-     * Required `boolean` value serialized in the `enabled` wire field.
-     */
     val enabled: Boolean,
     /**
      * Permission policy for tool execution.
@@ -549,9 +461,6 @@ data class BetaManagedAgentsAgentToolsetDefaultConfigParams(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Typed representation of the `BetaManagedAgentsAgentUnionParams` API schema.
- */
 @JsonDeserialize(using = BetaManagedAgentsAgentUnionParams.Deserializer::class)
 sealed interface BetaManagedAgentsAgentUnionParams {
     /** Chooses the branch this payload is shaped like. */
@@ -595,15 +504,9 @@ sealed interface BetaManagedAgentsAgentUnionParams {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAlwaysAllowPolicy(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsAlwaysAllowPolicyTypeEnum
 ) : SdkResource(), BetaManagedAgentsPermissionPolicy
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsAlwaysAllowPolicyTypeEnum(@JsonValue val value: String) {
     ALWAYS_ALLOW("always_allow");
 
@@ -622,15 +525,9 @@ enum class BetaManagedAgentsAlwaysAllowPolicyTypeEnum(@JsonValue val value: Stri
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAlwaysAskPolicy(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsAlwaysAskPolicyTypeEnum
 ) : SdkResource(), BetaManagedAgentsPermissionPolicy
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsAlwaysAskPolicyTypeEnum(@JsonValue val value: String) {
     ALWAYS_ASK("always_ask");
 
@@ -649,25 +546,133 @@ enum class BetaManagedAgentsAlwaysAskPolicyTypeEnum(@JsonValue val value: String
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAnthropicSkill(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsAnthropicSkillTypeEnum,
-    /**
-     * Required `string` value serialized in the `skill_id` wire field.
-     */
     @JsonProperty("skill_id") val skillId: String,
-    /**
-     * Required `string` value serialized in the `version` wire field.
-     */
     val version: String
 ) : SdkResource(), BetaManagedAgentsSkill
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsAnthropicSkillTypeEnum(@JsonValue val value: String) {
     ANTHROPIC("anthropic");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+/**
+ * An Anthropic-managed skill.
+ */
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaManagedAgentsAnthropicSkillParams(
+    val type: BetaManagedAgentsAnthropicSkillParamsTypeEnum,
+    /**
+     * Identifier of the Anthropic skill (e.g., "xlsx").
+     */
+    @JsonProperty("skill_id") val skillId: String,
+    /**
+     * Version to pin. Defaults to latest if omitted.
+     */
+    val version: String? = null,
+    /**
+     * The fields to send as null, such as `BetaManagedAgentsAnthropicSkillParams::version`. Any other null is left out.
+     */
+    @get:JsonIgnore
+    val clear: Set<KProperty1<BetaManagedAgentsAnthropicSkillParams, Any?>> = emptySet()
+) : SdkResource(), BetaManagedAgentsSkillParams {
+    @JsonAnyGetter
+    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+}
+
+enum class BetaManagedAgentsAnthropicSkillParamsTypeEnum(@JsonValue val value: String) {
+    ANTHROPIC("anthropic");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+/**
+ * Attribution for a write made directly via the public API (outside of any session).
+ */
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaManagedAgentsApiActor(
+    val type: BetaManagedAgentsApiActorTypeEnum,
+    /**
+     * ID of the API key that performed the write. This identifies the key, not the secret.
+     */
+    @JsonProperty("api_key_id") val apiKeyId: String
+) : SdkResource(), BetaManagedAgentsActor
+
+enum class BetaManagedAgentsApiActorTypeEnum(@JsonValue val value: String) {
+    API_ACTOR("api_actor");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+/**
+ * Base64-encoded document data.
+ */
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaManagedAgentsBase64DocumentSource(
+    val type: BetaManagedAgentsBase64DocumentSourceTypeEnum,
+    /**
+     * MIME type of the document (e.g., "application/pdf").
+     */
+    @JsonProperty("media_type") val mediaType: String,
+    /**
+     * Base64-encoded document data.
+     */
+    val data: String
+) : SdkResource(), BetaManagedAgentsDocumentSource
+
+enum class BetaManagedAgentsBase64DocumentSourceTypeEnum(@JsonValue val value: String) {
+    BASE64("base64");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+/**
+ * Base64-encoded image data.
+ */
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaManagedAgentsBase64ImageSource(
+    val type: BetaManagedAgentsBase64ImageSourceTypeEnum,
+    /**
+     * MIME type of the image (e.g., "image/png", "image/jpeg", "image/gif", "image/webp").
+     */
+    @JsonProperty("media_type") val mediaType: String,
+    /**
+     * Base64-encoded image data.
+     */
+    val data: String
+) : SdkResource(), BetaManagedAgentsImageSource
+
+enum class BetaManagedAgentsBase64ImageSourceTypeEnum(@JsonValue val value: String) {
+    BASE64("base64");
 
     override fun toString() = value
 

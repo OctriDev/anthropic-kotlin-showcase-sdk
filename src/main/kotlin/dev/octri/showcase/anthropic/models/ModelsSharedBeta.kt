@@ -9,11 +9,10 @@ import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
 import java.time.OffsetDateTime
+import kotlin.reflect.KProperty1
 
 /**
  * Indicates whether a capability is supported.
@@ -25,9 +24,6 @@ data class BetaCapabilitySupport(
     val supported: Boolean
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaCreatedBy` API schema.
- */
 data class BetaCreatedBy(
     /**
      * ID of the actor that created the object.
@@ -80,9 +76,6 @@ data class BetaIssuerPollStatus(
 
 typealias BetaIterationsUsage = List<BetaUsageIterationsItem>
 
-/**
- * Typed representation of the `BetaMetadata` API schema.
- */
 data class BetaMetadata(
     /**
      * An external identifier for the user who is associated with the request. This should be a uuid, hash value, or
@@ -114,9 +107,6 @@ data class BetaMonetaryAmount(
     val amount: String
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaCurrency` API schema.
- */
 class BetaCurrency private constructor(
     @get:JsonValue val value: String,
 ) {

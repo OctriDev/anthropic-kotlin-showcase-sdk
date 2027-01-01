@@ -7,13 +7,9 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Typed representation of the `BetaAnalyticsCostBucketedResponse` API schema.
- */
 data class BetaAnalyticsCostBucketedResponse(
     /**
      * Time buckets for this page, oldest first: one per `bucket_width` interval, including intervals with no data
@@ -43,9 +39,6 @@ data class BetaAnalyticsCostBucketedResponse(
     @JsonProperty("organization_id") val organizationId: String
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaAnalyticsCostBucketedResult` API schema.
- */
 data class BetaAnalyticsCostBucketedResult(
     /**
      * Amount (post-discount, pre-credit) in fractional cents.
@@ -115,9 +108,6 @@ data class BetaAnalyticsCostBucketedResult(
     @get:JsonInclude @JsonProperty("token_type") val tokenType: BetaCostReportTokenType?
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaMessagesUsageReportContextWindow` API schema.
- */
 class BetaMessagesUsageReportContextWindow private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -135,9 +125,6 @@ class BetaMessagesUsageReportContextWindow private constructor(
     }
 }
 
-/**
- * Typed representation of the `BetaAnalyticsCostType` API schema.
- */
 class BetaAnalyticsCostType private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -172,9 +159,6 @@ enum class BetaAnalyticsCostBucketedResultCurrencyEnum(@JsonValue val value: Str
     }
 }
 
-/**
- * Typed representation of the `BetaInferenceGeo` API schema.
- */
 class BetaInferenceGeo private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -192,9 +176,6 @@ class BetaInferenceGeo private constructor(
     }
 }
 
-/**
- * Required enumerated value serialized in the `speed` wire field.
- */
 class BetaAnalyticsCostBucketedResultSpeedPresetEnum private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -213,9 +194,6 @@ class BetaAnalyticsCostBucketedResultSpeedPresetEnum private constructor(
     }
 }
 
-/**
- * Typed representation of the `BetaCostReportTokenType` API schema.
- */
 class BetaCostReportTokenType private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -242,9 +220,6 @@ class BetaCostReportTokenType private constructor(
     }
 }
 
-/**
- * Typed representation of the `BetaAnalyticsCostReportTimeBucket` API schema.
- */
 data class BetaAnalyticsCostReportTimeBucket(
     /**
      * End of the time bucket (exclusive) in RFC 3339 format.
@@ -261,9 +236,6 @@ data class BetaAnalyticsCostReportTimeBucket(
     @JsonProperty("starting_at") val startingAt: OffsetDateTime
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaCostReportItem` API schema.
- */
 data class BetaCostReportItem(
     /**
      * Currency code for the cost amount. Currently always `"USD"`.
@@ -311,9 +283,6 @@ data class BetaCostReportItem(
     @get:JsonInclude @JsonProperty("inference_geo") val inferenceGeo: BetaInferenceGeoFilter?
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaCostType` API schema.
- */
 class BetaCostType private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -333,9 +302,6 @@ class BetaCostType private constructor(
     }
 }
 
-/**
- * Typed representation of the `BetaCostReportServiceTier` API schema.
- */
 class BetaCostReportServiceTier private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -353,9 +319,6 @@ class BetaCostReportServiceTier private constructor(
     }
 }
 
-/**
- * Typed representation of the `BetaInferenceGeoFilter` API schema.
- */
 class BetaInferenceGeoFilter private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -374,9 +337,6 @@ class BetaInferenceGeoFilter private constructor(
     }
 }
 
-/**
- * Typed representation of the `BetaCostReportTimeBucket` API schema.
- */
 data class BetaCostReportTimeBucket(
     /**
      * Start of the time bucket (inclusive) in RFC 3339 format.
@@ -393,9 +353,6 @@ data class BetaCostReportTimeBucket(
     val results: List<BetaCostReportItem>
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaGetCostReportResponse` API schema.
- */
 data class BetaGetCostReportResponse(
     /**
      * List of time buckets for this page, oldest first: one per `bucket_width` interval, including intervals with no

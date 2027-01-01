@@ -3,17 +3,17 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.models.BetaDataResidencyCreateParams
 import dev.octri.showcase.anthropic.models.BetaDataResidencyUpdateParams
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaListResponseWorkspace
 import dev.octri.showcase.anthropic.models.BetaWorkspace
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object BetaOrganizationsWorkspaces {
 
@@ -31,7 +31,6 @@ object BetaOrganizationsWorkspaces {
         return retrieveBetaOrganizationsWorkspacesWithRawResponse(clientConfig, workspaceId, options).data
     }
 
-
     /**
      * [retrieveBetaOrganizationsWorkspaces], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -41,35 +40,35 @@ object BetaOrganizationsWorkspaces {
         workspaceId: String,
         options: RequestOptions? = null
     ): SdkResponse<BetaWorkspace> {
-        return SdkClient.request<BetaWorkspace>(SdkClient.RequestSpec("GET", "/v1/organizations/workspaces" +
-"/${SdkClient.encodePathSegment(workspaceId, name = "workspace_id")}?beta=true",
-config = clientConfig,
-operationId = "retrieveBetaOrganizationsWorkspaces",
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaWorkspace>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/organizations/workspaces" +
+                    "/${SdkClient.encodePathSegment(workspaceId, name = "workspace_id")}?beta=true",
+                config = clientConfig,
+                operationId = "retrieveBetaOrganizationsWorkspaces",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Updates selected configuration fields for a workspace. Include only the fields you want to change; omitted fields
@@ -111,7 +110,6 @@ errors = mapOf(
         ).data
     }
 
-
     /**
      * [updateBetaOrganizationsWorkspaces], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -129,48 +127,48 @@ errors = mapOf(
         if (displayColor != null) {
             Validation.validateLength("display_color", displayColor, Validation.LengthOpts(max = 7))
             Validation.validatePattern("display_color", displayColor, "^#[0-9A-Fa-f]{6}$")
-}
+        }
 
         if (name != null) {
             Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 40))
-}
+        }
 
-        return SdkClient.request<BetaWorkspace>(SdkClient.RequestSpec("POST", "/v1/organizations/workspaces" +
-"/${SdkClient.encodePathSegment(workspaceId, name = "workspace_id")}?beta=true",
-config = clientConfig,
-body = SdkClient.bodyMap(
-    "data_residency" to SdkClient.omitIfNull(dataResidency),
-    "display_color" to SdkClient.omitIfNull(displayColor),
-    "external_key_id" to SdkClient.omitIfNull(externalKeyId),
-    "name" to SdkClient.omitIfNull(name),
-    "tags" to SdkClient.omitIfNull(tags)
-),
-operationId = "updateBetaOrganizationsWorkspaces",
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaWorkspace>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/organizations/workspaces" +
+                    "/${SdkClient.encodePathSegment(workspaceId, name = "workspace_id")}?beta=true",
+                config = clientConfig,
+                body = SdkClient.bodyMap(
+                    "data_residency" to SdkClient.omitIfNull(dataResidency),
+                    "display_color" to SdkClient.omitIfNull(displayColor),
+                    "external_key_id" to SdkClient.omitIfNull(externalKeyId),
+                    "name" to SdkClient.omitIfNull(name),
+                    "tags" to SdkClient.omitIfNull(tags)
+                ),
+                operationId = "updateBetaOrganizationsWorkspaces",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Lists workspaces in the organization, with cursor-based pagination. Set `include_archived` to include archived
@@ -204,7 +202,6 @@ errors = mapOf(
         ).data
     }
 
-
     /**
      * [listBetaOrganizationsWorkspaces], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -219,7 +216,7 @@ errors = mapOf(
     ): SdkResponse<BetaListResponseWorkspace> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
-}
+        }
 
         return SdkClient.request<BetaListResponseWorkspace>(
             SdkClient.RequestSpec(
@@ -255,11 +252,6 @@ errors = mapOf(
             )
         )
     }
-
-
-
-
-
 
     /**
      * Creates a workspace for the organization. Provide a `name` and optionally configure data residency, display
@@ -306,7 +298,6 @@ errors = mapOf(
             options
         ).data
     }
-
 
     /**
      * [createBetaOrganizationsWorkspaces], returning the [SdkResponse] envelope: status code, headers, request ID and
@@ -361,11 +352,6 @@ errors = mapOf(
         )
     }
 
-
-
-
-
-
     /**
      * Archives a workspace in the organization. Use `workspace_id` to identify the workspace to archive. The response
      * returns the workspace object with its archive state.
@@ -378,7 +364,6 @@ errors = mapOf(
         return archiveBetaOrganizationsWorkspacesWithRawResponse(clientConfig, workspaceId, options).data
     }
 
-
     /**
      * [archiveBetaOrganizationsWorkspaces], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -388,36 +373,35 @@ errors = mapOf(
         workspaceId: String,
         options: RequestOptions? = null
     ): SdkResponse<BetaWorkspace> {
-        return SdkClient.request<BetaWorkspace>(SdkClient.RequestSpec("POST", "/v1/organizations/workspaces" +
-"/${SdkClient.encodePathSegment(workspaceId, name = "workspace_id")}" +
-"/archive?beta=true",
-config = clientConfig,
-operationId = "archiveBetaOrganizationsWorkspaces",
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaWorkspace>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/organizations/workspaces" +
+                    "/${SdkClient.encodePathSegment(workspaceId, name = "workspace_id")}" +
+                    "/archive?beta=true",
+                config = clientConfig,
+                operationId = "archiveBetaOrganizationsWorkspaces",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
-
 
 }

@@ -14,12 +14,8 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaDataResidency` API schema.
- */
 data class BetaDataResidency(
     /**
      * Permitted inference geo values. 'unrestricted' means all geos are allowed.

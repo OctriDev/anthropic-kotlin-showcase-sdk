@@ -17,10 +17,9 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
  * Container parameters with skills to be loaded.
@@ -43,9 +42,6 @@ data class BetaContainerParams(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Typed representation of the `BetaCreateMessageParams` API schema.
- */
 data class BetaCreateMessageParams(
     /**
      * The model that will complete your prompt. See models for additional details and options.
@@ -224,16 +220,6 @@ sealed interface BetaCreateMessageParamsContainer {
         ): BetaCreateMessageParamsContainer {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = BetaCreateMessageParamsContainerOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            if (ownedType != null) {
-                try {
-                    return mapper.convertValue(node, ownedType)
-                } catch (ignored: IllegalArgumentException) {
-                    // Tried with the other branches below.
-                }
-            }
             val objectTypes: List<Class<out BetaCreateMessageParamsContainer>> = listOf(BetaContainerParams::class.java)
             for (objectType in objectTypes) {
                 try {
@@ -260,11 +246,6 @@ sealed interface BetaCreateMessageParamsContainer {
     }
 }
 
-internal val BetaCreateMessageParamsContainerOwnedTypes: List<Pair<List<String>, Class<out BetaCreateMessageParamsContainer>>> =
-    listOf(
-    listOf("id", "skills") to BetaContainerParams::class.java,
-)
-
 /**
  * The `fallback_credit_token` from a prior refusal's `stop_details`. When a preceding request was refused and returned
  * a `fallback_credit_token`, pass that code here on the retry to have the retry's cache-creation tokens for the prefix
@@ -282,16 +263,6 @@ sealed interface BetaCreateMessageParamsFallbackCreditToken {
         ): BetaCreateMessageParamsFallbackCreditToken {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = BetaCreateMessageParamsFallbackCreditTokenOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            if (ownedType != null) {
-                try {
-                    return mapper.convertValue(node, ownedType)
-                } catch (ignored: IllegalArgumentException) {
-                    // Tried with the other branches below.
-                }
-            }
             val objectTypes: List<Class<out BetaCreateMessageParamsFallbackCreditToken>> = listOf(
                 BetaFallbackCreditTokenParam::class.java
             )
@@ -319,11 +290,6 @@ sealed interface BetaCreateMessageParamsFallbackCreditToken {
         fun of(value: String): BetaCreateMessageParamsFallbackCreditToken = StringValue(value)
     }
 }
-
-internal val BetaCreateMessageParamsFallbackCreditTokenOwnedTypes: List<Pair<List<String>, Class<out BetaCreateMessageParamsFallbackCreditToken>>> =
-    listOf(
-    listOf("mode", "token") to BetaFallbackCreditTokenParam::class.java,
-)
 
 /**
  * Opt-in server-side retry on one or more substitute models when the requested model declines for policy reasons. Tried
@@ -404,9 +370,6 @@ sealed interface BetaCreateMessageParamsSystem {
     }
 }
 
-/**
- * Required API value serialized in the `tools[]` wire field.
- */
 @JsonDeserialize(using = BetaCreateMessageParamsToolsItem.Deserializer::class)
 sealed interface BetaCreateMessageParamsToolsItem {
     /** Chooses the branch this payload is shaped like. */
@@ -420,13 +383,6 @@ sealed interface BetaCreateMessageParamsToolsItem {
             val ownedType = BetaCreateMessageParamsToolsItemOwnedTypes.firstOrNull {
                 (keys, _) -> keys.any(node::has)
             }?.second
-            if (ownedType != null) {
-                try {
-                    return mapper.convertValue(node, ownedType)
-                } catch (ignored: IllegalArgumentException) {
-                    // Tried with the other branches below.
-                }
-            }
             val objectTypes: List<Class<out BetaCreateMessageParamsToolsItem>> = listOf(
                 BetaTool::class.java,
                 BetaBashTool20241022::class.java,
@@ -457,7 +413,11 @@ sealed interface BetaCreateMessageParamsToolsItem {
                 BetaToolSearchToolRegex20251119::class.java,
                 BetaMCPToolset::class.java
             )
-            dev.octri.showcase.anthropic.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            dev.octri.showcase.anthropic.sdkObjectBranch(
+                mapper,
+                node,
+                listOfNotNull(ownedType) + objectTypes
+            )?.let { return it }
             return when {
                 else -> throw MismatchedInputException.from(
                     parser,

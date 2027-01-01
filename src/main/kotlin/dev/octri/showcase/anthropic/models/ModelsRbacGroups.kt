@@ -7,14 +7,10 @@ import com.fasterxml.jackson.annotation.JsonAnyGetter
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonValue
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaDeleteRbacGroupResponse` API schema.
- */
 data class BetaDeleteRbacGroupResponse(
     /**
      * ID of the RBAC Group.
@@ -42,9 +38,6 @@ enum class BetaDeleteRbacGroupResponseTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaUpdateRbacGroupParams` API schema.
- */
 data class BetaUpdateRbacGroupParams(
     /**
      * Name of the RBAC Group. Not uniqueness-enforced.

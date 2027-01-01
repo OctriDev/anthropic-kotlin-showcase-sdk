@@ -5,12 +5,8 @@ package dev.octri.showcase.anthropic.models
 
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaCreateMessageBatchParams` API schema.
- */
 data class BetaCreateMessageBatchParams(
     /**
      * List of requests for prompt completion. Each is an individual request to create a Message.
@@ -18,13 +14,7 @@ data class BetaCreateMessageBatchParams(
     val requests: List<BetaMessageBatchIndividualRequestParams>
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaListResponse_MessageBatch_` API schema.
- */
 data class BetaListResponseMessageBatch(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
     val data: List<BetaMessageBatch>,
     /**
      * First ID in the `data` list. Can be used as the `before_id` for the previous page.
@@ -40,9 +30,6 @@ data class BetaListResponseMessageBatch(
     @get:JsonInclude @JsonProperty("last_id") val lastId: String?
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaMessageBatchIndividualRequestParams` API schema.
- */
 data class BetaMessageBatchIndividualRequestParams(
     /**
      * Developer-provided ID created for each request in a Message Batch. Useful for matching results to requests, as

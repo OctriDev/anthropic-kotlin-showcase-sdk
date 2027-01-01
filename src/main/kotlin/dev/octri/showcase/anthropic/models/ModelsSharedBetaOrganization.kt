@@ -7,13 +7,9 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Typed representation of the `BetaOrganizationTunnel` API schema.
- */
 data class BetaOrganizationTunnel(
     /**
      * RFC 3339 datetime string indicating when the Tunnel was archived, or `null` if it is not archived.
@@ -62,9 +58,6 @@ enum class BetaOrganizationTunnelTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaOrganizationTunnelCertificate` API schema.
- */
 data class BetaOrganizationTunnelCertificate(
     /**
      * RFC 3339 datetime string indicating when the certificate was archived, or `null` if it is not archived.
@@ -112,9 +105,6 @@ enum class BetaOrganizationTunnelCertificateTypeEnum(@JsonValue val value: Strin
     }
 }
 
-/**
- * Typed representation of the `BetaOrganizationTunnelToken` API schema.
- */
 data class BetaOrganizationTunnelToken(
     /**
      * Stable identifier for the current token value. Changes when the token is rotated.

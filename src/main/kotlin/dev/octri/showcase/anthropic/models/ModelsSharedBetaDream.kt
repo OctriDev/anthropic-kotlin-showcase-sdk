@@ -12,7 +12,6 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
 /**
@@ -22,21 +21,9 @@ import dev.octri.showcase.anthropic.SdkResource
  * without the deprecation period that applies to generally-available endpoints.
  */
 data class BetaDream(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaDreamTypeEnum,
-    /**
-     * Required `string` value serialized in the `id` wire field.
-     */
     val id: String,
-    /**
-     * Required array value serialized in the `inputs` wire field.
-     */
     val inputs: List<BetaDreamInput>,
-    /**
-     * Required array value serialized in the `outputs` wire field.
-     */
     val outputs: List<BetaDreamOutput>,
     /**
      * Lifecycle status of a Dream.
@@ -46,44 +33,23 @@ data class BetaDream(
      * A timestamp in RFC 3339 format
      */
     @JsonProperty("created_at") val createdAt: BetaTimestamp,
-    /**
-     * Required API value serialized in the `ended_at` wire field.
-     */
     @get:JsonInclude @JsonProperty("ended_at") val endedAt: BetaTimestamp?,
-    /**
-     * Required API value serialized in the `archived_at` wire field.
-     */
     @get:JsonInclude @JsonProperty("archived_at") val archivedAt: BetaTimestamp?,
-    /**
-     * Required API value serialized in the `error` wire field.
-     */
     @get:JsonInclude val error: BetaDreamError?,
     /**
      * Model identifier and configuration applied to every pipeline stage. Same wire shape as the Agents API
      * ModelConfig.
      */
     val model: BetaDreamModelConfig,
-    /**
-     * Required `string` value serialized in the `instructions` wire field.
-     */
     @get:JsonInclude val instructions: String?,
-    /**
-     * Required `string` value serialized in the `session_id` wire field.
-     */
     @get:JsonInclude @JsonProperty("session_id") val sessionId: String?,
     /**
      * Cumulative token usage for the dream across every pipeline stage.
      */
     val usage: BetaDreamUsage,
-    /**
-     * Required object value serialized in the `output_behavior` wire field.
-     */
     @JsonProperty("output_behavior") val outputBehavior: BetaOutputBehavior
 ) : SdkResource()
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 class BetaDreamTypeEnum private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -127,19 +93,10 @@ class BetaDreamStatus private constructor(
  * Failure detail for a Dream whose `status` is `failed`.
  */
 data class BetaDreamError(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: String,
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     val message: String
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaDreamInput` API schema.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -167,19 +124,10 @@ sealed interface BetaDreamInput {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaDreamMemoryStoreInput(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaDreamMemoryStoreInputTypeEnum,
-    /**
-     * Required `string` value serialized in the `memory_store_id` wire field.
-     */
     @JsonProperty("memory_store_id") val memoryStoreId: String
 ) : SdkResource(), BetaDreamInput
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaDreamMemoryStoreInputTypeEnum(@JsonValue val value: String) {
     MEMORY_STORE("memory_store");
 
@@ -198,19 +146,10 @@ enum class BetaDreamMemoryStoreInputTypeEnum(@JsonValue val value: String) {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaDreamMemoryStoreOutput(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaDreamMemoryStoreOutputTypeEnum,
-    /**
-     * Required `string` value serialized in the `memory_store_id` wire field.
-     */
     @JsonProperty("memory_store_id") val memoryStoreId: String
 ) : SdkResource(), BetaDreamOutput
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaDreamMemoryStoreOutputTypeEnum(@JsonValue val value: String) {
     MEMORY_STORE("memory_store");
 
@@ -238,9 +177,6 @@ data class BetaDreamModelConfig(
     val speed: BetaSpeed? = null
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaDreamOutput` API schema.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -266,19 +202,10 @@ sealed interface BetaDreamOutput {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaDreamSessionsInput(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaDreamSessionsInputTypeEnum,
-    /**
-     * Required array value serialized in the `session_ids` wire field.
-     */
     @JsonProperty("session_ids") val sessionIds: List<String>
 ) : SdkResource(), BetaDreamInput
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaDreamSessionsInputTypeEnum(@JsonValue val value: String) {
     SESSIONS("sessions");
 

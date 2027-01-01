@@ -3,15 +3,15 @@
 
 package dev.octri.showcase.anthropic.methods
 
-import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.models.ErrorResponse
-import dev.octri.showcase.anthropic.models.ListResponseModelInfo
-import dev.octri.showcase.anthropic.models.ModelInfo
 import dev.octri.showcase.anthropic.RequestOptions
 import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.SdkResponse
 import dev.octri.showcase.anthropic.Validation
+import dev.octri.showcase.anthropic.models.AnthropicBeta
+import dev.octri.showcase.anthropic.models.ErrorResponse
+import dev.octri.showcase.anthropic.models.ListResponseModelInfo
+import dev.octri.showcase.anthropic.models.ModelInfo
 
 object Models {
 
@@ -54,7 +54,6 @@ object Models {
         ).data
     }
 
-
     /** [listModels], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun listModelsWithRawResponse(
         clientConfig: ClientConfig,
@@ -67,7 +66,7 @@ object Models {
     ): SdkResponse<ListResponseModelInfo> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
-}
+        }
 
         return SdkClient.request<ListResponseModelInfo>(
             SdkClient.RequestSpec(
@@ -107,11 +106,6 @@ object Models {
         )
     }
 
-
-
-
-
-
     /**
      * Get a specific model. The Models API response can be used to determine information about a specific model or
      * resolve a model alias to a model ID.
@@ -135,7 +129,6 @@ object Models {
     ): ModelInfo {
         return retrieveModelsWithRawResponse(clientConfig, modelId, anthropicBeta, anthropicWorkspaceId, options).data
     }
-
 
     /** [retrieveModels], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun retrieveModelsWithRawResponse(
@@ -177,11 +170,5 @@ object Models {
             )
         )
     }
-
-
-
-
-
-
 
 }

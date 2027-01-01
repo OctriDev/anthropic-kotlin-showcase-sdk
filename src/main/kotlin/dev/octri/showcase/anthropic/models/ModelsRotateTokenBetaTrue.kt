@@ -5,14 +5,10 @@ package dev.octri.showcase.anthropic.models
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter
 import com.fasterxml.jackson.annotation.JsonIgnore
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaRotateTunnelTokenParams` API schema.
- */
 data class BetaRotateTunnelTokenParams(
     /**
      * Optional free-text reason for the rotation, recorded for audit.
@@ -26,9 +22,6 @@ data class BetaRotateTunnelTokenParams(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Typed representation of the `BetaRotateTunnelTokenRequestBody` API schema.
- */
 data class BetaRotateTunnelTokenRequestBody(
     /**
      * Optional free-text reason for the rotation, recorded for audit.

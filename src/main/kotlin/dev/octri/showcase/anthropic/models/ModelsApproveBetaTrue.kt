@@ -14,27 +14,17 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
 import java.time.OffsetDateTime
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaApproveSpendLimitIncreaseRequestParams` API schema.
- */
 data class BetaApproveSpendLimitIncreaseRequestParams(
     /**
      * New per-user spend limit as a non-negative integer decimal string (minor units).
      */
     val amount: String,
-    /**
-     * Optional API value serialized in the `period` wire field.
-     */
     val period: BetaApproveSpendLimitIncreaseRequestParamsPeriodPresetEnum? = null,
-    /**
-     * Optional `boolean` value serialized in the `suppress_notification` wire field.
-     */
     @JsonProperty("suppress_notification") val suppressNotification: Boolean? = null,
     /**
      * The fields to send as null, such as `BetaApproveSpendLimitIncreaseRequestParams::period`. Any other null is left
@@ -47,9 +37,6 @@ data class BetaApproveSpendLimitIncreaseRequestParams(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Optional enumerated value serialized in the `period` wire field.
- */
 class BetaApproveSpendLimitIncreaseRequestParamsPeriodPresetEnum private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -69,57 +56,27 @@ class BetaApproveSpendLimitIncreaseRequestParamsPeriodPresetEnum private constru
     }
 }
 
-/**
- * Typed representation of the `BetaApproveSpendLimitIncreaseRequestResponse` API schema.
- */
 data class BetaApproveSpendLimitIncreaseRequestResponse(
     /**
      * A user within the organization. `name` and `email_address` are null when the underlying account is unavailable or
      * has been deleted; `deleted` is true only for deleted accounts.
      */
     val actor: BetaUserActorSchema,
-    /**
-     * Required `date-time`-formatted value serialized in the `created_at` wire field.
-     */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * Required `string` value serialized in the `id` wire field.
-     */
     val id: String,
-    /**
-     * Required enumerated value serialized in the `period` wire field.
-     */
     val period: BetaApproveSpendLimitIncreaseRequestResponsePeriodEnum,
-    /**
-     * Required API value serialized in the `resolved_at` wire field.
-     */
     @get:JsonInclude @JsonProperty("resolved_at") val resolvedAt: String?,
-    /**
-     * Required API value serialized in the `resolved_by` wire field.
-     */
     @get:JsonInclude
     @JsonProperty("resolved_by") val resolvedBy: BetaApproveSpendLimitIncreaseRequestResponseResolvedBy?,
     /**
      * A configured spend limit: a cap on metered spend for one scope and period.
      */
     @JsonProperty("spend_limit") val spendLimit: BetaSpendLimit,
-    /**
-     * Required API value serialized in the `spend_summary` wire field.
-     */
     @get:JsonInclude @JsonProperty("spend_summary") val spendSummary: BetaSpendSummary?,
-    /**
-     * Required enumerated value serialized in the `status` wire field.
-     */
     val status: BetaApproveSpendLimitIncreaseRequestResponseStatusEnum,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaApproveSpendLimitIncreaseRequestResponseTypeEnum
 ) : SdkResource()
 
-/**
- * Required enumerated value serialized in the `period` wire field.
- */
 class BetaApproveSpendLimitIncreaseRequestResponsePeriodEnum private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -139,9 +96,6 @@ class BetaApproveSpendLimitIncreaseRequestResponsePeriodEnum private constructor
     }
 }
 
-/**
- * Required enumerated value serialized in the `status` wire field.
- */
 class BetaApproveSpendLimitIncreaseRequestResponseStatusEnum private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -161,9 +115,6 @@ class BetaApproveSpendLimitIncreaseRequestResponseStatusEnum private constructor
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaApproveSpendLimitIncreaseRequestResponseTypeEnum(@JsonValue val value: String) {
     SPEND_LIMIT_INCREASE_REQUEST("spend_limit_increase_request");
 
@@ -177,9 +128,6 @@ enum class BetaApproveSpendLimitIncreaseRequestResponseTypeEnum(@JsonValue val v
     }
 }
 
-/**
- * Required API value serialized in the `resolved_by` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -209,19 +157,10 @@ sealed interface BetaApproveSpendLimitIncreaseRequestResponseResolvedBy {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaScopedApiKeyActorSchema(
-    /**
-     * Required `string` value serialized in the `scoped_api_key_id` wire field.
-     */
     @JsonProperty("scoped_api_key_id") val scopedApiKeyId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaScopedApiKeyActorSchemaTypeEnum
 ) : SdkResource(), BetaApproveSpendLimitIncreaseRequestResponseResolvedBy, BetaSpendLimitIncreaseRequestSchemaResolvedBy
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaScopedApiKeyActorSchemaTypeEnum(@JsonValue val value: String) {
     SCOPED_API_KEY_ACTOR("scoped_api_key_actor");
 

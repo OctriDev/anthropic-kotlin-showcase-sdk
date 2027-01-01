@@ -11,7 +11,6 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
 /**
@@ -45,9 +44,6 @@ sealed interface BetaManagedAgentsArchiveMemoryStoreResponse {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsMemoryStore(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsMemoryStoreTypeEnum,
     /**
      * Unique identifier for the memory store (a `memstore_...` tagged ID). Use this when attaching the store to a
@@ -89,9 +85,6 @@ BetaManagedAgentsCreateMemoryStoreResponse,
 BetaManagedAgentsGetMemoryStoreResponse,
 BetaManagedAgentsUpdateMemoryStoreResponse
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsMemoryStoreTypeEnum(@JsonValue val value: String) {
     MEMORY_STORE("memory_store");
 

@@ -7,7 +7,6 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
@@ -53,9 +52,6 @@ data class BetaModelCapabilities(
     val thinking: BetaThinkingCapability
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaModelInfo` API schema.
- */
 data class BetaModelInfo(
     /**
      * Model IDs this model accepts as `fallbacks[i].model` on the Messages API. An empty list means the `fallbacks`

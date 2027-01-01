@@ -11,12 +11,8 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaMemoryTool_20250818_Command` API schema.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "command",
@@ -42,9 +38,6 @@ sealed interface BetaMemoryTool20250818Command {
     }
 }
 
-/**
- * Typed representation of the `BetaMemoryTool_20250818_CreateCommand` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaMemoryTool20250818CreateCommand(
     /**
@@ -77,9 +70,6 @@ enum class BetaMemoryTool20250818CreateCommandCommandEnum(@JsonValue val value: 
     }
 }
 
-/**
- * Typed representation of the `BetaMemoryTool_20250818_DeleteCommand` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaMemoryTool20250818DeleteCommand(
     /**
@@ -108,9 +98,6 @@ enum class BetaMemoryTool20250818DeleteCommandCommandEnum(@JsonValue val value: 
     }
 }
 
-/**
- * Typed representation of the `BetaMemoryTool_20250818_InsertCommand` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaMemoryTool20250818InsertCommand(
     /**
@@ -147,9 +134,6 @@ enum class BetaMemoryTool20250818InsertCommandCommandEnum(@JsonValue val value: 
     }
 }
 
-/**
- * Typed representation of the `BetaMemoryTool_20250818_RenameCommand` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaMemoryTool20250818RenameCommand(
     /**
@@ -182,9 +166,6 @@ enum class BetaMemoryTool20250818RenameCommandCommandEnum(@JsonValue val value: 
     }
 }
 
-/**
- * Typed representation of the `BetaMemoryTool_20250818_StrReplaceCommand` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaMemoryTool20250818StrReplaceCommand(
     /**
@@ -221,9 +202,6 @@ enum class BetaMemoryTool20250818StrReplaceCommandCommandEnum(@JsonValue val val
     }
 }
 
-/**
- * Typed representation of the `BetaMemoryTool_20250818_ViewCommand` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaMemoryTool20250818ViewCommand(
     /**

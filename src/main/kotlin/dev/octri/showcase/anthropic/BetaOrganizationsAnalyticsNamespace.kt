@@ -3,7 +3,6 @@
 
 package dev.octri.showcase.anthropic
 
-
 class BetaOrganizationsAnalyticsNamespace(clientConfig: ClientConfig) {
     val userUsageReport: BetaOrganizationsAnalyticsUserUsageReportNamespace
     val userCostReport: BetaOrganizationsAnalyticsUserCostReportNamespace

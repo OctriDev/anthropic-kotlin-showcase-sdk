@@ -3,6 +3,12 @@
 
 package dev.octri.showcase.anthropic.methods.beta
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaManagedAgentsBudget
@@ -16,14 +22,8 @@ import dev.octri.showcase.anthropic.models.BetaManagedAgentsSessionInitialEventP
 import dev.octri.showcase.anthropic.models.BetaManagedAgentsSessionResourceParams
 import dev.octri.showcase.anthropic.models.BetaManagedAgentsSessionStatus
 import dev.octri.showcase.anthropic.models.BetaTimestamp
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object BetaSessions {
 
@@ -88,7 +88,6 @@ object BetaSessions {
         ).data
     }
 
-
     /** [createBetaSessions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun createBetaSessionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -147,11 +146,6 @@ object BetaSessions {
             )
         )
     }
-
-
-
-
-
 
     /**
      * Lists sessions with cursor-based pagination and optional filters for creation time, agent, memory store,
@@ -223,7 +217,6 @@ object BetaSessions {
         ).data
     }
 
-
     /** [listBetaSessions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun listBetaSessionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -246,68 +239,66 @@ object BetaSessions {
     ): SdkResponse<BetaManagedAgentsListSessions> {
         if (createdAtGte != null) {
             Validation.validateDateTime("created_at[gte]", createdAtGte)
-}
+        }
 
         if (createdAtGt != null) {
             Validation.validateDateTime("created_at[gt]", createdAtGt)
-}
+        }
 
         if (createdAtLte != null) {
             Validation.validateDateTime("created_at[lte]", createdAtLte)
-}
+        }
 
         if (createdAtLt != null) {
             Validation.validateDateTime("created_at[lt]", createdAtLt)
-}
+        }
 
-        return SdkClient.request<BetaManagedAgentsListSessions>(SdkClient.RequestSpec(
-            "GET",
-            "/v1/sessions?beta=true",
-            config = clientConfig,
-            query = mapOf(
-                "limit" to SdkClient.queryValue(limit),
-                "page" to SdkClient.queryValue(page),
-                "include_archived" to SdkClient.queryValue(includeArchived),
-                "created_at[gte]" to
-            SdkClient.queryValue(createdAtGte, format = "date-time"), "created_at[gt]" to
-            SdkClient.queryValue(createdAtGt, format = "date-time"), "created_at[lte]" to
-            SdkClient.queryValue(createdAtLte, format = "date-time"), "created_at[lt]" to
-            SdkClient.queryValue(createdAtLt, format = "date-time"),
-            "agent_id" to SdkClient.queryValue(agentId),
-            "agent_version" to SdkClient.queryValue(agentVersion),
-            "order" to SdkClient.queryValue(order),
-            "memory_store_id" to SdkClient.queryValue(memoryStoreId),
-            "deployment_id" to SdkClient.queryValue(deploymentId),
-            "statuses[]" to SdkClient.queryValue(statuses)),
-            operationId = "listBetaSessions",
-            extraHeaders = SdkClient.headers(
-                "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-                "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-            ),
-            options = options,
-            errors = mapOf(
-                "400" to BetaErrorResponse::class.java,
-                "401" to BetaErrorResponse::class.java,
-                "403" to BetaErrorResponse::class.java,
-                "404" to BetaErrorResponse::class.java,
-                "408" to BetaErrorResponse::class.java,
-                "409" to BetaErrorResponse::class.java,
-                "412" to BetaErrorResponse::class.java,
-                "413" to BetaErrorResponse::class.java,
-                "429" to BetaErrorResponse::class.java,
-                "431" to BetaErrorResponse::class.java,
-                "499" to BetaErrorResponse::class.java,
-                "500" to BetaErrorResponse::class.java,
-                "501" to BetaErrorResponse::class.java,
-                "503" to BetaErrorResponse::class.java,
-                "504" to BetaErrorResponse::class.java
-            )))
+        return SdkClient.request<BetaManagedAgentsListSessions>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/sessions?beta=true",
+                config = clientConfig,
+                query = mapOf(
+                    "limit" to SdkClient.queryValue(limit),
+                    "page" to SdkClient.queryValue(page),
+                    "include_archived" to SdkClient.queryValue(includeArchived),
+                    "created_at[gte]" to
+                            SdkClient.queryValue(createdAtGte, format = "date-time"), "created_at[gt]" to
+                            SdkClient.queryValue(createdAtGt, format = "date-time"), "created_at[lte]" to
+                            SdkClient.queryValue(createdAtLte, format = "date-time"), "created_at[lt]" to
+                            SdkClient.queryValue(createdAtLt, format = "date-time"),
+                            "agent_id" to SdkClient.queryValue(agentId),
+                            "agent_version" to SdkClient.queryValue(agentVersion),
+                            "order" to SdkClient.queryValue(order),
+                            "memory_store_id" to SdkClient.queryValue(memoryStoreId),
+                            "deployment_id" to SdkClient.queryValue(deploymentId),
+                            "statuses[]" to SdkClient.queryValue(statuses)),
+                operationId = "listBetaSessions",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Lists sessions with cursor-based pagination and optional filters for creation time, agent, memory store,
@@ -425,8 +416,6 @@ object BetaSessions {
         Triple(answer, found, next)
     }
 
-
-
     /**
      * Retrieves a session by its identifier, including its status, agent snapshot, resources, usage, and timing
      * statistics. Use `session_id` to select the session you need to inspect. The response includes the session's
@@ -455,7 +444,6 @@ object BetaSessions {
         ).data
     }
 
-
     /** [retrieveBetaSessions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun retrieveBetaSessionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -464,38 +452,38 @@ object BetaSessions {
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaManagedAgentsSession> {
-        return SdkClient.request<BetaManagedAgentsSession>(SdkClient.RequestSpec("GET", "/v1/sessions" +
-"/${SdkClient.encodePathSegment(sessionId, name = "session_id")}?beta=true",
-config = clientConfig,
-operationId = "retrieveBetaSessions",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaManagedAgentsSession>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/sessions" +
+                    "/${SdkClient.encodePathSegment(sessionId, name = "session_id")}?beta=true",
+                config = clientConfig,
+                operationId = "retrieveBetaSessions",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Updates selected properties of a session while preserving fields you omit. Use `title`, `metadata`, `agent`, or
@@ -550,7 +538,6 @@ errors = mapOf(
         ).data
     }
 
-
     /** [updateBetaSessions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun updateBetaSessionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -564,45 +551,45 @@ errors = mapOf(
         budget: BetaManagedAgentsBudget? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaManagedAgentsSession> {
-        return SdkClient.request<BetaManagedAgentsSession>(SdkClient.RequestSpec("POST", "/v1/sessions" +
-"/${SdkClient.encodePathSegment(sessionId, name = "session_id")}?beta=true",
-config = clientConfig,
-body = SdkClient.bodyMap(
-    "title" to SdkClient.omitIfNull(title),
-    "metadata" to SdkClient.omitIfNull(metadata),
-    "vault_ids" to SdkClient.omitIfNull(vaultIds),
-    "agent" to SdkClient.omitIfNull(agent),
-    "budget" to SdkClient.omitIfNull(budget)
-),
-operationId = "updateBetaSessions",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaManagedAgentsSession>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/sessions" +
+                    "/${SdkClient.encodePathSegment(sessionId, name = "session_id")}?beta=true",
+                config = clientConfig,
+                body = SdkClient.bodyMap(
+                    "title" to SdkClient.omitIfNull(title),
+                    "metadata" to SdkClient.omitIfNull(metadata),
+                    "vault_ids" to SdkClient.omitIfNull(vaultIds),
+                    "agent" to SdkClient.omitIfNull(agent),
+                    "budget" to SdkClient.omitIfNull(budget)
+                ),
+                operationId = "updateBetaSessions",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Deletes a session permanently. Supply the session identifier for the session you want to remove. A successful
@@ -631,7 +618,6 @@ errors = mapOf(
         ).data
     }
 
-
     /** [deleteBetaSessions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun deleteBetaSessionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -640,38 +626,38 @@ errors = mapOf(
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaManagedAgentsDeletedSession> {
-        return SdkClient.request<BetaManagedAgentsDeletedSession>(SdkClient.RequestSpec("DELETE", "/v1/sessions" +
-"/${SdkClient.encodePathSegment(sessionId, name = "session_id")}?beta=true",
-config = clientConfig,
-operationId = "deleteBetaSessions",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaManagedAgentsDeletedSession>(
+            SdkClient.RequestSpec(
+                "DELETE",
+                "/v1/sessions" +
+                    "/${SdkClient.encodePathSegment(sessionId, name = "session_id")}?beta=true",
+                config = clientConfig,
+                operationId = "deleteBetaSessions",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Archives a session, marking it as archived while retaining its session record. Use this operation when the
@@ -701,7 +687,6 @@ errors = mapOf(
         ).data
     }
 
-
     /** [archiveBetaSessions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun archiveBetaSessionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -710,40 +695,37 @@ errors = mapOf(
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaManagedAgentsSession> {
-        return SdkClient.request<BetaManagedAgentsSession>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/sessions/${SdkClient.encodePathSegment(sessionId, name = "session_id")}" +
-    "/archive?beta=true",
-    config = clientConfig,
-    operationId = "archiveBetaSessions",
-    extraHeaders = SdkClient.headers(
-        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-        "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-    ),
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaManagedAgentsSession>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/sessions/${SdkClient.encodePathSegment(sessionId, name = "session_id")}" +
+                    "/archive?beta=true",
+                config = clientConfig,
+                operationId = "archiveBetaSessions",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
-
 
 }

@@ -17,14 +17,10 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `CreateMessageParams` API schema.
- */
 data class CreateMessageParams(
     /**
      * The model that will complete your prompt. See models for additional details and options.
@@ -166,16 +162,6 @@ sealed interface CreateMessageParamsContainer {
         ): CreateMessageParamsContainer {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = CreateMessageParamsContainerOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            if (ownedType != null) {
-                try {
-                    return mapper.convertValue(node, ownedType)
-                } catch (ignored: IllegalArgumentException) {
-                    // Tried with the other branches below.
-                }
-            }
             val objectTypes: List<Class<out CreateMessageParamsContainer>> = listOf(ContainerParams::class.java)
             for (objectType in objectTypes) {
                 try {
@@ -201,11 +187,6 @@ sealed interface CreateMessageParamsContainer {
         fun of(value: String): CreateMessageParamsContainer = StringValue(value)
     }
 }
-
-internal val CreateMessageParamsContainerOwnedTypes: List<Pair<List<String>, Class<out CreateMessageParamsContainer>>> =
-    listOf(
-    listOf("id", "skills") to ContainerParams::class.java,
-)
 
 /**
  * System prompt. A system prompt is a way of providing context and instructions to Claude, such as specifying a
@@ -246,9 +227,6 @@ sealed interface CreateMessageParamsSystem {
     }
 }
 
-/**
- * Required API value serialized in the `tools[]` wire field.
- */
 @JsonDeserialize(using = CreateMessageParamsToolsItem.Deserializer::class)
 sealed interface CreateMessageParamsToolsItem {
     /** Chooses the branch this payload is shaped like. */
@@ -262,13 +240,6 @@ sealed interface CreateMessageParamsToolsItem {
             val ownedType = CreateMessageParamsToolsItemOwnedTypes.firstOrNull {
                 (keys, _) -> keys.any(node::has)
             }?.second
-            if (ownedType != null) {
-                try {
-                    return mapper.convertValue(node, ownedType)
-                } catch (ignored: IllegalArgumentException) {
-                    // Tried with the other branches below.
-                }
-            }
             val objectTypes: List<Class<out CreateMessageParamsToolsItem>> = listOf(
                 Tool::class.java,
                 BashTool20250124::class.java,
@@ -292,7 +263,11 @@ sealed interface CreateMessageParamsToolsItem {
                 ToolSearchToolBM2520251119::class.java,
                 ToolSearchToolRegex20251119::class.java
             )
-            dev.octri.showcase.anthropic.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            dev.octri.showcase.anthropic.sdkObjectBranch(
+                mapper,
+                node,
+                listOfNotNull(ownedType) + objectTypes
+            )?.let { return it }
             return when {
                 else -> throw MismatchedInputException.from(
                     parser,

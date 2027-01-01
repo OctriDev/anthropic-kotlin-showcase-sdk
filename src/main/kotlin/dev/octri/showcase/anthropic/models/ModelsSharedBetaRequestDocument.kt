@@ -11,31 +11,15 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaBase64PDFSource` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaBase64PDFSource(
-    /**
-     * Required `byte`-formatted value serialized in the `data` wire field.
-     */
     val data: ByteArray,
-    /**
-     * Required `string` value serialized in the `media_type` wire field.
-     */
     @JsonProperty("media_type") val mediaType: BetaBase64PDFSourceMediaTypeEnum,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaBase64PDFSourceTypeEnum
 ) : SdkResource(), BetaResponseDocumentBlockSource, BetaRequestDocumentBlockSource
 
-/**
- * Required `string` value serialized in the `media_type` wire field.
- */
 enum class BetaBase64PDFSourceMediaTypeEnum(@JsonValue val value: String) {
     APPLICATION_PDF("application/pdf");
 
@@ -49,9 +33,6 @@ enum class BetaBase64PDFSourceMediaTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaBase64PDFSourceTypeEnum(@JsonValue val value: String) {
     BASE64("base64");
 
@@ -65,24 +46,12 @@ enum class BetaBase64PDFSourceTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaContentBlockSource` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaContentBlockSource(
-    /**
-     * Required API value serialized in the `content` wire field.
-     */
     val content: BetaContentBlockSourceContent,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaContentBlockSourceTypeEnum
 ) : SdkResource(), BetaRequestDocumentBlockSource
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaContentBlockSourceTypeEnum(@JsonValue val value: String) {
     CONTENT("content");
 
@@ -96,24 +65,12 @@ enum class BetaContentBlockSourceTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaFileDocumentSource` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaFileDocumentSource(
-    /**
-     * Required `string` value serialized in the `file_id` wire field.
-     */
     @JsonProperty("file_id") val fileId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaFileDocumentSourceTypeEnum
 ) : SdkResource(), BetaRequestDocumentBlockSource
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaFileDocumentSourceTypeEnum(@JsonValue val value: String) {
     FILE("file");
 
@@ -127,28 +84,13 @@ enum class BetaFileDocumentSourceTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaPlainTextSource` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaPlainTextSource(
-    /**
-     * Required `string` value serialized in the `data` wire field.
-     */
     val data: String,
-    /**
-     * Required `string` value serialized in the `media_type` wire field.
-     */
     @JsonProperty("media_type") val mediaType: BetaPlainTextSourceMediaTypeEnum,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaPlainTextSourceTypeEnum
 ) : SdkResource(), BetaResponseDocumentBlockSource, BetaRequestDocumentBlockSource
 
-/**
- * Required `string` value serialized in the `media_type` wire field.
- */
 enum class BetaPlainTextSourceMediaTypeEnum(@JsonValue val value: String) {
     TEXT_PLAIN("text/plain");
 
@@ -162,9 +104,6 @@ enum class BetaPlainTextSourceMediaTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaPlainTextSourceTypeEnum(@JsonValue val value: String) {
     TEXT("text");
 
@@ -178,9 +117,6 @@ enum class BetaPlainTextSourceTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Required API value serialized in the `source` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -205,24 +141,12 @@ sealed interface BetaRequestDocumentBlockSource {
     }
 }
 
-/**
- * Typed representation of the `BetaURLPDFSource` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaURLPDFSource(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaURLPDFSourceTypeEnum,
-    /**
-     * Required `string` value serialized in the `url` wire field.
-     */
     val url: String
 ) : SdkResource(), BetaRequestDocumentBlockSource
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaURLPDFSourceTypeEnum(@JsonValue val value: String) {
     URL("url");
 

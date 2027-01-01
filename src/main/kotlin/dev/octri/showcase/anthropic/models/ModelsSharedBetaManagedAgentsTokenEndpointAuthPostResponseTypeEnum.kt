@@ -14,19 +14,199 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
+
+enum class BetaManagedAgentsTokenEndpointAuthPostResponseTypeEnum(@JsonValue val value: String) {
+    CLIENT_SECRET_POST("client_secret_post");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+/**
+ * Content block in a tool result. Can be `text`, `image`, `document`, or `search_result`.
+ */
+@JsonTypeInfo(
+    use = JsonTypeInfo.Id.NAME,
+    property = "type",
+    visible = true,
+    defaultImpl = BetaManagedAgentsToolResultContentBlock.Unknown::class
+)
+@JsonSubTypes(
+    JsonSubTypes.Type(value = BetaManagedAgentsTextBlock::class, name = "text"),
+    JsonSubTypes.Type(value = BetaManagedAgentsImageBlock::class, name = "image"),
+    JsonSubTypes.Type(value = BetaManagedAgentsDocumentBlock::class, name = "document"),
+    JsonSubTypes.Type(value = BetaManagedAgentsSearchResultBlock::class, name = "search_result")
+)
+sealed interface BetaManagedAgentsToolResultContentBlock {
+    /** A [BetaManagedAgentsToolResultContentBlock] whose `type` names no branch this SDK knows, kept as received. */
+    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
+        @get:JsonValue val raw: JsonNode,
+    ) : BetaManagedAgentsToolResultContentBlock {
+        /** The tag the server sent. */
+        val tag: String get() = raw.path("type").asText()
+    }
+}
+
+/**
+ * Describes what triggered a deployment run, with trigger-specific metadata.
+ */
+@JsonTypeInfo(
+    use = JsonTypeInfo.Id.NAME,
+    property = "type",
+    visible = true,
+    defaultImpl = BetaManagedAgentsTriggerContext.Unknown::class
+)
+@JsonSubTypes(
+    JsonSubTypes.Type(value = BetaManagedAgentsScheduleTriggerContext::class, name = "schedule"),
+    JsonSubTypes.Type(value = BetaManagedAgentsManualTriggerContext::class, name = "manual")
+)
+sealed interface BetaManagedAgentsTriggerContext {
+    /** A [BetaManagedAgentsTriggerContext] whose `type` names no branch this SDK knows, kept as received. */
+    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
+        @get:JsonValue val raw: JsonNode,
+    ) : BetaManagedAgentsTriggerContext {
+        /** The tag the server sent. */
+        val tag: String get() = raw.path("type").asText()
+    }
+}
+
+/**
+ * An unrecognized error auto-paused the deployment. A fallback variant; matches a run whose `error.type` is
+ * `unknown_error`.
+ */
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaManagedAgentsUnknownDeploymentPausedReasonError(
+    val type: BetaManagedAgentsUnknownDeploymentPausedReasonErrorTypeEnum
+) : SdkResource(), BetaManagedAgentsDeploymentPausedReasonError
+
+enum class BetaManagedAgentsUnknownDeploymentPausedReasonErrorTypeEnum(@JsonValue val value: String) {
+    UNKNOWN_ERROR("unknown_error");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+/**
+ * An unknown or unexpected error occurred during session execution. A fallback variant; clients that don't recognize a
+ * new error code can match on `retry_status` and `message` alone.
+ */
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaManagedAgentsUnknownError(
+    val type: BetaManagedAgentsUnknownErrorTypeEnum,
+    /**
+     * Human-readable error description.
+     */
+    val message: String,
+    /**
+     * What the client should do next.
+     */
+    @JsonProperty("retry_status") val retryStatus: BetaManagedAgentsRetryStatus
+) : SdkResource(), BetaManagedAgentsSessionErrorEventError
+
+enum class BetaManagedAgentsUnknownErrorTypeEnum(@JsonValue val value: String) {
+    UNKNOWN_ERROR("unknown_error");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+/**
+ * An unknown or unexpected error caused the run to fail. A fallback variant; clients that do not recognize a new error
+ * type can match on message alone.
+ */
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaManagedAgentsUnknownRunError(
+    val type: BetaManagedAgentsUnknownRunErrorTypeEnum,
+    /**
+     * Human-readable error description.
+     */
+    val message: String
+) : SdkResource(), BetaManagedAgentsRunError
+
+enum class BetaManagedAgentsUnknownRunErrorTypeEnum(@JsonValue val value: String) {
+    UNKNOWN_ERROR("unknown_error");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+/**
+ * Substitute the secret on any host the session's Environment network policy permits egress to. The Environment's
+ * network policy is the only boundary on where the secret can reach.
+ */
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaManagedAgentsUnrestrictedCredentialNetworkingParams(
+    val type: BetaManagedAgentsUnrestrictedCredentialNetworkingParamsTypeEnum
+) : SdkResource(), BetaManagedAgentsCredentialNetworkingParams
+
+enum class BetaManagedAgentsUnrestrictedCredentialNetworkingParamsTypeEnum(@JsonValue val value: String) {
+    UNRESTRICTED("unrestricted");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+/**
+ * The secret is substituted on any host the session's Environment network policy permits egress to.
+ */
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaManagedAgentsUnrestrictedCredentialNetworkingResponse(
+    val type: BetaManagedAgentsUnrestrictedCredentialNetworkingResponseTypeEnum
+) : SdkResource(), BetaManagedAgentsCredentialNetworkingResponse
+
+enum class BetaManagedAgentsUnrestrictedCredentialNetworkingResponseTypeEnum(@JsonValue val value: String) {
+    UNRESTRICTED("unrestricted");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
 
 /**
  * Document referenced by URL.
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsURLDocumentSource(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsURLDocumentSourceTypeEnum,
     /**
      * URL of the document to fetch.
@@ -34,9 +214,6 @@ data class BetaManagedAgentsURLDocumentSource(
     val url: String
 ) : SdkResource(), BetaManagedAgentsDocumentSource
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsURLDocumentSourceTypeEnum(@JsonValue val value: String) {
     URL("url");
 
@@ -55,9 +232,6 @@ enum class BetaManagedAgentsURLDocumentSourceTypeEnum(@JsonValue val value: Stri
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsURLImageSource(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsURLImageSourceTypeEnum,
     /**
      * URL of the image to fetch.
@@ -65,9 +239,6 @@ data class BetaManagedAgentsURLImageSource(
     val url: String
 ) : SdkResource(), BetaManagedAgentsImageSource
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsURLImageSourceTypeEnum(@JsonValue val value: String) {
     URL("url");
 
@@ -86,9 +257,6 @@ enum class BetaManagedAgentsURLImageSourceTypeEnum(@JsonValue val value: String)
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsURLMCPServerParams(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsURLMCPServerParamsTypeEnum,
     /**
      * Unique name for this server, referenced by mcp_toolset configurations. 1-255 characters.
@@ -100,9 +268,6 @@ data class BetaManagedAgentsURLMCPServerParams(
     val url: String
 ) : SdkResource(), BetaManagedAgentsMCPServerParams
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsURLMCPServerParamsTypeEnum(@JsonValue val value: String) {
     URL("url");
 
@@ -121,9 +286,6 @@ enum class BetaManagedAgentsURLMCPServerParamsTypeEnum(@JsonValue val value: Str
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsUserActor(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsUserActorTypeEnum,
     /**
      * ID of the user who performed the write (a `user_...` value).
@@ -131,9 +293,6 @@ data class BetaManagedAgentsUserActor(
     @JsonProperty("user_id") val userId: String
 ) : SdkResource(), BetaManagedAgentsActor
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsUserActorTypeEnum(@JsonValue val value: String) {
     USER_ACTOR("user_actor");
 
@@ -225,9 +384,6 @@ enum class BetaManagedAgentsUserLocationTypeEnum(@JsonValue val value: String) {
  * A vault that stores credentials for use by agents during sessions.
  */
 data class BetaManagedAgentsVault(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsVaultTypeEnum,
     /**
      * Unique identifier for the vault.
@@ -255,9 +411,6 @@ data class BetaManagedAgentsVault(
     @get:JsonInclude @JsonProperty("archived_at") val archivedAt: BetaTimestamp?
 ) : SdkResource()
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 class BetaManagedAgentsVaultTypeEnum private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -279,15 +432,9 @@ class BetaManagedAgentsVaultTypeEnum private constructor(
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsVaultArchivedDeploymentPausedReasonError(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsVaultArchivedDeploymentPausedReasonErrorTypeEnum
 ) : SdkResource(), BetaManagedAgentsDeploymentPausedReasonError
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsVaultArchivedDeploymentPausedReasonErrorTypeEnum(@JsonValue val value: String) {
     VAULT_ARCHIVED_ERROR("vault_archived_error");
 
@@ -306,9 +453,6 @@ enum class BetaManagedAgentsVaultArchivedDeploymentPausedReasonErrorTypeEnum(@Js
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsVaultArchivedRunError(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsVaultArchivedRunErrorTypeEnum,
     /**
      * Human-readable error description.
@@ -316,9 +460,6 @@ data class BetaManagedAgentsVaultArchivedRunError(
     val message: String
 ) : SdkResource(), BetaManagedAgentsRunError
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsVaultArchivedRunErrorTypeEnum(@JsonValue val value: String) {
     VAULT_ARCHIVED_ERROR("vault_archived_error");
 
@@ -337,15 +478,9 @@ enum class BetaManagedAgentsVaultArchivedRunErrorTypeEnum(@JsonValue val value: 
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorTypeEnum
 ) : SdkResource(), BetaManagedAgentsDeploymentPausedReasonError
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorTypeEnum(@JsonValue val value: String) {
     VAULT_NOT_FOUND_ERROR("vault_not_found_error");
 
@@ -364,9 +499,6 @@ enum class BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorTypeEnum(@Js
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsVaultNotFoundRunError(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsVaultNotFoundRunErrorTypeEnum,
     /**
      * Human-readable error description.
@@ -374,9 +506,6 @@ data class BetaManagedAgentsVaultNotFoundRunError(
     val message: String
 ) : SdkResource(), BetaManagedAgentsRunError
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsVaultNotFoundRunErrorTypeEnum(@JsonValue val value: String) {
     VAULT_NOT_FOUND_ERROR("vault_not_found_error");
 
@@ -395,39 +524,18 @@ enum class BetaManagedAgentsVaultNotFoundRunErrorTypeEnum(@JsonValue val value: 
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsWebFetchToolConfig(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsWebFetchToolConfigTypeEnum,
-    /**
-     * Required `string` value serialized in the `name` wire field.
-     */
     val name: BetaManagedAgentsWebFetchToolConfigNameEnum,
-    /**
-     * Required `boolean` value serialized in the `enabled` wire field.
-     */
     val enabled: Boolean,
     /**
      * Permission policy for tool execution.
      */
     @JsonProperty("permission_policy") val permissionPolicy: BetaManagedAgentsPermissionPolicy,
-    /**
-     * Optional array value serialized in the `allowed_domains` wire field.
-     */
     @JsonProperty("allowed_domains") val allowedDomains: List<String>? = null,
-    /**
-     * Optional array value serialized in the `blocked_domains` wire field.
-     */
     @JsonProperty("blocked_domains") val blockedDomains: List<String>? = null,
-    /**
-     * Optional API value serialized in the `max_content_tokens` wire field.
-     */
     @JsonProperty("max_content_tokens") val maxContentTokens: Int? = null
 ) : SdkResource(), BetaManagedAgentsAgentToolConfigUnion
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsWebFetchToolConfigTypeEnum(@JsonValue val value: String) {
     WEB_FETCH("web_fetch");
 
@@ -441,9 +549,6 @@ enum class BetaManagedAgentsWebFetchToolConfigTypeEnum(@JsonValue val value: Str
     }
 }
 
-/**
- * Required `string` value serialized in the `name` wire field.
- */
 enum class BetaManagedAgentsWebFetchToolConfigNameEnum(@JsonValue val value: String) {
     WEB_FETCH("web_fetch");
 
@@ -466,9 +571,6 @@ data class BetaManagedAgentsWebFetchToolConfigParams(
      * Must be "web_fetch".
      */
     val name: BetaManagedAgentsWebFetchToolConfigParamsNameEnum,
-    /**
-     * Optional `string` value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsWebFetchToolConfigParamsTypeEnum? = null,
     /**
      * Whether this tool is enabled and available to Claude. Overrides the default_config setting.
@@ -522,9 +624,6 @@ enum class BetaManagedAgentsWebFetchToolConfigParamsNameEnum(@JsonValue val valu
     }
 }
 
-/**
- * Optional `string` value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsWebFetchToolConfigParamsTypeEnum(@JsonValue val value: String) {
     WEB_FETCH("web_fetch");
 
@@ -543,112 +642,14 @@ enum class BetaManagedAgentsWebFetchToolConfigParamsTypeEnum(@JsonValue val valu
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsWebSearchToolConfig(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsWebSearchToolConfigTypeEnum,
-    /**
-     * Required `string` value serialized in the `name` wire field.
-     */
     val name: BetaManagedAgentsWebSearchToolConfigNameEnum,
-    /**
-     * Required `boolean` value serialized in the `enabled` wire field.
-     */
     val enabled: Boolean,
     /**
      * Permission policy for tool execution.
      */
     @JsonProperty("permission_policy") val permissionPolicy: BetaManagedAgentsPermissionPolicy,
-    /**
-     * Optional array value serialized in the `allowed_domains` wire field.
-     */
     @JsonProperty("allowed_domains") val allowedDomains: List<String>? = null,
-    /**
-     * Optional array value serialized in the `blocked_domains` wire field.
-     */
     @JsonProperty("blocked_domains") val blockedDomains: List<String>? = null,
-    /**
-     * Optional API value serialized in the `user_location` wire field.
-     */
     @JsonProperty("user_location") val userLocation: BetaManagedAgentsUserLocation? = null
 ) : SdkResource(), BetaManagedAgentsAgentToolConfigUnion
-
-/**
- * Required `string` value serialized in the `type` wire field.
- */
-enum class BetaManagedAgentsWebSearchToolConfigTypeEnum(@JsonValue val value: String) {
-    WEB_SEARCH("web_search");
-
-    override fun toString() = value
-
-    companion object {
-        @JsonCreator
-        @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
-    }
-}
-
-/**
- * Required `string` value serialized in the `name` wire field.
- */
-enum class BetaManagedAgentsWebSearchToolConfigNameEnum(@JsonValue val value: String) {
-    WEB_SEARCH("web_search");
-
-    override fun toString() = value
-
-    companion object {
-        @JsonCreator
-        @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
-    }
-}
-
-/**
- * Configuration override for the web_search tool.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class BetaManagedAgentsWebSearchToolConfigParams(
-    /**
-     * Must be "web_search".
-     */
-    val name: BetaManagedAgentsWebSearchToolConfigParamsNameEnum,
-    /**
-     * Optional `string` value serialized in the `type` wire field.
-     */
-    val type: BetaManagedAgentsWebSearchToolConfigParamsTypeEnum? = null,
-    /**
-     * Whether this tool is enabled and available to Claude. Overrides the default_config setting.
-     */
-    val enabled: Boolean? = null,
-    /**
-     * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-     */
-    @JsonProperty("permission_policy") val permissionPolicy: BetaManagedAgentsPermissionPolicy? = null,
-    /**
-     * Only return search results whose host is one of these domains or a subdomain of one. Each entry is a plain
-     * hostname like "docs.example.com" (no scheme or port; an optional path suffix is accepted). At most 64 entries; an
-     * empty list is rejected (omit the field instead). Cannot be combined with blocked_domains.
-     */
-    @JsonProperty("allowed_domains") val allowedDomains: List<String>? = null,
-    /**
-     * Never return search results whose host is one of these domains or a subdomain of one. Each entry is a plain
-     * hostname like "ads.example.com" (no scheme or port; an optional path suffix is accepted). At most 64 entries; an
-     * empty list is rejected (omit the field instead). Cannot be combined with allowed_domains.
-     */
-    @JsonProperty("blocked_domains") val blockedDomains: List<String>? = null,
-    /**
-     * Approximate user location for search result localization.
-     */
-    @JsonProperty("user_location") val userLocation: BetaManagedAgentsUserLocation? = null,
-    /**
-     * The fields to send as null, such as `BetaManagedAgentsWebSearchToolConfigParams::enabled`. Any other null is left
-     * out.
-     */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaManagedAgentsWebSearchToolConfigParams, Any?>> = emptySet()
-) : SdkResource(), BetaManagedAgentsAgentToolConfigUnionParams {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
-}

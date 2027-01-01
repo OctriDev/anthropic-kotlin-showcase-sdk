@@ -7,67 +7,66 @@ import com.fasterxml.jackson.annotation.JsonSubTypes
 import com.fasterxml.jackson.core.JsonParser
 import com.fasterxml.jackson.core.JsonProcessingException
 import com.fasterxml.jackson.core.JsonToken
+import com.fasterxml.jackson.core.type.TypeReference
 import com.fasterxml.jackson.databind.BeanDescription
 import com.fasterxml.jackson.databind.BeanProperty
 import com.fasterxml.jackson.databind.DeserializationConfig
 import com.fasterxml.jackson.databind.DeserializationContext
+import com.fasterxml.jackson.databind.DeserializationFeature
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonMappingException
+import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
+import com.fasterxml.jackson.databind.SerializationFeature
 import com.fasterxml.jackson.databind.deser.BeanDeserializerModifier
 import com.fasterxml.jackson.databind.deser.ContextualDeserializer
 import com.fasterxml.jackson.databind.deser.std.DelegatingDeserializer
 import com.fasterxml.jackson.databind.introspect.BeanPropertyDefinition
 import com.fasterxml.jackson.databind.module.SimpleModule
 import com.fasterxml.jackson.databind.node.ObjectNode
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule
+import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
+import java.io.BufferedReader
 import java.io.ByteArrayOutputStream
+import java.io.IOException
 import java.io.InputStream
+import java.io.InputStreamReader
+import java.io.InterruptedIOException
+import java.net.ProtocolException
+import java.net.SocketTimeoutException
 import java.net.URLDecoder
+import java.net.URLEncoder
+import java.nio.charset.StandardCharsets
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.Paths
 import java.time.DateTimeException
+import java.time.Duration
+import java.time.Instant
 import java.time.LocalDate
 import java.time.OffsetDateTime
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.time.temporal.Temporal
+import java.util.UUID
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
+import kotlin.math.min
+import kotlin.random.Random
+import okhttp3.ConnectionPool
 import okhttp3.HttpUrl
-import okhttp3.Interceptor
-import okhttp3.Response
-import okio.BufferedSource
-
-import com.fasterxml.jackson.core.type.TypeReference
-import com.fasterxml.jackson.databind.DeserializationFeature
-import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.databind.SerializationFeature
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
-import okhttp3.ConnectionPool
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
+import okhttp3.Response
 import okio.BufferedSink
-import java.io.BufferedReader
-import java.io.IOException
-import java.io.InputStreamReader
-import java.io.InterruptedIOException
-import java.net.ProtocolException
-import java.net.SocketTimeoutException
-import java.net.URLEncoder
-import java.nio.charset.StandardCharsets
-import java.time.Duration
-import java.time.Instant
-import java.util.UUID
-import kotlin.math.min
-import kotlin.random.Random
+import okio.BufferedSource
 
 /**
  * The request context passed to an operation's beforeRequest hook. Mutate
@@ -562,8 +561,7 @@ object SdkClient {
         }
         val multipartBody = body as? Map<*, *>
         val isMultipart = multipartBody != null && contentType.startsWith("multipart/form-data")
-        val boundary = if (isMultipart) "----InterfacerFormBoundary" +
-            UUID.randomUUID().toString().replace("-", "") else null
+        val boundary = if (isMultipart) "octri-" + UUID.randomUUID().toString().replace("-", "") else null
         val bodyBytes = when {
             isMultipart -> encodeMultipart(multipartBody, boundary!!)
             body is ByteArray -> body
@@ -692,12 +690,10 @@ object SdkClient {
     /** Convenience: build a query map from key/value pairs. */
     fun q(vararg pairs: Pair<String, Any?>): Map<String, Any?> = pairs.toMap()
 
-
     private data class AuthResolved(
         val headers: MutableMap<String, String> = mutableMapOf(),
         val query: MutableMap<String, Any?> = mutableMapOf(),
     )
-
 
     /**
      * Resolves all configured auth into headers + query params. OAuth2 fetch
@@ -707,12 +703,10 @@ object SdkClient {
         val resolved = AuthResolved()
         val auth = cfg.auth ?: return resolved
 
-
         auth.apiKeyAuth?.let { resolved.headers["x-api-key"] = it }
 
         return resolved
     }
-
 
 }
 
@@ -860,7 +854,6 @@ private class UnionBranchDeserializer(
     }
 }
 
-
 /**
  * Frames Server-Sent Events from body chunks split anywhere. CR, LF and CRLF
  * each end a line, even when a CRLF straddles two chunks; a blank line
@@ -945,7 +938,6 @@ class SseParser {
         const val LF: Byte = '\n'.code.toByte()
     }
 }
-
 
 /** Decodes 2xx bodies: an error envelope raises [SdkApiException], an undecodable body [SdkResponseDecodeException]. */
 private object SdkClientDecodeRuntime {
@@ -1106,7 +1098,6 @@ private object SdkClientRedirectRuntime {
     private val METHOD_KEEPING_STATUSES = setOf(307, 308)
     private val BODILESS_METHODS = setOf("GET", "HEAD")
     private const val MAX_REDIRECTS = 20
-
 
     private val connections = ConnectionPool()
 
@@ -1338,9 +1329,10 @@ private fun headersOf(vararg sources: Map<String, String>?): MutableMap<String, 
 
 /** Reads and writes single headers, whose names have no case. */
 private object SdkClientHeaderRuntime {
-    /** Adds the API's fixed headers that no operation, auth or option set. */
+    /** Adds the headers that no operation, auth or option set. */
     fun applyDefaultHeaders(headers: MutableMap<String, String>) {
         val present = headers.keys.mapTo(HashSet()) { it.lowercase() }
+        if ("user-agent" !in present) headers["User-Agent"] = "dev.octri.showcase.anthropic/0.1.0"
         if ("anthropic-version" !in present) headers["anthropic-version"] = "2023-06-01"
     }
 
@@ -1568,7 +1560,7 @@ private object SdkClientBodyRuntime {
         val multipartBody = body as? Map<*, *>
         val isMultipart = multipartBody != null && contentType.startsWith("multipart/form-data")
         val boundary =
-            if (isMultipart) "----InterfacerFormBoundary" + UUID.randomUUID().toString().replace("-", "") else null
+            if (isMultipart) "octri-" + UUID.randomUUID().toString().replace("-", "") else null
         val bytes = when {
             isMultipart -> encodeMultipart(multipartBody, boundary!!)
             body is ByteArray -> body
@@ -1716,7 +1708,6 @@ private object SdkClientErrorRuntime {
         frame
     }
 }
-
 
 /** Opens and reads the connection of a stream. */
 private object SdkClientStreamRuntime {

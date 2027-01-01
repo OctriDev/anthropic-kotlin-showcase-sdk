@@ -7,13 +7,9 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Typed representation of the `BetaMessage` API schema.
- */
 data class BetaMessage(
     /**
      * Unique object identifier. The format and length of IDs may change over time.
@@ -122,9 +118,6 @@ enum class BetaMessageRoleEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaMessageBatch` API schema.
- */
 data class BetaMessageBatch(
     /**
      * RFC 3339 datetime string representing the time at which the Message Batch was archived and its results became

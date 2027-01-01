@@ -3,20 +3,21 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaOrganizationTunnel
 import dev.octri.showcase.anthropic.models.BetaOrganizationTunnelToken
 import dev.octri.showcase.anthropic.models.BetaRotateTunnelTokenParams
 import dev.octri.showcase.anthropic.models.BetaTunnelListResponse
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
+import kotlin.Deprecated
 
 object BetaOrganizationsTunnels {
 
@@ -39,6 +40,8 @@ object BetaOrganizationsTunnels {
      * @deprecated This operation is deprecated and may be removed in a future
      *   release.
      */
+    @Deprecated("This operation is deprecated and may be removed in a future release.")
+    @Suppress("DEPRECATION")
     fun listBetaOrganizationsTunnels(
         clientConfig: ClientConfig,
         anthropicBeta: List<AnthropicBeta>,
@@ -59,11 +62,11 @@ object BetaOrganizationsTunnels {
         ).data
     }
 
-
     /**
      * [listBetaOrganizationsTunnels], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
      */
+    @Deprecated("This operation is deprecated and may be removed in a future release.")
     fun listBetaOrganizationsTunnelsWithRawResponse(
         clientConfig: ClientConfig,
         anthropicBeta: List<AnthropicBeta>,
@@ -75,7 +78,7 @@ object BetaOrganizationsTunnels {
     ): SdkResponse<BetaTunnelListResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
-}
+        }
 
         return SdkClient.request<BetaTunnelListResponse>(
             SdkClient.RequestSpec(
@@ -113,11 +116,6 @@ object BetaOrganizationsTunnels {
         )
     }
 
-
-
-
-
-
     /**
      * **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed
      * after a migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta:
@@ -137,6 +135,8 @@ object BetaOrganizationsTunnels {
      * @deprecated This operation is deprecated and may be removed in a future
      *   release.
      */
+    @Deprecated("This operation is deprecated and may be removed in a future release.")
+    @Suppress("DEPRECATION")
     fun listBetaOrganizationsTunnelsPaginated(
         clientConfig: ClientConfig,
         anthropicBeta: List<AnthropicBeta>,
@@ -159,6 +159,8 @@ object BetaOrganizationsTunnels {
         )
 
     /** The pages of [listBetaOrganizationsTunnelsPaginated], each with the answer it came in. */
+    @Deprecated("This operation is deprecated and may be removed in a future release.")
+    @Suppress("DEPRECATION")
     fun listBetaOrganizationsTunnelsPages(
         clientConfig: ClientConfig,
         anthropicBeta: List<AnthropicBeta>,
@@ -183,8 +185,6 @@ object BetaOrganizationsTunnels {
         Triple(answer, found, next)
     }
 
-
-
     /**
      * **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed
      * after a migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta:
@@ -198,6 +198,8 @@ object BetaOrganizationsTunnels {
      * @deprecated This operation is deprecated and may be removed in a future
      *   release.
      */
+    @Deprecated("This operation is deprecated and may be removed in a future release.")
+    @Suppress("DEPRECATION")
     fun retrieveBetaOrganizationsTunnels(
         clientConfig: ClientConfig,
         tunnelId: String,
@@ -207,47 +209,47 @@ object BetaOrganizationsTunnels {
         return retrieveBetaOrganizationsTunnelsWithRawResponse(clientConfig, tunnelId, anthropicBeta, options).data
     }
 
-
     /**
      * [retrieveBetaOrganizationsTunnels], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
      */
+    @Deprecated("This operation is deprecated and may be removed in a future release.")
     fun retrieveBetaOrganizationsTunnelsWithRawResponse(
         clientConfig: ClientConfig,
         tunnelId: String,
         anthropicBeta: List<AnthropicBeta>,
         options: RequestOptions? = null
     ): SdkResponse<BetaOrganizationTunnel> {
-        return SdkClient.request<BetaOrganizationTunnel>(SdkClient.RequestSpec("GET", "/v1/organizations/tunnels" +
-"/${SdkClient.encodePathSegment(tunnelId, name = "tunnel_id")}?beta=true",
-config = clientConfig,
-operationId = "retrieveBetaOrganizationsTunnels",
-extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaOrganizationTunnel>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/organizations/tunnels" +
+                    "/${SdkClient.encodePathSegment(tunnelId, name = "tunnel_id")}?beta=true",
+                config = clientConfig,
+                operationId = "retrieveBetaOrganizationsTunnels",
+                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed
@@ -262,6 +264,8 @@ errors = mapOf(
      * @deprecated This operation is deprecated and may be removed in a future
      *   release.
      */
+    @Deprecated("This operation is deprecated and may be removed in a future release.")
+    @Suppress("DEPRECATION")
     fun archiveBetaOrganizationsTunnels(
         clientConfig: ClientConfig,
         tunnelId: String,
@@ -271,47 +275,47 @@ errors = mapOf(
         return archiveBetaOrganizationsTunnelsWithRawResponse(clientConfig, tunnelId, anthropicBeta, options).data
     }
 
-
     /**
      * [archiveBetaOrganizationsTunnels], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
      */
+    @Deprecated("This operation is deprecated and may be removed in a future release.")
     fun archiveBetaOrganizationsTunnelsWithRawResponse(
         clientConfig: ClientConfig,
         tunnelId: String,
         anthropicBeta: List<AnthropicBeta>,
         options: RequestOptions? = null
     ): SdkResponse<BetaOrganizationTunnel> {
-        return SdkClient.request<BetaOrganizationTunnel>(SdkClient.RequestSpec("POST", "/v1/organizations/tunnels" +
-"/${SdkClient.encodePathSegment(tunnelId, name = "tunnel_id")}/archive?beta=true",
-config = clientConfig,
-operationId = "archiveBetaOrganizationsTunnels",
-extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaOrganizationTunnel>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/organizations/tunnels" +
+                    "/${SdkClient.encodePathSegment(tunnelId, name = "tunnel_id")}/archive?beta=true",
+                config = clientConfig,
+                operationId = "archiveBetaOrganizationsTunnels",
+                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed
@@ -326,6 +330,8 @@ errors = mapOf(
      * @deprecated This operation is deprecated and may be removed in a future
      *   release.
      */
+    @Deprecated("This operation is deprecated and may be removed in a future release.")
+    @Suppress("DEPRECATION")
     fun revealBetaOrganizationsTunnelsToken(
         clientConfig: ClientConfig,
         tunnelId: String,
@@ -335,50 +341,48 @@ errors = mapOf(
         return revealBetaOrganizationsTunnelsTokenWithRawResponse(clientConfig, tunnelId, anthropicBeta, options).data
     }
 
-
     /**
      * [revealBetaOrganizationsTunnelsToken], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
      */
+    @Deprecated("This operation is deprecated and may be removed in a future release.")
     fun revealBetaOrganizationsTunnelsTokenWithRawResponse(
         clientConfig: ClientConfig,
         tunnelId: String,
         anthropicBeta: List<AnthropicBeta>,
         options: RequestOptions? = null
     ): SdkResponse<BetaOrganizationTunnelToken> {
-        return SdkClient.request<BetaOrganizationTunnelToken>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/organizations/tunnels" +
-    "/${SdkClient.encodePathSegment(tunnelId, name = "tunnel_id")}" +
-    "/reveal_token?beta=true",
-    config = clientConfig,
-    operationId = "revealBetaOrganizationsTunnelsToken",
-    extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java,
-        "529" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaOrganizationTunnelToken>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/organizations/tunnels" +
+                    "/${SdkClient.encodePathSegment(tunnelId, name = "tunnel_id")}" +
+                    "/reveal_token?beta=true",
+                config = clientConfig,
+                operationId = "revealBetaOrganizationsTunnelsToken",
+                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Rotates the token for an organization tunnel, invalidating its current value for new connections and returning a
@@ -399,6 +403,8 @@ errors = mapOf(
      * @deprecated This operation is deprecated and may be removed in a future
      *   release.
      */
+    @Deprecated("This operation is deprecated and may be removed in a future release.")
+    @Suppress("DEPRECATION")
     fun rotateBetaOrganizationsTunnelsToken(
         clientConfig: ClientConfig,
         tunnelId: String,
@@ -415,11 +421,11 @@ errors = mapOf(
         ).data
     }
 
-
     /**
      * [rotateBetaOrganizationsTunnelsToken], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
      */
+    @Deprecated("This operation is deprecated and may be removed in a future release.")
     fun rotateBetaOrganizationsTunnelsTokenWithRawResponse(
         clientConfig: ClientConfig,
         tunnelId: String,
@@ -427,40 +433,37 @@ errors = mapOf(
         body: BetaRotateTunnelTokenParams? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaOrganizationTunnelToken> {
-        return SdkClient.request<BetaOrganizationTunnelToken>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/organizations/tunnels" +
-    "/${SdkClient.encodePathSegment(tunnelId, name = "tunnel_id")}" +
-    "/rotate_token?beta=true",
-    config = clientConfig,
-    body = body,
-    operationId = "rotateBetaOrganizationsTunnelsToken",
-    extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java,
-        "529" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaOrganizationTunnelToken>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/organizations/tunnels" +
+                    "/${SdkClient.encodePathSegment(tunnelId, name = "tunnel_id")}" +
+                    "/rotate_token?beta=true",
+                config = clientConfig,
+                body = body,
+                operationId = "rotateBetaOrganizationsTunnelsToken",
+                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
-
 
 }

@@ -6,10 +6,6 @@ package dev.octri.showcase.anthropic.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-
-/**
- * Typed representation of the `BetaAnalyticsCostUsersOrderBy` API schema.
- */
 class BetaAnalyticsCostUsersOrderBy private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -26,7 +22,6 @@ class BetaAnalyticsCostUsersOrderBy private constructor(
         @JvmStatic fun fromValue(value: String) = BetaAnalyticsCostUsersOrderBy(value)
     }
 }
-
 
 /**
  * Publicly documented product surfaces. `claude-tag` is Claude Tag, the Claude product in Slack.
@@ -53,10 +48,6 @@ class BetaAnalyticsProductFilter private constructor(
     }
 }
 
-
-/**
- * Typed representation of the `BetaAnalyticsSortOrder` API schema.
- */
 class BetaAnalyticsSortOrder private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -74,10 +65,6 @@ class BetaAnalyticsSortOrder private constructor(
     }
 }
 
-
-/**
- * Typed representation of the `BetaAnalyticsUsageUsersOrderBy` API schema.
- */
 class BetaAnalyticsUsageUsersOrderBy private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -96,7 +83,6 @@ class BetaAnalyticsUsageUsersOrderBy private constructor(
         @JvmStatic fun fromValue(value: String) = BetaAnalyticsUsageUsersOrderBy(value)
     }
 }
-
 
 /**
  * Organization role values for Claude Enterprise organizations.
@@ -121,10 +107,6 @@ class BetaClaudeEnterpriseOrganizationRole private constructor(
     }
 }
 
-
-/**
- * Typed representation of the `BetaCostReportGroupBy` API schema.
- */
 class BetaCostReportGroupBy private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -142,10 +124,6 @@ class BetaCostReportGroupBy private constructor(
     }
 }
 
-
-/**
- * Typed representation of the `BetaCostReportTimeBucketWidth` API schema.
- */
 class BetaCostReportTimeBucketWidth private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -162,10 +140,6 @@ class BetaCostReportTimeBucketWidth private constructor(
     }
 }
 
-
-/**
- * Typed representation of the `BetaErrorType` API schema.
- */
 class BetaErrorType private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -189,7 +163,6 @@ class BetaErrorType private constructor(
         @JvmStatic fun fromValue(value: String) = BetaErrorType(value)
     }
 }
-
 
 /**
  * Built-in agent tool identifier.
@@ -217,7 +190,6 @@ class BetaManagedAgentsAgentToolName private constructor(
     }
 }
 
-
 /**
  * EventDeltaType enum
  */
@@ -238,7 +210,6 @@ class BetaManagedAgentsEventDeltaType private constructor(
     }
 }
 
-
 /**
  * ListOrder enum
  */
@@ -258,7 +229,6 @@ class BetaManagedAgentsListOrder private constructor(
         @JvmStatic fun fromValue(value: String) = BetaManagedAgentsListOrder(value)
     }
 }
-
 
 /**
  * Selects which projection of a `memory` or `memory_version` the server returns. `basic` returns the object with
@@ -283,7 +253,6 @@ class BetaManagedAgentsMemoryView private constructor(
     }
 }
 
-
 /**
  * What triggered a deployment run.
  */
@@ -304,10 +273,6 @@ class BetaManagedAgentsTriggerType private constructor(
     }
 }
 
-
-/**
- * Typed representation of the `BetaMessagesUsageReportGroupBy` API schema.
- */
 class BetaMessagesUsageReportGroupBy private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -332,10 +297,6 @@ class BetaMessagesUsageReportGroupBy private constructor(
     }
 }
 
-
-/**
- * Typed representation of the `BetaMessagesUsageReportTimeBucketWidth` API schema.
- */
 class BetaMessagesUsageReportTimeBucketWidth private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -354,10 +315,6 @@ class BetaMessagesUsageReportTimeBucketWidth private constructor(
     }
 }
 
-
-/**
- * Typed representation of the `BetaRoleSchema` API schema.
- */
 class BetaRoleSchema private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -378,7 +335,6 @@ class BetaRoleSchema private constructor(
     }
 }
 
-
 /**
  * ListOrder enum
  */
@@ -398,7 +354,6 @@ class BetaUserProfileListOrder private constructor(
         @JvmStatic fun fromValue(value: String) = BetaUserProfileListOrder(value)
     }
 }
-
 
 /**
  * Sort field for listing user profiles: `created_at` (default) or `name` (case-insensitive; profiles without a name
@@ -421,10 +376,6 @@ class BetaUserProfileListOrderBy private constructor(
     }
 }
 
-
-/**
- * Typed representation of the `ErrorType` API schema.
- */
 class ErrorType private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -449,7 +400,6 @@ class ErrorType private constructor(
     }
 }
 
-
 class ListBetaOrganizationAnalyticsPluginsGroupBy private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -469,7 +419,6 @@ class ListBetaOrganizationAnalyticsPluginsGroupBy private constructor(
     }
 }
 
-
 class ListBetaOrganizationsAnalyticsAppsChatProjectsGroupBy private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -487,7 +436,6 @@ class ListBetaOrganizationsAnalyticsAppsChatProjectsGroupBy private constructor(
         @JvmStatic fun fromValue(value: String) = ListBetaOrganizationsAnalyticsAppsChatProjectsGroupBy(value)
     }
 }
-
 
 class ListBetaOrganizationsAnalyticsArtifactsGroupBy private constructor(
     @get:JsonValue val value: String,
@@ -508,7 +456,6 @@ class ListBetaOrganizationsAnalyticsArtifactsGroupBy private constructor(
     }
 }
 
-
 class ListBetaOrganizationsAnalyticsConnectorsGroupBy private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -527,7 +474,6 @@ class ListBetaOrganizationsAnalyticsConnectorsGroupBy private constructor(
         @JvmStatic fun fromValue(value: String) = ListBetaOrganizationsAnalyticsConnectorsGroupBy(value)
     }
 }
-
 
 class ListBetaOrganizationsAnalyticsSkillsGroupBy private constructor(
     @get:JsonValue val value: String,
@@ -548,7 +494,6 @@ class ListBetaOrganizationsAnalyticsSkillsGroupBy private constructor(
     }
 }
 
-
 class ListBetaOrganizationsAnalyticsUsersGroupBy private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -565,7 +510,6 @@ class ListBetaOrganizationsAnalyticsUsersGroupBy private constructor(
         @JvmStatic fun fromValue(value: String) = ListBetaOrganizationsAnalyticsUsersGroupBy(value)
     }
 }
-
 
 class ListBetaOrganizationsInvitesStatuses private constructor(
     @get:JsonValue val value: String,
@@ -584,7 +528,6 @@ class ListBetaOrganizationsInvitesStatuses private constructor(
         @JvmStatic fun fromValue(value: String) = ListBetaOrganizationsInvitesStatuses(value)
     }
 }
-
 
 class ListBetaOrganizationsSpendLimitIncreaseRequestsStatus private constructor(
     @get:JsonValue val value: String,
@@ -605,7 +548,6 @@ class ListBetaOrganizationsSpendLimitIncreaseRequestsStatus private constructor(
     }
 }
 
-
 /**
  * Time bucket granularity.
  */
@@ -625,5 +567,30 @@ class RetrieveBetaOrganizationsAnalyticsCostReportBucketWidth private constructo
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic fun fromValue(value: String) = RetrieveBetaOrganizationsAnalyticsCostReportBucketWidth(value)
+    }
+}
+
+class RetrieveBetaOrganizationsAnalyticsCostReportGroupBy private constructor(
+    @get:JsonValue val value: String,
+) {
+    override fun equals(other: Any?): Boolean =
+        other is RetrieveBetaOrganizationsAnalyticsCostReportGroupBy && value == other.value
+    override fun hashCode(): Int = value.hashCode()
+    override fun toString(): String = value
+
+    companion object {
+
+        @JvmField val CONTEXT_WINDOW = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("context_window")
+        @JvmField val COST_TYPE = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("cost_type")
+        @JvmField val INFERENCE_GEO = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("inference_geo")
+        @JvmField val MODEL = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("model")
+        @JvmField val PRODUCT = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("product")
+        @JvmField val RBAC_GROUP_ID = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("rbac_group_id")
+        @JvmField val SLACK_CHANNEL_ID = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("slack_channel_id")
+        @JvmField val SPEED = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("speed")
+        @JvmField val TOKEN_TYPE = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("token_type")
+
+        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+        @JvmStatic fun fromValue(value: String) = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy(value)
     }
 }

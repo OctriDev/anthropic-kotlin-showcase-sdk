@@ -3,17 +3,17 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations.usageReport
 
-import dev.octri.showcase.anthropic.models.BetaClaudeCodeUsageReportItem
-import dev.octri.showcase.anthropic.models.BetaErrorResponse
-import dev.octri.showcase.anthropic.models.BetaGetClaudeCodeUsageReportResponse
 import dev.octri.showcase.anthropic.ClientConfig
 import dev.octri.showcase.anthropic.RequestOptions
 import dev.octri.showcase.anthropic.SdkClient
-import dev.octri.showcase.anthropic.sdkItems
 import dev.octri.showcase.anthropic.SdkPage
-import dev.octri.showcase.anthropic.sdkPages
 import dev.octri.showcase.anthropic.SdkResponse
 import dev.octri.showcase.anthropic.Validation
+import dev.octri.showcase.anthropic.models.BetaClaudeCodeUsageReportItem
+import dev.octri.showcase.anthropic.models.BetaErrorResponse
+import dev.octri.showcase.anthropic.models.BetaGetClaudeCodeUsageReportResponse
+import dev.octri.showcase.anthropic.sdkItems
+import dev.octri.showcase.anthropic.sdkPages
 import java.time.LocalDate
 
 object BetaOrganizationsUsageReportClaudeCode {
@@ -43,7 +43,6 @@ object BetaOrganizationsUsageReportClaudeCode {
         ).data
     }
 
-
     /**
      * [retrieveBetaOrganizationsUsageReportClaudeCode], returning the [SdkResponse] envelope: status code, headers,
      * request ID and latency.
@@ -64,42 +63,40 @@ object BetaOrganizationsUsageReportClaudeCode {
 
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
-}
+        }
 
-        return SdkClient.request<BetaGetClaudeCodeUsageReportResponse>(SdkClient.RequestSpec(
-            "GET",
-            "/v1/organizations/usage_report/claude_code?beta=true",
-            config = clientConfig,
-            query = mapOf("starting_at" to
-        SdkClient.queryValue(startingAt, format = "date"),
-        "limit" to SdkClient.queryValue(limit),
-        "page" to SdkClient.queryValue(page)),
-        operationId = "retrieveBetaOrganizationsUsageReportClaudeCode",
-        options = options,
-        errors = mapOf(
-            "400" to BetaErrorResponse::class.java,
-            "401" to BetaErrorResponse::class.java,
-            "403" to BetaErrorResponse::class.java,
-            "404" to BetaErrorResponse::class.java,
-            "408" to BetaErrorResponse::class.java,
-            "409" to BetaErrorResponse::class.java,
-            "412" to BetaErrorResponse::class.java,
-            "413" to BetaErrorResponse::class.java,
-            "429" to BetaErrorResponse::class.java,
-            "431" to BetaErrorResponse::class.java,
-            "499" to BetaErrorResponse::class.java,
-            "500" to BetaErrorResponse::class.java,
-            "501" to BetaErrorResponse::class.java,
-            "503" to BetaErrorResponse::class.java,
-            "504" to BetaErrorResponse::class.java,
-            "529" to BetaErrorResponse::class.java
-        )))
+        return SdkClient.request<BetaGetClaudeCodeUsageReportResponse>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/organizations/usage_report/claude_code?beta=true",
+                config = clientConfig,
+                query = mapOf("starting_at" to
+                        SdkClient.queryValue(startingAt, format = "date"),
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page)),
+                operationId = "retrieveBetaOrganizationsUsageReportClaudeCode",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Retrieve daily aggregated usage metrics for Claude Code users. Enables organizations to analyze developer
@@ -134,8 +131,5 @@ object BetaOrganizationsUsageReportClaudeCode {
         val next = if (answer.hasMore) answer.nextPage?.takeIf { it.isNotEmpty() } else null
         Triple(answer, found, next)
     }
-
-
-
 
 }

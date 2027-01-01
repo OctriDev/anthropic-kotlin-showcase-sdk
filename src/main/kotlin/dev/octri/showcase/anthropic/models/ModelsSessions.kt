@@ -8,28 +8,18 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
  * Confirmation that a `session` has been permanently deleted.
  */
 data class BetaManagedAgentsDeletedSession(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsDeletedSessionTypeEnum,
-    /**
-     * Required `string` value serialized in the `id` wire field.
-     */
     val id: String
 ) : SdkResource()
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 class BetaManagedAgentsDeletedSessionTypeEnum private constructor(
     @get:JsonValue val value: String,
 ) {

@@ -7,12 +7,8 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `CompletionRequest` API schema.
- */
 data class CompletionRequest(
     /**
      * The model that will complete your prompt. See models for additional details and options.
@@ -62,9 +58,6 @@ data class CompletionRequest(
     val stream: Boolean? = null
 ) : SdkResource()
 
-/**
- * Typed representation of the `CompletionResponse` API schema.
- */
 data class CompletionResponse(
     /**
      * The resulting completion up to and excluding the stop sequences.

@@ -7,13 +7,9 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Typed representation of the `BetaAnalyticsUsageBucketedResponse` API schema.
- */
 data class BetaAnalyticsUsageBucketedResponse(
     /**
      * Time buckets for this page, oldest first: one per `bucket_width` interval, including intervals with no data
@@ -43,9 +39,6 @@ data class BetaAnalyticsUsageBucketedResponse(
     @JsonProperty("organization_id") val organizationId: String
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaAnalyticsUsageBucketedResult` API schema.
- */
 data class BetaAnalyticsUsageBucketedResult(
     /**
      * The number of input tokens for cache creation.
@@ -114,9 +107,6 @@ data class BetaAnalyticsUsageBucketedResult(
     @JsonProperty("uncached_input_tokens") val uncachedInputTokens: Long
 ) : SdkResource()
 
-/**
- * Required enumerated value serialized in the `speed` wire field.
- */
 class BetaAnalyticsUsageBucketedResultSpeedPresetEnum private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -135,9 +125,6 @@ class BetaAnalyticsUsageBucketedResultSpeedPresetEnum private constructor(
     }
 }
 
-/**
- * Typed representation of the `BetaAnalyticsUsageReportTimeBucket` API schema.
- */
 data class BetaAnalyticsUsageReportTimeBucket(
     /**
      * End of the time bucket (exclusive) in RFC 3339 format.

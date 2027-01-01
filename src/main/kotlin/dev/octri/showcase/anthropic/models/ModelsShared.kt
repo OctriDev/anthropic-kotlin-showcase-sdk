@@ -9,16 +9,12 @@ import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 typealias AnthropicBeta = String
 
-/**
- * Typed representation of the `Metadata` API schema.
- */
 data class Metadata(
     /**
      * An external identifier for the user who is associated with the request. This should be a uuid, hash value, or
@@ -72,9 +68,6 @@ class SkillParamsTypeEnum private constructor(
     }
 }
 
-/**
- * Typed representation of the `Usage` API schema.
- */
 data class Usage(
     /**
      * Breakdown of cached tokens by TTL
@@ -116,9 +109,6 @@ data class Usage(
     @get:JsonInclude @JsonProperty("service_tier") val serviceTier: UsageServiceTierPresetEnum?
 ) : SdkResource()
 
-/**
- * Required enumerated value serialized in the `service_tier` wire field.
- */
 class UsageServiceTierPresetEnum private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -137,13 +127,7 @@ class UsageServiceTierPresetEnum private constructor(
     }
 }
 
-/**
- * Typed representation of the `UserLocation` API schema.
- */
 data class UserLocation(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: UserLocationTypeEnum,
     /**
      * The city of the user.
@@ -169,9 +153,6 @@ data class UserLocation(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class UserLocationTypeEnum(@JsonValue val value: String) {
     APPROXIMATE("approximate");
 

@@ -3,15 +3,15 @@
 
 package dev.octri.showcase.anthropic.methods.beta
 
-import dev.octri.showcase.anthropic.models.AnthropicBeta
-import dev.octri.showcase.anthropic.models.BetaErrorResponse
-import dev.octri.showcase.anthropic.models.BetaListResponseModelInfo
-import dev.octri.showcase.anthropic.models.BetaModelInfo
 import dev.octri.showcase.anthropic.ClientConfig
 import dev.octri.showcase.anthropic.RequestOptions
 import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.SdkResponse
 import dev.octri.showcase.anthropic.Validation
+import dev.octri.showcase.anthropic.models.AnthropicBeta
+import dev.octri.showcase.anthropic.models.BetaErrorResponse
+import dev.octri.showcase.anthropic.models.BetaListResponseModelInfo
+import dev.octri.showcase.anthropic.models.BetaModelInfo
 
 object BetaModels {
 
@@ -54,7 +54,6 @@ object BetaModels {
         ).data
     }
 
-
     /** [listBetaModels], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun listBetaModelsWithRawResponse(
         clientConfig: ClientConfig,
@@ -67,7 +66,7 @@ object BetaModels {
     ): SdkResponse<BetaListResponseModelInfo> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
-}
+        }
 
         return SdkClient.request<BetaListResponseModelInfo>(
             SdkClient.RequestSpec(
@@ -107,11 +106,6 @@ object BetaModels {
         )
     }
 
-
-
-
-
-
     /**
      * Get a specific model. The Models API response can be used to determine information about a specific model or
      * resolve a model alias to a model ID.
@@ -141,7 +135,6 @@ object BetaModels {
             options
         ).data
     }
-
 
     /** [retrieveBetaModels], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun retrieveBetaModelsWithRawResponse(
@@ -183,11 +176,5 @@ object BetaModels {
             )
         )
     }
-
-
-
-
-
-
 
 }

@@ -18,14 +18,10 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaContextManagementResponse` API schema.
- */
 data class BetaContextManagementResponse(
     /**
      * The original token count before context management was applied
@@ -33,9 +29,6 @@ data class BetaContextManagementResponse(
     @JsonProperty("original_input_tokens") val originalInputTokens: Long
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaCountMessageTokensParams` API schema.
- */
 data class BetaCountMessageTokensParams(
     /**
      * Input messages. Our models are trained to operate on alternating `user` and `assistant` conversational turns.
@@ -167,9 +160,6 @@ sealed interface BetaCountMessageTokensParamsSystem {
     }
 }
 
-/**
- * Required API value serialized in the `tools[]` wire field.
- */
 @JsonDeserialize(using = BetaCountMessageTokensParamsToolsItem.Deserializer::class)
 sealed interface BetaCountMessageTokensParamsToolsItem {
     /** Chooses the branch this payload is shaped like. */
@@ -183,13 +173,6 @@ sealed interface BetaCountMessageTokensParamsToolsItem {
             val ownedType = BetaCountMessageTokensParamsToolsItemOwnedTypes.firstOrNull {
                 (keys, _) -> keys.any(node::has)
             }?.second
-            if (ownedType != null) {
-                try {
-                    return mapper.convertValue(node, ownedType)
-                } catch (ignored: IllegalArgumentException) {
-                    // Tried with the other branches below.
-                }
-            }
             val objectTypes: List<Class<out BetaCountMessageTokensParamsToolsItem>> = listOf(
                 BetaTool::class.java,
                 BetaBashTool20241022::class.java,
@@ -220,7 +203,11 @@ sealed interface BetaCountMessageTokensParamsToolsItem {
                 BetaToolSearchToolRegex20251119::class.java,
                 BetaMCPToolset::class.java
             )
-            dev.octri.showcase.anthropic.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            dev.octri.showcase.anthropic.sdkObjectBranch(
+                mapper,
+                node,
+                listOfNotNull(ownedType) + objectTypes
+            )?.let { return it }
             return when {
                 else -> throw MismatchedInputException.from(
                     parser,
@@ -240,9 +227,6 @@ internal val BetaCountMessageTokensParamsToolsItemOwnedTypes: List<Pair<List<Str
     listOf("default_config", "mcp_server_name") to BetaMCPToolset::class.java,
 )
 
-/**
- * Typed representation of the `BetaCountMessageTokensResponse` API schema.
- */
 data class BetaCountMessageTokensResponse(
     /**
      * Information about context management applied to the message.

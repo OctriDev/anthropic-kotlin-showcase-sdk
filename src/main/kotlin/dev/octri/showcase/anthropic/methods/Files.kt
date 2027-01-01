@@ -4,17 +4,17 @@
 package dev.octri.showcase.anthropic.methods
 
 import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.ErrorResponse
 import dev.octri.showcase.anthropic.models.FileDeleteResponse
 import dev.octri.showcase.anthropic.models.FileListResponse
 import dev.octri.showcase.anthropic.models.FileMetadataSchema
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object Files {
 
@@ -45,7 +45,6 @@ object Files {
         return uploadFilesWithRawResponse(clientConfig, file, anthropicWorkspaceId, expiresInSeconds, options).data
     }
 
-
     /** [uploadFiles], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun uploadFilesWithRawResponse(
         clientConfig: ClientConfig,
@@ -60,44 +59,42 @@ object Files {
                 expiresInSeconds,
                 Validation.RangeOpts(min = 3600.0, max = 7776000.0)
             )
-}
+        }
 
-        return SdkClient.request<FileMetadataSchema>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/files",
-            config = clientConfig,
-            body = SdkClient.bodyMap("file" to file, "expires_in_seconds" to
-        SdkClient.omitIfNull(expiresInSeconds)),
-        contentType = "multipart/form-data",
-        operationId = "uploadFiles",
-        extraHeaders = SdkClient.headers(
-            "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-        ),
-        options = options,
-        errors = mapOf(
-            "400" to ErrorResponse::class.java,
-            "401" to ErrorResponse::class.java,
-            "403" to ErrorResponse::class.java,
-            "404" to ErrorResponse::class.java,
-            "408" to ErrorResponse::class.java,
-            "409" to ErrorResponse::class.java,
-            "412" to ErrorResponse::class.java,
-            "413" to ErrorResponse::class.java,
-            "429" to ErrorResponse::class.java,
-            "431" to ErrorResponse::class.java,
-            "499" to ErrorResponse::class.java,
-            "500" to ErrorResponse::class.java,
-            "501" to ErrorResponse::class.java,
-            "503" to ErrorResponse::class.java,
-            "504" to ErrorResponse::class.java,
-            "529" to ErrorResponse::class.java
-        )))
+        return SdkClient.request<FileMetadataSchema>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/files",
+                config = clientConfig,
+                body = SdkClient.bodyMap("file" to file, "expires_in_seconds" to
+                        SdkClient.omitIfNull(expiresInSeconds)),
+                contentType = "multipart/form-data",
+                operationId = "uploadFiles",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to ErrorResponse::class.java,
+                    "401" to ErrorResponse::class.java,
+                    "403" to ErrorResponse::class.java,
+                    "404" to ErrorResponse::class.java,
+                    "408" to ErrorResponse::class.java,
+                    "409" to ErrorResponse::class.java,
+                    "412" to ErrorResponse::class.java,
+                    "413" to ErrorResponse::class.java,
+                    "429" to ErrorResponse::class.java,
+                    "431" to ErrorResponse::class.java,
+                    "499" to ErrorResponse::class.java,
+                    "500" to ErrorResponse::class.java,
+                    "501" to ErrorResponse::class.java,
+                    "503" to ErrorResponse::class.java,
+                    "504" to ErrorResponse::class.java,
+                    "529" to ErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Lists file metadata for the authenticated user in the selected Workspace. Use `page` and `limit` to paginate the
@@ -130,7 +127,6 @@ object Files {
         return listFilesWithRawResponse(clientConfig, page, ids, limit, anthropicWorkspaceId, options).data
     }
 
-
     /** [listFiles], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun listFilesWithRawResponse(
         clientConfig: ClientConfig,
@@ -142,7 +138,7 @@ object Files {
     ): SdkResponse<FileListResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
-}
+        }
 
         return SdkClient.request<FileListResponse>(
             SdkClient.RequestSpec(
@@ -180,11 +176,6 @@ object Files {
             )
         )
     }
-
-
-
-
-
 
     /**
      * Lists file metadata for the authenticated user in the selected Workspace. Use `page` and `limit` to paginate the
@@ -232,8 +223,6 @@ object Files {
         Triple(answer, found, next)
     }
 
-
-
     /**
      * Retrieves metadata for a specific file. Use `file_id` to identify the file whose metadata you need, including its
      * filename, MIME type, size, and availability. The response also includes the file's expiration time when
@@ -254,7 +243,6 @@ object Files {
     ): FileMetadataSchema {
         return retrieveFilesWithRawResponse(clientConfig, fileId, anthropicWorkspaceId, options).data
     }
-
 
     /** [retrieveFiles], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun retrieveFilesWithRawResponse(
@@ -295,11 +283,6 @@ object Files {
         )
     }
 
-
-
-
-
-
     /**
      * Deletes a specific file. Supply the file's `file_id` to remove it from the Files API. A successful response
      * identifies the deleted file.
@@ -319,7 +302,6 @@ object Files {
     ): FileDeleteResponse {
         return deleteFilesWithRawResponse(clientConfig, fileId, anthropicWorkspaceId, options).data
     }
-
 
     /** [deleteFiles], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun deleteFilesWithRawResponse(
@@ -360,11 +342,6 @@ object Files {
         )
     }
 
-
-
-
-
-
     /**
      * Retrieves the file bytes for a specific file. Supply `file_id` for the file whose content you want to download.
      * The response contains the file content as an octet stream.
@@ -384,7 +361,6 @@ object Files {
     ): ByteArray {
         return downloadFilesWithRawResponse(clientConfig, fileId, anthropicWorkspaceId, options).data
     }
-
 
     /** [downloadFiles], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun downloadFilesWithRawResponse(
@@ -407,11 +383,5 @@ object Files {
             )
         )
     }
-
-
-
-
-
-
 
 }

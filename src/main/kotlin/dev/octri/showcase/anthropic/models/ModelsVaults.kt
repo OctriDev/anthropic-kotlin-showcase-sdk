@@ -8,18 +8,14 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
  * Confirmation of a deleted vault.
  */
 data class BetaManagedAgentsDeletedVault(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsDeletedVaultTypeEnum,
     /**
      * Unique identifier of the deleted vault.
@@ -27,9 +23,6 @@ data class BetaManagedAgentsDeletedVault(
     val id: String
 ) : SdkResource()
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 class BetaManagedAgentsDeletedVaultTypeEnum private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -46,9 +39,6 @@ class BetaManagedAgentsDeletedVaultTypeEnum private constructor(
     }
 }
 
-/**
- * Typed representation of the `BetaManagedAgentsUpdateVaultRequestBody` API schema.
- */
 data class BetaManagedAgentsUpdateVaultRequestBody(
     /**
      * Updated human-readable name for the vault. 1-255 characters.

@@ -3,20 +3,20 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.models.BetaCostReportGroupBy
 import dev.octri.showcase.anthropic.models.BetaCostReportTimeBucket
 import dev.octri.showcase.anthropic.models.BetaCostReportTimeBucketWidth
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaGetCostReportResponse
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 import java.time.OffsetDateTime
 
 object BetaOrganizationsCostReport {
@@ -64,7 +64,6 @@ object BetaOrganizationsCostReport {
         ).data
     }
 
-
     /**
      * [retrieveBetaOrganizationsCostReport], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -84,46 +83,44 @@ object BetaOrganizationsCostReport {
 
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 31.0))
-}
+        }
 
-        return SdkClient.request<BetaGetCostReportResponse>(SdkClient.RequestSpec(
-            "GET",
-            "/v1/organizations/cost_report?beta=true",
-            config = clientConfig,
-            query = mapOf("starting_at" to
-        SdkClient.queryValue(startingAt, format = "date-time"),
-        "limit" to SdkClient.queryValue(limit),
-        "page" to SdkClient.queryValue(page),
-        "ending_at" to SdkClient.queryValue(endingAt),
-        "group_by[]" to SdkClient.queryValue(groupBy),
-        "bucket_width" to SdkClient.queryValue(bucketWidth)),
-        operationId = "retrieveBetaOrganizationsCostReport",
-        extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
-        options = options,
-        errors = mapOf(
-            "400" to BetaErrorResponse::class.java,
-            "401" to BetaErrorResponse::class.java,
-            "403" to BetaErrorResponse::class.java,
-            "404" to BetaErrorResponse::class.java,
-            "408" to BetaErrorResponse::class.java,
-            "409" to BetaErrorResponse::class.java,
-            "412" to BetaErrorResponse::class.java,
-            "413" to BetaErrorResponse::class.java,
-            "429" to BetaErrorResponse::class.java,
-            "431" to BetaErrorResponse::class.java,
-            "499" to BetaErrorResponse::class.java,
-            "500" to BetaErrorResponse::class.java,
-            "501" to BetaErrorResponse::class.java,
-            "503" to BetaErrorResponse::class.java,
-            "504" to BetaErrorResponse::class.java,
-            "529" to BetaErrorResponse::class.java
-        )))
+        return SdkClient.request<BetaGetCostReportResponse>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/organizations/cost_report?beta=true",
+                config = clientConfig,
+                query = mapOf("starting_at" to
+                        SdkClient.queryValue(startingAt, format = "date-time"),
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                        "ending_at" to SdkClient.queryValue(endingAt),
+                        "group_by[]" to SdkClient.queryValue(groupBy),
+                        "bucket_width" to SdkClient.queryValue(bucketWidth)),
+                operationId = "retrieveBetaOrganizationsCostReport",
+                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Retrieves time-bucketed cost data for the organization. Use `starting_at` and optionally `ending_at` to set the
@@ -197,8 +194,5 @@ object BetaOrganizationsCostReport {
         val next = if (answer.hasMore) answer.nextPage?.takeIf { it.isNotEmpty() } else null
         Triple(answer, found, next)
     }
-
-
-
 
 }

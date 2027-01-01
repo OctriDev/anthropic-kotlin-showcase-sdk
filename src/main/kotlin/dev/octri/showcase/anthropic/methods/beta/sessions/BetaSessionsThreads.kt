@@ -3,19 +3,19 @@
 
 package dev.octri.showcase.anthropic.methods.beta.sessions
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
 import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaManagedAgentsEventDeltaType
 import dev.octri.showcase.anthropic.models.BetaManagedAgentsListSessionThreads
 import dev.octri.showcase.anthropic.models.BetaManagedAgentsSessionThread
 import dev.octri.showcase.anthropic.models.BetaManagedAgentsStreamSessionThreadEvents
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
 
 object BetaSessionsThreads {
 
@@ -54,7 +54,6 @@ object BetaSessionsThreads {
         ).data
     }
 
-
     /**
      * [listBetaSessionsThreads], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
      */
@@ -67,41 +66,39 @@ object BetaSessionsThreads {
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaManagedAgentsListSessionThreads> {
-        return SdkClient.request<BetaManagedAgentsListSessionThreads>(SdkClient.RequestSpec(
-            "GET",
-            "/v1/sessions/${SdkClient.encodePathSegment(sessionId, name = "session_id")}" +
-    "/threads?beta=true",
-    config = clientConfig,
-    query = mapOf("limit" to SdkClient.queryValue(limit), "page" to SdkClient.queryValue(page)),
-    operationId = "listBetaSessionsThreads",
-    extraHeaders = SdkClient.headers(
-        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-        "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-    ),
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaManagedAgentsListSessionThreads>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/sessions/${SdkClient.encodePathSegment(sessionId, name = "session_id")}" +
+                    "/threads?beta=true",
+                config = clientConfig,
+                query = mapOf("limit" to SdkClient.queryValue(limit), "page" to SdkClient.queryValue(page)),
+                operationId = "listBetaSessionsThreads",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Lists execution threads belonging to a session, with the primary thread first and child threads following in
@@ -165,8 +162,6 @@ object BetaSessionsThreads {
         Triple(answer, found, next)
     }
 
-
-
     /**
      * Retrieves a specific execution thread from a session. Use `session_id` and `thread_id` to identify the thread and
      * its parent session; the response includes the thread's status, agent snapshot, usage, and timing statistics.
@@ -197,7 +192,6 @@ object BetaSessionsThreads {
         ).data
     }
 
-
     /**
      * [retrieveBetaSessionsThreads], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -210,40 +204,38 @@ object BetaSessionsThreads {
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaManagedAgentsSessionThread> {
-        return SdkClient.request<BetaManagedAgentsSessionThread>(SdkClient.RequestSpec(
-            "GET",
-            "/v1/sessions/${SdkClient.encodePathSegment(sessionId, name = "session_id")}" +
-    "/threads/${SdkClient.encodePathSegment(threadId, name = "thread_id")}?beta=true",
-    config = clientConfig,
-    operationId = "retrieveBetaSessionsThreads",
-    extraHeaders = SdkClient.headers(
-        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-        "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-    ),
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaManagedAgentsSessionThread>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/sessions/${SdkClient.encodePathSegment(sessionId, name = "session_id")}" +
+                    "/threads/${SdkClient.encodePathSegment(threadId, name = "thread_id")}?beta=true",
+                config = clientConfig,
+                operationId = "retrieveBetaSessionsThreads",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Streams server-sent events for a specific session thread. Use `event_deltas[]` to request best-effort previews
@@ -285,7 +277,6 @@ object BetaSessionsThreads {
         ).data
     }
 
-
     /**
      * [streamBetaSessionsThreads], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
      */
@@ -298,42 +289,40 @@ object BetaSessionsThreads {
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaManagedAgentsStreamSessionThreadEvents> {
-        return SdkClient.request<BetaManagedAgentsStreamSessionThreadEvents>(SdkClient.RequestSpec(
-            "GET",
-            "/v1/sessions/${SdkClient.encodePathSegment(sessionId, name = "session_id")}" +
-    "/threads/${SdkClient.encodePathSegment(threadId, name = "thread_id")}" +
-    "/stream?beta=true",
-    config = clientConfig,
-    query = mapOf("event_deltas[]" to SdkClient.queryValue(eventDeltas)),
-    operationId = "streamBetaSessionsThreads",
-    extraHeaders = SdkClient.headers(
-        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-        "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-    ),
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaManagedAgentsStreamSessionThreadEvents>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/sessions/${SdkClient.encodePathSegment(sessionId, name = "session_id")}" +
+                    "/threads/${SdkClient.encodePathSegment(threadId, name = "thread_id")}" +
+                    "/stream?beta=true",
+                config = clientConfig,
+                query = mapOf("event_deltas[]" to SdkClient.queryValue(eventDeltas)),
+                operationId = "streamBetaSessionsThreads",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Archives a specific execution thread within a session. Use this operation when the thread should no longer remain
@@ -365,7 +354,6 @@ object BetaSessionsThreads {
         ).data
     }
 
-
     /**
      * [archiveBetaSessionsThreads], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
      */
@@ -377,41 +365,38 @@ object BetaSessionsThreads {
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaManagedAgentsSessionThread> {
-        return SdkClient.request<BetaManagedAgentsSessionThread>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/sessions/${SdkClient.encodePathSegment(sessionId, name = "session_id")}" +
-    "/threads/${SdkClient.encodePathSegment(threadId, name = "thread_id")}" +
-    "/archive?beta=true",
-    config = clientConfig,
-    operationId = "archiveBetaSessionsThreads",
-    extraHeaders = SdkClient.headers(
-        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-        "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-    ),
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaManagedAgentsSessionThread>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/sessions/${SdkClient.encodePathSegment(sessionId, name = "session_id")}" +
+                    "/threads/${SdkClient.encodePathSegment(threadId, name = "thread_id")}" +
+                    "/archive?beta=true",
+                config = clientConfig,
+                operationId = "archiveBetaSessionsThreads",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
-
 
 }

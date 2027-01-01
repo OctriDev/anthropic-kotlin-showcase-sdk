@@ -3,18 +3,18 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations.analytics
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.BetaAnalyticsArtifactActivity
 import dev.octri.showcase.anthropic.models.BetaAnalyticsArtifactsResponse
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
-import dev.octri.showcase.anthropic.ClientConfig
 import dev.octri.showcase.anthropic.models.ListBetaOrganizationsAnalyticsArtifactsGroupBy
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 import java.time.LocalDate
 
 object BetaOrganizationsAnalyticsArtifacts {
@@ -69,7 +69,6 @@ object BetaOrganizationsAnalyticsArtifacts {
         ).data
     }
 
-
     /**
      * [listBetaOrganizationsAnalyticsArtifacts], returning the [SdkResponse] envelope: status code, headers, request ID
      * and latency.
@@ -87,11 +86,11 @@ object BetaOrganizationsAnalyticsArtifacts {
 
         if (groupBy != null) {
             Validation.validateItems("group_by[]", groupBy, Validation.LengthOpts(max = 100))
-}
+        }
 
         if (filter != null) {
             Validation.validateItems("filter[]", filter, Validation.LengthOpts(max = 100))
-}
+        }
 
         return SdkClient.request<BetaAnalyticsArtifactsResponse>(
             SdkClient.RequestSpec(
@@ -128,11 +127,6 @@ object BetaOrganizationsAnalyticsArtifacts {
             )
         )
     }
-
-
-
-
-
 
     /**
      * Get artifact-creation activity for a given day, broken out by MIME type. Returns the full (`artifact_type`,
@@ -201,8 +195,5 @@ object BetaOrganizationsAnalyticsArtifacts {
         val next = answer.nextPage?.takeIf { it.isNotEmpty() }
         Triple(answer, found, next)
     }
-
-
-
 
 }

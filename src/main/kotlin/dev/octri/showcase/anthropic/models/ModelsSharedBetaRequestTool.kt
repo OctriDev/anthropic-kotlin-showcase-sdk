@@ -18,10 +18,9 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
  * The caller's browser state after a browser toolset member call — the full inventory of open tabs, which tab is
@@ -36,9 +35,6 @@ data class BetaRequestBrowserStateBlock(
      * exactly one entry carries `active: true`.
      */
     val tabs: List<BetaBrowserStateTabEntry>,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaRequestBrowserStateBlockTypeEnum,
     /**
      * Create a cache control breakpoint at this content block.
@@ -57,9 +53,6 @@ data class BetaRequestBrowserStateBlock(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaRequestBrowserStateBlockTypeEnum(@JsonValue val value: String) {
     BROWSER_STATE("browser_state");
 
@@ -73,9 +66,6 @@ enum class BetaRequestBrowserStateBlockTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Required API value serialized in the `tool` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -103,13 +93,7 @@ sealed interface BetaRequestToolAdditionBlockTool {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestToolReferenceBlock(
-    /**
-     * Required `string` value serialized in the `tool_name` wire field.
-     */
     @JsonProperty("tool_name") val toolName: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaRequestToolReferenceBlockTypeEnum,
     /**
      * Create a cache control breakpoint at this content block.
@@ -125,9 +109,6 @@ data class BetaRequestToolReferenceBlock(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaRequestToolReferenceBlockTypeEnum(@JsonValue val value: String) {
     TOOL_REFERENCE("tool_reference");
 
@@ -141,9 +122,6 @@ enum class BetaRequestToolReferenceBlockTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Required API value serialized in the `tool` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -166,9 +144,6 @@ sealed interface BetaRequestToolRemovalBlockTool {
     }
 }
 
-/**
- * Optional API value serialized in the `content` wire field.
- */
 @JsonDeserialize(using = BetaRequestToolResultBlockContent.Deserializer::class)
 sealed interface BetaRequestToolResultBlockContent {
     /** Chooses the branch this payload is shaped like. */
@@ -206,9 +181,6 @@ sealed interface BetaRequestToolResultBlockContent {
     }
 }
 
-/**
- * Required API value serialized in the `content[]` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -234,9 +206,6 @@ sealed interface BetaRequestToolResultBlockContentItem {
     }
 }
 
-/**
- * Required API value serialized in the `content` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -263,22 +232,10 @@ sealed interface BetaRequestToolSearchToolResultBlockContent {
     }
 }
 
-/**
- * Typed representation of the `BetaRequestToolSearchToolResultError` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestToolSearchToolResultError(
-    /**
-     * Required enumerated value serialized in the `error_code` wire field.
-     */
     @JsonProperty("error_code") val errorCode: BetaToolSearchToolResultErrorCode,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaRequestToolSearchToolResultErrorTypeEnum,
-    /**
-     * Optional `string` value serialized in the `error_message` wire field.
-     */
     @JsonProperty("error_message") val errorMessage: String? = null,
     /**
      * The fields to send as null, such as `BetaRequestToolSearchToolResultError::errorMessage`. Any other null is left
@@ -291,9 +248,6 @@ data class BetaRequestToolSearchToolResultError(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Typed representation of the `BetaToolSearchToolResultErrorCode` API schema.
- */
 class BetaToolSearchToolResultErrorCode private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -313,9 +267,6 @@ class BetaToolSearchToolResultErrorCode private constructor(
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaRequestToolSearchToolResultErrorTypeEnum(@JsonValue val value: String) {
     TOOL_SEARCH_TOOL_RESULT_ERROR("tool_search_tool_result_error");
 
@@ -329,24 +280,12 @@ enum class BetaRequestToolSearchToolResultErrorTypeEnum(@JsonValue val value: St
     }
 }
 
-/**
- * Typed representation of the `BetaRequestToolSearchToolSearchResultBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestToolSearchToolSearchResultBlock(
-    /**
-     * Required array value serialized in the `tool_references` wire field.
-     */
     @JsonProperty("tool_references") val toolReferences: List<BetaRequestToolReferenceBlock>,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaRequestToolSearchToolSearchResultBlockTypeEnum
 ) : SdkResource(), BetaRequestToolSearchToolResultBlockContent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaRequestToolSearchToolSearchResultBlockTypeEnum(@JsonValue val value: String) {
     TOOL_SEARCH_TOOL_SEARCH_RESULT("tool_search_tool_search_result");
 
@@ -360,9 +299,6 @@ enum class BetaRequestToolSearchToolSearchResultBlockTypeEnum(@JsonValue val val
     }
 }
 
-/**
- * Optional API value serialized in the `caller` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -391,23 +327,11 @@ sealed interface BetaRequestToolUseBlockCaller {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaToolChangeMCPToolReference(
-    /**
-     * Required `string` value serialized in the `name` wire field.
-     */
     val name: String,
-    /**
-     * Required `string` value serialized in the `server_name` wire field.
-     */
     @JsonProperty("server_name") val serverName: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaToolChangeMCPToolReferenceTypeEnum
 ) : SdkResource(), BetaRequestToolAdditionBlockTool, BetaRequestToolRemovalBlockTool
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaToolChangeMCPToolReferenceTypeEnum(@JsonValue val value: String) {
     MCP_TOOL_REFERENCE("mcp_tool_reference");
 
@@ -426,19 +350,10 @@ enum class BetaToolChangeMCPToolReferenceTypeEnum(@JsonValue val value: String) 
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaToolChangeMCPToolsetReference(
-    /**
-     * Required `string` value serialized in the `server_name` wire field.
-     */
     @JsonProperty("server_name") val serverName: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaToolChangeMCPToolsetReferenceTypeEnum
 ) : SdkResource(), BetaRequestToolAdditionBlockTool, BetaRequestToolRemovalBlockTool
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaToolChangeMCPToolsetReferenceTypeEnum(@JsonValue val value: String) {
     MCP_TOOLSET_REFERENCE("mcp_toolset_reference");
 
@@ -459,19 +374,10 @@ enum class BetaToolChangeMCPToolsetReferenceTypeEnum(@JsonValue val value: Strin
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaToolChangeToolReference(
-    /**
-     * Required `string` value serialized in the `name` wire field.
-     */
     val name: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaToolChangeToolReferenceTypeEnum
 ) : SdkResource(), BetaRequestToolAdditionBlockTool, BetaRequestToolRemovalBlockTool
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaToolChangeToolReferenceTypeEnum(@JsonValue val value: String) {
     TOOL_REFERENCE("tool_reference");
 

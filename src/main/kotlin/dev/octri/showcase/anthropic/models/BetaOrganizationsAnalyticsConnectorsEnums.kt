@@ -6,7 +6,6 @@ package dev.octri.showcase.anthropic.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-
 class ListBetaOrganizationsAnalyticsConnectorsOrderPresetEnum private constructor(
     @get:JsonValue val value: String,
 ) {

@@ -4,17 +4,17 @@
 package dev.octri.showcase.anthropic.methods
 
 import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.DeletedSkill
 import dev.octri.showcase.anthropic.models.ErrorResponse
 import dev.octri.showcase.anthropic.models.ListSkillsResponse
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
-import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
-import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
 import dev.octri.showcase.anthropic.models.Skill
-import dev.octri.showcase.anthropic.Validation
+import dev.octri.showcase.anthropic.sdkItems
+import dev.octri.showcase.anthropic.sdkPages
 
 object Skills {
 
@@ -44,7 +44,6 @@ object Skills {
     ): Skill {
         return createSkillsWithRawResponse(clientConfig, files, anthropicWorkspaceId, displayName, options).data
     }
-
 
     /** [createSkills], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun createSkillsWithRawResponse(
@@ -88,11 +87,6 @@ object Skills {
         )
     }
 
-
-
-
-
-
     /**
      * Lists skills available to the authenticated user, with optional pagination and filtering by source. Use `source`
      * to limit results to custom or Anthropic-created skills, and use `page` and `limit` to paginate the results. The
@@ -123,7 +117,6 @@ object Skills {
         return listSkillsWithRawResponse(clientConfig, page, limit, source, anthropicWorkspaceId, options).data
     }
 
-
     /** [listSkills], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun listSkillsWithRawResponse(
         clientConfig: ClientConfig,
@@ -135,7 +128,7 @@ object Skills {
     ): SdkResponse<ListSkillsResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
-}
+        }
 
         return SdkClient.request<ListSkillsResponse>(
             SdkClient.RequestSpec(
@@ -173,11 +166,6 @@ object Skills {
             )
         )
     }
-
-
-
-
-
 
     /**
      * Lists skills available to the authenticated user, with optional pagination and filtering by source. Use `source`
@@ -224,8 +212,6 @@ object Skills {
         Triple(answer, found, next)
     }
 
-
-
     /**
      * Retrieves a skill by its unique identifier. Use `skill_id` to identify the skill and inspect its display name,
      * source, timestamps, and latest version identifier. The identifier's format and length may change over time.
@@ -246,7 +232,6 @@ object Skills {
     ): Skill {
         return retrieveSkillsWithRawResponse(clientConfig, skillId, anthropicWorkspaceId, options).data
     }
-
 
     /** [retrieveSkills], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun retrieveSkillsWithRawResponse(
@@ -287,11 +272,6 @@ object Skills {
         )
     }
 
-
-
-
-
-
     /**
      * Deletes a skill identified by its unique identifier. Use `skill_id` to select the skill to remove. A successful
      * response confirms the deletion and includes the skill's ID.
@@ -312,7 +292,6 @@ object Skills {
     ): DeletedSkill {
         return deleteSkillsWithRawResponse(clientConfig, skillId, anthropicWorkspaceId, options).data
     }
-
 
     /** [deleteSkills], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun deleteSkillsWithRawResponse(
@@ -352,11 +331,5 @@ object Skills {
             )
         )
     }
-
-
-
-
-
-
 
 }

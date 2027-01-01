@@ -7,13 +7,9 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Typed representation of the `BetaRbacGroup` API schema.
- */
 data class BetaRbacGroup(
     /**
      * RFC 3339 timestamp of when the RBAC Group was created.
@@ -84,9 +80,6 @@ enum class BetaRbacGroupTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaRbacRole` API schema.
- */
 data class BetaRbacRole(
     /**
      * RFC 3339 datetime string indicating when the RBAC Role was created.

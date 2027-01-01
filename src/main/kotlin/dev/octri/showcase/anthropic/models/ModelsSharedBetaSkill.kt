@@ -6,13 +6,9 @@ package dev.octri.showcase.anthropic.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Typed representation of the `BetaSkill` API schema.
- */
 data class BetaSkill(
     /**
      * ISO 8601 timestamp of when the skill was created.
@@ -102,9 +98,6 @@ class BetaSkillParamsTypeEnum private constructor(
     }
 }
 
-/**
- * Typed representation of the `BetaSkillSource` API schema.
- */
 data class BetaSkillSource(
     /**
      * Where the Skill comes from. Possible values: * `"custom"`: authored by the platform user; private to their
@@ -138,9 +131,6 @@ class BetaSkillSourceTypeEnum private constructor(
     }
 }
 
-/**
- * Typed representation of the `BetaSkillVersion` API schema.
- */
 data class BetaSkillVersion(
     /**
      * ISO 8601 timestamp of when the skill was created.

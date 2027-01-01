@@ -11,31 +11,15 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaBase64ImageSource` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaBase64ImageSource(
-    /**
-     * Required `byte`-formatted value serialized in the `data` wire field.
-     */
     val data: ByteArray,
-    /**
-     * Required enumerated value serialized in the `media_type` wire field.
-     */
     @JsonProperty("media_type") val mediaType: BetaBase64ImageSourceMediaTypeEnum,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaBase64ImageSourceTypeEnum
 ) : SdkResource(), BetaRequestImageBlockSource
 
-/**
- * Required enumerated value serialized in the `media_type` wire field.
- */
 class BetaBase64ImageSourceMediaTypeEnum private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -55,9 +39,6 @@ class BetaBase64ImageSourceMediaTypeEnum private constructor(
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaBase64ImageSourceTypeEnum(@JsonValue val value: String) {
     BASE64("base64");
 
@@ -71,24 +52,12 @@ enum class BetaBase64ImageSourceTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaFileImageSource` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaFileImageSource(
-    /**
-     * Required `string` value serialized in the `file_id` wire field.
-     */
     @JsonProperty("file_id") val fileId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaFileImageSourceTypeEnum
 ) : SdkResource(), BetaRequestImageBlockSource
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaFileImageSourceTypeEnum(@JsonValue val value: String) {
     FILE("file");
 
@@ -102,9 +71,6 @@ enum class BetaFileImageSourceTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Required API value serialized in the `source` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -166,24 +132,12 @@ class BetaRequestImageTransformationsOversizedImageEnum private constructor(
     }
 }
 
-/**
- * Typed representation of the `BetaURLImageSource` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaURLImageSource(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaURLImageSourceTypeEnum,
-    /**
-     * Required `string` value serialized in the `url` wire field.
-     */
     val url: String
 ) : SdkResource(), BetaRequestImageBlockSource
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaURLImageSourceTypeEnum(@JsonValue val value: String) {
     URL("url");
 

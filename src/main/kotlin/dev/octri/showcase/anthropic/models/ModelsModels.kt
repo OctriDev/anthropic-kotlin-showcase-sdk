@@ -7,7 +7,6 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
@@ -73,13 +72,7 @@ data class EffortCapability(
     @get:JsonInclude val xhigh: CapabilitySupport?
 ) : SdkResource()
 
-/**
- * Typed representation of the `ListResponse_ModelInfo_` API schema.
- */
 data class ListResponseModelInfo(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
     val data: List<ModelInfo>,
     /**
      * First ID in the `data` list. Can be used as the `before_id` for the previous page.
@@ -137,9 +130,6 @@ data class ModelCapabilities(
     val thinking: ThinkingCapability
 ) : SdkResource()
 
-/**
- * Typed representation of the `ModelInfo` API schema.
- */
 data class ModelInfo(
     /**
      * Object mapping capability names to their support details. Keys are always present for all known capabilities.

@@ -3,6 +3,11 @@
 
 package dev.octri.showcase.anthropic.methods.beta.messages
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.models.BetaDeleteMessageBatchResponse
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
@@ -10,11 +15,6 @@ import dev.octri.showcase.anthropic.models.BetaListResponseMessageBatch
 import dev.octri.showcase.anthropic.models.BetaMessageBatch
 import dev.octri.showcase.anthropic.models.BetaMessageBatchIndividualRequestParams
 import dev.octri.showcase.anthropic.models.BetaMessageBatchIndividualResponse
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object BetaMessagesBatches {
 
@@ -56,7 +56,6 @@ object BetaMessagesBatches {
             options
         ).data
     }
-
 
     /**
      * [createBetaMessagesBatches], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
@@ -106,11 +105,6 @@ object BetaMessagesBatches {
         )
     }
 
-
-
-
-
-
     /**
      * List all Message Batches within a Workspace. Most recently created batches are returned first. Learn more about
      * the Message Batches API in our user guide
@@ -150,7 +144,6 @@ object BetaMessagesBatches {
         ).data
     }
 
-
     /**
      * [listBetaMessagesBatches], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
      */
@@ -165,7 +158,7 @@ object BetaMessagesBatches {
     ): SdkResponse<BetaListResponseMessageBatch> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
-}
+        }
 
         return SdkClient.request<BetaListResponseMessageBatch>(
             SdkClient.RequestSpec(
@@ -205,11 +198,6 @@ object BetaMessagesBatches {
         )
     }
 
-
-
-
-
-
     /**
      * This endpoint is idempotent and can be used to poll for Message Batch completion. To access the results of a
      * Message Batch, make a request to the `results_url` field in the response. Learn more about the Message Batches
@@ -241,7 +229,6 @@ object BetaMessagesBatches {
         ).data
     }
 
-
     /**
      * [retrieveBetaMessagesBatches], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -253,39 +240,39 @@ object BetaMessagesBatches {
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaMessageBatch> {
-        return SdkClient.request<BetaMessageBatch>(SdkClient.RequestSpec("GET", "/v1/messages/batches" +
-"/${SdkClient.encodePathSegment(messageBatchId, name = "message_batch_id")}?beta=true",
-config = clientConfig,
-operationId = "retrieveBetaMessagesBatches",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaMessageBatch>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/messages/batches" +
+                    "/${SdkClient.encodePathSegment(messageBatchId, name = "message_batch_id")}?beta=true",
+                config = clientConfig,
+                operationId = "retrieveBetaMessagesBatches",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Delete a Message Batch. Message Batches can only be deleted once they've finished processing. If you'd like to
@@ -317,7 +304,6 @@ errors = mapOf(
         ).data
     }
 
-
     /**
      * [deleteBetaMessagesBatches], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
      */
@@ -328,41 +314,39 @@ errors = mapOf(
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaDeleteMessageBatchResponse> {
-        return SdkClient.request<BetaDeleteMessageBatchResponse>(SdkClient.RequestSpec(
-            "DELETE",
-            "/v1/messages/batches" +
-    "/${SdkClient.encodePathSegment(messageBatchId, name = "message_batch_id")}?beta=true",
-    config = clientConfig,
-    operationId = "deleteBetaMessagesBatches",
-    extraHeaders = SdkClient.headers(
-        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-        "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-    ),
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java,
-        "529" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaDeleteMessageBatchResponse>(
+            SdkClient.RequestSpec(
+                "DELETE",
+                "/v1/messages/batches" +
+                    "/${SdkClient.encodePathSegment(messageBatchId, name = "message_batch_id")}?beta=true",
+                config = clientConfig,
+                operationId = "deleteBetaMessagesBatches",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Batches may be canceled any time before processing ends. Once cancellation is initiated, the batch enters a
@@ -397,7 +381,6 @@ errors = mapOf(
         ).data
     }
 
-
     /**
      * [cancelBetaMessagesBatches], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
      */
@@ -408,40 +391,40 @@ errors = mapOf(
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaMessageBatch> {
-        return SdkClient.request<BetaMessageBatch>(SdkClient.RequestSpec("POST", "/v1/messages/batches" +
-"/${SdkClient.encodePathSegment(messageBatchId, name = "message_batch_id")}" +
-"/cancel?beta=true",
-config = clientConfig,
-operationId = "cancelBetaMessagesBatches",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaMessageBatch>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/messages/batches" +
+                    "/${SdkClient.encodePathSegment(messageBatchId, name = "message_batch_id")}" +
+                    "/cancel?beta=true",
+                config = clientConfig,
+                operationId = "cancelBetaMessagesBatches",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Streams the results of a Message Batch as a `.jsonl` file. Each line in the file is a JSON object containing the
@@ -475,7 +458,6 @@ errors = mapOf(
         ).data
     }
 
-
     /**
      * [resultsBetaMessagesBatches], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
      */
@@ -486,42 +468,39 @@ errors = mapOf(
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaMessageBatchIndividualResponse> {
-        return SdkClient.request<BetaMessageBatchIndividualResponse>(SdkClient.RequestSpec(
-            "GET",
-            "/v1/messages/batches" +
-    "/${SdkClient.encodePathSegment(messageBatchId, name = "message_batch_id")}" +
-    "/results?beta=true",
-    config = clientConfig,
-    operationId = "resultsBetaMessagesBatches",
-    extraHeaders = SdkClient.headers(
-        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-        "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-    ),
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java,
-        "529" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaMessageBatchIndividualResponse>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/messages/batches" +
+                    "/${SdkClient.encodePathSegment(messageBatchId, name = "message_batch_id")}" +
+                    "/results?beta=true",
+                config = clientConfig,
+                operationId = "resultsBetaMessagesBatches",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
-
 
 }

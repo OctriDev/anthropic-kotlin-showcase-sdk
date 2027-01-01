@@ -6,6 +6,7 @@ package dev.octri.showcase.anthropic
 import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.models.BetaOrganizationTunnelCertificate
 import dev.octri.showcase.anthropic.models.BetaTunnelCertificateListResponse
+import kotlin.Deprecated
 
 class BetaOrganizationsTunnelsCertificatesNamespace(private val clientConfig: ClientConfig) {
     /**
@@ -18,6 +19,8 @@ class BetaOrganizationsTunnelsCertificatesNamespace(private val clientConfig: Cl
      * @deprecated This operation is deprecated and may be removed in a future
      *   release.
      */
+    @Deprecated("This operation is deprecated and may be removed in a future release.")
+    @Suppress("DEPRECATION")
     fun create(
         tunnelId: String,
         anthropicBeta: List<AnthropicBeta>,
@@ -43,6 +46,8 @@ class BetaOrganizationsTunnelsCertificatesNamespace(private val clientConfig: Cl
      * @deprecated This operation is deprecated and may be removed in a future
      *   release.
      */
+    @Deprecated("This operation is deprecated and may be removed in a future release.")
+    @Suppress("DEPRECATION")
     fun list(
         tunnelId: String,
         anthropicBeta: List<AnthropicBeta>,
@@ -72,6 +77,8 @@ class BetaOrganizationsTunnelsCertificatesNamespace(private val clientConfig: Cl
      * @deprecated This operation is deprecated and may be removed in a future
      *   release.
      */
+    @Deprecated("This operation is deprecated and may be removed in a future release.")
+    @Suppress("DEPRECATION")
     fun listPaginated(
         tunnelId: String,
         anthropicBeta: List<AnthropicBeta>,
@@ -101,6 +108,8 @@ class BetaOrganizationsTunnelsCertificatesNamespace(private val clientConfig: Cl
      * @deprecated This operation is deprecated and may be removed in a future
      *   release.
      */
+    @Deprecated("This operation is deprecated and may be removed in a future release.")
+    @Suppress("DEPRECATION")
     fun listPages(
         tunnelId: String,
         anthropicBeta: List<AnthropicBeta>,
@@ -130,6 +139,8 @@ class BetaOrganizationsTunnelsCertificatesNamespace(private val clientConfig: Cl
      * @deprecated This operation is deprecated and may be removed in a future
      *   release.
      */
+    @Deprecated("This operation is deprecated and may be removed in a future release.")
+    @Suppress("DEPRECATION")
     fun retrieve(
         tunnelId: String,
         certificateId: String,
@@ -155,6 +166,8 @@ class BetaOrganizationsTunnelsCertificatesNamespace(private val clientConfig: Cl
      * @deprecated This operation is deprecated and may be removed in a future
      *   release.
      */
+    @Deprecated("This operation is deprecated and may be removed in a future release.")
+    @Suppress("DEPRECATION")
     fun archive(
         tunnelId: String,
         certificateId: String,
@@ -188,6 +201,8 @@ class BetaOrganizationsTunnelsCertificatesNamespace(private val clientConfig: Cl
          * @deprecated This operation is deprecated and may be removed in a future
          *   release.
          */
+        @Deprecated("This operation is deprecated and may be removed in a future release.")
+        @Suppress("DEPRECATION")
         fun create(
             tunnelId: String,
             anthropicBeta: List<AnthropicBeta>,
@@ -213,6 +228,8 @@ class BetaOrganizationsTunnelsCertificatesNamespace(private val clientConfig: Cl
          * @deprecated This operation is deprecated and may be removed in a future
          *   release.
          */
+        @Deprecated("This operation is deprecated and may be removed in a future release.")
+        @Suppress("DEPRECATION")
         fun list(
             tunnelId: String,
             anthropicBeta: List<AnthropicBeta>,
@@ -242,6 +259,8 @@ class BetaOrganizationsTunnelsCertificatesNamespace(private val clientConfig: Cl
          * @deprecated This operation is deprecated and may be removed in a future
          *   release.
          */
+        @Deprecated("This operation is deprecated and may be removed in a future release.")
+        @Suppress("DEPRECATION")
         fun retrieve(
             tunnelId: String,
             certificateId: String,
@@ -267,6 +286,8 @@ class BetaOrganizationsTunnelsCertificatesNamespace(private val clientConfig: Cl
          * @deprecated This operation is deprecated and may be removed in a future
          *   release.
          */
+        @Deprecated("This operation is deprecated and may be removed in a future release.")
+        @Suppress("DEPRECATION")
         fun archive(
             tunnelId: String,
             certificateId: String,

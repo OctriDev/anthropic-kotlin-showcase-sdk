@@ -13,14 +13,10 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaAwsExternalKeyConfig` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaAwsExternalKeyConfig(
     /**
@@ -28,9 +24,6 @@ data class BetaAwsExternalKeyConfig(
      * own AWS account; cross-account keys, multi-Region keys, and alias ARNs are rejected.
      */
     @JsonProperty("kms_arn") val kmsArn: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaAwsExternalKeyConfigTypeEnum,
     /**
      * AWS region. Derived from `kms_arn` if omitted.
@@ -52,9 +45,6 @@ BetaExternalKeyUpdateParamsProviderConfig {
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaAwsExternalKeyConfigTypeEnum(@JsonValue val value: String) {
     AWS("aws");
 
@@ -81,9 +71,6 @@ data class BetaAzureExternalKeyConfigParams(
      * Azure AD tenant ID.
      */
     @JsonProperty("tenant_id") val tenantId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaAzureExternalKeyConfigParamsTypeEnum,
     /**
      * Key Vault data-plane URI — `{vault-name}.vault.azure.net` or `{hsm-name}.managedhsm.azure.net`.
@@ -102,9 +89,6 @@ data class BetaAzureExternalKeyConfigParams(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaAzureExternalKeyConfigParamsTypeEnum(@JsonValue val value: String) {
     AZURE("azure");
 
@@ -118,23 +102,14 @@ enum class BetaAzureExternalKeyConfigParamsTypeEnum(@JsonValue val value: String
     }
 }
 
-/**
- * Typed representation of the `BetaDeleteExternalKeyResponse` API schema.
- */
 data class BetaDeleteExternalKeyResponse(
     /**
      * ID of the deleted External Key.
      */
     val id: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaDeleteExternalKeyResponseTypeEnum
 ) : SdkResource()
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaDeleteExternalKeyResponseTypeEnum(@JsonValue val value: String) {
     EXTERNAL_KEY_DELETED("external_key_deleted");
 
@@ -173,9 +148,6 @@ data class BetaExternalKeyUpdateParams(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Optional `string` value serialized in the `geo` wire field.
- */
 enum class BetaExternalKeyUpdateParamsGeoUsEnum(@JsonValue val value: String) {
     US("us");
 
@@ -214,27 +186,18 @@ sealed interface BetaExternalKeyUpdateParamsProviderConfig {
     }
 }
 
-/**
- * Typed representation of the `BetaGcpExternalKeyConfig` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaGcpExternalKeyConfig(
     /**
      * Full resource name of the Cloud KMS key.
      */
     @JsonProperty("key_name") val keyName: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaGcpExternalKeyConfigTypeEnum
 ) : SdkResource(),
 BetaExternalKeyProviderConfig,
 BetaExternalKeyCreateParamsProviderConfig,
 BetaExternalKeyUpdateParamsProviderConfig
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaGcpExternalKeyConfigTypeEnum(@JsonValue val value: String) {
     GCP("gcp");
 

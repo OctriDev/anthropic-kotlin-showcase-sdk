@@ -12,24 +12,14 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Typed representation of the `BetaAttachedAttachment` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaAttachedAttachment(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaAttachedAttachmentTypeEnum
 ) : SdkResource(), BetaExternalKeyAttachment
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaAttachedAttachmentTypeEnum(@JsonValue val value: String) {
     ATTACHED("attached");
 
@@ -43,9 +33,6 @@ enum class BetaAttachedAttachmentTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaAzureExternalKeyConfig` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaAzureExternalKeyConfig(
     /**
@@ -56,9 +43,6 @@ data class BetaAzureExternalKeyConfig(
      * Azure AD tenant ID.
      */
     @JsonProperty("tenant_id") val tenantId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaAzureExternalKeyConfigTypeEnum,
     /**
      * Key Vault data-plane URI — `{vault-name}.vault.azure.net` or `{hsm-name}.managedhsm.azure.net`.
@@ -71,9 +55,6 @@ data class BetaAzureExternalKeyConfig(
     @JsonProperty("client_id") val clientId: String? = null
 ) : SdkResource(), BetaExternalKeyProviderConfig
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaAzureExternalKeyConfigTypeEnum(@JsonValue val value: String) {
     AZURE("azure");
 
@@ -99,9 +80,6 @@ data class BetaExternalKey(
      * the encryption path; an `unattached` config is inert and can be deleted.
      */
     val attachment: BetaExternalKeyAttachment,
-    /**
-     * Required `date-time`-formatted value serialized in the `created_at` wire field.
-     */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     /**
      * Human-friendly display name. Null if none was set.
@@ -120,19 +98,10 @@ data class BetaExternalKey(
      * KMS provider identity and auth coordinates.
      */
     @JsonProperty("provider_config") val providerConfig: BetaExternalKeyProviderConfig,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaExternalKeyTypeEnum,
-    /**
-     * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-     */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime
 ) : SdkResource()
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaExternalKeyTypeEnum(@JsonValue val value: String) {
     EXTERNAL_KEY("external_key");
 
@@ -197,20 +166,11 @@ sealed interface BetaExternalKeyProviderConfig {
     }
 }
 
-/**
- * Typed representation of the `BetaUnattachedAttachment` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaUnattachedAttachment(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaUnattachedAttachmentTypeEnum
 ) : SdkResource(), BetaExternalKeyAttachment
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaUnattachedAttachmentTypeEnum(@JsonValue val value: String) {
     UNATTACHED("unattached");
 

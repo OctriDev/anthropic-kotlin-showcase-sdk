@@ -12,13 +12,9 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Typed representation of the `BetaApiKey` API schema.
- */
 data class BetaApiKey(
     /**
      * RFC 3339 datetime string indicating when the API Key was created.
@@ -110,9 +106,6 @@ enum class BetaApiKeyTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaApiKeyOrganizationScope` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaApiKeyOrganizationScope(
     /**
@@ -190,9 +183,6 @@ sealed interface BetaApiKeyScope {
     }
 }
 
-/**
- * Typed representation of the `BetaApiKeyServiceAccountActor` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaApiKeyServiceAccountActor(
     /**
@@ -221,9 +211,6 @@ enum class BetaApiKeyServiceAccountActorTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaApiKeyUserActor` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaApiKeyUserActor(
     /**
@@ -252,9 +239,6 @@ enum class BetaApiKeyUserActorTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaApiKeyWorkspaceScope` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaApiKeyWorkspaceScope(
     /**

@@ -9,15 +9,11 @@ import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
 import java.time.OffsetDateTime
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaDeletedSkill` API schema.
- */
 data class BetaDeletedSkill(
     /**
      * Unique identifier for the skill. The format and length of IDs may change over time.
@@ -45,9 +41,6 @@ enum class BetaDeletedSkillTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `Body_create_skill_v1_skills_post` API schema.
- */
 data class BodyCreateSkillV1SkillsPost(
     /**
      * Files to upload for the skill. All files must be in the same top-level directory and must include a SKILL.md file
@@ -67,9 +60,6 @@ data class BodyCreateSkillV1SkillsPost(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Typed representation of the `DeletedSkill` API schema.
- */
 data class DeletedSkill(
     /**
      * Unique identifier for the skill. The format and length of IDs may change over time.
@@ -97,9 +87,6 @@ enum class DeletedSkillTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `ListSkillsResponse` API schema.
- */
 data class ListSkillsResponse(
     /**
      * List of skills.
@@ -112,9 +99,6 @@ data class ListSkillsResponse(
     @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
 ) : SdkResource()
 
-/**
- * Typed representation of the `Skill` API schema.
- */
 data class Skill(
     /**
      * ISO 8601 timestamp of when the skill was created.
@@ -166,9 +150,6 @@ enum class SkillTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `SkillSource` API schema.
- */
 data class SkillSource(
     /**
      * Where the Skill comes from. Possible values: * `"custom"`: authored by the platform user; private to their

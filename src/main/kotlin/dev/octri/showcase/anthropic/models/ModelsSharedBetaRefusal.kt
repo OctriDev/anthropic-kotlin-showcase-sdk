@@ -7,7 +7,6 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 
 /**
@@ -45,15 +44,9 @@ data class BetaRefusalStopDetails(
      * directly. Null otherwise.
      */
     @get:JsonInclude @JsonProperty("recommended_model") val recommendedModel: String?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaRefusalStopDetailsTypeEnum
 ) : SdkResource()
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaRefusalStopDetailsTypeEnum(@JsonValue val value: String) {
     REFUSAL("refusal");
 

@@ -3,6 +3,12 @@
 
 package dev.octri.showcase.anthropic.methods.beta
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaManagedAgentsAgentUnionParams
@@ -15,14 +21,8 @@ import dev.octri.showcase.anthropic.models.BetaManagedAgentsListDeploymentsData
 import dev.octri.showcase.anthropic.models.BetaManagedAgentsScheduleParams
 import dev.octri.showcase.anthropic.models.BetaManagedAgentsSessionResourceParams
 import dev.octri.showcase.anthropic.models.BetaTimestamp
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object BetaDeployments {
 
@@ -94,7 +94,6 @@ object BetaDeployments {
         ).data
     }
 
-
     /** [createBetaDeployments], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun createBetaDeploymentsWithRawResponse(
         clientConfig: ClientConfig,
@@ -160,11 +159,6 @@ object BetaDeployments {
         )
     }
 
-
-
-
-
-
     /**
      * Lists deployments in the selected Workspace, with optional filters for agent, lifecycle status, creation time,
      * and archived status. Use `page` to paginate and `limit` to control page size; do not combine `status` with
@@ -216,7 +210,6 @@ object BetaDeployments {
         ).data
     }
 
-
     /** [listBetaDeployments], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun listBetaDeploymentsWithRawResponse(
         clientConfig: ClientConfig,
@@ -233,54 +226,52 @@ object BetaDeployments {
     ): SdkResponse<BetaManagedAgentsListDeploymentsData> {
         if (createdAtGte != null) {
             Validation.validateDateTime("created_at[gte]", createdAtGte)
-}
+        }
 
         if (createdAtLte != null) {
             Validation.validateDateTime("created_at[lte]", createdAtLte)
-}
+        }
 
-        return SdkClient.request<BetaManagedAgentsListDeploymentsData>(SdkClient.RequestSpec(
-            "GET",
-            "/v1/deployments?beta=true",
-            config = clientConfig,
-            query = mapOf(
-                "limit" to SdkClient.queryValue(limit),
-                "page" to SdkClient.queryValue(page),
-                "agent_id" to SdkClient.queryValue(agentId),
-                "status" to SdkClient.queryValue(status),
-                "created_at[gte]" to
-            SdkClient.queryValue(createdAtGte, format = "date-time"), "created_at[lte]" to
-            SdkClient.queryValue(createdAtLte, format = "date-time"),
-            "include_archived" to SdkClient.queryValue(includeArchived)),
-            operationId = "listBetaDeployments",
-            extraHeaders = SdkClient.headers(
-                "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-                "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-            ),
-            options = options,
-            errors = mapOf(
-                "400" to BetaErrorResponse::class.java,
-                "401" to BetaErrorResponse::class.java,
-                "403" to BetaErrorResponse::class.java,
-                "404" to BetaErrorResponse::class.java,
-                "408" to BetaErrorResponse::class.java,
-                "409" to BetaErrorResponse::class.java,
-                "412" to BetaErrorResponse::class.java,
-                "413" to BetaErrorResponse::class.java,
-                "429" to BetaErrorResponse::class.java,
-                "431" to BetaErrorResponse::class.java,
-                "499" to BetaErrorResponse::class.java,
-                "500" to BetaErrorResponse::class.java,
-                "501" to BetaErrorResponse::class.java,
-                "503" to BetaErrorResponse::class.java,
-                "504" to BetaErrorResponse::class.java
-            )))
+        return SdkClient.request<BetaManagedAgentsListDeploymentsData>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/deployments?beta=true",
+                config = clientConfig,
+                query = mapOf(
+                    "limit" to SdkClient.queryValue(limit),
+                    "page" to SdkClient.queryValue(page),
+                    "agent_id" to SdkClient.queryValue(agentId),
+                    "status" to SdkClient.queryValue(status),
+                    "created_at[gte]" to
+                            SdkClient.queryValue(createdAtGte, format = "date-time"), "created_at[lte]" to
+                            SdkClient.queryValue(createdAtLte, format = "date-time"),
+                            "include_archived" to SdkClient.queryValue(includeArchived)),
+                operationId = "listBetaDeployments",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Lists deployments in the selected Workspace, with optional filters for agent, lifecycle status, creation time,
@@ -368,8 +359,6 @@ object BetaDeployments {
         Triple(answer, found, next)
     }
 
-
-
     /**
      * Retrieves a deployment by its identifier, including its agent and environment references, configuration,
      * schedule, and current status. Use this operation to inspect a deployment's settings and whether it is active or
@@ -398,7 +387,6 @@ object BetaDeployments {
         ).data
     }
 
-
     /**
      * [retrieveBetaDeployments], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
      */
@@ -409,38 +397,38 @@ object BetaDeployments {
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaManagedAgentsDeployment> {
-        return SdkClient.request<BetaManagedAgentsDeployment>(SdkClient.RequestSpec("GET", "/v1/deployments" +
-"/${SdkClient.encodePathSegment(deploymentId, name = "deployment_id")}?beta=true",
-config = clientConfig,
-operationId = "retrieveBetaDeployments",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaManagedAgentsDeployment>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/deployments" +
+                    "/${SdkClient.encodePathSegment(deploymentId, name = "deployment_id")}?beta=true",
+                config = clientConfig,
+                operationId = "retrieveBetaDeployments",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Updates a deployment's configuration while preserving any fields you omit. Use the body to change the agent,
@@ -515,7 +503,6 @@ errors = mapOf(
         ).data
     }
 
-
     /** [updateBetaDeployments], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun updateBetaDeploymentsWithRawResponse(
         clientConfig: ClientConfig,
@@ -536,56 +523,56 @@ errors = mapOf(
     ): SdkResponse<BetaManagedAgentsDeployment> {
         if (name != null) {
             Validation.validateLength("name", name, Validation.LengthOpts(max = 256))
-}
+        }
 
         if (environmentId != null) {
             Validation.validateLength("environment_id", environmentId, Validation.LengthOpts(max = 128))
-}
+        }
 
-        return SdkClient.request<BetaManagedAgentsDeployment>(SdkClient.RequestSpec("POST", "/v1/deployments" +
-"/${SdkClient.encodePathSegment(deploymentId, name = "deployment_id")}?beta=true",
-config = clientConfig,
-body = SdkClient.bodyMap(
-    "name" to SdkClient.omitIfNull(name),
-    "description" to SdkClient.omitIfNull(description),
-    "agent" to SdkClient.omitIfNull(agent),
-    "environment_id" to SdkClient.omitIfNull(environmentId),
-    "vault_ids" to SdkClient.omitIfNull(vaultIds),
-    "initial_events" to SdkClient.omitIfNull(initialEvents),
-    "resources" to SdkClient.omitIfNull(resources),
-    "metadata" to SdkClient.omitIfNull(metadata),
-    "schedule" to SdkClient.omitIfNull(schedule),
-    "budget" to SdkClient.omitIfNull(budget)
-),
-operationId = "updateBetaDeployments",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaManagedAgentsDeployment>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/deployments" +
+                    "/${SdkClient.encodePathSegment(deploymentId, name = "deployment_id")}?beta=true",
+                config = clientConfig,
+                body = SdkClient.bodyMap(
+                    "name" to SdkClient.omitIfNull(name),
+                    "description" to SdkClient.omitIfNull(description),
+                    "agent" to SdkClient.omitIfNull(agent),
+                    "environment_id" to SdkClient.omitIfNull(environmentId),
+                    "vault_ids" to SdkClient.omitIfNull(vaultIds),
+                    "initial_events" to SdkClient.omitIfNull(initialEvents),
+                    "resources" to SdkClient.omitIfNull(resources),
+                    "metadata" to SdkClient.omitIfNull(metadata),
+                    "schedule" to SdkClient.omitIfNull(schedule),
+                    "budget" to SdkClient.omitIfNull(budget)
+                ),
+                operationId = "updateBetaDeployments",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Archives a deployment so you can remove it from active management while retaining its record. Use `deployment_id`
@@ -615,7 +602,6 @@ errors = mapOf(
         ).data
     }
 
-
     /** [archiveBetaDeployments], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun archiveBetaDeploymentsWithRawResponse(
         clientConfig: ClientConfig,
@@ -624,39 +610,39 @@ errors = mapOf(
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaManagedAgentsDeployment> {
-        return SdkClient.request<BetaManagedAgentsDeployment>(SdkClient.RequestSpec("POST", "/v1/deployments" +
-"/${SdkClient.encodePathSegment(deploymentId, name = "deployment_id")}" +
-"/archive?beta=true",
-config = clientConfig,
-operationId = "archiveBetaDeployments",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaManagedAgentsDeployment>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/deployments" +
+                    "/${SdkClient.encodePathSegment(deploymentId, name = "deployment_id")}" +
+                    "/archive?beta=true",
+                config = clientConfig,
+                operationId = "archiveBetaDeployments",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Pauses a deployment to stop it from running until it is unpaused. Use `deployment_id` to select the deployment
@@ -686,7 +672,6 @@ errors = mapOf(
         ).data
     }
 
-
     /** [pauseBetaDeployments], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun pauseBetaDeploymentsWithRawResponse(
         clientConfig: ClientConfig,
@@ -695,39 +680,39 @@ errors = mapOf(
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaManagedAgentsDeployment> {
-        return SdkClient.request<BetaManagedAgentsDeployment>(SdkClient.RequestSpec("POST", "/v1/deployments" +
-"/${SdkClient.encodePathSegment(deploymentId, name = "deployment_id")}" +
-"/pause?beta=true",
-config = clientConfig,
-operationId = "pauseBetaDeployments",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaManagedAgentsDeployment>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/deployments" +
+                    "/${SdkClient.encodePathSegment(deploymentId, name = "deployment_id")}" +
+                    "/pause?beta=true",
+                config = clientConfig,
+                operationId = "pauseBetaDeployments",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Unpauses a deployment so it can run again. Use `deployment_id` to select the deployment whose execution you want
@@ -756,7 +741,6 @@ errors = mapOf(
         ).data
     }
 
-
     /** [unpauseBetaDeployments], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun unpauseBetaDeploymentsWithRawResponse(
         clientConfig: ClientConfig,
@@ -765,39 +749,39 @@ errors = mapOf(
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaManagedAgentsDeployment> {
-        return SdkClient.request<BetaManagedAgentsDeployment>(SdkClient.RequestSpec("POST", "/v1/deployments" +
-"/${SdkClient.encodePathSegment(deploymentId, name = "deployment_id")}" +
-"/unpause?beta=true",
-config = clientConfig,
-operationId = "unpauseBetaDeployments",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaManagedAgentsDeployment>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/deployments" +
+                    "/${SdkClient.encodePathSegment(deploymentId, name = "deployment_id")}" +
+                    "/unpause?beta=true",
+                config = clientConfig,
+                operationId = "unpauseBetaDeployments",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Triggers an immediate run of a deployment and records the attempt as an append-only deployment run. Use
@@ -827,7 +811,6 @@ errors = mapOf(
         ).data
     }
 
-
     /** [runBetaDeployments], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun runBetaDeploymentsWithRawResponse(
         clientConfig: ClientConfig,
@@ -836,39 +819,38 @@ errors = mapOf(
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaManagedAgentsDeploymentRun> {
-        return SdkClient.request<BetaManagedAgentsDeploymentRun>(SdkClient.RequestSpec("POST", "/v1/deployments" +
-"/${SdkClient.encodePathSegment(deploymentId, name = "deployment_id")}" +
-"/run?beta=true",
-config = clientConfig,
-operationId = "runBetaDeployments",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaManagedAgentsDeploymentRun>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/deployments" +
+                    "/${SdkClient.encodePathSegment(deploymentId, name = "deployment_id")}" +
+                    "/run?beta=true",
+                config = clientConfig,
+                operationId = "runBetaDeployments",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
-
 
 }

@@ -7,7 +7,6 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 
 /**
@@ -44,9 +43,6 @@ enum class BetaAnalyticsUserTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaAnalyticsUserActor` API schema.
- */
 data class BetaAnalyticsUserActor(
     /**
      * True when the account has been deleted, or when the user is no longer a member of the organization or its

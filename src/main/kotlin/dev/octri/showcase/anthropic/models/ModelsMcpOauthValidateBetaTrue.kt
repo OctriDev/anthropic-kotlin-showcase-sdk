@@ -7,16 +7,12 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 
 /**
  * Result of live-probing a credential against its configured MCP server.
  */
 data class BetaManagedAgentsCredentialValidation(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsCredentialValidationTypeEnum,
     /**
      * Unique identifier of the credential that was validated.
@@ -48,9 +44,6 @@ data class BetaManagedAgentsCredentialValidation(
     @get:JsonInclude val refresh: BetaManagedAgentsRefreshObject?
 ) : SdkResource()
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 class BetaManagedAgentsCredentialValidationTypeEnum private constructor(
     @get:JsonValue val value: String,
 ) {

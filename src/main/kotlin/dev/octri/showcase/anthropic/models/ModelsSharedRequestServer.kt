@@ -11,7 +11,6 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
 /**
@@ -19,9 +18,6 @@ import dev.octri.showcase.anthropic.SdkResource
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class DirectCaller(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: DirectCallerTypeEnum
 ) : SdkResource(),
 ResponseToolUseBlockCaller,
@@ -33,9 +29,6 @@ RequestServerToolUseBlockCaller,
 RequestWebSearchToolResultBlockCaller,
 RequestWebFetchToolResultBlockCaller
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class DirectCallerTypeEnum(@JsonValue val value: String) {
     DIRECT("direct");
 
@@ -49,9 +42,6 @@ enum class DirectCallerTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Optional API value serialized in the `caller` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -79,13 +69,7 @@ sealed interface RequestServerToolUseBlockCaller {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ServerToolCaller(
-    /**
-     * Required `string` value serialized in the `tool_id` wire field.
-     */
     @JsonProperty("tool_id") val toolId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: ServerToolCallerTypeEnum
 ) : SdkResource(),
 ResponseToolUseBlockCaller,
@@ -97,9 +81,6 @@ RequestServerToolUseBlockCaller,
 RequestWebSearchToolResultBlockCaller,
 RequestWebFetchToolResultBlockCaller
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class ServerToolCallerTypeEnum(@JsonValue val value: String) {
     CODE_EXECUTION_20250825("code_execution_20250825");
 
@@ -113,18 +94,9 @@ enum class ServerToolCallerTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `ServerToolCaller_20260120` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ServerToolCaller20260120(
-    /**
-     * Required `string` value serialized in the `tool_id` wire field.
-     */
     @JsonProperty("tool_id") val toolId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: ServerToolCaller20260120TypeEnum
 ) : SdkResource(),
 ResponseToolUseBlockCaller,
@@ -136,9 +108,6 @@ RequestServerToolUseBlockCaller,
 RequestWebSearchToolResultBlockCaller,
 RequestWebFetchToolResultBlockCaller
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class ServerToolCaller20260120TypeEnum(@JsonValue val value: String) {
     CODE_EXECUTION_20260120("code_execution_20260120");
 

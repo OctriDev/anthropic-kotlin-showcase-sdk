@@ -13,10 +13,9 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
  * Network configuration policy.
@@ -165,9 +164,6 @@ data class BetaUnrestrictedNetwork(
     val type: BetaUnrestrictedNetworkTypeEnum
 ) : SdkResource(), BetaCloudConfigNetworking, BetaCloudConfigParamsNetworking
 
-/**
- * Required `string` value serialized in the `allowed_inference_geos` wire field.
- */
 enum class Unrestricted(@JsonValue val value: String) {
     UNRESTRICTED("unrestricted");
 

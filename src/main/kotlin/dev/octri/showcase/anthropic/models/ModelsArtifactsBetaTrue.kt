@@ -5,7 +5,6 @@ package dev.octri.showcase.anthropic.models
 
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
-
 import dev.octri.showcase.anthropic.SdkResource
 
 /**
@@ -69,9 +68,6 @@ data class BetaAnalyticsArtifactActivity(
  * multiply the cube and paginate like the other analytics list endpoints.
  */
 data class BetaAnalyticsArtifactsResponse(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
     val data: List<BetaAnalyticsArtifactActivity>,
     /**
      * Cursor for the next page of a grouped query; always null for the ungrouped artifact-type cube, which is returned

@@ -3,6 +3,12 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.BetaDeleteExternalKeyResponse
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaExternalKey
@@ -11,14 +17,8 @@ import dev.octri.showcase.anthropic.models.BetaExternalKeyCreateParamsProviderCo
 import dev.octri.showcase.anthropic.models.BetaExternalKeyListResponse
 import dev.octri.showcase.anthropic.models.BetaExternalKeyUpdateParamsProviderConfig
 import dev.octri.showcase.anthropic.models.BetaValidateExternalKeyResponse
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object BetaOrganizationsExternalKeys {
 
@@ -44,7 +44,6 @@ object BetaOrganizationsExternalKeys {
             options
         ).data
     }
-
 
     /**
      * [createBetaOrganizationsExternalKeys], returning the [SdkResponse] envelope: status code, headers, request ID and
@@ -91,11 +90,6 @@ object BetaOrganizationsExternalKeys {
         )
     }
 
-
-
-
-
-
     /**
      * List external key configs in the caller's organization. Results are ordered by creation time (newest first). Use
      * the `next_page` cursor from the response to fetch subsequent pages.
@@ -112,7 +106,6 @@ object BetaOrganizationsExternalKeys {
         return listBetaOrganizationsExternalKeysWithRawResponse(clientConfig, limit, page, options).data
     }
 
-
     /**
      * [listBetaOrganizationsExternalKeys], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -125,7 +118,7 @@ object BetaOrganizationsExternalKeys {
     ): SdkResponse<BetaExternalKeyListResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
-}
+        }
 
         return SdkClient.request<BetaExternalKeyListResponse>(
             SdkClient.RequestSpec(
@@ -157,11 +150,6 @@ object BetaOrganizationsExternalKeys {
         )
     }
 
-
-
-
-
-
     /**
      * List external key configs in the caller's organization. Results are ordered by creation time (newest first). Use
      * the `next_page` cursor from the response to fetch subsequent pages.
@@ -191,8 +179,6 @@ object BetaOrganizationsExternalKeys {
         Triple(answer, found, next)
     }
 
-
-
     /**
      * Retrieve a single external key config in the caller's organization by ID.
      *
@@ -206,7 +192,6 @@ object BetaOrganizationsExternalKeys {
         return retrieveBetaOrganizationsExternalKeysWithRawResponse(clientConfig, externalKeyId, options).data
     }
 
-
     /**
      * [retrieveBetaOrganizationsExternalKeys], returning the [SdkResponse] envelope: status code, headers, request ID
      * and latency.
@@ -218,35 +203,35 @@ object BetaOrganizationsExternalKeys {
     ): SdkResponse<BetaExternalKey> {
         Validation.validateLength("external_key_id", externalKeyId, Validation.LengthOpts(max = 2048))
 
-        return SdkClient.request<BetaExternalKey>(SdkClient.RequestSpec("GET", "/v1/organizations/external_keys" +
-"/${SdkClient.encodePathSegment(externalKeyId, name = "external_key_id")}?beta=true",
-config = clientConfig,
-operationId = "retrieveBetaOrganizationsExternalKeys",
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaExternalKey>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/organizations/external_keys" +
+                    "/${SdkClient.encodePathSegment(externalKeyId, name = "external_key_id")}?beta=true",
+                config = clientConfig,
+                operationId = "retrieveBetaOrganizationsExternalKeys",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Partially update an external key config. Omitted fields are left unchanged. `display_name` is always editable.
@@ -276,7 +261,6 @@ errors = mapOf(
         ).data
     }
 
-
     /**
      * [updateBetaOrganizationsExternalKeys], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -291,40 +275,40 @@ errors = mapOf(
     ): SdkResponse<BetaExternalKey> {
         Validation.validateLength("external_key_id", externalKeyId, Validation.LengthOpts(max = 2048))
 
-        return SdkClient.request<BetaExternalKey>(SdkClient.RequestSpec("POST", "/v1/organizations/external_keys" +
-"/${SdkClient.encodePathSegment(externalKeyId, name = "external_key_id")}?beta=true",
-config = clientConfig,
-body = SdkClient.bodyMap(
-    "display_name" to SdkClient.omitIfNull(displayName),
-    "geo" to SdkClient.omitIfNull(geo),
-    "provider_config" to SdkClient.omitIfNull(providerConfig)
-),
-operationId = "updateBetaOrganizationsExternalKeys",
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaExternalKey>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/organizations/external_keys" +
+                    "/${SdkClient.encodePathSegment(externalKeyId, name = "external_key_id")}?beta=true",
+                config = clientConfig,
+                body = SdkClient.bodyMap(
+                    "display_name" to SdkClient.omitIfNull(displayName),
+                    "geo" to SdkClient.omitIfNull(geo),
+                    "provider_config" to SdkClient.omitIfNull(providerConfig)
+                ),
+                operationId = "updateBetaOrganizationsExternalKeys",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Delete an external key config. The request is rejected if any workspace still references this config.
@@ -339,7 +323,6 @@ errors = mapOf(
         return deleteBetaOrganizationsExternalKeysWithRawResponse(clientConfig, externalKeyId, options).data
     }
 
-
     /**
      * [deleteBetaOrganizationsExternalKeys], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -351,37 +334,35 @@ errors = mapOf(
     ): SdkResponse<BetaDeleteExternalKeyResponse> {
         Validation.validateLength("external_key_id", externalKeyId, Validation.LengthOpts(max = 2048))
 
-        return SdkClient.request<BetaDeleteExternalKeyResponse>(SdkClient.RequestSpec(
-            "DELETE",
-            "/v1/organizations/external_keys" +
-    "/${SdkClient.encodePathSegment(externalKeyId, name = "external_key_id")}?beta=true",
-    config = clientConfig,
-    operationId = "deleteBetaOrganizationsExternalKeys",
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java,
-        "529" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaDeleteExternalKeyResponse>(
+            SdkClient.RequestSpec(
+                "DELETE",
+                "/v1/organizations/external_keys" +
+                    "/${SdkClient.encodePathSegment(externalKeyId, name = "external_key_id")}?beta=true",
+                config = clientConfig,
+                operationId = "deleteBetaOrganizationsExternalKeys",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Validate an external key config against the customer's KMS. Anthropic performs an encrypt/decrypt roundtrip
@@ -398,7 +379,6 @@ errors = mapOf(
         return validateBetaOrganizationsExternalKeysWithRawResponse(clientConfig, externalKeyId, options).data
     }
 
-
     /**
      * [validateBetaOrganizationsExternalKeys], returning the [SdkResponse] envelope: status code, headers, request ID
      * and latency.
@@ -410,38 +390,35 @@ errors = mapOf(
     ): SdkResponse<BetaValidateExternalKeyResponse> {
         Validation.validateLength("external_key_id", externalKeyId, Validation.LengthOpts(max = 2048))
 
-        return SdkClient.request<BetaValidateExternalKeyResponse>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/organizations/external_keys" +
-    "/${SdkClient.encodePathSegment(externalKeyId, name = "external_key_id")}" +
-    "/validate?beta=true",
-    config = clientConfig,
-    operationId = "validateBetaOrganizationsExternalKeys",
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java,
-        "529" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaValidateExternalKeyResponse>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/organizations/external_keys" +
+                    "/${SdkClient.encodePathSegment(externalKeyId, name = "external_key_id")}" +
+                    "/validate?beta=true",
+                config = clientConfig,
+                operationId = "validateBetaOrganizationsExternalKeys",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
-
 
 }

@@ -12,30 +12,14 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaErrorResponse` API schema.
- */
 data class BetaErrorResponse(
-    /**
-     * Required API value serialized in the `error` wire field.
-     */
     val error: BetaErrorResponseError,
-    /**
-     * Required `string` value serialized in the `request_id` wire field.
-     */
     @get:JsonInclude @JsonProperty("request_id") val requestId: String?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaErrorResponseTypeEnum
 ) : SdkResource(), dev.octri.showcase.anthropic.ErrorBody
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaErrorResponseTypeEnum(@JsonValue val value: String) {
     ERROR("error");
 
@@ -49,9 +33,6 @@ enum class BetaErrorResponseTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Required API value serialized in the `error` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",

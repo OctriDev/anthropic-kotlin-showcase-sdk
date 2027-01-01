@@ -11,12 +11,8 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaResponseClearThinking20251015Edit` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseClearThinking20251015Edit(
     /**
@@ -49,9 +45,6 @@ enum class BetaResponseClearThinking20251015EditTypeEnum(@JsonValue val value: S
     }
 }
 
-/**
- * Typed representation of the `BetaResponseClearToolUses20250919Edit` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseClearToolUses20250919Edit(
     /**
@@ -84,9 +77,6 @@ enum class BetaResponseClearToolUses20250919EditTypeEnum(@JsonValue val value: S
     }
 }
 
-/**
- * Typed representation of the `BetaResponseContextManagement` API schema.
- */
 data class BetaResponseContextManagement(
     /**
      * List of context management edits that were applied.
@@ -94,9 +84,6 @@ data class BetaResponseContextManagement(
     @JsonProperty("applied_edits") val appliedEdits: List<BetaResponseContextManagementAppliedEditsItem>
 ) : SdkResource()
 
-/**
- * Required API value serialized in the `applied_edits[]` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",

@@ -3,18 +3,18 @@
 
 package dev.octri.showcase.anthropic.methods.beta
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
 import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.models.BetaErrorResponse
 import dev.octri.showcase.anthropic.models.BetaListTunnelsResponse
 import dev.octri.showcase.anthropic.models.BetaTunnel
 import dev.octri.showcase.anthropic.models.BetaTunnelToken
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
 
 object BetaTunnels {
 
@@ -51,7 +51,6 @@ object BetaTunnels {
             options
         ).data
     }
-
 
     /** [createBetaTunnels], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun createBetaTunnelsWithRawResponse(
@@ -94,11 +93,6 @@ object BetaTunnels {
         )
     }
 
-
-
-
-
-
     /**
      * Lists tunnels in the selected Workspace, ordered from newest to oldest by creation time. Send the
      * `anthropic-beta` header with the research-preview value and use `limit` and `page` to paginate; archived tunnels
@@ -140,7 +134,6 @@ object BetaTunnels {
             options
         ).data
     }
-
 
     /** [listBetaTunnels], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun listBetaTunnelsWithRawResponse(
@@ -188,11 +181,6 @@ object BetaTunnels {
             )
         )
     }
-
-
-
-
-
 
     /**
      * Lists tunnels in the selected Workspace, ordered from newest to oldest by creation time. Send the
@@ -262,8 +250,6 @@ object BetaTunnels {
         Triple(answer, found, next)
     }
 
-
-
     /**
      * Retrieves a tunnel by its ID. Use `tunnel_id` to identify the tunnel and send the `anthropic-beta` header with
      * the research-preview value. The Tunnels API is in research preview and may change without a deprecation period.
@@ -295,7 +281,6 @@ object BetaTunnels {
         ).data
     }
 
-
     /** [retrieveBetaTunnels], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun retrieveBetaTunnelsWithRawResponse(
         clientConfig: ClientConfig,
@@ -304,38 +289,38 @@ object BetaTunnels {
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaTunnel> {
-        return SdkClient.request<BetaTunnel>(SdkClient.RequestSpec("GET", "/v1/tunnels" +
-"/${SdkClient.encodePathSegment(tunnelId, name = "tunnel_id")}?beta=true",
-config = clientConfig,
-operationId = "retrieveBetaTunnels",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaTunnel>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/tunnels" +
+                    "/${SdkClient.encodePathSegment(tunnelId, name = "tunnel_id")}?beta=true",
+                config = clientConfig,
+                operationId = "retrieveBetaTunnels",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Archives a tunnel and returns its updated record. Archiving is irreversible: it also archives every non-archived
@@ -372,7 +357,6 @@ errors = mapOf(
         ).data
     }
 
-
     /** [archiveBetaTunnels], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun archiveBetaTunnelsWithRawResponse(
         clientConfig: ClientConfig,
@@ -381,40 +365,38 @@ errors = mapOf(
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaTunnel> {
-        return SdkClient.request<BetaTunnel>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/tunnels/${SdkClient.encodePathSegment(tunnelId, name = "tunnel_id")}" +
-    "/archive?beta=true",
-    config = clientConfig,
-    operationId = "archiveBetaTunnels",
-    extraHeaders = SdkClient.headers(
-        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-        "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-    ),
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaTunnel>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/tunnels/${SdkClient.encodePathSegment(tunnelId, name = "tunnel_id")}" +
+                    "/archive?beta=true",
+                config = clientConfig,
+                operationId = "archiveBetaTunnels",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Reveals the connector token for a tunnel and returns its stable identifier and token value. Use this operation
@@ -450,7 +432,6 @@ errors = mapOf(
         ).data
     }
 
-
     /** [revealBetaTunnelsToken], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun revealBetaTunnelsTokenWithRawResponse(
         clientConfig: ClientConfig,
@@ -459,40 +440,38 @@ errors = mapOf(
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaTunnelToken> {
-        return SdkClient.request<BetaTunnelToken>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/tunnels/${SdkClient.encodePathSegment(tunnelId, name = "tunnel_id")}" +
-    "/reveal_token?beta=true",
-    config = clientConfig,
-    operationId = "revealBetaTunnelsToken",
-    extraHeaders = SdkClient.headers(
-        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-        "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-    ),
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaTunnelToken>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/tunnels/${SdkClient.encodePathSegment(tunnelId, name = "tunnel_id")}" +
+                    "/reveal_token?beta=true",
+                config = clientConfig,
+                operationId = "revealBetaTunnelsToken",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Rotates a tunnel's connector token and returns the new token value. Rotation invalidates the previous token for
@@ -531,7 +510,6 @@ errors = mapOf(
         ).data
     }
 
-
     /** [rotateBetaTunnelsToken], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun rotateBetaTunnelsTokenWithRawResponse(
         clientConfig: ClientConfig,
@@ -541,41 +519,38 @@ errors = mapOf(
         reason: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaTunnelToken> {
-        return SdkClient.request<BetaTunnelToken>(SdkClient.RequestSpec(
-            "POST",
-            "/v1/tunnels/${SdkClient.encodePathSegment(tunnelId, name = "tunnel_id")}" +
-    "/rotate_token?beta=true",
-    config = clientConfig,
-    body = SdkClient.bodyMap("reason" to SdkClient.omitIfNull(reason)),
-    operationId = "rotateBetaTunnelsToken",
-    extraHeaders = SdkClient.headers(
-        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-        "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-    ),
-    options = options,
-    errors = mapOf(
-        "400" to BetaErrorResponse::class.java,
-        "401" to BetaErrorResponse::class.java,
-        "403" to BetaErrorResponse::class.java,
-        "404" to BetaErrorResponse::class.java,
-        "408" to BetaErrorResponse::class.java,
-        "409" to BetaErrorResponse::class.java,
-        "412" to BetaErrorResponse::class.java,
-        "413" to BetaErrorResponse::class.java,
-        "429" to BetaErrorResponse::class.java,
-        "431" to BetaErrorResponse::class.java,
-        "499" to BetaErrorResponse::class.java,
-        "500" to BetaErrorResponse::class.java,
-        "501" to BetaErrorResponse::class.java,
-        "503" to BetaErrorResponse::class.java,
-        "504" to BetaErrorResponse::class.java
-    )))
+        return SdkClient.request<BetaTunnelToken>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/tunnels/${SdkClient.encodePathSegment(tunnelId, name = "tunnel_id")}" +
+                    "/rotate_token?beta=true",
+                config = clientConfig,
+                body = SdkClient.bodyMap("reason" to SdkClient.omitIfNull(reason)),
+                operationId = "rotateBetaTunnelsToken",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
-
 
 }

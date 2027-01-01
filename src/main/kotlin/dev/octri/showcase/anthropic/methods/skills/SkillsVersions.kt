@@ -4,16 +4,16 @@
 package dev.octri.showcase.anthropic.methods.skills
 
 import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
 import dev.octri.showcase.anthropic.models.DeletedSkillVersion
 import dev.octri.showcase.anthropic.models.ErrorResponse
 import dev.octri.showcase.anthropic.models.ListSkillVersionsResponse
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
-import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
-import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
 import dev.octri.showcase.anthropic.models.SkillVersion
+import dev.octri.showcase.anthropic.sdkItems
+import dev.octri.showcase.anthropic.sdkPages
 
 object SkillsVersions {
 
@@ -42,7 +42,6 @@ object SkillsVersions {
     ): SkillVersion {
         return createSkillsVersionsWithRawResponse(clientConfig, skillId, files, anthropicWorkspaceId, options).data
     }
-
 
     /** [createSkillsVersions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun createSkillsVersionsWithRawResponse(
@@ -86,11 +85,6 @@ object SkillsVersions {
         )
     }
 
-
-
-
-
-
     /**
      * Lists versions of a specific skill. Use `page` to continue from the previous response's `next_page` token and
      * `limit` to control the number of results per page.
@@ -117,7 +111,6 @@ object SkillsVersions {
     ): ListSkillVersionsResponse {
         return listSkillsVersionsWithRawResponse(clientConfig, skillId, page, limit, anthropicWorkspaceId, options).data
     }
-
 
     /** [listSkillsVersions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun listSkillsVersionsWithRawResponse(
@@ -161,11 +154,6 @@ object SkillsVersions {
         )
     }
 
-
-
-
-
-
     /**
      * Lists versions of a specific skill. Use `page` to continue from the previous response's `next_page` token and
      * `limit` to control the number of results per page.
@@ -208,8 +196,6 @@ object SkillsVersions {
         Triple(answer, found, next)
     }
 
-
-
     /**
      * Retrieves a specific version of a skill. Use `version` to identify the version by its ID or request `latest` for
      * the skill's most recent version. With the `skills-2025-10-02` beta header, identify the version by its Unix epoch
@@ -237,7 +223,6 @@ object SkillsVersions {
         return retrieveSkillsVersionsWithRawResponse(clientConfig, skillId, version, anthropicWorkspaceId, options).data
     }
 
-
     /** [retrieveSkillsVersions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun retrieveSkillsVersionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -246,38 +231,38 @@ object SkillsVersions {
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<SkillVersion> {
-        return SdkClient.request<SkillVersion>(SdkClient.RequestSpec(
-            "GET",
-            "/v1/skills/${SdkClient.encodePathSegment(skillId, name = "skill_id")}/versions" +
-    "/${SdkClient.encodePathSegment(version, name = "version")}",
-    config = clientConfig,
-    operationId = "retrieveSkillsVersions",
-    extraHeaders = SdkClient.headers("anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)),
-    options = options,
-    errors = mapOf(
-        "400" to ErrorResponse::class.java,
-        "401" to ErrorResponse::class.java,
-        "403" to ErrorResponse::class.java,
-        "404" to ErrorResponse::class.java,
-        "408" to ErrorResponse::class.java,
-        "409" to ErrorResponse::class.java,
-        "412" to ErrorResponse::class.java,
-        "413" to ErrorResponse::class.java,
-        "429" to ErrorResponse::class.java,
-        "431" to ErrorResponse::class.java,
-        "499" to ErrorResponse::class.java,
-        "500" to ErrorResponse::class.java,
-        "501" to ErrorResponse::class.java,
-        "503" to ErrorResponse::class.java,
-        "504" to ErrorResponse::class.java,
-        "529" to ErrorResponse::class.java
-    )))
+        return SdkClient.request<SkillVersion>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/skills/${SdkClient.encodePathSegment(skillId, name = "skill_id")}/versions" +
+                    "/${SdkClient.encodePathSegment(version, name = "version")}",
+                config = clientConfig,
+                operationId = "retrieveSkillsVersions",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to ErrorResponse::class.java,
+                    "401" to ErrorResponse::class.java,
+                    "403" to ErrorResponse::class.java,
+                    "404" to ErrorResponse::class.java,
+                    "408" to ErrorResponse::class.java,
+                    "409" to ErrorResponse::class.java,
+                    "412" to ErrorResponse::class.java,
+                    "413" to ErrorResponse::class.java,
+                    "429" to ErrorResponse::class.java,
+                    "431" to ErrorResponse::class.java,
+                    "499" to ErrorResponse::class.java,
+                    "500" to ErrorResponse::class.java,
+                    "501" to ErrorResponse::class.java,
+                    "503" to ErrorResponse::class.java,
+                    "504" to ErrorResponse::class.java,
+                    "529" to ErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Deletes a specific version of a skill. Supply the skill and version identifiers to select the version to remove.
@@ -304,7 +289,6 @@ object SkillsVersions {
         return deleteSkillsVersionsWithRawResponse(clientConfig, skillId, version, anthropicWorkspaceId, options).data
     }
 
-
     /** [deleteSkillsVersions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun deleteSkillsVersionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -313,38 +297,37 @@ object SkillsVersions {
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<DeletedSkillVersion> {
-        return SdkClient.request<DeletedSkillVersion>(SdkClient.RequestSpec(
-            "DELETE",
-            "/v1/skills/${SdkClient.encodePathSegment(skillId, name = "skill_id")}/versions" +
-    "/${SdkClient.encodePathSegment(version, name = "version")}",
-    config = clientConfig,
-    operationId = "deleteSkillsVersions",
-    extraHeaders = SdkClient.headers("anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)),
-    options = options,
-    errors = mapOf(
-        "400" to ErrorResponse::class.java,
-        "401" to ErrorResponse::class.java,
-        "403" to ErrorResponse::class.java,
-        "404" to ErrorResponse::class.java,
-        "408" to ErrorResponse::class.java,
-        "409" to ErrorResponse::class.java,
-        "412" to ErrorResponse::class.java,
-        "413" to ErrorResponse::class.java,
-        "429" to ErrorResponse::class.java,
-        "431" to ErrorResponse::class.java,
-        "499" to ErrorResponse::class.java,
-        "500" to ErrorResponse::class.java,
-        "501" to ErrorResponse::class.java,
-        "503" to ErrorResponse::class.java,
-        "504" to ErrorResponse::class.java,
-        "529" to ErrorResponse::class.java
-    )))
+        return SdkClient.request<DeletedSkillVersion>(
+            SdkClient.RequestSpec(
+                "DELETE",
+                "/v1/skills/${SdkClient.encodePathSegment(skillId, name = "skill_id")}/versions" +
+                    "/${SdkClient.encodePathSegment(version, name = "version")}",
+                config = clientConfig,
+                operationId = "deleteSkillsVersions",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to ErrorResponse::class.java,
+                    "401" to ErrorResponse::class.java,
+                    "403" to ErrorResponse::class.java,
+                    "404" to ErrorResponse::class.java,
+                    "408" to ErrorResponse::class.java,
+                    "409" to ErrorResponse::class.java,
+                    "412" to ErrorResponse::class.java,
+                    "413" to ErrorResponse::class.java,
+                    "429" to ErrorResponse::class.java,
+                    "431" to ErrorResponse::class.java,
+                    "499" to ErrorResponse::class.java,
+                    "500" to ErrorResponse::class.java,
+                    "501" to ErrorResponse::class.java,
+                    "503" to ErrorResponse::class.java,
+                    "504" to ErrorResponse::class.java,
+                    "529" to ErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
-
 
 }

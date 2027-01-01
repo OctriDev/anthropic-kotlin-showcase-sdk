@@ -6,33 +6,6 @@ package dev.octri.showcase.anthropic.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-
-class RetrieveBetaOrganizationsAnalyticsCostReportGroupBy private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean =
-        other is RetrieveBetaOrganizationsAnalyticsCostReportGroupBy && value == other.value
-    override fun hashCode(): Int = value.hashCode()
-    override fun toString(): String = value
-
-    companion object {
-
-        @JvmField val CONTEXT_WINDOW = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("context_window")
-        @JvmField val COST_TYPE = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("cost_type")
-        @JvmField val INFERENCE_GEO = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("inference_geo")
-        @JvmField val MODEL = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("model")
-        @JvmField val PRODUCT = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("product")
-        @JvmField val RBAC_GROUP_ID = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("rbac_group_id")
-        @JvmField val SLACK_CHANNEL_ID = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("slack_channel_id")
-        @JvmField val SPEED = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("speed")
-        @JvmField val TOKEN_TYPE = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy("token_type")
-
-        @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RetrieveBetaOrganizationsAnalyticsCostReportGroupBy(value)
-    }
-}
-
-
 class RetrieveBetaOrganizationsAnalyticsCostReportSpeeds private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -50,7 +23,6 @@ class RetrieveBetaOrganizationsAnalyticsCostReportSpeeds private constructor(
         @JvmStatic fun fromValue(value: String) = RetrieveBetaOrganizationsAnalyticsCostReportSpeeds(value)
     }
 }
-
 
 /**
  * Time bucket granularity.
@@ -73,7 +45,6 @@ class RetrieveBetaOrganizationsAnalyticsUsageReportBucketWidth private construct
         @JvmStatic fun fromValue(value: String) = RetrieveBetaOrganizationsAnalyticsUsageReportBucketWidth(value)
     }
 }
-
 
 class RetrieveBetaOrganizationsAnalyticsUsageReportGroupBy private constructor(
     @get:JsonValue val value: String,
@@ -98,7 +69,6 @@ class RetrieveBetaOrganizationsAnalyticsUsageReportGroupBy private constructor(
     }
 }
 
-
 class RetrieveBetaOrganizationsAnalyticsUsageReportSpeeds private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -116,7 +86,6 @@ class RetrieveBetaOrganizationsAnalyticsUsageReportSpeeds private constructor(
         @JvmStatic fun fromValue(value: String) = RetrieveBetaOrganizationsAnalyticsUsageReportSpeeds(value)
     }
 }
-
 
 class RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy private constructor(
     @get:JsonValue val value: String,
@@ -143,7 +112,6 @@ class RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy private constructo
     }
 }
 
-
 class RetrieveBetaOrganizationsAnalyticsUserCostReportSpeeds private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -161,7 +129,6 @@ class RetrieveBetaOrganizationsAnalyticsUserCostReportSpeeds private constructor
         @JvmStatic fun fromValue(value: String) = RetrieveBetaOrganizationsAnalyticsUserCostReportSpeeds(value)
     }
 }
-
 
 class RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy private constructor(
     @get:JsonValue val value: String,
@@ -186,7 +153,6 @@ class RetrieveBetaOrganizationsAnalyticsUserUsageReportGroupBy private construct
     }
 }
 
-
 class RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -204,7 +170,6 @@ class RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds private constructo
         @JvmStatic fun fromValue(value: String) = RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds(value)
     }
 }
-
 
 class RetrieveBetaOrganizationsSpendLimitsEffectivePeriod private constructor(
     @get:JsonValue val value: String,

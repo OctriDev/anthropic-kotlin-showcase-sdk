@@ -10,27 +10,17 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonTypeInfo
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BashTool_20250124` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BashTool20250124(
     /**
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
      */
     val name: BashTool20250124NameEnum,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BashTool20250124TypeEnum,
-    /**
-     * Optional array value serialized in the `allowed_callers` wire field.
-     */
     @JsonProperty("allowed_callers") val allowedCallers: List<AllowedCaller>? = null,
     /**
      * Create a cache control breakpoint at this content block.
@@ -41,9 +31,6 @@ data class BashTool20250124(
      * tool search.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
-    /**
-     * Optional array value serialized in the `input_examples` wire field.
-     */
     @JsonProperty("input_examples") val inputExamples: List<Map<String, JsonValue>>? = null,
     /**
      * When true, guarantees schema validation on tool names and inputs
@@ -76,9 +63,6 @@ enum class BashTool20250124NameEnum(@com.fasterxml.jackson.annotation.JsonValue 
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BashTool20250124TypeEnum(@com.fasterxml.jackson.annotation.JsonValue val value: String) {
     BASH_20250124("bash_20250124");
 
@@ -123,9 +107,6 @@ class AllowedCaller private constructor(
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BrowserToolset20260801(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BrowserToolset20260801TypeEnum,
     /**
      * Create a cache control breakpoint at this content block.
@@ -147,9 +128,6 @@ CreateMessageParamsWithoutStreamToolsItem {
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BrowserToolset20260801TypeEnum(@com.fasterxml.jackson.annotation.JsonValue val value: String) {
     BROWSER_TOOLSET_20260801("browser_toolset_20260801");
 
@@ -163,22 +141,13 @@ enum class BrowserToolset20260801TypeEnum(@com.fasterxml.jackson.annotation.Json
     }
 }
 
-/**
- * Typed representation of the `CodeExecutionTool_20250522` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CodeExecutionTool20250522(
     /**
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
      */
     val name: CodeExecutionTool20250522NameEnum,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: CodeExecutionTool20250522TypeEnum,
-    /**
-     * Optional array value serialized in the `allowed_callers` wire field.
-     */
     @JsonProperty("allowed_callers") val allowedCallers: List<AllowedCaller>? = null,
     /**
      * Create a cache control breakpoint at this content block.
@@ -220,9 +189,6 @@ enum class CodeExecutionTool20250522NameEnum(@com.fasterxml.jackson.annotation.J
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class CodeExecutionTool20250522TypeEnum(@com.fasterxml.jackson.annotation.JsonValue val value: String) {
     CODE_EXECUTION_20250522("code_execution_20250522");
 
@@ -236,22 +202,13 @@ enum class CodeExecutionTool20250522TypeEnum(@com.fasterxml.jackson.annotation.J
     }
 }
 
-/**
- * Typed representation of the `CodeExecutionTool_20250825` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CodeExecutionTool20250825(
     /**
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
      */
     val name: CodeExecutionTool20250825NameEnum,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: CodeExecutionTool20250825TypeEnum,
-    /**
-     * Optional array value serialized in the `allowed_callers` wire field.
-     */
     @JsonProperty("allowed_callers") val allowedCallers: List<AllowedCaller>? = null,
     /**
      * Create a cache control breakpoint at this content block.
@@ -293,9 +250,6 @@ enum class CodeExecutionTool20250825NameEnum(@com.fasterxml.jackson.annotation.J
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class CodeExecutionTool20250825TypeEnum(@com.fasterxml.jackson.annotation.JsonValue val value: String) {
     CODE_EXECUTION_20250825("code_execution_20250825");
 
@@ -318,13 +272,7 @@ data class CodeExecutionTool20260120(
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
      */
     val name: CodeExecutionTool20260120NameEnum,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: CodeExecutionTool20260120TypeEnum,
-    /**
-     * Optional array value serialized in the `allowed_callers` wire field.
-     */
     @JsonProperty("allowed_callers") val allowedCallers: List<AllowedCaller>? = null,
     /**
      * Create a cache control breakpoint at this content block.
@@ -366,9 +314,6 @@ enum class CodeExecutionTool20260120NameEnum(@com.fasterxml.jackson.annotation.J
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class CodeExecutionTool20260120TypeEnum(@com.fasterxml.jackson.annotation.JsonValue val value: String) {
     CODE_EXECUTION_20260120("code_execution_20260120");
 
@@ -391,13 +336,7 @@ data class CodeExecutionTool20260521(
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
      */
     val name: CodeExecutionTool20260521NameEnum,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: CodeExecutionTool20260521TypeEnum,
-    /**
-     * Optional array value serialized in the `allowed_callers` wire field.
-     */
     @JsonProperty("allowed_callers") val allowedCallers: List<AllowedCaller>? = null,
     /**
      * Create a cache control breakpoint at this content block.
@@ -439,9 +378,6 @@ enum class CodeExecutionTool20260521NameEnum(@com.fasterxml.jackson.annotation.J
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class CodeExecutionTool20260521TypeEnum(@com.fasterxml.jackson.annotation.JsonValue val value: String) {
     CODE_EXECUTION_20260521("code_execution_20260521");
 
@@ -464,9 +400,6 @@ enum class CodeExecutionTool20260521TypeEnum(@com.fasterxml.jackson.annotation.J
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ComputerToolset20260801(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: ComputerToolset20260801TypeEnum,
     /**
      * Create a cache control breakpoint at this content block.
@@ -488,9 +421,6 @@ CreateMessageParamsWithoutStreamToolsItem {
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class ComputerToolset20260801TypeEnum(@com.fasterxml.jackson.annotation.JsonValue val value: String) {
     COMPUTER_TOOLSET_20260801("computer_toolset_20260801");
 
@@ -504,22 +434,13 @@ enum class ComputerToolset20260801TypeEnum(@com.fasterxml.jackson.annotation.Jso
     }
 }
 
-/**
- * Typed representation of the `MemoryTool_20250818` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class MemoryTool20250818(
     /**
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
      */
     val name: MemoryTool20250818NameEnum,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: MemoryTool20250818TypeEnum,
-    /**
-     * Optional array value serialized in the `allowed_callers` wire field.
-     */
     @JsonProperty("allowed_callers") val allowedCallers: List<AllowedCaller>? = null,
     /**
      * Create a cache control breakpoint at this content block.
@@ -530,9 +451,6 @@ data class MemoryTool20250818(
      * tool search.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
-    /**
-     * Optional array value serialized in the `input_examples` wire field.
-     */
     @JsonProperty("input_examples") val inputExamples: List<Map<String, JsonValue>>? = null,
     /**
      * When true, guarantees schema validation on tool names and inputs
@@ -565,9 +483,6 @@ enum class MemoryTool20250818NameEnum(@com.fasterxml.jackson.annotation.JsonValu
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class MemoryTool20250818TypeEnum(@com.fasterxml.jackson.annotation.JsonValue val value: String) {
     MEMORY_20250818("memory_20250818");
 
@@ -581,22 +496,13 @@ enum class MemoryTool20250818TypeEnum(@com.fasterxml.jackson.annotation.JsonValu
     }
 }
 
-/**
- * Typed representation of the `TextEditor_20250124` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class TextEditor20250124(
     /**
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
      */
     val name: TextEditor20250124NameEnum,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: TextEditor20250124TypeEnum,
-    /**
-     * Optional array value serialized in the `allowed_callers` wire field.
-     */
     @JsonProperty("allowed_callers") val allowedCallers: List<AllowedCaller>? = null,
     /**
      * Create a cache control breakpoint at this content block.
@@ -607,9 +513,6 @@ data class TextEditor20250124(
      * tool search.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
-    /**
-     * Optional array value serialized in the `input_examples` wire field.
-     */
     @JsonProperty("input_examples") val inputExamples: List<Map<String, JsonValue>>? = null,
     /**
      * When true, guarantees schema validation on tool names and inputs
@@ -642,11 +545,124 @@ enum class TextEditor20250124NameEnum(@com.fasterxml.jackson.annotation.JsonValu
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class TextEditor20250124TypeEnum(@com.fasterxml.jackson.annotation.JsonValue val value: String) {
     TEXT_EDITOR_20250124("text_editor_20250124");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class TextEditor20250429(
+    /**
+     * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
+     */
+    val name: TextEditor20250429NameEnum,
+    val type: TextEditor20250429TypeEnum,
+    @JsonProperty("allowed_callers") val allowedCallers: List<AllowedCaller>? = null,
+    /**
+     * Create a cache control breakpoint at this content block.
+     */
+    @JsonProperty("cache_control") val cacheControl: CacheControlEphemeral? = null,
+    /**
+     * If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
+     * tool search.
+     */
+    @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
+    @JsonProperty("input_examples") val inputExamples: List<Map<String, JsonValue>>? = null,
+    /**
+     * When true, guarantees schema validation on tool names and inputs
+     */
+    val strict: Boolean? = null,
+    /** The fields to send as null, such as `TextEditor20250429::cacheControl`. Any other null is left out. */
+    @get:JsonIgnore
+    val clear: Set<KProperty1<TextEditor20250429, Any?>> = emptySet()
+) : SdkResource(),
+CountMessageTokensParamsToolsItem,
+CreateMessageParamsToolsItem,
+CreateMessageParamsWithoutStreamToolsItem {
+    @JsonAnyGetter
+    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+}
+
+/**
+ * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
+ */
+enum class TextEditor20250429NameEnum(@com.fasterxml.jackson.annotation.JsonValue val value: String) {
+    STR_REPLACE_BASED_EDIT_TOOL("str_replace_based_edit_tool");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+enum class TextEditor20250429TypeEnum(@com.fasterxml.jackson.annotation.JsonValue val value: String) {
+    TEXT_EDITOR_20250429("text_editor_20250429");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class TextEditor20250728(
+    /**
+     * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
+     */
+    val name: TextEditor20250728NameEnum,
+    val type: TextEditor20250728TypeEnum,
+    @JsonProperty("allowed_callers") val allowedCallers: List<AllowedCaller>? = null,
+    /**
+     * Create a cache control breakpoint at this content block.
+     */
+    @JsonProperty("cache_control") val cacheControl: CacheControlEphemeral? = null,
+    /**
+     * If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
+     * tool search.
+     */
+    @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
+    @JsonProperty("input_examples") val inputExamples: List<Map<String, JsonValue>>? = null,
+    /**
+     * Maximum number of characters to display when viewing a file. If not specified, defaults to displaying the full
+     * file.
+     */
+    @JsonProperty("max_characters") val maxCharacters: Long? = null,
+    /**
+     * When true, guarantees schema validation on tool names and inputs
+     */
+    val strict: Boolean? = null,
+    /** The fields to send as null, such as `TextEditor20250728::cacheControl`. Any other null is left out. */
+    @get:JsonIgnore
+    val clear: Set<KProperty1<TextEditor20250728, Any?>> = emptySet()
+) : SdkResource(),
+CountMessageTokensParamsToolsItem,
+CreateMessageParamsToolsItem,
+CreateMessageParamsWithoutStreamToolsItem {
+    @JsonAnyGetter
+    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+}
+
+/**
+ * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
+ */
+enum class TextEditor20250728NameEnum(@com.fasterxml.jackson.annotation.JsonValue val value: String) {
+    STR_REPLACE_BASED_EDIT_TOOL("str_replace_based_edit_tool");
 
     override fun toString() = value
 

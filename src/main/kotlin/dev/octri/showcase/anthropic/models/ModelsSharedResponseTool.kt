@@ -12,26 +12,13 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `ResponseToolReferenceBlock` API schema.
- */
 data class ResponseToolReferenceBlock(
-    /**
-     * Required `string` value serialized in the `tool_name` wire field.
-     */
     @JsonProperty("tool_name") val toolName: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: ResponseToolReferenceBlockTypeEnum
 ) : SdkResource()
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class ResponseToolReferenceBlockTypeEnum(@JsonValue val value: String) {
     TOOL_REFERENCE("tool_reference");
 
@@ -45,9 +32,6 @@ enum class ResponseToolReferenceBlockTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Required API value serialized in the `content` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -69,28 +53,13 @@ sealed interface ResponseToolSearchToolResultBlockContent {
     }
 }
 
-/**
- * Typed representation of the `ResponseToolSearchToolResultError` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseToolSearchToolResultError(
-    /**
-     * Required enumerated value serialized in the `error_code` wire field.
-     */
     @JsonProperty("error_code") val errorCode: ToolSearchToolResultErrorCode,
-    /**
-     * Required `string` value serialized in the `error_message` wire field.
-     */
     @get:JsonInclude @JsonProperty("error_message") val errorMessage: String?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: ResponseToolSearchToolResultErrorTypeEnum
 ) : SdkResource(), ResponseToolSearchToolResultBlockContent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class ResponseToolSearchToolResultErrorTypeEnum(@JsonValue val value: String) {
     TOOL_SEARCH_TOOL_RESULT_ERROR("tool_search_tool_result_error");
 
@@ -104,24 +73,12 @@ enum class ResponseToolSearchToolResultErrorTypeEnum(@JsonValue val value: Strin
     }
 }
 
-/**
- * Typed representation of the `ResponseToolSearchToolSearchResultBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseToolSearchToolSearchResultBlock(
-    /**
-     * Required array value serialized in the `tool_references` wire field.
-     */
     @JsonProperty("tool_references") val toolReferences: List<ResponseToolReferenceBlock>,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: ResponseToolSearchToolSearchResultBlockTypeEnum
 ) : SdkResource(), ResponseToolSearchToolResultBlockContent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class ResponseToolSearchToolSearchResultBlockTypeEnum(@JsonValue val value: String) {
     TOOL_SEARCH_TOOL_SEARCH_RESULT("tool_search_tool_search_result");
 
@@ -135,9 +92,6 @@ enum class ResponseToolSearchToolSearchResultBlockTypeEnum(@JsonValue val value:
     }
 }
 
-/**
- * Required API value serialized in the `caller` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",

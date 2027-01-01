@@ -4,9 +4,13 @@
 package dev.octri.showcase.anthropic.methods
 
 import com.fasterxml.jackson.core.JsonProcessingException
-
-import dev.octri.showcase.anthropic.models.CacheControlEphemeral
 import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.SdkStream
+import dev.octri.showcase.anthropic.Validation
+import dev.octri.showcase.anthropic.models.CacheControlEphemeral
 import dev.octri.showcase.anthropic.models.CountMessageTokensParamsSystem
 import dev.octri.showcase.anthropic.models.CountMessageTokensParamsToolsItem
 import dev.octri.showcase.anthropic.models.CountMessageTokensResponse
@@ -21,14 +25,9 @@ import dev.octri.showcase.anthropic.models.MessageStreamEvent
 import dev.octri.showcase.anthropic.models.Metadata
 import dev.octri.showcase.anthropic.models.Model
 import dev.octri.showcase.anthropic.models.OutputConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
-import dev.octri.showcase.anthropic.sdkEvents
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.SdkStream
 import dev.octri.showcase.anthropic.models.ThinkingConfigParam
 import dev.octri.showcase.anthropic.models.ToolChoice
-import dev.octri.showcase.anthropic.Validation
+import dev.octri.showcase.anthropic.sdkEvents
 
 object Messages {
 
@@ -159,7 +158,6 @@ object Messages {
         ).data
     }
 
-
     /** [createMessages], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun createMessagesWithRawResponse(
         clientConfig: ClientConfig,
@@ -189,15 +187,15 @@ object Messages {
 
         if (temperature != null) {
             Validation.validateRange("temperature", temperature, Validation.RangeOpts(min = 0.0, max = 1.0))
-}
+        }
 
         if (topK != null) {
             Validation.validateRange("top_k", topK, Validation.RangeOpts(min = 0.0))
-}
+        }
 
         if (topP != null) {
             Validation.validateRange("top_p", topP, Validation.RangeOpts(min = 0.0, max = 1.0))
-}
+        }
 
         return SdkClient.request<Message>(
             SdkClient.RequestSpec(
@@ -251,11 +249,6 @@ object Messages {
             )
         )
     }
-
-
-
-
-
 
     /**
      * Send a structured list of input messages with text and/or image content, and the model will generate the next
@@ -409,7 +402,9 @@ object Messages {
                     "529" to ErrorResponse::class.java
                 )
             )
-        )
+        ),
+            errorFrames = true,
+
         ) { event ->
             try {
                     SdkClient.mapper.readValue(event.data, MessageStreamEvent::class.java)
@@ -418,7 +413,6 @@ object Messages {
                 }
         }
     }
-
 
     /**
      * Count the number of tokens in a Message. The Token Count API can be used to count the number of tokens in a
@@ -494,7 +488,6 @@ object Messages {
         ).data
     }
 
-
     /** [countMessagesTokens], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun countMessagesTokensWithRawResponse(
         clientConfig: ClientConfig,
@@ -552,11 +545,5 @@ object Messages {
             )
         )
     }
-
-
-
-
-
-
 
 }

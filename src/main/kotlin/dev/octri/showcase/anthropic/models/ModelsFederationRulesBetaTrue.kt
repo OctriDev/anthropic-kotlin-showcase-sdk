@@ -7,14 +7,10 @@ import com.fasterxml.jackson.annotation.JsonAnyGetter
 import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaFederationRuleCreateParams` API schema.
- */
 data class BetaFederationRuleCreateParams(
     /**
      * Tagged ID of the federation issuer.
@@ -69,13 +65,7 @@ data class BetaFederationRuleCreateParams(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Typed representation of the `BetaFederationRuleListResponse` API schema.
- */
 data class BetaFederationRuleListResponse(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
     val data: List<BetaFederationRule>,
     /**
      * Opaque cursor for the next page, or null if no more results.

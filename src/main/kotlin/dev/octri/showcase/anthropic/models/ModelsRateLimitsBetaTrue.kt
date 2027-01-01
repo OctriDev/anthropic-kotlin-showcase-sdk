@@ -7,12 +7,8 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaRateLimit` API schema.
- */
 data class BetaRateLimit(
     /**
      * The kind of rate-limit group this entry represents. `model_group` entries apply to a family of models (listed in
@@ -78,9 +74,6 @@ enum class BetaRateLimitTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaRateLimitListResponse` API schema.
- */
 data class BetaRateLimitListResponse(
     /**
      * Rate-limit entries for the organization, one per group.
@@ -92,9 +85,6 @@ data class BetaRateLimitListResponse(
     @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaRateLimitValue` API schema.
- */
 data class BetaRateLimitValue(
     /**
      * The limiter type (for example, `requests_per_minute` or `input_tokens_per_minute`).
@@ -106,9 +96,6 @@ data class BetaRateLimitValue(
     val value: Long
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaWorkspaceRateLimit` API schema.
- */
 data class BetaWorkspaceRateLimit(
     /**
      * The kind of rate-limit group this entry represents. `model_group` entries apply to a family of models (listed in
@@ -179,9 +166,6 @@ enum class BetaWorkspaceRateLimitTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaWorkspaceRateLimitListResponse` API schema.
- */
 data class BetaWorkspaceRateLimitListResponse(
     /**
      * Rate-limit entries for the workspace, one per group that has at least one override.
@@ -193,9 +177,6 @@ data class BetaWorkspaceRateLimitListResponse(
     @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaWorkspaceRateLimitValue` API schema.
- */
 data class BetaWorkspaceRateLimitValue(
     /**
      * The organization-level value for the same limiter type, for reference. `null` when the organization has no limit

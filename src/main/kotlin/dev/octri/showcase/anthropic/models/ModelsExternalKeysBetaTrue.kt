@@ -14,14 +14,10 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaExternalKeyCreateParams` API schema.
- */
 data class BetaExternalKeyCreateParams(
     /**
      * KMS provider identity and auth coordinates.
@@ -88,9 +84,6 @@ sealed interface BetaExternalKeyCreateParamsProviderConfig {
  * Opaque-cursor page of external keys, ordered by creation time (newest first).
  */
 data class BetaExternalKeyListResponse(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
     val data: List<BetaExternalKey>,
     /**
      * Opaque cursor for the next page, or null if no more results. Pass as `?page=` to fetch the next page.

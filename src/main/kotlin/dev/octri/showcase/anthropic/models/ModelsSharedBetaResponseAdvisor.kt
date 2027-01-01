@@ -12,12 +12,8 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaResponseAdvisorRedactedResultBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseAdvisorRedactedResultBlock(
     /**
@@ -28,15 +24,9 @@ data class BetaResponseAdvisorRedactedResultBlock(
      * The advisor sub-inference's stop reason (same values as the top-level message `stop_reason`).
      */
     @get:JsonInclude @JsonProperty("stop_reason") val stopReason: String?,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaResponseAdvisorRedactedResultBlockTypeEnum
 ) : SdkResource(), BetaResponseAdvisorToolResultBlockContent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaResponseAdvisorRedactedResultBlockTypeEnum(@JsonValue val value: String) {
     ADVISOR_REDACTED_RESULT("advisor_redacted_result");
 
@@ -50,9 +40,6 @@ enum class BetaResponseAdvisorRedactedResultBlockTypeEnum(@JsonValue val value: 
     }
 }
 
-/**
- * Typed representation of the `BetaResponseAdvisorResultBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseAdvisorResultBlock(
     /**
@@ -60,19 +47,10 @@ data class BetaResponseAdvisorResultBlock(
      * indicates the advisor's output was truncated at the tool's `max_tokens` value or the advisor model's policy cap.
      */
     @get:JsonInclude @JsonProperty("stop_reason") val stopReason: String?,
-    /**
-     * Required `string` value serialized in the `text` wire field.
-     */
     val text: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaResponseAdvisorResultBlockTypeEnum
 ) : SdkResource(), BetaResponseAdvisorToolResultBlockContent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaResponseAdvisorResultBlockTypeEnum(@JsonValue val value: String) {
     ADVISOR_RESULT("advisor_result");
 
@@ -86,9 +64,6 @@ enum class BetaResponseAdvisorResultBlockTypeEnum(@JsonValue val value: String) 
     }
 }
 
-/**
- * Required API value serialized in the `content` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -111,24 +86,12 @@ sealed interface BetaResponseAdvisorToolResultBlockContent {
     }
 }
 
-/**
- * Typed representation of the `BetaResponseAdvisorToolResultError` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseAdvisorToolResultError(
-    /**
-     * Required enumerated value serialized in the `error_code` wire field.
-     */
     @JsonProperty("error_code") val errorCode: BetaAdvisorToolResultErrorCode,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaResponseAdvisorToolResultErrorTypeEnum
 ) : SdkResource(), BetaResponseAdvisorToolResultBlockContent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaResponseAdvisorToolResultErrorTypeEnum(@JsonValue val value: String) {
     ADVISOR_TOOL_RESULT_ERROR("advisor_tool_result_error");
 

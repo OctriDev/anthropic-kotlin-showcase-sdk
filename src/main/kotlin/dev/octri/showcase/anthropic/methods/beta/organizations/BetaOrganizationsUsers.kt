@@ -3,16 +3,16 @@
 
 package dev.octri.showcase.anthropic.methods.beta.organizations
 
-import dev.octri.showcase.anthropic.models.BetaDeleteUserResponse
-import dev.octri.showcase.anthropic.models.BetaErrorResponse
-import dev.octri.showcase.anthropic.models.BetaListResponseUser
-import dev.octri.showcase.anthropic.models.BetaUpdateUserParamsRoleEnum
-import dev.octri.showcase.anthropic.models.BetaUser
 import dev.octri.showcase.anthropic.ClientConfig
 import dev.octri.showcase.anthropic.RequestOptions
 import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.SdkResponse
 import dev.octri.showcase.anthropic.Validation
+import dev.octri.showcase.anthropic.models.BetaDeleteUserResponse
+import dev.octri.showcase.anthropic.models.BetaErrorResponse
+import dev.octri.showcase.anthropic.models.BetaListResponseUser
+import dev.octri.showcase.anthropic.models.BetaUpdateUserParamsRoleEnum
+import dev.octri.showcase.anthropic.models.BetaUser
 
 object BetaOrganizationsUsers {
 
@@ -33,7 +33,6 @@ object BetaOrganizationsUsers {
         return retrieveBetaOrganizationsUsersWithRawResponse(clientConfig, userId, options).data
     }
 
-
     /**
      * [retrieveBetaOrganizationsUsers], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -43,35 +42,35 @@ object BetaOrganizationsUsers {
         userId: String,
         options: RequestOptions? = null
     ): SdkResponse<BetaUser> {
-        return SdkClient.request<BetaUser>(SdkClient.RequestSpec("GET", "/v1/organizations/users" +
-"/${SdkClient.encodePathSegment(userId, name = "user_id")}?beta=true",
-config = clientConfig,
-operationId = "retrieveBetaOrganizationsUsers",
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaUser>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/organizations/users" +
+                    "/${SdkClient.encodePathSegment(userId, name = "user_id")}?beta=true",
+                config = clientConfig,
+                operationId = "retrieveBetaOrganizationsUsers",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Updates an organization member's role. Provide the new `role` in the request body; accepted values depend on the
@@ -95,7 +94,6 @@ errors = mapOf(
         return updateBetaOrganizationsUsersWithRawResponse(clientConfig, userId, role, options).data
     }
 
-
     /**
      * [updateBetaOrganizationsUsers], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -106,36 +104,36 @@ errors = mapOf(
         role: BetaUpdateUserParamsRoleEnum,
         options: RequestOptions? = null
     ): SdkResponse<BetaUser> {
-        return SdkClient.request<BetaUser>(SdkClient.RequestSpec("POST", "/v1/organizations/users" +
-"/${SdkClient.encodePathSegment(userId, name = "user_id")}?beta=true",
-config = clientConfig,
-body = SdkClient.bodyMap("role" to role),
-operationId = "updateBetaOrganizationsUsers",
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaUser>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/organizations/users" +
+                    "/${SdkClient.encodePathSegment(userId, name = "user_id")}?beta=true",
+                config = clientConfig,
+                body = SdkClient.bodyMap("role" to role),
+                operationId = "updateBetaOrganizationsUsers",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Removes a user from the organization. Supply the user's `user_id` and authenticate with an Admin API key in the
@@ -153,7 +151,6 @@ errors = mapOf(
         return deleteBetaOrganizationsUsersWithRawResponse(clientConfig, userId, options).data
     }
 
-
     /**
      * [deleteBetaOrganizationsUsers], returning the [SdkResponse] envelope: status code, headers, request ID and
      * latency.
@@ -163,35 +160,35 @@ errors = mapOf(
         userId: String,
         options: RequestOptions? = null
     ): SdkResponse<BetaDeleteUserResponse> {
-        return SdkClient.request<BetaDeleteUserResponse>(SdkClient.RequestSpec("DELETE", "/v1/organizations/users" +
-"/${SdkClient.encodePathSegment(userId, name = "user_id")}?beta=true",
-config = clientConfig,
-operationId = "deleteBetaOrganizationsUsers",
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaDeleteUserResponse>(
+            SdkClient.RequestSpec(
+                "DELETE",
+                "/v1/organizations/users" +
+                    "/${SdkClient.encodePathSegment(userId, name = "user_id")}?beta=true",
+                config = clientConfig,
+                operationId = "deleteBetaOrganizationsUsers",
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Lists members of the organization, with cursor-based pagination and optional filters. Use `before_id` or
@@ -233,7 +230,6 @@ errors = mapOf(
         ).data
     }
 
-
     /**
      * [listBetaOrganizationsUsers], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
      */
@@ -248,11 +244,11 @@ errors = mapOf(
     ): SdkResponse<BetaListResponseUser> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
-}
+        }
 
         if (email != null) {
             Validation.validateEmail("email", email)
-}
+        }
 
         return SdkClient.request<BetaListResponseUser>(
             SdkClient.RequestSpec(
@@ -289,11 +285,5 @@ errors = mapOf(
             )
         )
     }
-
-
-
-
-
-
 
 }

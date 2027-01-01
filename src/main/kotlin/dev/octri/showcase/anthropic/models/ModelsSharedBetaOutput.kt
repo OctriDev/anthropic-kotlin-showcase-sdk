@@ -13,14 +13,10 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaOutputBehavior` API schema.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -48,15 +44,9 @@ sealed interface BetaOutputBehavior {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaOutputBehaviorCreateNew(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaOutputBehaviorCreateNewTypeEnum
 ) : SdkResource(), BetaOutputBehavior
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaOutputBehaviorCreateNewTypeEnum(@JsonValue val value: String) {
     CREATE_NEW("create_new");
 
@@ -76,19 +66,10 @@ enum class BetaOutputBehaviorCreateNewTypeEnum(@JsonValue val value: String) {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaOutputBehaviorUpdateExisting(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaOutputBehaviorUpdateExistingTypeEnum,
-    /**
-     * Required `string` value serialized in the `memory_store_id` wire field.
-     */
     @JsonProperty("memory_store_id") val memoryStoreId: String
 ) : SdkResource(), BetaOutputBehavior
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaOutputBehaviorUpdateExistingTypeEnum(@JsonValue val value: String) {
     UPDATE_EXISTING("update_existing");
 
@@ -102,9 +83,6 @@ enum class BetaOutputBehaviorUpdateExistingTypeEnum(@JsonValue val value: String
     }
 }
 
-/**
- * Typed representation of the `BetaOutputConfig` API schema.
- */
 data class BetaOutputConfig(
     /**
      * How much effort the model should put into its response. Higher effort levels may result in more thorough analysis
@@ -127,9 +105,6 @@ data class BetaOutputConfig(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Typed representation of the `BetaOutputTokensDetails` API schema.
- */
 data class BetaOutputTokensDetails(
     /**
      * Number of output tokens the model generated as internal reasoning, including the thinking-block delimiter tokens.

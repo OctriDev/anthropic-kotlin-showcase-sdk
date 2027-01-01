@@ -9,11 +9,10 @@ import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
 import java.time.OffsetDateTime
+import kotlin.reflect.KProperty1
 
 /**
  * Named non-human identity within the caller's organization. A service account is a pure identity: name + org.
@@ -54,9 +53,6 @@ data class BetaServiceAccount(
      * Rules granting `org:admin` are managed in the Console.
      */
     @JsonProperty("organization_role") val organizationRole: BetaServiceAccountOrganizationRoleEnum,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaServiceAccountTypeEnum,
     /**
      * When this service account was last updated.
@@ -90,9 +86,6 @@ class BetaServiceAccountOrganizationRoleEnum private constructor(
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaServiceAccountTypeEnum(@JsonValue val value: String) {
     SERVICE_ACCOUNT("service_account");
 
@@ -114,9 +107,6 @@ data class BetaServiceAccountTarget(
      * Tagged ID of the service account to mint tokens for.
      */
     @JsonProperty("service_account_id") val serviceAccountId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaServiceAccountTargetTypeEnum,
     /**
      * Service account's display name at read time. Ignored on writes.
@@ -132,9 +122,6 @@ data class BetaServiceAccountTarget(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaServiceAccountTargetTypeEnum(@JsonValue val value: String) {
     SERVICE_ACCOUNT("service_account");
 
@@ -148,9 +135,6 @@ enum class BetaServiceAccountTargetTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaServiceAccountWorkspaceMember` API schema.
- */
 data class BetaServiceAccountWorkspaceMember(
     /**
      * Tagged ID (`user_...`/`svac_...`) of the actor who created this membership.
@@ -165,9 +149,6 @@ data class BetaServiceAccountWorkspaceMember(
      * Tagged service account ID (`svac_...`).
      */
     @JsonProperty("service_account_id") val serviceAccountId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaServiceAccountWorkspaceMemberTypeEnum,
     /**
      * Tagged workspace ID (`wrkspc_...`).
@@ -179,9 +160,6 @@ data class BetaServiceAccountWorkspaceMember(
     @JsonProperty("workspace_role") val workspaceRole: BetaWorkspaceRoleSchema
 ) : SdkResource()
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaServiceAccountWorkspaceMemberTypeEnum(@JsonValue val value: String) {
     SERVICE_ACCOUNT_WORKSPACE_MEMBER("service_account_workspace_member");
 
@@ -195,18 +173,12 @@ enum class BetaServiceAccountWorkspaceMemberTypeEnum(@JsonValue val value: Strin
     }
 }
 
-/**
- * Typed representation of the `BetaServiceAccountWorkspaceMemberDeleteResponse` API schema.
- */
 data class BetaServiceAccountWorkspaceMemberDeleteResponse(
     /**
      * Tagged service account ID (`svac_...`) named in the delete request. Removal is idempotent; see the endpoint
      * description for the implicit-membership no-op.
      */
     @JsonProperty("service_account_id") val serviceAccountId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaServiceAccountWorkspaceMemberDeleteResponseTypeEnum,
     /**
      * Tagged workspace ID (`wrkspc_...`) named in the delete request.
@@ -214,9 +186,6 @@ data class BetaServiceAccountWorkspaceMemberDeleteResponse(
     @JsonProperty("workspace_id") val workspaceId: String
 ) : SdkResource()
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaServiceAccountWorkspaceMemberDeleteResponseTypeEnum(@JsonValue val value: String) {
     SERVICE_ACCOUNT_WORKSPACE_MEMBER_DELETED("service_account_workspace_member_deleted");
 
@@ -230,13 +199,7 @@ enum class BetaServiceAccountWorkspaceMemberDeleteResponseTypeEnum(@JsonValue va
     }
 }
 
-/**
- * Typed representation of the `BetaServiceAccountWorkspaceMemberListResponse` API schema.
- */
 data class BetaServiceAccountWorkspaceMemberListResponse(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
     val data: List<BetaServiceAccountWorkspaceMember>,
     /**
      * Opaque cursor for the next page, or null if no more results.

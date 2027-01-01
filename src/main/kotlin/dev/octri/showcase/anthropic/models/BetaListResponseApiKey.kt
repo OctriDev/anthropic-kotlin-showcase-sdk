@@ -5,16 +5,9 @@ package dev.octri.showcase.anthropic.models
 
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaListResponse_ApiKey_` API schema.
- */
 data class BetaListResponseApiKey(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
     val data: List<BetaApiKey>,
     /**
      * First ID in the `data` list. Can be used as the `before_id` for the previous page.

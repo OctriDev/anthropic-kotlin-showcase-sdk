@@ -11,10 +11,80 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo
 import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
+
+enum class BetaManagedAgentsWebSearchToolConfigTypeEnum(@JsonValue val value: String) {
+    WEB_SEARCH("web_search");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+enum class BetaManagedAgentsWebSearchToolConfigNameEnum(@JsonValue val value: String) {
+    WEB_SEARCH("web_search");
+
+    override fun toString() = value
+
+    companion object {
+        @JsonCreator
+        @JvmStatic
+        fun fromValue(v: String) = values().find { it.value == v }
+            ?: throw IllegalArgumentException("Unknown enum value: $v")
+    }
+}
+
+/**
+ * Configuration override for the web_search tool.
+ */
+@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaManagedAgentsWebSearchToolConfigParams(
+    /**
+     * Must be "web_search".
+     */
+    val name: BetaManagedAgentsWebSearchToolConfigParamsNameEnum,
+    val type: BetaManagedAgentsWebSearchToolConfigParamsTypeEnum? = null,
+    /**
+     * Whether this tool is enabled and available to Claude. Overrides the default_config setting.
+     */
+    val enabled: Boolean? = null,
+    /**
+     * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
+     */
+    @JsonProperty("permission_policy") val permissionPolicy: BetaManagedAgentsPermissionPolicy? = null,
+    /**
+     * Only return search results whose host is one of these domains or a subdomain of one. Each entry is a plain
+     * hostname like "docs.example.com" (no scheme or port; an optional path suffix is accepted). At most 64 entries; an
+     * empty list is rejected (omit the field instead). Cannot be combined with blocked_domains.
+     */
+    @JsonProperty("allowed_domains") val allowedDomains: List<String>? = null,
+    /**
+     * Never return search results whose host is one of these domains or a subdomain of one. Each entry is a plain
+     * hostname like "ads.example.com" (no scheme or port; an optional path suffix is accepted). At most 64 entries; an
+     * empty list is rejected (omit the field instead). Cannot be combined with allowed_domains.
+     */
+    @JsonProperty("blocked_domains") val blockedDomains: List<String>? = null,
+    /**
+     * Approximate user location for search result localization.
+     */
+    @JsonProperty("user_location") val userLocation: BetaManagedAgentsUserLocation? = null,
+    /**
+     * The fields to send as null, such as `BetaManagedAgentsWebSearchToolConfigParams::enabled`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore
+    val clear: Set<KProperty1<BetaManagedAgentsWebSearchToolConfigParams, Any?>> = emptySet()
+) : SdkResource(), BetaManagedAgentsAgentToolConfigUnionParams {
+    @JsonAnyGetter
+    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+}
 
 /**
  * Must be "web_search".
@@ -32,9 +102,6 @@ enum class BetaManagedAgentsWebSearchToolConfigParamsNameEnum(@JsonValue val val
     }
 }
 
-/**
- * Optional `string` value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsWebSearchToolConfigParamsTypeEnum(@JsonValue val value: String) {
     WEB_SEARCH("web_search");
 
@@ -53,15 +120,9 @@ enum class BetaManagedAgentsWebSearchToolConfigParamsTypeEnum(@JsonValue val val
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonError(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonErrorTypeEnum
 ) : SdkResource(), BetaManagedAgentsDeploymentPausedReasonError
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonErrorTypeEnum(@JsonValue val value: String) {
     WORKSPACE_ARCHIVED_ERROR("workspace_archived_error");
 
@@ -80,9 +141,6 @@ enum class BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonErrorTypeEnum
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsWorkspaceArchivedRunError(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsWorkspaceArchivedRunErrorTypeEnum,
     /**
      * Human-readable error description.
@@ -90,9 +148,6 @@ data class BetaManagedAgentsWorkspaceArchivedRunError(
     val message: String
 ) : SdkResource(), BetaManagedAgentsRunError
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsWorkspaceArchivedRunErrorTypeEnum(@JsonValue val value: String) {
     WORKSPACE_ARCHIVED_ERROR("workspace_archived_error");
 
@@ -111,17 +166,8 @@ enum class BetaManagedAgentsWorkspaceArchivedRunErrorTypeEnum(@JsonValue val val
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsWriteToolConfig(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsWriteToolConfigTypeEnum,
-    /**
-     * Required `string` value serialized in the `name` wire field.
-     */
     val name: BetaManagedAgentsWriteToolConfigNameEnum,
-    /**
-     * Required `boolean` value serialized in the `enabled` wire field.
-     */
     val enabled: Boolean,
     /**
      * Permission policy for tool execution.
@@ -129,9 +175,6 @@ data class BetaManagedAgentsWriteToolConfig(
     @JsonProperty("permission_policy") val permissionPolicy: BetaManagedAgentsPermissionPolicy
 ) : SdkResource(), BetaManagedAgentsAgentToolConfigUnion
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsWriteToolConfigTypeEnum(@JsonValue val value: String) {
     WRITE("write");
 
@@ -145,9 +188,6 @@ enum class BetaManagedAgentsWriteToolConfigTypeEnum(@JsonValue val value: String
     }
 }
 
-/**
- * Required `string` value serialized in the `name` wire field.
- */
 enum class BetaManagedAgentsWriteToolConfigNameEnum(@JsonValue val value: String) {
     WRITE("write");
 
@@ -170,9 +210,6 @@ data class BetaManagedAgentsWriteToolConfigParams(
      * Must be "write".
      */
     val name: BetaManagedAgentsWriteToolConfigParamsNameEnum,
-    /**
-     * Optional `string` value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsWriteToolConfigParamsTypeEnum? = null,
     /**
      * Whether this tool is enabled and available to Claude. Overrides the default_config setting.
@@ -209,9 +246,6 @@ enum class BetaManagedAgentsWriteToolConfigParamsNameEnum(@JsonValue val value: 
     }
 }
 
-/**
- * Optional `string` value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsWriteToolConfigParamsTypeEnum(@JsonValue val value: String) {
     WRITE("write");
 

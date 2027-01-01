@@ -12,31 +12,15 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaContentBlockDeltaEvent` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaContentBlockDeltaEvent(
-    /**
-     * Required API value serialized in the `delta` wire field.
-     */
     val delta: BetaContentBlockDeltaEventDelta,
-    /**
-     * Required `integer` value serialized in the `index` wire field.
-     */
     val index: Long,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaContentBlockDeltaEventTypeEnum
 ) : SdkResource(), BetaMessageStreamEvent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaContentBlockDeltaEventTypeEnum(@JsonValue val value: String) {
     CONTENT_BLOCK_DELTA("content_block_delta");
 
@@ -50,28 +34,13 @@ enum class BetaContentBlockDeltaEventTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaContentBlockStartEvent` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaContentBlockStartEvent(
-    /**
-     * Required API value serialized in the `content_block` wire field.
-     */
     @JsonProperty("content_block") val contentBlock: BetaContentBlockStartEventContentBlock,
-    /**
-     * Required `integer` value serialized in the `index` wire field.
-     */
     val index: Long,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaContentBlockStartEventTypeEnum
 ) : SdkResource(), BetaMessageStreamEvent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaContentBlockStartEventTypeEnum(@JsonValue val value: String) {
     CONTENT_BLOCK_START("content_block_start");
 
@@ -85,24 +54,12 @@ enum class BetaContentBlockStartEventTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaContentBlockStopEvent` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaContentBlockStopEvent(
-    /**
-     * Required `integer` value serialized in the `index` wire field.
-     */
     val index: Long,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaContentBlockStopEventTypeEnum
 ) : SdkResource(), BetaMessageStreamEvent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaContentBlockStopEventTypeEnum(@JsonValue val value: String) {
     CONTENT_BLOCK_STOP("content_block_stop");
 
@@ -116,9 +73,6 @@ enum class BetaContentBlockStopEventTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaMessageDelta` API schema.
- */
 data class BetaMessageDelta(
     /**
      * Information about the container used in this request. This will be non-null if a container tool (e.g. code
@@ -130,19 +84,10 @@ data class BetaMessageDelta(
      * detail to report.
      */
     @get:JsonInclude @JsonProperty("stop_details") val stopDetails: BetaRefusalStopDetails?,
-    /**
-     * Required API value serialized in the `stop_reason` wire field.
-     */
     @get:JsonInclude @JsonProperty("stop_reason") val stopReason: BetaStopReason?,
-    /**
-     * Required `string` value serialized in the `stop_sequence` wire field.
-     */
     @get:JsonInclude @JsonProperty("stop_sequence") val stopSequence: String?
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaStopReason` API schema.
- */
 class BetaStopReason private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -166,22 +111,13 @@ class BetaStopReason private constructor(
     }
 }
 
-/**
- * Typed representation of the `BetaMessageDeltaEvent` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaMessageDeltaEvent(
     /**
      * Information about context management strategies applied during the request
      */
     @get:JsonInclude @JsonProperty("context_management") val contextManagement: BetaResponseContextManagement?,
-    /**
-     * Required object value serialized in the `delta` wire field.
-     */
     val delta: BetaMessageDelta,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaMessageDeltaEventTypeEnum,
     /**
      * Billing and rate-limit usage. Anthropic's API bills and rate-limits by token counts, as tokens represent the
@@ -202,9 +138,6 @@ data class BetaMessageDeltaEvent(
     val inputTransformations: List<BetaThinkingDroppedInputTransformation>? = null
 ) : SdkResource(), BetaMessageStreamEvent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaMessageDeltaEventTypeEnum(@JsonValue val value: String) {
     MESSAGE_DELTA("message_delta");
 
@@ -218,9 +151,6 @@ enum class BetaMessageDeltaEventTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaMessageDeltaUsage` API schema.
- */
 data class BetaMessageDeltaUsage(
     /**
      * The cumulative number of input tokens used to create the cache entry.
@@ -264,24 +194,12 @@ data class BetaMessageDeltaUsage(
     @get:JsonInclude @JsonProperty("server_tool_use") val serverToolUse: BetaServerToolUsage?
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaMessageStartEvent` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaMessageStartEvent(
-    /**
-     * Required object value serialized in the `message` wire field.
-     */
     val message: BetaMessage,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaMessageStartEventTypeEnum
 ) : SdkResource(), BetaMessageStreamEvent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaMessageStartEventTypeEnum(@JsonValue val value: String) {
     MESSAGE_START("message_start");
 
@@ -295,20 +213,11 @@ enum class BetaMessageStartEventTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaMessageStopEvent` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaMessageStopEvent(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaMessageStopEventTypeEnum
 ) : SdkResource(), BetaMessageStreamEvent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaMessageStopEventTypeEnum(@JsonValue val value: String) {
     MESSAGE_STOP("message_stop");
 
@@ -322,9 +231,6 @@ enum class BetaMessageStopEventTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaMessageStreamEvent` API schema.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",

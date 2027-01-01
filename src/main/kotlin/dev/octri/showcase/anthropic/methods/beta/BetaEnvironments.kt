@@ -3,6 +3,12 @@
 
 package dev.octri.showcase.anthropic.methods.beta
 
+import dev.octri.showcase.anthropic.ClientConfig
+import dev.octri.showcase.anthropic.RequestOptions
+import dev.octri.showcase.anthropic.SdkClient
+import dev.octri.showcase.anthropic.SdkPage
+import dev.octri.showcase.anthropic.SdkResponse
+import dev.octri.showcase.anthropic.Validation
 import dev.octri.showcase.anthropic.models.AnthropicBeta
 import dev.octri.showcase.anthropic.models.BetaEnvironment
 import dev.octri.showcase.anthropic.models.BetaEnvironmentDeleteResponse
@@ -12,14 +18,8 @@ import dev.octri.showcase.anthropic.models.BetaPublicEnvironmentCreateRequestCon
 import dev.octri.showcase.anthropic.models.BetaPublicEnvironmentCreateRequestScopePresetEnum
 import dev.octri.showcase.anthropic.models.BetaPublicEnvironmentUpdateRequestConfig
 import dev.octri.showcase.anthropic.models.BetaPublicEnvironmentUpdateRequestScopePresetEnum
-import dev.octri.showcase.anthropic.ClientConfig
-import dev.octri.showcase.anthropic.RequestOptions
-import dev.octri.showcase.anthropic.SdkClient
 import dev.octri.showcase.anthropic.sdkItems
-import dev.octri.showcase.anthropic.SdkPage
 import dev.octri.showcase.anthropic.sdkPages
-import dev.octri.showcase.anthropic.SdkResponse
-import dev.octri.showcase.anthropic.Validation
 
 object BetaEnvironments {
 
@@ -66,7 +66,6 @@ object BetaEnvironments {
             options
         ).data
     }
-
 
     /** [createBetaEnvironments], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun createBetaEnvironmentsWithRawResponse(
@@ -122,11 +121,6 @@ object BetaEnvironments {
         )
     }
 
-
-
-
-
-
     /**
      * Lists environments using cursor-based pagination. Set `include_archived` to include archived environments, and
      * pass the previous response's `next_page` value in `page` to retrieve the next page.
@@ -166,7 +160,6 @@ object BetaEnvironments {
         ).data
     }
 
-
     /** [listBetaEnvironments], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun listBetaEnvironmentsWithRawResponse(
         clientConfig: ClientConfig,
@@ -179,7 +172,7 @@ object BetaEnvironments {
     ): SdkResponse<BetaEnvironmentListResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
-}
+        }
 
         return SdkClient.request<BetaEnvironmentListResponse>(
             SdkClient.RequestSpec(
@@ -218,11 +211,6 @@ object BetaEnvironments {
             )
         )
     }
-
-
-
-
-
 
     /**
      * Lists environments using cursor-based pagination. Set `include_archived` to include archived environments, and
@@ -289,8 +277,6 @@ object BetaEnvironments {
         Triple(answer, found, next)
     }
 
-
-
     /**
      * Retrieves a specific environment by its identifier. Use `environment_id` to select the environment, and supply
      * `anthropic-workspace-id` when your credentials can access multiple workspaces.
@@ -322,7 +308,6 @@ object BetaEnvironments {
         ).data
     }
 
-
     /**
      * [retrieveBetaEnvironments], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
      */
@@ -333,39 +318,39 @@ object BetaEnvironments {
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaEnvironment> {
-        return SdkClient.request<BetaEnvironment>(SdkClient.RequestSpec("GET", "/v1/environments" +
-"/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}?beta=true",
-config = clientConfig,
-operationId = "retrieveBetaEnvironments",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaEnvironment>(
+            SdkClient.RequestSpec(
+                "GET",
+                "/v1/environments" +
+                    "/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}?beta=true",
+                config = clientConfig,
+                operationId = "retrieveBetaEnvironments",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Updates the configuration and other editable properties of an existing environment. Send only the properties you
@@ -418,7 +403,6 @@ errors = mapOf(
         ).data
     }
 
-
     /** [updateBetaEnvironments], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun updateBetaEnvironmentsWithRawResponse(
         clientConfig: ClientConfig,
@@ -432,46 +416,46 @@ errors = mapOf(
         scope: BetaPublicEnvironmentUpdateRequestScopePresetEnum? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaEnvironment> {
-        return SdkClient.request<BetaEnvironment>(SdkClient.RequestSpec("POST", "/v1/environments" +
-"/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}?beta=true",
-config = clientConfig,
-body = SdkClient.bodyMap(
-    "config" to SdkClient.omitIfNull(config),
-    "description" to SdkClient.omitIfNull(description),
-    "metadata" to SdkClient.omitIfNull(metadata),
-    "name" to SdkClient.omitIfNull(name),
-    "scope" to SdkClient.omitIfNull(scope)
-),
-operationId = "updateBetaEnvironments",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaEnvironment>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/environments" +
+                    "/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}?beta=true",
+                config = clientConfig,
+                body = SdkClient.bodyMap(
+                    "config" to SdkClient.omitIfNull(config),
+                    "description" to SdkClient.omitIfNull(description),
+                    "metadata" to SdkClient.omitIfNull(metadata),
+                    "name" to SdkClient.omitIfNull(name),
+                    "scope" to SdkClient.omitIfNull(scope)
+                ),
+                operationId = "updateBetaEnvironments",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Deletes an environment by its identifier and returns a deletion confirmation. Use this operation when you want to
@@ -504,7 +488,6 @@ errors = mapOf(
         ).data
     }
 
-
     /** [deleteBetaEnvironments], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun deleteBetaEnvironmentsWithRawResponse(
         clientConfig: ClientConfig,
@@ -513,39 +496,39 @@ errors = mapOf(
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaEnvironmentDeleteResponse> {
-        return SdkClient.request<BetaEnvironmentDeleteResponse>(SdkClient.RequestSpec("DELETE", "/v1/environments" +
-"/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}?beta=true",
-config = clientConfig,
-operationId = "deleteBetaEnvironments",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaEnvironmentDeleteResponse>(
+            SdkClient.RequestSpec(
+                "DELETE",
+                "/v1/environments" +
+                    "/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}?beta=true",
+                config = clientConfig,
+                operationId = "deleteBetaEnvironments",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
 
     /**
      * Archives an environment so it can no longer be used to create new sessions. Use this operation to retire an
@@ -578,7 +561,6 @@ errors = mapOf(
         ).data
     }
 
-
     /**
      * [archiveBetaEnvironments], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
      */
@@ -589,40 +571,39 @@ errors = mapOf(
         anthropicWorkspaceId: String? = null,
         options: RequestOptions? = null
     ): SdkResponse<BetaEnvironment> {
-        return SdkClient.request<BetaEnvironment>(SdkClient.RequestSpec("POST", "/v1/environments" +
-"/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}" +
-"/archive?beta=true",
-config = clientConfig,
-operationId = "archiveBetaEnvironments",
-extraHeaders = SdkClient.headers(
-    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-),
-options = options,
-errors = mapOf(
-    "400" to BetaErrorResponse::class.java,
-    "401" to BetaErrorResponse::class.java,
-    "403" to BetaErrorResponse::class.java,
-    "404" to BetaErrorResponse::class.java,
-    "408" to BetaErrorResponse::class.java,
-    "409" to BetaErrorResponse::class.java,
-    "412" to BetaErrorResponse::class.java,
-    "413" to BetaErrorResponse::class.java,
-    "429" to BetaErrorResponse::class.java,
-    "431" to BetaErrorResponse::class.java,
-    "499" to BetaErrorResponse::class.java,
-    "500" to BetaErrorResponse::class.java,
-    "501" to BetaErrorResponse::class.java,
-    "503" to BetaErrorResponse::class.java,
-    "504" to BetaErrorResponse::class.java,
-    "529" to BetaErrorResponse::class.java
-)))
+        return SdkClient.request<BetaEnvironment>(
+            SdkClient.RequestSpec(
+                "POST",
+                "/v1/environments" +
+                    "/${SdkClient.encodePathSegment(environmentId, name = "environment_id")}" +
+                    "/archive?beta=true",
+                config = clientConfig,
+                operationId = "archiveBetaEnvironments",
+                extraHeaders = SdkClient.headers(
+                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
+                ),
+                options = options,
+                errors = mapOf(
+                    "400" to BetaErrorResponse::class.java,
+                    "401" to BetaErrorResponse::class.java,
+                    "403" to BetaErrorResponse::class.java,
+                    "404" to BetaErrorResponse::class.java,
+                    "408" to BetaErrorResponse::class.java,
+                    "409" to BetaErrorResponse::class.java,
+                    "412" to BetaErrorResponse::class.java,
+                    "413" to BetaErrorResponse::class.java,
+                    "429" to BetaErrorResponse::class.java,
+                    "431" to BetaErrorResponse::class.java,
+                    "499" to BetaErrorResponse::class.java,
+                    "500" to BetaErrorResponse::class.java,
+                    "501" to BetaErrorResponse::class.java,
+                    "503" to BetaErrorResponse::class.java,
+                    "504" to BetaErrorResponse::class.java,
+                    "529" to BetaErrorResponse::class.java
+                )
+            )
+        )
     }
-
-
-
-
-
-
 
 }

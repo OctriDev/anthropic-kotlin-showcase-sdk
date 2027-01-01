@@ -11,7 +11,6 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
 /**
@@ -46,9 +45,6 @@ sealed interface BetaToolChoice {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaToolChoiceAny(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaToolChoiceAnyTypeEnum,
     /**
      * Whether to disable parallel tool use. Defaults to `false`. If set to `true`, the model will output exactly one
@@ -57,9 +53,6 @@ data class BetaToolChoiceAny(
     @JsonProperty("disable_parallel_tool_use") val disableParallelToolUse: Boolean? = null
 ) : SdkResource(), BetaToolChoice
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaToolChoiceAnyTypeEnum(@JsonValue val value: String) {
     ANY("any");
 
@@ -78,9 +71,6 @@ enum class BetaToolChoiceAnyTypeEnum(@JsonValue val value: String) {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaToolChoiceAuto(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaToolChoiceAutoTypeEnum,
     /**
      * Whether to disable parallel tool use. Defaults to `false`. If set to `true`, the model will output at most one
@@ -89,9 +79,6 @@ data class BetaToolChoiceAuto(
     @JsonProperty("disable_parallel_tool_use") val disableParallelToolUse: Boolean? = null
 ) : SdkResource(), BetaToolChoice
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaToolChoiceAutoTypeEnum(@JsonValue val value: String) {
     AUTO("auto");
 
@@ -110,15 +97,9 @@ enum class BetaToolChoiceAutoTypeEnum(@JsonValue val value: String) {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaToolChoiceNone(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaToolChoiceNoneTypeEnum
 ) : SdkResource(), BetaToolChoice
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaToolChoiceNoneTypeEnum(@JsonValue val value: String) {
     NONE("none");
 
@@ -141,9 +122,6 @@ data class BetaToolChoiceTool(
      * The name of the tool to use.
      */
     val name: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaToolChoiceToolTypeEnum,
     /**
      * Whether to disable parallel tool use. Defaults to `false`. If set to `true`, the model will output exactly one
@@ -152,9 +130,6 @@ data class BetaToolChoiceTool(
     @JsonProperty("disable_parallel_tool_use") val disableParallelToolUse: Boolean? = null
 ) : SdkResource(), BetaToolChoice
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaToolChoiceToolTypeEnum(@JsonValue val value: String) {
     TOOL("tool");
 
@@ -168,23 +143,11 @@ enum class BetaToolChoiceToolTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaToolUsesKeep` API schema.
- */
 data class BetaToolUsesKeep(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaToolUsesKeepTypeEnum,
-    /**
-     * Required `integer` value serialized in the `value` wire field.
-     */
     val value: Long
 ) : SdkResource()
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaToolUsesKeepTypeEnum(@JsonValue val value: String) {
     TOOL_USES("tool_uses");
 

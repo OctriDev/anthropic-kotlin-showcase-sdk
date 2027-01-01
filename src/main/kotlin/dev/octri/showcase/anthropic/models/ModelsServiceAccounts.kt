@@ -8,10 +8,9 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
 /**
  * Partial update. `name` is immutable.
@@ -36,9 +35,6 @@ data class BetaServiceAccountUpdateParams(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Optional enumerated value serialized in the `organization_role` wire field.
- */
 class BetaServiceAccountUpdateParamsOrganizationRolePresetEnum private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -57,9 +53,6 @@ class BetaServiceAccountUpdateParamsOrganizationRolePresetEnum private construct
     }
 }
 
-/**
- * Typed representation of the `BetaServiceAccountWorkspaceMemberUpdateParams` API schema.
- */
 data class BetaServiceAccountWorkspaceMemberUpdateParams(
     /**
      * New role for the service account in this workspace.

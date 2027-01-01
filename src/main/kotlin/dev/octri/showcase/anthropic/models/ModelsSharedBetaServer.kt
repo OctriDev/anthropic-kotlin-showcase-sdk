@@ -4,12 +4,8 @@
 package dev.octri.showcase.anthropic.models
 
 import com.fasterxml.jackson.annotation.JsonProperty
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaServerToolUsage` API schema.
- */
 data class BetaServerToolUsage(
     /**
      * The number of web fetch tool requests.
@@ -21,9 +17,6 @@ data class BetaServerToolUsage(
     @JsonProperty("web_search_requests") val webSearchRequests: Long
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaServerToolUse` API schema.
- */
 data class BetaServerToolUse(
     /**
      * The number of web search requests made.

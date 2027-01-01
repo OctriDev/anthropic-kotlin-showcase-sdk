@@ -11,7 +11,6 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
 /**
@@ -22,9 +21,6 @@ import dev.octri.showcase.anthropic.SdkResource
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsEventDeltaEvent(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsEventDeltaEventTypeEnum,
     /**
      * The id of the event being previewed. Matches event.id on the corresponding event_start and the buffered event
@@ -38,9 +34,6 @@ data class BetaManagedAgentsEventDeltaEvent(
     val delta: BetaManagedAgentsEventDeltaEventDelta
 ) : SdkResource(), BetaManagedAgentsStreamSessionEvents, BetaManagedAgentsStreamSessionThreadEvents
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsEventDeltaEventTypeEnum(@JsonValue val value: String) {
     EVENT_DELTA("event_delta");
 
@@ -54,14 +47,8 @@ enum class BetaManagedAgentsEventDeltaEventTypeEnum(@JsonValue val value: String
     }
 }
 
-/**
- * Typed representation of the `BetaManagedAgentsEventDeltaEvent_ContentDelta` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsEventDeltaEventContentDelta(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsEventDeltaEventContentDeltaTypeEnum,
     /**
      * A partial element of the content array at index, typed like the element itself — the same shape the buffered
@@ -75,9 +62,6 @@ data class BetaManagedAgentsEventDeltaEventContentDelta(
     val index: Long? = null
 ) : SdkResource(), BetaManagedAgentsEventDeltaEventDelta
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsEventDeltaEventContentDeltaTypeEnum(@JsonValue val value: String) {
     CONTENT_DELTA("content_delta");
 
@@ -91,9 +75,6 @@ enum class BetaManagedAgentsEventDeltaEventContentDeltaTypeEnum(@JsonValue val v
     }
 }
 
-/**
- * Typed representation of the `BetaManagedAgentsEventDeltaEvent_Delta` API schema.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -123,9 +104,6 @@ sealed interface BetaManagedAgentsEventDeltaEventDelta {
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsEventStartEvent(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsEventStartEventTypeEnum,
     /**
      * The previewed event's type and id. The event type determines which delta types the preview's event_delta events
@@ -135,9 +113,6 @@ data class BetaManagedAgentsEventStartEvent(
     val event: BetaManagedAgentsEventStartEventEvent
 ) : SdkResource(), BetaManagedAgentsStreamSessionEvents, BetaManagedAgentsStreamSessionThreadEvents
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsEventStartEventTypeEnum(@JsonValue val value: String) {
     EVENT_START("event_start");
 
@@ -151,14 +126,8 @@ enum class BetaManagedAgentsEventStartEventTypeEnum(@JsonValue val value: String
     }
 }
 
-/**
- * Typed representation of the `BetaManagedAgentsEventStartEvent_AgentMessagePreview` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsEventStartEventAgentMessagePreview(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsEventStartEventAgentMessagePreviewTypeEnum,
     /**
      * The id the buffered agent.message will carry if it is emitted. Matches the event_id on this preview's event_delta
@@ -167,9 +136,6 @@ data class BetaManagedAgentsEventStartEventAgentMessagePreview(
     val id: String
 ) : SdkResource(), BetaManagedAgentsEventStartEventEvent
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsEventStartEventAgentMessagePreviewTypeEnum(@JsonValue val value: String) {
     AGENT_MESSAGE("agent.message");
 
@@ -183,14 +149,8 @@ enum class BetaManagedAgentsEventStartEventAgentMessagePreviewTypeEnum(@JsonValu
     }
 }
 
-/**
- * Typed representation of the `BetaManagedAgentsEventStartEvent_AgentThinkingPreview` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsEventStartEventAgentThinkingPreview(
-    /**
-     * Required enumerated value serialized in the `type` wire field.
-     */
     val type: BetaManagedAgentsEventStartEventAgentThinkingPreviewTypeEnum,
     /**
      * The id the buffered agent.thinking will carry if it is emitted. Start-only — no event_delta events follow.
@@ -198,9 +158,6 @@ data class BetaManagedAgentsEventStartEventAgentThinkingPreview(
     val id: String
 ) : SdkResource(), BetaManagedAgentsEventStartEventEvent
 
-/**
- * Required enumerated value serialized in the `type` wire field.
- */
 enum class BetaManagedAgentsEventStartEventAgentThinkingPreviewTypeEnum(@JsonValue val value: String) {
     AGENT_THINKING("agent.thinking");
 
@@ -214,9 +171,6 @@ enum class BetaManagedAgentsEventStartEventAgentThinkingPreviewTypeEnum(@JsonVal
     }
 }
 
-/**
- * Typed representation of the `BetaManagedAgentsEventStartEvent_Event` API schema.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",

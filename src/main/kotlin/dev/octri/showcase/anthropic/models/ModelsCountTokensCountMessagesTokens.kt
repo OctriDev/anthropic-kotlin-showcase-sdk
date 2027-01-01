@@ -16,14 +16,10 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `CountMessageTokensParams` API schema.
- */
 data class CountMessageTokensParams(
     /**
      * Input messages. Our models are trained to operate on alternating `user` and `assistant` conversational turns.
@@ -116,9 +112,6 @@ sealed interface CountMessageTokensParamsSystem {
     }
 }
 
-/**
- * Required API value serialized in the `tools[]` wire field.
- */
 @JsonDeserialize(using = CountMessageTokensParamsToolsItem.Deserializer::class)
 sealed interface CountMessageTokensParamsToolsItem {
     /** Chooses the branch this payload is shaped like. */
@@ -132,13 +125,6 @@ sealed interface CountMessageTokensParamsToolsItem {
             val ownedType = CountMessageTokensParamsToolsItemOwnedTypes.firstOrNull {
                 (keys, _) -> keys.any(node::has)
             }?.second
-            if (ownedType != null) {
-                try {
-                    return mapper.convertValue(node, ownedType)
-                } catch (ignored: IllegalArgumentException) {
-                    // Tried with the other branches below.
-                }
-            }
             val objectTypes: List<Class<out CountMessageTokensParamsToolsItem>> = listOf(
                 Tool::class.java,
                 BashTool20250124::class.java,
@@ -162,7 +148,11 @@ sealed interface CountMessageTokensParamsToolsItem {
                 ToolSearchToolBM2520251119::class.java,
                 ToolSearchToolRegex20251119::class.java
             )
-            dev.octri.showcase.anthropic.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            dev.octri.showcase.anthropic.sdkObjectBranch(
+                mapper,
+                node,
+                listOfNotNull(ownedType) + objectTypes
+            )?.let { return it }
             return when {
                 else -> throw MismatchedInputException.from(
                     parser,
@@ -179,9 +169,6 @@ internal val CountMessageTokensParamsToolsItemOwnedTypes: List<Pair<List<String>
     listOf("max_characters") to TextEditor20250728::class.java,
 )
 
-/**
- * Typed representation of the `CountMessageTokensResponse` API schema.
- */
 data class CountMessageTokensResponse(
     /**
      * The total number of tokens across the provided list of messages, system prompt, and tools.

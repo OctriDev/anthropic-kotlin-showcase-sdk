@@ -11,26 +11,13 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `RequestCodeExecutionOutputBlock` API schema.
- */
 data class RequestCodeExecutionOutputBlock(
-    /**
-     * Required `string` value serialized in the `file_id` wire field.
-     */
     @JsonProperty("file_id") val fileId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: RequestCodeExecutionOutputBlockTypeEnum
 ) : SdkResource()
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class RequestCodeExecutionOutputBlockTypeEnum(@JsonValue val value: String) {
     CODE_EXECUTION_OUTPUT("code_execution_output");
 
@@ -44,36 +31,15 @@ enum class RequestCodeExecutionOutputBlockTypeEnum(@JsonValue val value: String)
     }
 }
 
-/**
- * Typed representation of the `RequestCodeExecutionResultBlock` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RequestCodeExecutionResultBlock(
-    /**
-     * Required array value serialized in the `content` wire field.
-     */
     val content: List<RequestCodeExecutionOutputBlock>,
-    /**
-     * Required `integer` value serialized in the `return_code` wire field.
-     */
     @JsonProperty("return_code") val returnCode: Long,
-    /**
-     * Required `string` value serialized in the `stderr` wire field.
-     */
     val stderr: String,
-    /**
-     * Required `string` value serialized in the `stdout` wire field.
-     */
     val stdout: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: RequestCodeExecutionResultBlockTypeEnum
 ) : SdkResource(), RequestCodeExecutionToolResultBlockContent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class RequestCodeExecutionResultBlockTypeEnum(@JsonValue val value: String) {
     CODE_EXECUTION_RESULT("code_execution_result");
 
@@ -87,9 +53,6 @@ enum class RequestCodeExecutionResultBlockTypeEnum(@JsonValue val value: String)
     }
 }
 
-/**
- * Required API value serialized in the `content` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -112,24 +75,12 @@ sealed interface RequestCodeExecutionToolResultBlockContent {
     }
 }
 
-/**
- * Typed representation of the `RequestCodeExecutionToolResultError` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RequestCodeExecutionToolResultError(
-    /**
-     * Required enumerated value serialized in the `error_code` wire field.
-     */
     @JsonProperty("error_code") val errorCode: CodeExecutionToolResultErrorCode,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: RequestCodeExecutionToolResultErrorTypeEnum
 ) : SdkResource(), RequestCodeExecutionToolResultBlockContent
 
-/**
- * Typed representation of the `CodeExecutionToolResultErrorCode` API schema.
- */
 class CodeExecutionToolResultErrorCode private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -149,9 +100,6 @@ class CodeExecutionToolResultErrorCode private constructor(
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class RequestCodeExecutionToolResultErrorTypeEnum(@JsonValue val value: String) {
     CODE_EXECUTION_TOOL_RESULT_ERROR("code_execution_tool_result_error");
 
@@ -170,31 +118,13 @@ enum class RequestCodeExecutionToolResultErrorTypeEnum(@JsonValue val value: Str
  */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RequestEncryptedCodeExecutionResultBlock(
-    /**
-     * Required array value serialized in the `content` wire field.
-     */
     val content: List<RequestCodeExecutionOutputBlock>,
-    /**
-     * Required `string` value serialized in the `encrypted_stdout` wire field.
-     */
     @JsonProperty("encrypted_stdout") val encryptedStdout: String,
-    /**
-     * Required `integer` value serialized in the `return_code` wire field.
-     */
     @JsonProperty("return_code") val returnCode: Long,
-    /**
-     * Required `string` value serialized in the `stderr` wire field.
-     */
     val stderr: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: RequestEncryptedCodeExecutionResultBlockTypeEnum
 ) : SdkResource(), RequestCodeExecutionToolResultBlockContent
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class RequestEncryptedCodeExecutionResultBlockTypeEnum(@JsonValue val value: String) {
     ENCRYPTED_CODE_EXECUTION_RESULT("encrypted_code_execution_result");
 

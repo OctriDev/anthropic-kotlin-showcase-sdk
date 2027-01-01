@@ -12,24 +12,14 @@ import com.fasterxml.jackson.annotation.JsonValue
 import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
-
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Typed representation of the `BetaOrganizationScope` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaOrganizationScope(
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaOrganizationScopeTypeEnum
 ) : SdkResource(), BetaSpendLimitScope, BetaSpendSummarySource
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaOrganizationScopeTypeEnum(@JsonValue val value: String) {
     ORGANIZATION("organization");
 
@@ -43,24 +33,12 @@ enum class BetaOrganizationScopeTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaOrgServiceScope` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaOrgServiceScope(
-    /**
-     * Required `string` value serialized in the `service` wire field.
-     */
     val service: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaOrgServiceScopeTypeEnum
 ) : SdkResource(), BetaSpendLimitScope, BetaSpendSummarySource
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaOrgServiceScopeTypeEnum(@JsonValue val value: String) {
     ORGANIZATION_SERVICE("organization_service");
 
@@ -74,24 +52,12 @@ enum class BetaOrgServiceScopeTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaRbacGroupScope` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRbacGroupScope(
-    /**
-     * Required `string` value serialized in the `rbac_group_id` wire field.
-     */
     @JsonProperty("rbac_group_id") val rbacGroupId: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaRbacGroupScopeTypeEnum
 ) : SdkResource(), BetaSpendLimitScope, BetaSpendSummarySource
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaRbacGroupScopeTypeEnum(@JsonValue val value: String) {
     RBAC_GROUP("rbac_group");
 
@@ -105,24 +71,12 @@ enum class BetaRbacGroupScopeTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaSeatTierScope` API schema.
- */
 @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaSeatTierScope(
-    /**
-     * Required `string` value serialized in the `seat_tier` wire field.
-     */
     @JsonProperty("seat_tier") val seatTier: String,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaSeatTierScopeTypeEnum
 ) : SdkResource(), BetaSpendLimitScope, BetaSpendSummarySource
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaSeatTierScopeTypeEnum(@JsonValue val value: String) {
     SEAT_TIER("seat_tier");
 
@@ -213,52 +167,22 @@ enum class BetaSpendLimitTypeEnum(@JsonValue val value: String) {
     }
 }
 
-/**
- * Typed representation of the `BetaSpendLimitIncreaseRequestSchema` API schema.
- */
 data class BetaSpendLimitIncreaseRequestSchema(
     /**
      * A user within the organization. `name` and `email_address` are null when the underlying account is unavailable or
      * has been deleted; `deleted` is true only for deleted accounts.
      */
     val actor: BetaUserActorSchema,
-    /**
-     * Required `date-time`-formatted value serialized in the `created_at` wire field.
-     */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * Required `string` value serialized in the `id` wire field.
-     */
     val id: String,
-    /**
-     * Required enumerated value serialized in the `period` wire field.
-     */
     val period: BetaSpendLimitIncreaseRequestSchemaPeriodEnum,
-    /**
-     * Required API value serialized in the `resolved_at` wire field.
-     */
     @get:JsonInclude @JsonProperty("resolved_at") val resolvedAt: String?,
-    /**
-     * Required API value serialized in the `resolved_by` wire field.
-     */
     @get:JsonInclude @JsonProperty("resolved_by") val resolvedBy: BetaSpendLimitIncreaseRequestSchemaResolvedBy?,
-    /**
-     * Required API value serialized in the `spend_summary` wire field.
-     */
     @get:JsonInclude @JsonProperty("spend_summary") val spendSummary: BetaSpendSummary?,
-    /**
-     * Required enumerated value serialized in the `status` wire field.
-     */
     val status: BetaSpendLimitIncreaseRequestSchemaStatusEnum,
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     val type: BetaSpendLimitIncreaseRequestSchemaTypeEnum
 ) : SdkResource()
 
-/**
- * Required enumerated value serialized in the `period` wire field.
- */
 class BetaSpendLimitIncreaseRequestSchemaPeriodEnum private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -278,9 +202,6 @@ class BetaSpendLimitIncreaseRequestSchemaPeriodEnum private constructor(
     }
 }
 
-/**
- * Required enumerated value serialized in the `status` wire field.
- */
 class BetaSpendLimitIncreaseRequestSchemaStatusEnum private constructor(
     @get:JsonValue val value: String,
 ) {
@@ -300,9 +221,6 @@ class BetaSpendLimitIncreaseRequestSchemaStatusEnum private constructor(
     }
 }
 
-/**
- * Required `string` value serialized in the `type` wire field.
- */
 enum class BetaSpendLimitIncreaseRequestSchemaTypeEnum(@JsonValue val value: String) {
     SPEND_LIMIT_INCREASE_REQUEST("spend_limit_increase_request");
 
@@ -316,9 +234,6 @@ enum class BetaSpendLimitIncreaseRequestSchemaTypeEnum(@JsonValue val value: Str
     }
 }
 
-/**
- * Required API value serialized in the `resolved_by` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
@@ -402,13 +317,7 @@ data class BetaSpendSummary(
      * Scope selecting a single member of the organization.
      */
     val scope: BetaUserScope,
-    /**
-     * Required API value serialized in the `source` wire field.
-     */
     val source: BetaSpendSummarySource,
-    /**
-     * Required `string` value serialized in the `spend_limit_id` wire field.
-     */
     @JsonProperty("spend_limit_id") val spendLimitId: String
 ) : SdkResource()
 
@@ -433,9 +342,6 @@ class BetaSpendSummaryPeriodEnum private constructor(
     }
 }
 
-/**
- * Required API value serialized in the `source` wire field.
- */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",

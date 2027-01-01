@@ -7,14 +7,10 @@ import com.fasterxml.jackson.annotation.JsonAnyGetter
 import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
-import kotlin.reflect.KProperty1
-
 import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
+import kotlin.reflect.KProperty1
 
-/**
- * Typed representation of the `BetaCreateUserProfileRequest` API schema.
- */
 data class BetaCreateUserProfileRequest(
     /**
      * Platform's own identifier for this user. Not enforced unique. Maximum 255 characters.
@@ -51,9 +47,6 @@ data class BetaCreateUserProfileRequest(
     internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Typed representation of the `BetaListUserProfilesResponse` API schema.
- */
 data class BetaListUserProfilesResponse(
     /**
      * User profiles on this page.

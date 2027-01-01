@@ -5,12 +5,8 @@ package dev.octri.showcase.anthropic.models
 
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
-
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Typed representation of the `BetaCreateTunnelCertificateParams` API schema.
- */
 data class BetaCreateTunnelCertificateParams(
     /**
      * PEM-encoded X.509 CA certificate. Must contain exactly one certificate and no private-key material.
@@ -18,9 +14,6 @@ data class BetaCreateTunnelCertificateParams(
     @JsonProperty("ca_certificate_pem") val caCertificatePem: String
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaCreateTunnelCertificateRequestBody` API schema.
- */
 data class BetaCreateTunnelCertificateRequestBody(
     /**
      * PEM-encoded X.509 CA certificate. Must contain exactly one certificate and no private-key material. Maximum 8KB.
@@ -42,13 +35,7 @@ data class BetaListTunnelCertificatesResponse(
     @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
 ) : SdkResource()
 
-/**
- * Typed representation of the `BetaTunnelCertificateListResponse` API schema.
- */
 data class BetaTunnelCertificateListResponse(
-    /**
-     * Required array value serialized in the `data` wire field.
-     */
     val data: List<BetaOrganizationTunnelCertificate>,
     /**
      * Opaque cursor for the next page, or `null` if there are no more results.

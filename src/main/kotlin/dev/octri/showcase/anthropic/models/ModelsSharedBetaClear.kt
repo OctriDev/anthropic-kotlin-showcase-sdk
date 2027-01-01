@@ -17,10 +17,10 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.anthropic.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class BetaAllThinkingTurns(
-    val type: BetaAllThinkingTurnsTypeEnum
-) : SdkResource(), BetaClearThinking20251015KeepChoice
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaAllThinkingTurns(val type: BetaAllThinkingTurnsTypeEnum) :
+    SdkResource(), BetaClearThinking20251015KeepChoice
 
 enum class BetaAllThinkingTurnsTypeEnum(@JsonValue val value: String) {
     ALL("all");
@@ -30,14 +30,15 @@ enum class BetaAllThinkingTurnsTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Number of most recent assistant turns to keep thinking blocks for. Older turns will have their thinking blocks
- * removed.
+ * Number of most recent assistant turns to keep thinking blocks for. Older turns will have their
+ * thinking blocks removed.
  */
 @JsonDeserialize(using = BetaClearThinking20251015Keep.Deserializer::class)
 sealed interface BetaClearThinking20251015Keep {
@@ -49,9 +50,8 @@ sealed interface BetaClearThinking20251015Keep {
         ): BetaClearThinking20251015Keep {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out BetaClearThinking20251015Keep>> = listOf(
-                BetaClearThinking20251015KeepChoice::class.java
-            )
+            val objectTypes: List<Class<out BetaClearThinking20251015Keep>> =
+                listOf(BetaClearThinking20251015KeepChoice::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -60,16 +60,20 @@ sealed interface BetaClearThinking20251015Keep {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    BetaClearThinking20251015Keep::class.java,
-                    "no BetaClearThinking20251015Keep branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaClearThinking20251015Keep::class.java,
+                        "no BetaClearThinking20251015Keep branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : BetaClearThinking20251015Keep
 
     companion object {
@@ -81,26 +85,29 @@ sealed interface BetaClearThinking20251015Keep {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaClearThinking20251015KeepChoice.Unknown::class
+    defaultImpl = BetaClearThinking20251015KeepChoice.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaThinkingTurns::class, name = "thinking_turns"),
-    JsonSubTypes.Type(value = BetaAllThinkingTurns::class, name = "all")
+    JsonSubTypes.Type(value = BetaAllThinkingTurns::class, name = "all"),
 )
 sealed interface BetaClearThinking20251015KeepChoice : BetaClearThinking20251015Keep {
-    /** A [BetaClearThinking20251015KeepChoice] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaClearThinking20251015KeepChoice {
+    /**
+     * A [BetaClearThinking20251015KeepChoice] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaClearThinking20251015KeepChoice {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Whether to clear all tool inputs (bool) or specific tool inputs to clear (list)
- */
+/** Whether to clear all tool inputs (bool) or specific tool inputs to clear (list) */
 @JsonDeserialize(using = BetaClearToolUses20250919ClearToolInputs.Deserializer::class)
 sealed interface BetaClearToolUses20250919ClearToolInputs {
     /** Chooses the branch this payload is shaped like. */
@@ -112,56 +119,69 @@ sealed interface BetaClearToolUses20250919ClearToolInputs {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    BetaClearToolUses20250919ClearToolInputs::class.java,
-                    "no BetaClearToolUses20250919ClearToolInputs branch accepts this payload")
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isArray ->
+                    ListValue(mapper.convertValue(node, object : TypeReference<List<String>>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaClearToolUses20250919ClearToolInputs::class.java,
+                        "no BetaClearToolUses20250919ClearToolInputs branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class BooleanValue(@get:JsonValue val value: Boolean) : BetaClearToolUses20250919ClearToolInputs
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class BooleanValue(@get:JsonValue val value: Boolean) :
+        BetaClearToolUses20250919ClearToolInputs
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<String>) : BetaClearToolUses20250919ClearToolInputs
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<String>) :
+        BetaClearToolUses20250919ClearToolInputs
 
     companion object {
         fun of(value: Boolean): BetaClearToolUses20250919ClearToolInputs = BooleanValue(value)
+
         fun of(value: List<String>): BetaClearToolUses20250919ClearToolInputs = ListValue(value)
     }
 }
 
-/**
- * Condition that triggers the context management strategy
- */
+/** Condition that triggers the context management strategy */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaClearToolUses20250919Trigger.Unknown::class
+    defaultImpl = BetaClearToolUses20250919Trigger.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaInputTokensTrigger::class, name = "input_tokens"),
-    JsonSubTypes.Type(value = BetaToolUsesTrigger::class, name = "tool_uses")
+    JsonSubTypes.Type(value = BetaToolUsesTrigger::class, name = "tool_uses"),
 )
 sealed interface BetaClearToolUses20250919Trigger {
-    /** A [BetaClearToolUses20250919Trigger] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaClearToolUses20250919Trigger {
+    /**
+     * A [BetaClearToolUses20250919Trigger] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaClearToolUses20250919Trigger {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaInputTokensTrigger(
     val type: BetaInputTokensTriggerTypeEnum,
-    val value: Long
+    val value: Long,
 ) : SdkResource(), BetaClearToolUses20250919Trigger
 
 enum class BetaInputTokensTriggerTypeEnum(@JsonValue val value: String) {
@@ -172,15 +192,17 @@ enum class BetaInputTokensTriggerTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaThinkingTurns(
     val type: BetaThinkingTurnsTypeEnum,
-    val value: Long
+    val value: Long,
 ) : SdkResource(), BetaClearThinking20251015KeepChoice
 
 enum class BetaThinkingTurnsTypeEnum(@JsonValue val value: String) {
@@ -191,15 +213,17 @@ enum class BetaThinkingTurnsTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaToolUsesTrigger(
     val type: BetaToolUsesTriggerTypeEnum,
-    val value: Long
+    val value: Long,
 ) : SdkResource(), BetaClearToolUses20250919Trigger
 
 enum class BetaToolUsesTriggerTypeEnum(@JsonValue val value: String) {
@@ -210,7 +234,8 @@ enum class BetaToolUsesTriggerTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

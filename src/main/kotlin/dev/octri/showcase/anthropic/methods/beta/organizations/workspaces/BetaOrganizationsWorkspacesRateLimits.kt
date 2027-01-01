@@ -18,16 +18,16 @@ import dev.octri.showcase.anthropic.sdkPages
 object BetaOrganizationsWorkspacesRateLimits {
 
     /**
-     * List rate-limit overrides configured for a workspace. Returns only the groups and limiter types that have a
-     * workspace-level override. Groups without overrides inherit the organization limits and are not listed; use `GET
-     * /v1/organizations/rate_limits` to see those. When `limit` is omitted, every matching entry is returned in a
-     * single page; when `limit` truncates the result, follow `next_page` to fetch the remaining entries.
+     * List rate-limit overrides configured for a workspace. Returns only the groups and limiter
+     * types that have a workspace-level override. Groups without overrides inherit the organization
+     * limits and are not listed; use `GET /v1/organizations/rate_limits` to see those. When `limit`
+     * is omitted, every matching entry is returned in a single page; when `limit` truncates the
+     * result, follow `next_page` to fetch the remaining entries.
      *
      * @param workspaceId The ID of the workspace.
      * @param groupType Filter by group type.
-     * @param limit Maximum number of items to return per page. Ranges from `1` to
-     *   `1000`. When omitted, every remaining entry is returned in a single page and
-     *   `next_page` is `null`.
+     * @param limit Maximum number of items to return per page. Ranges from `1` to `1000`. When
+     *   omitted, every remaining entry is returned in a single page and `next_page` is `null`.
      * @param page Opaque cursor from a previous response's `next_page`.
      */
     fun listBetaOrganizationsWorkspacesRateLimits(
@@ -36,21 +36,22 @@ object BetaOrganizationsWorkspacesRateLimits {
         groupType: ListBetaOrganizationsWorkspacesRateLimitsGroupTypePresetEnum? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaWorkspaceRateLimitListResponse {
         return listBetaOrganizationsWorkspacesRateLimitsWithRawResponse(
-            clientConfig,
-            workspaceId,
-            groupType,
-            limit,
-            page,
-            options
-        ).data
+                clientConfig,
+                workspaceId,
+                groupType,
+                limit,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listBetaOrganizationsWorkspacesRateLimits], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [listBetaOrganizationsWorkspacesRateLimits], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     fun listBetaOrganizationsWorkspacesRateLimitsWithRawResponse(
         clientConfig: ClientConfig,
@@ -58,7 +59,7 @@ object BetaOrganizationsWorkspacesRateLimits {
         groupType: ListBetaOrganizationsWorkspacesRateLimitsGroupTypePresetEnum? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaWorkspaceRateLimitListResponse> {
         return SdkClient.request<BetaWorkspaceRateLimitListResponse>(
             SdkClient.RequestSpec(
@@ -67,46 +68,48 @@ object BetaOrganizationsWorkspacesRateLimits {
                     "/${SdkClient.encodePathSegment(workspaceId, name = "workspace_id")}" +
                     "/rate_limits?beta=true",
                 config = clientConfig,
-                query = mapOf(
-                    "group_type" to SdkClient.queryValue(groupType),
-                    "limit" to SdkClient.queryValue(limit),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "group_type" to SdkClient.queryValue(groupType),
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "listBetaOrganizationsWorkspacesRateLimits",
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * List rate-limit overrides configured for a workspace. Returns only the groups and limiter types that have a
-     * workspace-level override. Groups without overrides inherit the organization limits and are not listed; use `GET
-     * /v1/organizations/rate_limits` to see those. When `limit` is omitted, every matching entry is returned in a
-     * single page; when `limit` truncates the result, follow `next_page` to fetch the remaining entries.
+     * List rate-limit overrides configured for a workspace. Returns only the groups and limiter
+     * types that have a workspace-level override. Groups without overrides inherit the organization
+     * limits and are not listed; use `GET /v1/organizations/rate_limits` to see those. When `limit`
+     * is omitted, every matching entry is returned in a single page; when `limit` truncates the
+     * result, follow `next_page` to fetch the remaining entries.
      *
      * @param workspaceId The ID of the workspace.
      * @param groupType Filter by group type.
-     * @param limit Maximum number of items to return per page. Ranges from `1` to
-     *   `1000`. When omitted, every remaining entry is returned in a single page and
-     *   `next_page` is `null`.
+     * @param limit Maximum number of items to return per page. Ranges from `1` to `1000`. When
+     *   omitted, every remaining entry is returned in a single page and `next_page` is `null`.
      * @param page Opaque cursor from a previous response's `next_page`.
      */
     fun listBetaOrganizationsWorkspacesRateLimitsPaginated(
@@ -115,33 +118,44 @@ object BetaOrganizationsWorkspacesRateLimits {
         groupType: ListBetaOrganizationsWorkspacesRateLimitsGroupTypePresetEnum? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaWorkspaceRateLimit> =
         sdkItems(
-            listBetaOrganizationsWorkspacesRateLimitsPages(clientConfig, workspaceId, groupType, limit, page, options)
+            listBetaOrganizationsWorkspacesRateLimitsPages(
+                clientConfig,
+                workspaceId,
+                groupType,
+                limit,
+                page,
+                options,
+            )
         )
 
-    /** The pages of [listBetaOrganizationsWorkspacesRateLimitsPaginated], each with the answer it came in. */
+    /**
+     * The pages of [listBetaOrganizationsWorkspacesRateLimitsPaginated], each with the answer it
+     * came in.
+     */
     fun listBetaOrganizationsWorkspacesRateLimitsPages(
         clientConfig: ClientConfig,
         workspaceId: String,
         groupType: ListBetaOrganizationsWorkspacesRateLimitsGroupTypePresetEnum? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
-    ): Sequence<SdkPage<BetaWorkspaceRateLimitListResponse, BetaWorkspaceRateLimit>> = sdkPages(page) { position ->
-        val answer = listBetaOrganizationsWorkspacesRateLimits(
-            clientConfig,
-            workspaceId,
-            groupType,
-            limit,
-            position,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPage?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
-
+        options: RequestOptions? = null,
+    ): Sequence<SdkPage<BetaWorkspaceRateLimitListResponse, BetaWorkspaceRateLimit>> =
+        sdkPages(page) { position ->
+            val answer =
+                listBetaOrganizationsWorkspacesRateLimits(
+                    clientConfig,
+                    workspaceId,
+                    groupType,
+                    limit,
+                    position,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPage?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }

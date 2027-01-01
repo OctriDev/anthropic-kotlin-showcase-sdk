@@ -15,65 +15,49 @@ import java.time.OffsetDateTime
 import kotlin.reflect.KProperty1
 
 /**
- * Named non-human identity within the caller's organization. A service account is a pure identity: name + org.
- * Authorization lives on whatever references it (federation rules).
+ * Named non-human identity within the caller's organization. A service account is a pure identity:
+ * name + org. Authorization lives on whatever references it (federation rules).
  */
 data class BetaServiceAccount(
-    /**
-     * If set, this service account is archived.
-     */
+    /** If set, this service account is archived. */
     @get:JsonInclude @JsonProperty("archived_at") val archivedAt: String?,
-    /**
-     * Tagged ID (`user_`/`svac_`) of the actor that archived this service account.
-     */
+    /** Tagged ID (`user_`/`svac_`) of the actor that archived this service account. */
     @get:JsonInclude @JsonProperty("archived_by_actor_id") val archivedByActorId: String?,
-    /**
-     * When this service account was created.
-     */
+    /** When this service account was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * Tagged ID (`user_`/`svac_`) of the actor that created this service account.
-     */
+    /** Tagged ID (`user_`/`svac_`) of the actor that created this service account. */
     @get:JsonInclude @JsonProperty("created_by_actor_id") val createdByActorId: String?,
-    /**
-     * Optional free-text description.
-     */
+    /** Optional free-text description. */
     @get:JsonInclude val description: String?,
-    /**
-     * Tagged ID of the service account.
-     */
+    /** Tagged ID of the service account. */
     val id: String,
-    /**
-     * Admin-chosen slug identifier.
-     */
+    /** Admin-chosen slug identifier. */
     val name: String,
     /**
-     * Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is
-     * `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange.
-     * Rules granting `org:admin` are managed in the Console.
+     * Org-level role. A federation rule may only be created or retargeted to grant `org:admin`
+     * scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to
+     * `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the
+     * Console.
      */
     @JsonProperty("organization_role") val organizationRole: BetaServiceAccountOrganizationRoleEnum,
     val type: BetaServiceAccountTypeEnum,
-    /**
-     * When this service account was last updated.
-     */
+    /** When this service account was last updated. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * Tagged ID (`user_`/`svac_`) of the actor that last updated this service account.
-     */
-    @get:JsonInclude @JsonProperty("updated_by_actor_id") val updatedByActorId: String?
+    /** Tagged ID (`user_`/`svac_`) of the actor that last updated this service account. */
+    @get:JsonInclude @JsonProperty("updated_by_actor_id") val updatedByActorId: String?,
 ) : SdkResource()
 
 /**
- * Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`.
- * A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules
- * granting `org:admin` are managed in the Console.
+ * Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope
+ * when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is
+ * rejected at token exchange. Rules granting `org:admin` are managed in the Console.
  */
-class BetaServiceAccountOrganizationRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaServiceAccountOrganizationRoleEnum && value == other.value
+class BetaServiceAccountOrganizationRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaServiceAccountOrganizationRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -82,7 +66,8 @@ class BetaServiceAccountOrganizationRoleEnum private constructor(
         @JvmField val DEVELOPER = BetaServiceAccountOrganizationRoleEnum("developer")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaServiceAccountOrganizationRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaServiceAccountOrganizationRoleEnum(value)
     }
 }
 
@@ -94,32 +79,26 @@ enum class BetaServiceAccountTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Bind to a fixed service account by ID.
- */
+/** Bind to a fixed service account by ID. */
 data class BetaServiceAccountTarget(
-    /**
-     * Tagged ID of the service account to mint tokens for.
-     */
+    /** Tagged ID of the service account to mint tokens for. */
     @JsonProperty("service_account_id") val serviceAccountId: String,
     val type: BetaServiceAccountTargetTypeEnum,
-    /**
-     * Service account's display name at read time. Ignored on writes.
-     */
+    /** Service account's display name at read time. Ignored on writes. */
     @JsonProperty("service_account_name") val serviceAccountName: String? = null,
     /**
-     * The fields to send as null, such as `BetaServiceAccountTarget::serviceAccountName`. Any other null is left out.
+     * The fields to send as null, such as `BetaServiceAccountTarget::serviceAccountName`. Any other
+     * null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaServiceAccountTarget, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaServiceAccountTarget, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaServiceAccountTargetTypeEnum(@JsonValue val value: String) {
@@ -130,34 +109,31 @@ enum class BetaServiceAccountTargetTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class BetaServiceAccountWorkspaceMember(
-    /**
-     * Tagged ID (`user_...`/`svac_...`) of the actor who created this membership.
-     */
+    /** Tagged ID (`user_...`/`svac_...`) of the actor who created this membership. */
     @get:JsonInclude @JsonProperty("created_by_actor_id") val createdByActorId: String?,
     /**
-     * True when this is the implicit default-workspace membership every service account has when no explicit membership
-     * exists. Implicit memberships have role `workspace_user` and cannot be removed.
+     * True when this is the implicit default-workspace membership every service account has when no
+     * explicit membership exists. Implicit memberships have role `workspace_user` and cannot be
+     * removed.
      */
     @get:JsonInclude val implicit: Boolean?,
-    /**
-     * Tagged service account ID (`svac_...`).
-     */
+    /** Tagged service account ID (`svac_...`). */
     @JsonProperty("service_account_id") val serviceAccountId: String,
     val type: BetaServiceAccountWorkspaceMemberTypeEnum,
-    /**
-     * Tagged workspace ID (`wrkspc_...`).
-     */
+    /** Tagged workspace ID (`wrkspc_...`). */
     @JsonProperty("workspace_id") val workspaceId: String,
     /**
-     * Role of the service account in this workspace. Service accounts cannot hold the `workspace_billing` role.
+     * Role of the service account in this workspace. Service accounts cannot hold the
+     * `workspace_billing` role.
      */
-    @JsonProperty("workspace_role") val workspaceRole: BetaWorkspaceRoleSchema
+    @JsonProperty("workspace_role") val workspaceRole: BetaWorkspaceRoleSchema,
 ) : SdkResource()
 
 enum class BetaServiceAccountWorkspaceMemberTypeEnum(@JsonValue val value: String) {
@@ -168,22 +144,21 @@ enum class BetaServiceAccountWorkspaceMemberTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class BetaServiceAccountWorkspaceMemberDeleteResponse(
     /**
-     * Tagged service account ID (`svac_...`) named in the delete request. Removal is idempotent; see the endpoint
-     * description for the implicit-membership no-op.
+     * Tagged service account ID (`svac_...`) named in the delete request. Removal is idempotent;
+     * see the endpoint description for the implicit-membership no-op.
      */
     @JsonProperty("service_account_id") val serviceAccountId: String,
     val type: BetaServiceAccountWorkspaceMemberDeleteResponseTypeEnum,
-    /**
-     * Tagged workspace ID (`wrkspc_...`) named in the delete request.
-     */
-    @JsonProperty("workspace_id") val workspaceId: String
+    /** Tagged workspace ID (`wrkspc_...`) named in the delete request. */
+    @JsonProperty("workspace_id") val workspaceId: String,
 ) : SdkResource()
 
 enum class BetaServiceAccountWorkspaceMemberDeleteResponseTypeEnum(@JsonValue val value: String) {
@@ -194,15 +169,14 @@ enum class BetaServiceAccountWorkspaceMemberDeleteResponseTypeEnum(@JsonValue va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class BetaServiceAccountWorkspaceMemberListResponse(
     val data: List<BetaServiceAccountWorkspaceMember>,
-    /**
-     * Opaque cursor for the next page, or null if no more results.
-     */
-    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
+    /** Opaque cursor for the next page, or null if no more results. */
+    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
 ) : SdkResource()

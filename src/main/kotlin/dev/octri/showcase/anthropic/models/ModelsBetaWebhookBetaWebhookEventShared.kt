@@ -14,15 +14,14 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookAgentArchivedEventData(
     val type: BetaWebhookAgentArchivedEventDataTypeEnum,
-    /**
-     * ID of the agent that triggered the event.
-     */
+    /** ID of the agent that triggered the event. */
     val id: String,
     @JsonProperty("organization_id") val organizationId: String,
-    @JsonProperty("workspace_id") val workspaceId: String
+    @JsonProperty("workspace_id") val workspaceId: String,
 ) : SdkResource(), BetaWebhookEventData
 
 enum class BetaWebhookAgentArchivedEventDataTypeEnum(@JsonValue val value: String) {
@@ -33,20 +32,20 @@ enum class BetaWebhookAgentArchivedEventDataTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookAgentCreatedEventData(
     val type: BetaWebhookAgentCreatedEventDataTypeEnum,
-    /**
-     * ID of the agent that triggered the event.
-     */
+    /** ID of the agent that triggered the event. */
     val id: String,
     @JsonProperty("organization_id") val organizationId: String,
-    @JsonProperty("workspace_id") val workspaceId: String
+    @JsonProperty("workspace_id") val workspaceId: String,
 ) : SdkResource(), BetaWebhookEventData
 
 enum class BetaWebhookAgentCreatedEventDataTypeEnum(@JsonValue val value: String) {
@@ -57,20 +56,20 @@ enum class BetaWebhookAgentCreatedEventDataTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookAgentDeletedEventData(
     val type: BetaWebhookAgentDeletedEventDataTypeEnum,
-    /**
-     * ID of the agent that triggered the event.
-     */
+    /** ID of the agent that triggered the event. */
     val id: String,
     @JsonProperty("organization_id") val organizationId: String,
-    @JsonProperty("workspace_id") val workspaceId: String
+    @JsonProperty("workspace_id") val workspaceId: String,
 ) : SdkResource(), BetaWebhookEventData
 
 enum class BetaWebhookAgentDeletedEventDataTypeEnum(@JsonValue val value: String) {
@@ -81,20 +80,20 @@ enum class BetaWebhookAgentDeletedEventDataTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookAgentUpdatedEventData(
     val type: BetaWebhookAgentUpdatedEventDataTypeEnum,
-    /**
-     * ID of the agent that triggered the event.
-     */
+    /** ID of the agent that triggered the event. */
     val id: String,
     @JsonProperty("organization_id") val organizationId: String,
-    @JsonProperty("workspace_id") val workspaceId: String
+    @JsonProperty("workspace_id") val workspaceId: String,
 ) : SdkResource(), BetaWebhookEventData
 
 enum class BetaWebhookAgentUpdatedEventDataTypeEnum(@JsonValue val value: String) {
@@ -105,20 +104,20 @@ enum class BetaWebhookAgentUpdatedEventDataTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookDeploymentArchivedEventData(
     val type: BetaWebhookDeploymentArchivedEventDataTypeEnum,
-    /**
-     * ID of the deployment that triggered the event.
-     */
+    /** ID of the deployment that triggered the event. */
     val id: String,
     @JsonProperty("organization_id") val organizationId: String,
-    @JsonProperty("workspace_id") val workspaceId: String
+    @JsonProperty("workspace_id") val workspaceId: String,
 ) : SdkResource(), BetaWebhookEventData
 
 enum class BetaWebhookDeploymentArchivedEventDataTypeEnum(@JsonValue val value: String) {
@@ -129,20 +128,20 @@ enum class BetaWebhookDeploymentArchivedEventDataTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookDeploymentCreatedEventData(
     val type: BetaWebhookDeploymentCreatedEventDataTypeEnum,
-    /**
-     * ID of the deployment that triggered the event.
-     */
+    /** ID of the deployment that triggered the event. */
     val id: String,
     @JsonProperty("organization_id") val organizationId: String,
-    @JsonProperty("workspace_id") val workspaceId: String
+    @JsonProperty("workspace_id") val workspaceId: String,
 ) : SdkResource(), BetaWebhookEventData
 
 enum class BetaWebhookDeploymentCreatedEventDataTypeEnum(@JsonValue val value: String) {
@@ -153,20 +152,20 @@ enum class BetaWebhookDeploymentCreatedEventDataTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookDeploymentDeletedEventData(
     val type: BetaWebhookDeploymentDeletedEventDataTypeEnum,
-    /**
-     * ID of the deployment that triggered the event.
-     */
+    /** ID of the deployment that triggered the event. */
     val id: String,
     @JsonProperty("organization_id") val organizationId: String,
-    @JsonProperty("workspace_id") val workspaceId: String
+    @JsonProperty("workspace_id") val workspaceId: String,
 ) : SdkResource(), BetaWebhookEventData
 
 enum class BetaWebhookDeploymentDeletedEventDataTypeEnum(@JsonValue val value: String) {
@@ -177,20 +176,20 @@ enum class BetaWebhookDeploymentDeletedEventDataTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookDeploymentPausedEventData(
     val type: BetaWebhookDeploymentPausedEventDataTypeEnum,
-    /**
-     * ID of the deployment that triggered the event.
-     */
+    /** ID of the deployment that triggered the event. */
     val id: String,
     @JsonProperty("organization_id") val organizationId: String,
-    @JsonProperty("workspace_id") val workspaceId: String
+    @JsonProperty("workspace_id") val workspaceId: String,
 ) : SdkResource(), BetaWebhookEventData
 
 enum class BetaWebhookDeploymentPausedEventDataTypeEnum(@JsonValue val value: String) {
@@ -201,20 +200,20 @@ enum class BetaWebhookDeploymentPausedEventDataTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookDeploymentRunFailedEventData(
     val type: BetaWebhookDeploymentRunFailedEventDataTypeEnum,
-    /**
-     * ID of the deployment run that triggered the event.
-     */
+    /** ID of the deployment run that triggered the event. */
     val id: String,
     @JsonProperty("organization_id") val organizationId: String,
-    @JsonProperty("workspace_id") val workspaceId: String
+    @JsonProperty("workspace_id") val workspaceId: String,
 ) : SdkResource(), BetaWebhookEventData
 
 enum class BetaWebhookDeploymentRunFailedEventDataTypeEnum(@JsonValue val value: String) {
@@ -225,20 +224,20 @@ enum class BetaWebhookDeploymentRunFailedEventDataTypeEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookDeploymentRunStartedEventData(
     val type: BetaWebhookDeploymentRunStartedEventDataTypeEnum,
-    /**
-     * ID of the deployment run that triggered the event.
-     */
+    /** ID of the deployment run that triggered the event. */
     val id: String,
     @JsonProperty("organization_id") val organizationId: String,
-    @JsonProperty("workspace_id") val workspaceId: String
+    @JsonProperty("workspace_id") val workspaceId: String,
 ) : SdkResource(), BetaWebhookEventData
 
 enum class BetaWebhookDeploymentRunStartedEventDataTypeEnum(@JsonValue val value: String) {
@@ -249,20 +248,20 @@ enum class BetaWebhookDeploymentRunStartedEventDataTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookDeploymentRunSucceededEventData(
     val type: BetaWebhookDeploymentRunSucceededEventDataTypeEnum,
-    /**
-     * ID of the deployment run that triggered the event.
-     */
+    /** ID of the deployment run that triggered the event. */
     val id: String,
     @JsonProperty("organization_id") val organizationId: String,
-    @JsonProperty("workspace_id") val workspaceId: String
+    @JsonProperty("workspace_id") val workspaceId: String,
 ) : SdkResource(), BetaWebhookEventData
 
 enum class BetaWebhookDeploymentRunSucceededEventDataTypeEnum(@JsonValue val value: String) {
@@ -273,20 +272,20 @@ enum class BetaWebhookDeploymentRunSucceededEventDataTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookDeploymentUnpausedEventData(
     val type: BetaWebhookDeploymentUnpausedEventDataTypeEnum,
-    /**
-     * ID of the deployment that triggered the event.
-     */
+    /** ID of the deployment that triggered the event. */
     val id: String,
     @JsonProperty("organization_id") val organizationId: String,
-    @JsonProperty("workspace_id") val workspaceId: String
+    @JsonProperty("workspace_id") val workspaceId: String,
 ) : SdkResource(), BetaWebhookEventData
 
 enum class BetaWebhookDeploymentUnpausedEventDataTypeEnum(@JsonValue val value: String) {
@@ -297,20 +296,20 @@ enum class BetaWebhookDeploymentUnpausedEventDataTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookDeploymentUpdatedEventData(
     val type: BetaWebhookDeploymentUpdatedEventDataTypeEnum,
-    /**
-     * ID of the deployment that triggered the event.
-     */
+    /** ID of the deployment that triggered the event. */
     val id: String,
     @JsonProperty("organization_id") val organizationId: String,
-    @JsonProperty("workspace_id") val workspaceId: String
+    @JsonProperty("workspace_id") val workspaceId: String,
 ) : SdkResource(), BetaWebhookEventData
 
 enum class BetaWebhookDeploymentUpdatedEventDataTypeEnum(@JsonValue val value: String) {
@@ -321,20 +320,20 @@ enum class BetaWebhookDeploymentUpdatedEventDataTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookEnvironmentArchivedEventData(
     val type: BetaWebhookEnvironmentArchivedEventDataTypeEnum,
-    /**
-     * ID of the environment that triggered the event.
-     */
+    /** ID of the environment that triggered the event. */
     val id: String,
     @JsonProperty("organization_id") val organizationId: String,
-    @JsonProperty("workspace_id") val workspaceId: String
+    @JsonProperty("workspace_id") val workspaceId: String,
 ) : SdkResource(), BetaWebhookEventData
 
 enum class BetaWebhookEnvironmentArchivedEventDataTypeEnum(@JsonValue val value: String) {
@@ -345,20 +344,20 @@ enum class BetaWebhookEnvironmentArchivedEventDataTypeEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookEnvironmentCreatedEventData(
     val type: BetaWebhookEnvironmentCreatedEventDataTypeEnum,
-    /**
-     * ID of the environment that triggered the event.
-     */
+    /** ID of the environment that triggered the event. */
     val id: String,
     @JsonProperty("organization_id") val organizationId: String,
-    @JsonProperty("workspace_id") val workspaceId: String
+    @JsonProperty("workspace_id") val workspaceId: String,
 ) : SdkResource(), BetaWebhookEventData
 
 enum class BetaWebhookEnvironmentCreatedEventDataTypeEnum(@JsonValue val value: String) {
@@ -369,20 +368,20 @@ enum class BetaWebhookEnvironmentCreatedEventDataTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookEnvironmentDeletedEventData(
     val type: BetaWebhookEnvironmentDeletedEventDataTypeEnum,
-    /**
-     * ID of the environment that triggered the event.
-     */
+    /** ID of the environment that triggered the event. */
     val id: String,
     @JsonProperty("organization_id") val organizationId: String,
-    @JsonProperty("workspace_id") val workspaceId: String
+    @JsonProperty("workspace_id") val workspaceId: String,
 ) : SdkResource(), BetaWebhookEventData
 
 enum class BetaWebhookEnvironmentDeletedEventDataTypeEnum(@JsonValue val value: String) {
@@ -393,20 +392,20 @@ enum class BetaWebhookEnvironmentDeletedEventDataTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookEnvironmentUpdatedEventData(
     val type: BetaWebhookEnvironmentUpdatedEventDataTypeEnum,
-    /**
-     * ID of the environment that triggered the event.
-     */
+    /** ID of the environment that triggered the event. */
     val id: String,
     @JsonProperty("organization_id") val organizationId: String,
-    @JsonProperty("workspace_id") val workspaceId: String
+    @JsonProperty("workspace_id") val workspaceId: String,
 ) : SdkResource(), BetaWebhookEventData
 
 enum class BetaWebhookEnvironmentUpdatedEventDataTypeEnum(@JsonValue val value: String) {
@@ -417,30 +416,23 @@ enum class BetaWebhookEnvironmentUpdatedEventDataTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class BetaWebhookEvent(
-    /**
-     * Object type. Always `event` for webhook payloads.
-     */
+    /** Object type. Always `event` for webhook payloads. */
     val type: BetaWebhookEventTypeEnum,
-    /**
-     * Unique event identifier for idempotency.
-     */
+    /** Unique event identifier for idempotency. */
     val id: String,
-    /**
-     * RFC 3339 timestamp when the event occurred.
-     */
+    /** RFC 3339 timestamp when the event occurred. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    val data: BetaWebhookEventData
+    val data: BetaWebhookEventData,
 ) : SdkResource()
 
-/**
- * Object type. Always `event` for webhook payloads.
- */
+/** Object type. Always `event` for webhook payloads. */
 enum class BetaWebhookEventTypeEnum(@JsonValue val value: String) {
     EVENT("event");
 
@@ -449,8 +441,9 @@ enum class BetaWebhookEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -458,80 +451,168 @@ enum class BetaWebhookEventTypeEnum(@JsonValue val value: String) {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaWebhookEventData.Unknown::class
+    defaultImpl = BetaWebhookEventData.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaWebhookSessionCreatedEventData::class, name = "session.created"),
     JsonSubTypes.Type(value = BetaWebhookSessionPendingEventData::class, name = "session.pending"),
     JsonSubTypes.Type(value = BetaWebhookSessionRunningEventData::class, name = "session.running"),
     JsonSubTypes.Type(value = BetaWebhookSessionIdledEventData::class, name = "session.idled"),
-    JsonSubTypes.Type(value = BetaWebhookSessionRequiresActionEventData::class, name = "session.requires_action"),
-    JsonSubTypes.Type(value = BetaWebhookSessionArchivedEventData::class, name = "session.archived"),
+    JsonSubTypes.Type(
+        value = BetaWebhookSessionRequiresActionEventData::class,
+        name = "session.requires_action",
+    ),
+    JsonSubTypes.Type(
+        value = BetaWebhookSessionArchivedEventData::class,
+        name = "session.archived",
+    ),
     JsonSubTypes.Type(value = BetaWebhookSessionDeletedEventData::class, name = "session.deleted"),
-    JsonSubTypes.Type(value = BetaWebhookSessionStatusRescheduledEventData::class, name = "session.status_rescheduled"),
-    JsonSubTypes.Type(value = BetaWebhookSessionStatusRunStartedEventData::class, name = "session.status_run_started"),
-    JsonSubTypes.Type(value = BetaWebhookSessionStatusIdledEventData::class, name = "session.status_idled"),
-    JsonSubTypes.Type(value = BetaWebhookSessionStatusTerminatedEventData::class, name = "session.status_terminated"),
-    JsonSubTypes.Type(value = BetaWebhookSessionThreadCreatedEventData::class, name = "session.thread_created"),
-    JsonSubTypes.Type(value = BetaWebhookSessionThreadIdledEventData::class, name = "session.thread_idled"),
-    JsonSubTypes.Type(value = BetaWebhookSessionThreadTerminatedEventData::class, name = "session.thread_terminated"),
+    JsonSubTypes.Type(
+        value = BetaWebhookSessionStatusRescheduledEventData::class,
+        name = "session.status_rescheduled",
+    ),
+    JsonSubTypes.Type(
+        value = BetaWebhookSessionStatusRunStartedEventData::class,
+        name = "session.status_run_started",
+    ),
+    JsonSubTypes.Type(
+        value = BetaWebhookSessionStatusIdledEventData::class,
+        name = "session.status_idled",
+    ),
+    JsonSubTypes.Type(
+        value = BetaWebhookSessionStatusTerminatedEventData::class,
+        name = "session.status_terminated",
+    ),
+    JsonSubTypes.Type(
+        value = BetaWebhookSessionThreadCreatedEventData::class,
+        name = "session.thread_created",
+    ),
+    JsonSubTypes.Type(
+        value = BetaWebhookSessionThreadIdledEventData::class,
+        name = "session.thread_idled",
+    ),
+    JsonSubTypes.Type(
+        value = BetaWebhookSessionThreadTerminatedEventData::class,
+        name = "session.thread_terminated",
+    ),
     JsonSubTypes.Type(
         value = BetaWebhookSessionOutcomeEvaluationEndedEventData::class,
-        name = "session.outcome_evaluation_ended"
+        name = "session.outcome_evaluation_ended",
     ),
     JsonSubTypes.Type(value = BetaWebhookVaultCreatedEventData::class, name = "vault.created"),
     JsonSubTypes.Type(value = BetaWebhookVaultArchivedEventData::class, name = "vault.archived"),
     JsonSubTypes.Type(value = BetaWebhookVaultDeletedEventData::class, name = "vault.deleted"),
-    JsonSubTypes.Type(value = BetaWebhookVaultCredentialCreatedEventData::class, name = "vault_credential.created"),
-    JsonSubTypes.Type(value = BetaWebhookVaultCredentialArchivedEventData::class, name = "vault_credential.archived"),
-    JsonSubTypes.Type(value = BetaWebhookVaultCredentialDeletedEventData::class, name = "vault_credential.deleted"),
+    JsonSubTypes.Type(
+        value = BetaWebhookVaultCredentialCreatedEventData::class,
+        name = "vault_credential.created",
+    ),
+    JsonSubTypes.Type(
+        value = BetaWebhookVaultCredentialArchivedEventData::class,
+        name = "vault_credential.archived",
+    ),
+    JsonSubTypes.Type(
+        value = BetaWebhookVaultCredentialDeletedEventData::class,
+        name = "vault_credential.deleted",
+    ),
     JsonSubTypes.Type(
         value = BetaWebhookVaultCredentialRefreshFailedEventData::class,
-        name = "vault_credential.refresh_failed"
+        name = "vault_credential.refresh_failed",
     ),
     JsonSubTypes.Type(value = BetaWebhookSessionUpdatedEventData::class, name = "session.updated"),
     JsonSubTypes.Type(value = BetaWebhookAgentCreatedEventData::class, name = "agent.created"),
     JsonSubTypes.Type(value = BetaWebhookAgentArchivedEventData::class, name = "agent.archived"),
     JsonSubTypes.Type(value = BetaWebhookAgentDeletedEventData::class, name = "agent.deleted"),
-    JsonSubTypes.Type(value = BetaWebhookDeploymentPausedEventData::class, name = "deployment.paused"),
-    JsonSubTypes.Type(value = BetaWebhookDeploymentRunFailedEventData::class, name = "deployment_run.failed"),
-    JsonSubTypes.Type(value = BetaWebhookDeploymentCreatedEventData::class, name = "deployment.created"),
-    JsonSubTypes.Type(value = BetaWebhookDeploymentUpdatedEventData::class, name = "deployment.updated"),
-    JsonSubTypes.Type(value = BetaWebhookDeploymentUnpausedEventData::class, name = "deployment.unpaused"),
+    JsonSubTypes.Type(
+        value = BetaWebhookDeploymentPausedEventData::class,
+        name = "deployment.paused",
+    ),
+    JsonSubTypes.Type(
+        value = BetaWebhookDeploymentRunFailedEventData::class,
+        name = "deployment_run.failed",
+    ),
+    JsonSubTypes.Type(
+        value = BetaWebhookDeploymentCreatedEventData::class,
+        name = "deployment.created",
+    ),
+    JsonSubTypes.Type(
+        value = BetaWebhookDeploymentUpdatedEventData::class,
+        name = "deployment.updated",
+    ),
+    JsonSubTypes.Type(
+        value = BetaWebhookDeploymentUnpausedEventData::class,
+        name = "deployment.unpaused",
+    ),
     JsonSubTypes.Type(value = BetaWebhookAgentUpdatedEventData::class, name = "agent.updated"),
-    JsonSubTypes.Type(value = BetaWebhookDeploymentArchivedEventData::class, name = "deployment.archived"),
-    JsonSubTypes.Type(value = BetaWebhookDeploymentRunStartedEventData::class, name = "deployment_run.started"),
-    JsonSubTypes.Type(value = BetaWebhookDeploymentDeletedEventData::class, name = "deployment.deleted"),
-    JsonSubTypes.Type(value = BetaWebhookDeploymentRunSucceededEventData::class, name = "deployment_run.succeeded"),
-    JsonSubTypes.Type(value = BetaWebhookEnvironmentCreatedEventData::class, name = "environment.created"),
-    JsonSubTypes.Type(value = BetaWebhookEnvironmentUpdatedEventData::class, name = "environment.updated"),
-    JsonSubTypes.Type(value = BetaWebhookEnvironmentArchivedEventData::class, name = "environment.archived"),
-    JsonSubTypes.Type(value = BetaWebhookEnvironmentDeletedEventData::class, name = "environment.deleted"),
-    JsonSubTypes.Type(value = BetaWebhookMemoryStoreCreatedEventData::class, name = "memory_store.created"),
-    JsonSubTypes.Type(value = BetaWebhookMemoryStoreArchivedEventData::class, name = "memory_store.archived"),
-    JsonSubTypes.Type(value = BetaWebhookMemoryStoreDeletedEventData::class, name = "memory_store.deleted"),
-    JsonSubTypes.Type(value = BetaWebhookSessionBudgetReachedEventData::class, name = "session.budget_reached")
+    JsonSubTypes.Type(
+        value = BetaWebhookDeploymentArchivedEventData::class,
+        name = "deployment.archived",
+    ),
+    JsonSubTypes.Type(
+        value = BetaWebhookDeploymentRunStartedEventData::class,
+        name = "deployment_run.started",
+    ),
+    JsonSubTypes.Type(
+        value = BetaWebhookDeploymentDeletedEventData::class,
+        name = "deployment.deleted",
+    ),
+    JsonSubTypes.Type(
+        value = BetaWebhookDeploymentRunSucceededEventData::class,
+        name = "deployment_run.succeeded",
+    ),
+    JsonSubTypes.Type(
+        value = BetaWebhookEnvironmentCreatedEventData::class,
+        name = "environment.created",
+    ),
+    JsonSubTypes.Type(
+        value = BetaWebhookEnvironmentUpdatedEventData::class,
+        name = "environment.updated",
+    ),
+    JsonSubTypes.Type(
+        value = BetaWebhookEnvironmentArchivedEventData::class,
+        name = "environment.archived",
+    ),
+    JsonSubTypes.Type(
+        value = BetaWebhookEnvironmentDeletedEventData::class,
+        name = "environment.deleted",
+    ),
+    JsonSubTypes.Type(
+        value = BetaWebhookMemoryStoreCreatedEventData::class,
+        name = "memory_store.created",
+    ),
+    JsonSubTypes.Type(
+        value = BetaWebhookMemoryStoreArchivedEventData::class,
+        name = "memory_store.archived",
+    ),
+    JsonSubTypes.Type(
+        value = BetaWebhookMemoryStoreDeletedEventData::class,
+        name = "memory_store.deleted",
+    ),
+    JsonSubTypes.Type(
+        value = BetaWebhookSessionBudgetReachedEventData::class,
+        name = "session.budget_reached",
+    ),
 )
 sealed interface BetaWebhookEventData {
     /** A [BetaWebhookEventData] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaWebhookEventData {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaWebhookEventData {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookMemoryStoreArchivedEventData(
     val type: BetaWebhookMemoryStoreArchivedEventDataTypeEnum,
-    /**
-     * ID of the memory store that triggered the event.
-     */
+    /** ID of the memory store that triggered the event. */
     val id: String,
     @JsonProperty("organization_id") val organizationId: String,
-    @JsonProperty("workspace_id") val workspaceId: String
+    @JsonProperty("workspace_id") val workspaceId: String,
 ) : SdkResource(), BetaWebhookEventData
 
 enum class BetaWebhookMemoryStoreArchivedEventDataTypeEnum(@JsonValue val value: String) {
@@ -542,20 +623,20 @@ enum class BetaWebhookMemoryStoreArchivedEventDataTypeEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookMemoryStoreCreatedEventData(
     val type: BetaWebhookMemoryStoreCreatedEventDataTypeEnum,
-    /**
-     * ID of the memory store that triggered the event.
-     */
+    /** ID of the memory store that triggered the event. */
     val id: String,
     @JsonProperty("organization_id") val organizationId: String,
-    @JsonProperty("workspace_id") val workspaceId: String
+    @JsonProperty("workspace_id") val workspaceId: String,
 ) : SdkResource(), BetaWebhookEventData
 
 enum class BetaWebhookMemoryStoreCreatedEventDataTypeEnum(@JsonValue val value: String) {
@@ -566,20 +647,20 @@ enum class BetaWebhookMemoryStoreCreatedEventDataTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookMemoryStoreDeletedEventData(
     val type: BetaWebhookMemoryStoreDeletedEventDataTypeEnum,
-    /**
-     * ID of the memory store that triggered the event.
-     */
+    /** ID of the memory store that triggered the event. */
     val id: String,
     @JsonProperty("organization_id") val organizationId: String,
-    @JsonProperty("workspace_id") val workspaceId: String
+    @JsonProperty("workspace_id") val workspaceId: String,
 ) : SdkResource(), BetaWebhookEventData
 
 enum class BetaWebhookMemoryStoreDeletedEventDataTypeEnum(@JsonValue val value: String) {
@@ -590,20 +671,20 @@ enum class BetaWebhookMemoryStoreDeletedEventDataTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookSessionArchivedEventData(
     val type: BetaWebhookSessionArchivedEventDataTypeEnum,
-    /**
-     * ID of the session that triggered the event.
-     */
+    /** ID of the session that triggered the event. */
     val id: String,
     @JsonProperty("organization_id") val organizationId: String,
-    @JsonProperty("workspace_id") val workspaceId: String
+    @JsonProperty("workspace_id") val workspaceId: String,
 ) : SdkResource(), BetaWebhookEventData
 
 enum class BetaWebhookSessionArchivedEventDataTypeEnum(@JsonValue val value: String) {
@@ -614,18 +695,18 @@ enum class BetaWebhookSessionArchivedEventDataTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebhookSessionBudgetReachedEventData(
     val type: BetaWebhookSessionBudgetReachedEventDataTypeEnum,
-    /**
-     * ID of the session that triggered the event.
-     */
+    /** ID of the session that triggered the event. */
     val id: String,
     @JsonProperty("organization_id") val organizationId: String,
-    @JsonProperty("workspace_id") val workspaceId: String
+    @JsonProperty("workspace_id") val workspaceId: String,
 ) : SdkResource(), BetaWebhookEventData

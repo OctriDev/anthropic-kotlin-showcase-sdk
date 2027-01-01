@@ -16,14 +16,13 @@ data class BetaRequestMCPServerToolConfiguration(
     @JsonProperty("allowed_tools") val allowedTools: List<String>? = null,
     val enabled: Boolean? = null,
     /**
-     * The fields to send as null, such as `BetaRequestMCPServerToolConfiguration::allowedTools`. Any other null is left
-     * out.
+     * The fields to send as null, such as `BetaRequestMCPServerToolConfiguration::allowedTools`.
+     * Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaRequestMCPServerToolConfiguration, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaRequestMCPServerToolConfiguration, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 data class BetaRequestMCPServerURLDefinition(
@@ -31,16 +30,16 @@ data class BetaRequestMCPServerURLDefinition(
     val type: BetaRequestMCPServerURLDefinitionTypeEnum,
     val url: String,
     @JsonProperty("authorization_token") val authorizationToken: String? = null,
-    @JsonProperty("tool_configuration") val toolConfiguration: BetaRequestMCPServerToolConfiguration? = null,
+    @JsonProperty("tool_configuration")
+    val toolConfiguration: BetaRequestMCPServerToolConfiguration? = null,
     /**
-     * The fields to send as null, such as `BetaRequestMCPServerURLDefinition::authorizationToken`. Any other null is
-     * left out.
+     * The fields to send as null, such as `BetaRequestMCPServerURLDefinition::authorizationToken`.
+     * Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaRequestMCPServerURLDefinition, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaRequestMCPServerURLDefinition, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaRequestMCPServerURLDefinitionTypeEnum(@JsonValue val value: String) {
@@ -51,7 +50,8 @@ enum class BetaRequestMCPServerURLDefinitionTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

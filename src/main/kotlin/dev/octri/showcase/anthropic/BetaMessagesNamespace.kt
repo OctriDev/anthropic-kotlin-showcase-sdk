@@ -29,13 +29,16 @@ import dev.octri.showcase.anthropic.models.Model
 
 class BetaMessagesNamespace(private val clientConfig: ClientConfig) {
     val batches: BetaMessagesBatchesNamespace
+
     init {
         batches = BetaMessagesBatchesNamespace(clientConfig)
     }
+
     /**
-     * Send a structured list of input messages with text and/or image content, and the model will generate the next
-     * message in the conversation. The Messages API can be used for either single queries or stateless multi-turn
-     * conversations. Learn more about the Messages API in our user guide
+     * Send a structured list of input messages with text and/or image content, and the model will
+     * generate the next message in the conversation. The Messages API can be used for either single
+     * queries or stateless multi-turn conversations. Learn more about the Messages API in our user
+     * guide
      */
     fun create(
         model: Model,
@@ -66,7 +69,7 @@ class BetaMessagesNamespace(private val clientConfig: ClientConfig) {
         tools: List<BetaCreateMessageParamsToolsItem>? = null,
         topK: Long? = null,
         topP: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaMessage {
         return dev.octri.showcase.anthropic.methods.beta.BetaMessages.createBetaMessages(
             clientConfig,
@@ -98,14 +101,14 @@ class BetaMessagesNamespace(private val clientConfig: ClientConfig) {
             tools,
             topK,
             topP,
-            options
+            options,
         )
     }
 
     /**
-     * Count the number of tokens in a Message. The Token Count API can be used to count the number of tokens in a
-     * Message, including tools, images, and documents, without creating it. Learn more about token counting in our user
-     * guide
+     * Count the number of tokens in a Message. The Token Count API can be used to count the number
+     * of tokens in a Message, including tools, images, and documents, without creating it. Learn
+     * more about token counting in our user guide
      */
     fun countTokens(
         messages: List<BetaInputMessage>,
@@ -123,7 +126,7 @@ class BetaMessagesNamespace(private val clientConfig: ClientConfig) {
         thinking: BetaThinkingConfigParam? = null,
         toolChoice: BetaToolChoice? = null,
         tools: List<BetaCountMessageTokensParamsToolsItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaCountMessageTokensResponse {
         return dev.octri.showcase.anthropic.methods.beta.BetaMessages.countBetaMessagesTokens(
             clientConfig,
@@ -142,19 +145,26 @@ class BetaMessagesNamespace(private val clientConfig: ClientConfig) {
             thinking,
             toolChoice,
             tools,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [BetaMessagesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [BetaMessagesNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Send a structured list of input messages with text and/or image content, and the model will generate the next
-         * message in the conversation. The Messages API can be used for either single queries or stateless multi-turn
-         * conversations. Learn more about the Messages API in our user guide
+         * Send a structured list of input messages with text and/or image content, and the model
+         * will generate the next message in the conversation. The Messages API can be used for
+         * either single queries or stateless multi-turn conversations. Learn more about the
+         * Messages API in our user guide
          */
         fun create(
             model: Model,
@@ -185,46 +195,47 @@ class BetaMessagesNamespace(private val clientConfig: ClientConfig) {
             tools: List<BetaCreateMessageParamsToolsItem>? = null,
             topK: Long? = null,
             topP: Double? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaMessage> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaMessages.createBetaMessagesWithRawResponse(
-                clientConfig,
-                model,
-                messages,
-                maxTokens,
-                anthropicBeta,
-                anthropicUserProfileId,
-                anthropicWorkspaceId,
-                cacheControl,
-                container,
-                contextManagement,
-                diagnostics,
-                fallbackCreditToken,
-                fallbacks,
-                inferenceGeo,
-                mcpServers,
-                metadata,
-                outputConfig,
-                outputFormat,
-                serviceTier,
-                speed,
-                stopSequences,
-                stream,
-                system,
-                temperature,
-                thinking,
-                toolChoice,
-                tools,
-                topK,
-                topP,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaMessages
+                .createBetaMessagesWithRawResponse(
+                    clientConfig,
+                    model,
+                    messages,
+                    maxTokens,
+                    anthropicBeta,
+                    anthropicUserProfileId,
+                    anthropicWorkspaceId,
+                    cacheControl,
+                    container,
+                    contextManagement,
+                    diagnostics,
+                    fallbackCreditToken,
+                    fallbacks,
+                    inferenceGeo,
+                    mcpServers,
+                    metadata,
+                    outputConfig,
+                    outputFormat,
+                    serviceTier,
+                    speed,
+                    stopSequences,
+                    stream,
+                    system,
+                    temperature,
+                    thinking,
+                    toolChoice,
+                    tools,
+                    topK,
+                    topP,
+                    options,
+                )
         }
 
         /**
-         * Count the number of tokens in a Message. The Token Count API can be used to count the number of tokens in a
-         * Message, including tools, images, and documents, without creating it. Learn more about token counting in our
-         * user guide
+         * Count the number of tokens in a Message. The Token Count API can be used to count the
+         * number of tokens in a Message, including tools, images, and documents, without creating
+         * it. Learn more about token counting in our user guide
          */
         fun countTokens(
             messages: List<BetaInputMessage>,
@@ -242,28 +253,28 @@ class BetaMessagesNamespace(private val clientConfig: ClientConfig) {
             thinking: BetaThinkingConfigParam? = null,
             toolChoice: BetaToolChoice? = null,
             tools: List<BetaCountMessageTokensParamsToolsItem>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaCountMessageTokensResponse> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaMessages.countBetaMessagesTokensWithRawResponse(
-                clientConfig,
-                messages,
-                model,
-                anthropicBeta,
-                anthropicUserProfileId,
-                anthropicWorkspaceId,
-                cacheControl,
-                contextManagement,
-                mcpServers,
-                outputConfig,
-                outputFormat,
-                speed,
-                system,
-                thinking,
-                toolChoice,
-                tools,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaMessages
+                .countBetaMessagesTokensWithRawResponse(
+                    clientConfig,
+                    messages,
+                    model,
+                    anthropicBeta,
+                    anthropicUserProfileId,
+                    anthropicWorkspaceId,
+                    cacheControl,
+                    contextManagement,
+                    mcpServers,
+                    outputConfig,
+                    outputFormat,
+                    speed,
+                    system,
+                    thinking,
+                    toolChoice,
+                    tools,
+                    options,
+                )
         }
-
     }
 }

@@ -18,14 +18,15 @@ import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
 import kotlin.reflect.KProperty1
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaCacheMissMessagesChanged(
     /**
-     * Approximate number of input tokens that would have been read from cache had the prefix matched the previous
-     * request.
+     * Approximate number of input tokens that would have been read from cache had the prefix
+     * matched the previous request.
      */
     @JsonProperty("cache_missed_input_tokens") val cacheMissedInputTokens: Long,
-    val type: BetaCacheMissMessagesChangedTypeEnum
+    val type: BetaCacheMissMessagesChangedTypeEnum,
 ) : SdkResource(), BetaDiagnosticsCacheMissReason
 
 enum class BetaCacheMissMessagesChangedTypeEnum(@JsonValue val value: String) {
@@ -36,19 +37,21 @@ enum class BetaCacheMissMessagesChangedTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaCacheMissModelChanged(
     /**
-     * Approximate number of input tokens that would have been read from cache had the prefix matched the previous
-     * request.
+     * Approximate number of input tokens that would have been read from cache had the prefix
+     * matched the previous request.
      */
     @JsonProperty("cache_missed_input_tokens") val cacheMissedInputTokens: Long,
-    val type: BetaCacheMissModelChangedTypeEnum
+    val type: BetaCacheMissModelChangedTypeEnum,
 ) : SdkResource(), BetaDiagnosticsCacheMissReason
 
 enum class BetaCacheMissModelChangedTypeEnum(@JsonValue val value: String) {
@@ -59,12 +62,14 @@ enum class BetaCacheMissModelChangedTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaCacheMissPreviousMessageNotFound(
     val type: BetaCacheMissPreviousMessageNotFoundTypeEnum
 ) : SdkResource(), BetaDiagnosticsCacheMissReason
@@ -77,19 +82,21 @@ enum class BetaCacheMissPreviousMessageNotFoundTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaCacheMissSystemChanged(
     /**
-     * Approximate number of input tokens that would have been read from cache had the prefix matched the previous
-     * request.
+     * Approximate number of input tokens that would have been read from cache had the prefix
+     * matched the previous request.
      */
     @JsonProperty("cache_missed_input_tokens") val cacheMissedInputTokens: Long,
-    val type: BetaCacheMissSystemChangedTypeEnum
+    val type: BetaCacheMissSystemChangedTypeEnum,
 ) : SdkResource(), BetaDiagnosticsCacheMissReason
 
 enum class BetaCacheMissSystemChangedTypeEnum(@JsonValue val value: String) {
@@ -100,19 +107,21 @@ enum class BetaCacheMissSystemChangedTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaCacheMissToolsChanged(
     /**
-     * Approximate number of input tokens that would have been read from cache had the prefix matched the previous
-     * request.
+     * Approximate number of input tokens that would have been read from cache had the prefix
+     * matched the previous request.
      */
     @JsonProperty("cache_missed_input_tokens") val cacheMissedInputTokens: Long,
-    val type: BetaCacheMissToolsChangedTypeEnum
+    val type: BetaCacheMissToolsChangedTypeEnum,
 ) : SdkResource(), BetaDiagnosticsCacheMissReason
 
 enum class BetaCacheMissToolsChangedTypeEnum(@JsonValue val value: String) {
@@ -123,15 +132,16 @@ enum class BetaCacheMissToolsChangedTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class BetaCacheMissUnavailable(
-    val type: BetaCacheMissUnavailableTypeEnum
-) : SdkResource(), BetaDiagnosticsCacheMissReason
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaCacheMissUnavailable(val type: BetaCacheMissUnavailableTypeEnum) :
+    SdkResource(), BetaDiagnosticsCacheMissReason
 
 enum class BetaCacheMissUnavailableTypeEnum(@JsonValue val value: String) {
     UNAVAILABLE("unavailable");
@@ -141,68 +151,82 @@ enum class BetaCacheMissUnavailableTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Response envelope for request-level diagnostics. Present (possibly null) whenever the caller supplied `diagnostics`
- * on the request.
+ * Response envelope for request-level diagnostics. Present (possibly null) whenever the caller
+ * supplied `diagnostics` on the request.
  */
 data class BetaDiagnostics(
     /**
      * Explains why the prompt cache could not fully reuse the prefix from the request identified by
-     * `diagnostics.previous_message_id`. `null` means diagnosis is still pending — the response was serialized before
-     * the background comparison completed.
+     * `diagnostics.previous_message_id`. `null` means diagnosis is still pending — the response was
+     * serialized before the background comparison completed.
      */
-    @get:JsonInclude @JsonProperty("cache_miss_reason") val cacheMissReason: BetaDiagnosticsCacheMissReason?
+    @get:JsonInclude
+    @JsonProperty("cache_miss_reason")
+    val cacheMissReason: BetaDiagnosticsCacheMissReason?
 ) : SdkResource()
 
 /**
  * Explains why the prompt cache could not fully reuse the prefix from the request identified by
- * `diagnostics.previous_message_id`. `null` means diagnosis is still pending — the response was serialized before the
- * background comparison completed.
+ * `diagnostics.previous_message_id`. `null` means diagnosis is still pending — the response was
+ * serialized before the background comparison completed.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaDiagnosticsCacheMissReason.Unknown::class
+    defaultImpl = BetaDiagnosticsCacheMissReason.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaCacheMissModelChanged::class, name = "model_changed"),
     JsonSubTypes.Type(value = BetaCacheMissSystemChanged::class, name = "system_changed"),
     JsonSubTypes.Type(value = BetaCacheMissToolsChanged::class, name = "tools_changed"),
     JsonSubTypes.Type(value = BetaCacheMissMessagesChanged::class, name = "messages_changed"),
-    JsonSubTypes.Type(value = BetaCacheMissPreviousMessageNotFound::class, name = "previous_message_not_found"),
-    JsonSubTypes.Type(value = BetaCacheMissUnavailable::class, name = "unavailable")
+    JsonSubTypes.Type(
+        value = BetaCacheMissPreviousMessageNotFound::class,
+        name = "previous_message_not_found",
+    ),
+    JsonSubTypes.Type(value = BetaCacheMissUnavailable::class, name = "unavailable"),
 )
 sealed interface BetaDiagnosticsCacheMissReason {
-    /** A [BetaDiagnosticsCacheMissReason] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaDiagnosticsCacheMissReason {
+    /**
+     * A [BetaDiagnosticsCacheMissReason] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaDiagnosticsCacheMissReason {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * Request-level diagnostics. Currently carries the previous response id for prompt-cache divergence reporting.
+ * Request-level diagnostics. Currently carries the previous response id for prompt-cache divergence
+ * reporting.
  */
 data class BetaDiagnosticsParam(
     /**
-     * The `id` (`msg_...`) from this client's previous /v1/messages response. The server compares that request's prompt
-     * fingerprint against this one and returns `diagnostics.cache_miss_reason` when the prompt-cache prefix could not
-     * be reused. Pass `null` on the first turn to opt in without a prior message to compare.
+     * The `id` (`msg_...`) from this client's previous /v1/messages response. The server compares
+     * that request's prompt fingerprint against this one and returns
+     * `diagnostics.cache_miss_reason` when the prompt-cache prefix could not be reused. Pass `null`
+     * on the first turn to opt in without a prior message to compare.
      */
     @JsonProperty("previous_message_id") val previousMessageId: String? = null,
-    /** The fields to send as null, such as `BetaDiagnosticsParam::previousMessageId`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaDiagnosticsParam, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaDiagnosticsParam::previousMessageId`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaDiagnosticsParam, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }

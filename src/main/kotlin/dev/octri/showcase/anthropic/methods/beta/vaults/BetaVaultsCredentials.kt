@@ -22,21 +22,19 @@ import dev.octri.showcase.anthropic.sdkPages
 object BetaVaultsCredentials {
 
     /**
-     * Creates a credential in a vault for use by agents during sessions. Provide the required `auth` configuration and
-     * optionally set a display name or metadata. The response includes the created credential record, but sensitive
-     * fields are not returned.
+     * Creates a credential in a vault for use by agents during sessions. Provide the required
+     * `auth` configuration and optionally set a display name or metadata. The response includes the
+     * created credential record, but sensitive fields are not returned.
      *
      * @param vaultId Path parameter vault_id
      * @param auth Authentication configuration for the credential.
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
-     * @param displayName Human-readable name for the credential. Up to 255
-     *   characters.
-     * @param metadata Arbitrary key-value metadata to attach to the credential.
-     *   Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
+     * @param displayName Human-readable name for the credential. Up to 255 characters.
+     * @param metadata Arbitrary key-value metadata to attach to the credential. Maximum 16 pairs,
+     *   keys up to 64 chars, values up to 512 chars.
      */
     fun createBetaVaultsCredentials(
         clientConfig: ClientConfig,
@@ -46,23 +44,24 @@ object BetaVaultsCredentials {
         anthropicWorkspaceId: String? = null,
         displayName: String? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsCredential {
         return createBetaVaultsCredentialsWithRawResponse(
-            clientConfig,
-            vaultId,
-            auth,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            displayName,
-            metadata,
-            options
-        ).data
+                clientConfig,
+                vaultId,
+                auth,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                displayName,
+                metadata,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createBetaVaultsCredentials], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [createBetaVaultsCredentials], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun createBetaVaultsCredentialsWithRawResponse(
         clientConfig: ClientConfig,
@@ -72,7 +71,7 @@ object BetaVaultsCredentials {
         anthropicWorkspaceId: String? = null,
         displayName: String? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaManagedAgentsCredential> {
         return SdkClient.request<BetaManagedAgentsCredential>(
             SdkClient.RequestSpec(
@@ -80,53 +79,55 @@ object BetaVaultsCredentials {
                 "/v1/vaults/${SdkClient.encodePathSegment(vaultId, name = "vault_id")}" +
                     "/credentials?beta=true",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "auth" to auth,
-                    "display_name" to SdkClient.omitIfNull(displayName),
-                    "metadata" to SdkClient.omitIfNull(metadata)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "auth" to auth,
+                        "display_name" to SdkClient.omitIfNull(displayName),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                    ),
                 operationId = "createBetaVaultsCredentials",
-                extraHeaders = SdkClient.headers(
-                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-                ),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists credentials stored in a vault, with pagination and an option to include archived credentials. Use `limit`
-     * to set the page size and pass the returned `next_page` value as `page` to retrieve another page.
+     * Lists credentials stored in a vault, with pagination and an option to include archived
+     * credentials. Use `limit` to set the page size and pass the returned `next_page` value as
+     * `page` to retrieve another page.
      *
      * @param vaultId Path parameter vault_id
-     * @param limit Maximum number of credentials to return per page. Defaults to 20,
-     *   maximum 100.
-     * @param page Opaque pagination token from a previous `list_credentials`
-     *   response.
+     * @param limit Maximum number of credentials to return per page. Defaults to 20, maximum 100.
+     * @param page Opaque pagination token from a previous `list_credentials` response.
      * @param includeArchived Whether to include archived credentials in the results.
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun listBetaVaultsCredentials(
         clientConfig: ClientConfig,
@@ -136,22 +137,24 @@ object BetaVaultsCredentials {
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsListCredentialsResponse {
         return listBetaVaultsCredentialsWithRawResponse(
-            clientConfig,
-            vaultId,
-            limit,
-            page,
-            includeArchived,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                vaultId,
+                limit,
+                page,
+                includeArchived,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listBetaVaultsCredentials], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listBetaVaultsCredentials], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun listBetaVaultsCredentialsWithRawResponse(
         clientConfig: ClientConfig,
@@ -161,7 +164,7 @@ object BetaVaultsCredentials {
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaManagedAgentsListCredentialsResponse> {
         return SdkClient.request<BetaManagedAgentsListCredentialsResponse>(
             SdkClient.RequestSpec(
@@ -169,53 +172,55 @@ object BetaVaultsCredentials {
                 "/v1/vaults/${SdkClient.encodePathSegment(vaultId, name = "vault_id")}" +
                     "/credentials?beta=true",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "page" to SdkClient.queryValue(page),
-                    "include_archived" to SdkClient.queryValue(includeArchived)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                        "include_archived" to SdkClient.queryValue(includeArchived),
+                    ),
                 operationId = "listBetaVaultsCredentials",
-                extraHeaders = SdkClient.headers(
-                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-                ),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists credentials stored in a vault, with pagination and an option to include archived credentials. Use `limit`
-     * to set the page size and pass the returned `next_page` value as `page` to retrieve another page.
+     * Lists credentials stored in a vault, with pagination and an option to include archived
+     * credentials. Use `limit` to set the page size and pass the returned `next_page` value as
+     * `page` to retrieve another page.
      *
      * @param vaultId Path parameter vault_id
-     * @param limit Maximum number of credentials to return per page. Defaults to 20,
-     *   maximum 100.
-     * @param page Opaque pagination token from a previous `list_credentials`
-     *   response.
+     * @param limit Maximum number of credentials to return per page. Defaults to 20, maximum 100.
+     * @param page Opaque pagination token from a previous `list_credentials` response.
      * @param includeArchived Whether to include archived credentials in the results.
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun listBetaVaultsCredentialsPaginated(
         clientConfig: ClientConfig,
@@ -225,7 +230,7 @@ object BetaVaultsCredentials {
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaManagedAgentsCredential> =
         sdkItems(
             listBetaVaultsCredentialsPages(
@@ -236,7 +241,7 @@ object BetaVaultsCredentials {
                 includeArchived,
                 anthropicBeta,
                 anthropicWorkspaceId,
-                options
+                options,
             )
         )
 
@@ -249,36 +254,37 @@ object BetaVaultsCredentials {
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<BetaManagedAgentsListCredentialsResponse, BetaManagedAgentsCredential>> =
         sdkPages(page) { position ->
-        val answer = listBetaVaultsCredentials(
-            clientConfig,
-            vaultId,
-            limit,
-            position,
-            includeArchived,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPage?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+            val answer =
+                listBetaVaultsCredentials(
+                    clientConfig,
+                    vaultId,
+                    limit,
+                    position,
+                    includeArchived,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPage?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves a credential stored in a vault. Use both identifiers to select the credential within its vault; the
-     * response includes its metadata and authentication configuration but not sensitive fields.
+     * Retrieves a credential stored in a vault. Use both identifiers to select the credential
+     * within its vault; the response includes its metadata and authentication configuration but not
+     * sensitive fields.
      *
      * @param vaultId Path parameter vault_id
      * @param credentialId Path parameter credential_id
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun retrieveBetaVaultsCredentials(
         clientConfig: ClientConfig,
@@ -286,21 +292,22 @@ object BetaVaultsCredentials {
         credentialId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsCredential {
         return retrieveBetaVaultsCredentialsWithRawResponse(
-            clientConfig,
-            vaultId,
-            credentialId,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                vaultId,
+                credentialId,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [retrieveBetaVaultsCredentials], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [retrieveBetaVaultsCredentials], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun retrieveBetaVaultsCredentialsWithRawResponse(
         clientConfig: ClientConfig,
@@ -308,7 +315,7 @@ object BetaVaultsCredentials {
         credentialId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaManagedAgentsCredential> {
         return SdkClient.request<BetaManagedAgentsCredential>(
             SdkClient.RequestSpec(
@@ -318,50 +325,52 @@ object BetaVaultsCredentials {
                     "/${SdkClient.encodePathSegment(credentialId, name = "credential_id")}?beta=true",
                 config = clientConfig,
                 operationId = "retrieveBetaVaultsCredentials",
-                extraHeaders = SdkClient.headers(
-                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-                ),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Updates a credential's display name, metadata, or authentication configuration. Supply only the fields you want
-     * to change; when updating `auth`, its type must remain the same as the stored credential's type. The response
-     * returns the updated credential without sensitive fields.
+     * Updates a credential's display name, metadata, or authentication configuration. Supply only
+     * the fields you want to change; when updating `auth`, its type must remain the same as the
+     * stored credential's type. The response returns the updated credential without sensitive
+     * fields.
      *
      * @param vaultId Path parameter vault_id
      * @param credentialId Path parameter credential_id
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
-     * @param displayName Updated human-readable name for the credential. 1-255
-     *   characters.
-     * @param metadata Metadata patch. Set a key to a string to upsert it, or to null
-     *   to delete it. Omitted keys are preserved.
-     * @param auth Updated authentication configuration. The `type` is immutable; the
-     *   variant sent must match the stored credential's type.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
+     * @param displayName Updated human-readable name for the credential. 1-255 characters.
+     * @param metadata Metadata patch. Set a key to a string to upsert it, or to null to delete it.
+     *   Omitted keys are preserved.
+     * @param auth Updated authentication configuration. The `type` is immutable; the variant sent
+     *   must match the stored credential's type.
      */
     fun updateBetaVaultsCredentials(
         clientConfig: ClientConfig,
@@ -372,24 +381,25 @@ object BetaVaultsCredentials {
         displayName: String? = null,
         metadata: Map<String, String?>? = null,
         auth: BetaManagedAgentsCredentialUpdateAuth? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsCredential {
         return updateBetaVaultsCredentialsWithRawResponse(
-            clientConfig,
-            vaultId,
-            credentialId,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            displayName,
-            metadata,
-            auth,
-            options
-        ).data
+                clientConfig,
+                vaultId,
+                credentialId,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                displayName,
+                metadata,
+                auth,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateBetaVaultsCredentials], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateBetaVaultsCredentials], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun updateBetaVaultsCredentialsWithRawResponse(
         clientConfig: ClientConfig,
@@ -400,7 +410,7 @@ object BetaVaultsCredentials {
         displayName: String? = null,
         metadata: Map<String, String?>? = null,
         auth: BetaManagedAgentsCredentialUpdateAuth? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaManagedAgentsCredential> {
         return SdkClient.request<BetaManagedAgentsCredential>(
             SdkClient.RequestSpec(
@@ -409,49 +419,53 @@ object BetaVaultsCredentials {
                     "/credentials" +
                     "/${SdkClient.encodePathSegment(credentialId, name = "credential_id")}?beta=true",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "display_name" to SdkClient.omitIfNull(displayName),
-                    "metadata" to SdkClient.omitIfNull(metadata),
-                    "auth" to SdkClient.omitIfNull(auth)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "display_name" to SdkClient.omitIfNull(displayName),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                        "auth" to SdkClient.omitIfNull(auth),
+                    ),
                 operationId = "updateBetaVaultsCredentials",
-                extraHeaders = SdkClient.headers(
-                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-                ),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes a credential from a vault. Use the vault and credential identifiers to select the credential to remove; a
-     * successful response confirms the deletion and includes the credential's identifier.
+     * Deletes a credential from a vault. Use the vault and credential identifiers to select the
+     * credential to remove; a successful response confirms the deletion and includes the
+     * credential's identifier.
      *
      * @param vaultId Path parameter vault_id
      * @param credentialId Path parameter credential_id
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun deleteBetaVaultsCredentials(
         clientConfig: ClientConfig,
@@ -459,21 +473,22 @@ object BetaVaultsCredentials {
         credentialId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsDeletedCredential {
         return deleteBetaVaultsCredentialsWithRawResponse(
-            clientConfig,
-            vaultId,
-            credentialId,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                vaultId,
+                credentialId,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteBetaVaultsCredentials], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [deleteBetaVaultsCredentials], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun deleteBetaVaultsCredentialsWithRawResponse(
         clientConfig: ClientConfig,
@@ -481,7 +496,7 @@ object BetaVaultsCredentials {
         credentialId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaManagedAgentsDeletedCredential> {
         return SdkClient.request<BetaManagedAgentsDeletedCredential>(
             SdkClient.RequestSpec(
@@ -491,43 +506,45 @@ object BetaVaultsCredentials {
                     "/${SdkClient.encodePathSegment(credentialId, name = "credential_id")}?beta=true",
                 config = clientConfig,
                 operationId = "deleteBetaVaultsCredentials",
-                extraHeaders = SdkClient.headers(
-                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-                ),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Archives a credential stored in a vault. Use the vault and credential identifiers to select the credential; the
-     * response returns the credential record with its archive state.
+     * Archives a credential stored in a vault. Use the vault and credential identifiers to select
+     * the credential; the response returns the credential record with its archive state.
      *
      * @param vaultId Path parameter vault_id
      * @param credentialId Path parameter credential_id
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun archiveBetaVaultsCredentials(
         clientConfig: ClientConfig,
@@ -535,21 +552,22 @@ object BetaVaultsCredentials {
         credentialId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsCredential {
         return archiveBetaVaultsCredentialsWithRawResponse(
-            clientConfig,
-            vaultId,
-            credentialId,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                vaultId,
+                credentialId,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [archiveBetaVaultsCredentials], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [archiveBetaVaultsCredentials], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun archiveBetaVaultsCredentialsWithRawResponse(
         clientConfig: ClientConfig,
@@ -557,7 +575,7 @@ object BetaVaultsCredentials {
         credentialId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaManagedAgentsCredential> {
         return SdkClient.request<BetaManagedAgentsCredential>(
             SdkClient.RequestSpec(
@@ -568,44 +586,46 @@ object BetaVaultsCredentials {
                     "/archive?beta=true",
                 config = clientConfig,
                 operationId = "archiveBetaVaultsCredentials",
-                extraHeaders = SdkClient.headers(
-                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-                ),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Verifies a credential by probing its configured MCP server and reports the validation result. Use the vault and
-     * credential identifiers to select the credential; inspect the response's status and probe details to understand
-     * the outcome.
+     * Verifies a credential by probing its configured MCP server and reports the validation result.
+     * Use the vault and credential identifiers to select the credential; inspect the response's
+     * status and probe details to understand the outcome.
      *
      * @param vaultId Path parameter vault_id
      * @param credentialId Path parameter credential_id
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun validateBetaVaultsCredentialsMcpOauth(
         clientConfig: ClientConfig,
@@ -613,21 +633,22 @@ object BetaVaultsCredentials {
         credentialId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsCredentialValidation {
         return validateBetaVaultsCredentialsMcpOauthWithRawResponse(
-            clientConfig,
-            vaultId,
-            credentialId,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                vaultId,
+                credentialId,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [validateBetaVaultsCredentialsMcpOauth], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [validateBetaVaultsCredentialsMcpOauth], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     fun validateBetaVaultsCredentialsMcpOauthWithRawResponse(
         clientConfig: ClientConfig,
@@ -635,7 +656,7 @@ object BetaVaultsCredentials {
         credentialId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaManagedAgentsCredentialValidation> {
         return SdkClient.request<BetaManagedAgentsCredentialValidation>(
             SdkClient.RequestSpec(
@@ -646,30 +667,32 @@ object BetaVaultsCredentials {
                     "/mcp_oauth_validate?beta=true",
                 config = clientConfig,
                 operationId = "validateBetaVaultsCredentialsMcpOauth",
-                extraHeaders = SdkClient.headers(
-                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-                ),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

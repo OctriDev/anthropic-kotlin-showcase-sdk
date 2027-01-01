@@ -18,14 +18,15 @@ import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
 import kotlin.reflect.KProperty1
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaClearThinking20251015(
     val type: BetaClearThinking20251015TypeEnum,
     /**
-     * Number of most recent assistant turns to keep thinking blocks for. Older turns will have their thinking blocks
-     * removed.
+     * Number of most recent assistant turns to keep thinking blocks for. Older turns will have
+     * their thinking blocks removed.
      */
-    val keep: BetaClearThinking20251015Keep? = null
+    val keep: BetaClearThinking20251015Keep? = null,
 ) : SdkResource(), BetaContextManagementConfigEditsItem
 
 enum class BetaClearThinking20251015TypeEnum(@JsonValue val value: String) {
@@ -36,41 +37,37 @@ enum class BetaClearThinking20251015TypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaClearToolUses20250919(
     val type: BetaClearToolUses20250919TypeEnum,
     /**
-     * Minimum number of tokens that must be cleared when triggered. Context will only be modified if at least this many
-     * tokens can be removed.
+     * Minimum number of tokens that must be cleared when triggered. Context will only be modified
+     * if at least this many tokens can be removed.
      */
     @JsonProperty("clear_at_least") val clearAtLeast: BetaInputTokensClearAtLeast? = null,
-    /**
-     * Whether to clear all tool inputs (bool) or specific tool inputs to clear (list)
-     */
-    @JsonProperty("clear_tool_inputs") val clearToolInputs: BetaClearToolUses20250919ClearToolInputs? = null,
-    /**
-     * Tool names whose uses are preserved from clearing
-     */
+    /** Whether to clear all tool inputs (bool) or specific tool inputs to clear (list) */
+    @JsonProperty("clear_tool_inputs")
+    val clearToolInputs: BetaClearToolUses20250919ClearToolInputs? = null,
+    /** Tool names whose uses are preserved from clearing */
     @JsonProperty("exclude_tools") val excludeTools: List<String>? = null,
-    /**
-     * Number of tool uses to retain in the conversation
-     */
+    /** Number of tool uses to retain in the conversation */
     val keep: BetaToolUsesKeep? = null,
-    /**
-     * Condition that triggers the context management strategy
-     */
+    /** Condition that triggers the context management strategy */
     val trigger: BetaClearToolUses20250919Trigger? = null,
-    /** The fields to send as null, such as `BetaClearToolUses20250919::clearAtLeast`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaClearToolUses20250919, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaClearToolUses20250919::clearAtLeast`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaClearToolUses20250919, Any?>> = emptySet(),
 ) : SdkResource(), BetaContextManagementConfigEditsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaClearToolUses20250919TypeEnum(@JsonValue val value: String) {
@@ -81,35 +78,30 @@ enum class BetaClearToolUses20250919TypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Automatically compact older context when reaching the configured trigger threshold.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Automatically compact older context when reaching the configured trigger threshold. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaCompact20260112(
     val type: BetaCompact20260112TypeEnum,
-    /**
-     * Additional instructions for summarization.
-     */
+    /** Additional instructions for summarization. */
     val instructions: String? = null,
-    /**
-     * Whether to pause after compaction and return the compaction block to the user.
-     */
+    /** Whether to pause after compaction and return the compaction block to the user. */
     @JsonProperty("pause_after_compaction") val pauseAfterCompaction: Boolean? = null,
-    /**
-     * When to trigger compaction. Defaults to 150000 input tokens.
-     */
+    /** When to trigger compaction. Defaults to 150000 input tokens. */
     val trigger: BetaInputTokensTrigger? = null,
-    /** The fields to send as null, such as `BetaCompact20260112::instructions`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaCompact20260112, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaCompact20260112::instructions`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaCompact20260112, Any?>> = emptySet(),
 ) : SdkResource(), BetaContextManagementConfigEditsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaCompact20260112TypeEnum(@JsonValue val value: String) {
@@ -120,37 +112,30 @@ enum class BetaCompact20260112TypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Context management capability details.
- */
+/** Context management capability details. */
 data class BetaContextManagementCapability(
-    /**
-     * Whether the clear_thinking_20251015 strategy is supported.
-     */
-    @get:JsonInclude @JsonProperty("clear_thinking_20251015") val clearThinking20251015: BetaCapabilitySupport?,
-    /**
-     * Whether the clear_tool_uses_20250919 strategy is supported.
-     */
-    @get:JsonInclude @JsonProperty("clear_tool_uses_20250919") val clearToolUses20250919: BetaCapabilitySupport?,
-    /**
-     * Whether the compact_20260112 strategy is supported.
-     */
+    /** Whether the clear_thinking_20251015 strategy is supported. */
+    @get:JsonInclude
+    @JsonProperty("clear_thinking_20251015")
+    val clearThinking20251015: BetaCapabilitySupport?,
+    /** Whether the clear_tool_uses_20250919 strategy is supported. */
+    @get:JsonInclude
+    @JsonProperty("clear_tool_uses_20250919")
+    val clearToolUses20250919: BetaCapabilitySupport?,
+    /** Whether the compact_20260112 strategy is supported. */
     @get:JsonInclude @JsonProperty("compact_20260112") val compact20260112: BetaCapabilitySupport?,
-    /**
-     * Whether this capability is supported by the model.
-     */
-    val supported: Boolean
+    /** Whether this capability is supported by the model. */
+    val supported: Boolean,
 ) : SdkResource()
 
 data class BetaContextManagementConfig(
-    /**
-     * List of context management edits to apply
-     */
+    /** List of context management edits to apply */
     val edits: List<BetaContextManagementConfigEditsItem>? = null
 ) : SdkResource()
 
@@ -158,20 +143,25 @@ data class BetaContextManagementConfig(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaContextManagementConfigEditsItem.Unknown::class
+    defaultImpl = BetaContextManagementConfigEditsItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaClearToolUses20250919::class, name = "clear_tool_uses_20250919"),
     JsonSubTypes.Type(value = BetaClearThinking20251015::class, name = "clear_thinking_20251015"),
-    JsonSubTypes.Type(value = BetaCompact20260112::class, name = "compact_20260112")
+    JsonSubTypes.Type(value = BetaCompact20260112::class, name = "compact_20260112"),
 )
 sealed interface BetaContextManagementConfigEditsItem {
-    /** A [BetaContextManagementConfigEditsItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaContextManagementConfigEditsItem {
+    /**
+     * A [BetaContextManagementConfigEditsItem] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaContextManagementConfigEditsItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

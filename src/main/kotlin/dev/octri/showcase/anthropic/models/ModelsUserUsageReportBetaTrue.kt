@@ -10,97 +10,96 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.anthropic.SdkResource
 
 data class BetaAnalyticsUsageUsersItem(
-    /**
-     * The user this row's usage or cost is attributed to. Always a `user_actor`.
-     */
+    /** The user this row's usage or cost is attributed to. Always a `user_actor`. */
     val actor: BetaAnalyticsUserActor,
-    /**
-     * The number of input tokens for cache creation.
-     */
+    /** The number of input tokens for cache creation. */
     @JsonProperty("cache_creation") val cacheCreation: BetaCacheCreation,
-    /**
-     * The number of input tokens read from the cache.
-     */
+    /** The number of input tokens read from the cache. */
     @JsonProperty("cache_read_input_tokens") val cacheReadInputTokens: Long,
     /**
-     * Context-window pricing tier of the usage or cost. Null unless `context_window` is in `group_by[]`; it can also be
-     * null on grouped rows with no context-window tier, such as code execution.
+     * Context-window pricing tier of the usage or cost. Null unless `context_window` is in
+     * `group_by[]`; it can also be null on grouped rows with no context-window tier, such as code
+     * execution.
      */
-    @get:JsonInclude @JsonProperty("context_window") val contextWindow: BetaMessagesUsageReportContextWindow?,
+    @get:JsonInclude
+    @JsonProperty("context_window")
+    val contextWindow: BetaMessagesUsageReportContextWindow?,
     /**
-     * End of the row's UTC time bucket (exclusive), as an RFC 3339 timestamp; equal to `starting_at` plus one
-     * `bucket_width`. Null unless `bucket_width` is set.
+     * End of the row's UTC time bucket (exclusive), as an RFC 3339 timestamp; equal to
+     * `starting_at` plus one `bucket_width`. Null unless `bucket_width` is set.
      */
     @get:JsonInclude @JsonProperty("ending_at") val endingAt: String?,
     /**
-     * Inference region of the usage or cost. Null unless `inference_geo` is in `group_by[]`; it can also be null on
-     * grouped rows where the region is not set (the rows that `inference_geos[]=not_available` matches).
+     * Inference region of the usage or cost. Null unless `inference_geo` is in `group_by[]`; it can
+     * also be null on grouped rows where the region is not set (the rows that
+     * `inference_geos[]=not_available` matches).
      */
     @get:JsonInclude @JsonProperty("inference_geo") val inferenceGeo: BetaInferenceGeo?,
     /**
-     * Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example,
-     * `claude-opus-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost
-     * is not attributed to a specific model, such as code execution.
+     * Model that produced the usage or cost, as a model name in the form the `models[]` filter
+     * accepts (for example, `claude-opus-5`). Null unless `model` is in `group_by[]`; it can also
+     * be null on grouped rows whose usage or cost is not attributed to a specific model, such as
+     * code execution.
      */
     @get:JsonInclude val model: String?,
-    /**
-     * The number of output tokens generated.
-     */
+    /** The number of output tokens generated. */
     @JsonProperty("output_tokens") val outputTokens: Long,
     /**
-     * Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on
-     * grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`,
-     * `office_agent`, `claude_in_chrome`, `claude_design`, and `claude-tag`. `claude-tag` is Claude Tag, the Claude
-     * product in Slack. Some unattributed usage is reported as "other".
+     * Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it
+     * can also be null on grouped rows whose usage cannot be attributed to a known surface. Values
+     * include `chat`, `claude_code`, `cowork`, `office_agent`, `claude_in_chrome`, `claude_design`,
+     * and `claude-tag`. `claude-tag` is Claude Tag, the Claude product in Slack. Some unattributed
+     * usage is reported as "other".
      */
     @get:JsonInclude val product: String?,
     /**
-     * RBAC group (team) the usage is attributed to, in the public tagged `rbac_group_...` spelling — the same spelling
-     * the activity resources use for this key, so the same team has one id across resources and it round-trips as an
-     * `rbac_group_ids[]` filter value. Populated only when `rbac_group_id` is in `group_by[]`. Any-membership
-     * semantics: a user in several groups contributes their full usage to each of those groups' rows, so the
-     * named-group rows overlap and their sum can…
+     * RBAC group (team) the usage is attributed to, in the public tagged `rbac_group_...` spelling
+     * — the same spelling the activity resources use for this key, so the same team has one id
+     * across resources and it round-trips as an `rbac_group_ids[]` filter value. Populated only
+     * when `rbac_group_id` is in `group_by[]`. Any-membership semantics: a user in several groups
+     * contributes their full usage to each of those groups' rows, so the named-group rows overlap
+     * and their sum can…
      */
     @get:JsonInclude @JsonProperty("rbac_group_id") val rbacGroupId: String?,
     /**
-     * Number of API requests in this row's scope. For sandbox / code-execution events, this counts execution spans
-     * rather than HTTP requests (these rows surface with `product: null`).
+     * Number of API requests in this row's scope. For sandbox / code-execution events, this counts
+     * execution spans rather than HTTP requests (these rows surface with `product: null`).
      */
     @get:JsonInclude val requests: Long?,
-    /**
-     * Server-side tool usage metrics.
-     */
+    /** Server-side tool usage metrics. */
     @JsonProperty("server_tool_use") val serverToolUse: BetaServerToolUse,
     /**
-     * Slack channel the usage originated from. Populated only when `slack_channel_id` is in `group_by[]`; null for
-     * usage outside Slack (and for rows recorded before channel attribution was enabled).
+     * Slack channel the usage originated from. Populated only when `slack_channel_id` is in
+     * `group_by[]`; null for usage outside Slack (and for rows recorded before channel attribution
+     * was enabled).
      */
     @get:JsonInclude @JsonProperty("slack_channel_id") val slackChannelId: String?,
     /**
-     * Inference speed mode of the usage or cost: `fast` or `standard`. Null unless `speed` is in `group_by[]`.
+     * Inference speed mode of the usage or cost: `fast` or `standard`. Null unless `speed` is in
+     * `group_by[]`.
      */
     @get:JsonInclude val speed: BetaAnalyticsUsageUsersItemSpeedPresetEnum?,
     /**
-     * Start of the row's UTC time bucket (inclusive), as an RFC 3339 timestamp. Null unless `bucket_width` is set;
-     * without `bucket_width`, each row aggregates the full requested range.
+     * Start of the row's UTC time bucket (inclusive), as an RFC 3339 timestamp. Null unless
+     * `bucket_width` is set; without `bucket_width`, each row aggregates the full requested range.
      */
     @get:JsonInclude @JsonProperty("starting_at") val startingAt: String?,
     /**
-     * Total token count across all token types. This is the value the default `order_by` (`total_tokens`) sorts on.
+     * Total token count across all token types. This is the value the default `order_by`
+     * (`total_tokens`) sorts on.
      */
     @JsonProperty("total_tokens") val totalTokens: Long,
-    /**
-     * The number of uncached input tokens processed.
-     */
-    @JsonProperty("uncached_input_tokens") val uncachedInputTokens: Long
+    /** The number of uncached input tokens processed. */
+    @JsonProperty("uncached_input_tokens") val uncachedInputTokens: Long,
 ) : SdkResource()
 
-class BetaAnalyticsUsageUsersItemSpeedPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class BetaAnalyticsUsageUsersItemSpeedPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is BetaAnalyticsUsageUsersItemSpeedPresetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -109,36 +108,39 @@ class BetaAnalyticsUsageUsersItemSpeedPresetEnum private constructor(
         @JvmField val STANDARD = BetaAnalyticsUsageUsersItemSpeedPresetEnum("standard")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaAnalyticsUsageUsersItemSpeedPresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaAnalyticsUsageUsersItemSpeedPresetEnum(value)
     }
 }
 
 data class BetaAnalyticsUsageUsersResponse(
     /**
-     * Rows for this page, ranked by `order_by` in the `order` direction. One row per user, or several per user when
-     * `group_by[]` or `bucket_width` breaks that user's usage or cost out across rows. Rows split out by `cost_type` or
-     * `token_type` (cost endpoint only) stay adjacent and are ranked as one unit.
+     * Rows for this page, ranked by `order_by` in the `order` direction. One row per user, or
+     * several per user when `group_by[]` or `bucket_width` breaks that user's usage or cost out
+     * across rows. Rows split out by `cost_type` or `token_type` (cost endpoint only) stay adjacent
+     * and are ranked as one unit.
      */
     val data: List<BetaAnalyticsUsageUsersItem>,
     /**
-     * RFC 3339 timestamp of the export this response was served from. Null when no export yet covers any part of the
-     * requested range, in which case `data` is empty. Data beyond this watermark is incomplete; for stable results, set
-     * `ending_at` to this value or earlier. Data is typically refreshed every 4 hours but not final until about 30 days
-     * after the usage date (late-arriving events, reconciliation adjustments).
+     * RFC 3339 timestamp of the export this response was served from. Null when no export yet
+     * covers any part of the requested range, in which case `data` is empty. Data beyond this
+     * watermark is incomplete; for stable results, set `ending_at` to this value or earlier. Data
+     * is typically refreshed every 4 hours but not final until about 30 days after the usage date
+     * (late-arriving events, reconciliation adjustments).
      */
     @get:JsonInclude @JsonProperty("data_refreshed_at") val dataRefreshedAt: String?,
     /**
-     * Whether another page is available. When true, pass `next_page` as the `page` parameter to fetch it.
+     * Whether another page is available. When true, pass `next_page` as the `page` parameter to
+     * fetch it.
      */
     @JsonProperty("has_more") val hasMore: Boolean,
     /**
-     * Opaque cursor for the next page, or null when `has_more` is false. Pass it as the `page` parameter, keeping the
-     * other parameters unchanged. A cursor can expire after the underlying data refreshes; the request then returns
-     * HTTP 410 and pagination must restart from the first page.
+     * Opaque cursor for the next page, or null when `has_more` is false. Pass it as the `page`
+     * parameter, keeping the other parameters unchanged. A cursor can expire after the underlying
+     * data refreshes; the request then returns HTTP 410 and pagination must restart from the first
+     * page.
      */
     @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
-    /**
-     * ID of the Organization.
-     */
-    @JsonProperty("organization_id") val organizationId: String
+    /** ID of the Organization. */
+    @JsonProperty("organization_id") val organizationId: String,
 ) : SdkResource()

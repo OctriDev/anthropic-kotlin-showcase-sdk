@@ -11,50 +11,35 @@ import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
 data class BetaInviteSchema(
-    /**
-     * RFC 3339 datetime string indicating when the Invite was accepted, or null.
-     */
+    /** RFC 3339 datetime string indicating when the Invite was accepted, or null. */
     @get:JsonInclude @JsonProperty("accepted_at") val acceptedAt: String?,
-    /**
-     * Email of the User being invited.
-     */
+    /** Email of the User being invited. */
     val email: String,
-    /**
-     * RFC 3339 datetime string indicating when the Invite expires.
-     */
+    /** RFC 3339 datetime string indicating when the Invite expires. */
     @JsonProperty("expires_at") val expiresAt: OffsetDateTime,
-    /**
-     * ID of the Invite.
-     */
+    /** ID of the Invite. */
     val id: String,
-    /**
-     * RFC 3339 datetime string indicating when the Invite was created.
-     */
+    /** RFC 3339 datetime string indicating when the Invite was created. */
     @JsonProperty("invited_at") val invitedAt: OffsetDateTime,
     /**
-     * RBAC group IDs recorded on the Invite (Claude Enterprise organizations), to be assigned to the User when the
-     * Invite is accepted. `[]` when none.
+     * RBAC group IDs recorded on the Invite (Claude Enterprise organizations), to be assigned to
+     * the User when the Invite is accepted. `[]` when none.
      */
     @JsonProperty("rbac_group_ids") val rbacGroupIds: List<String>,
-    /**
-     * Organization role of the User.
-     */
+    /** Organization role of the User. */
     val role: BetaOrganizationRoleSchema,
-    /**
-     * Status of the Invite.
-     */
+    /** Status of the Invite. */
     val status: BetaInviteStatusSchema,
-    /**
-     * Object type. For Invites, this is always `"invite"`.
-     */
-    val type: BetaInviteSchemaTypeEnum
+    /** Object type. For Invites, this is always `"invite"`. */
+    val type: BetaInviteSchemaTypeEnum,
 ) : SdkResource()
 
-class BetaOrganizationRoleSchema private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaOrganizationRoleSchema && value == other.value
+class BetaOrganizationRoleSchema private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaOrganizationRoleSchema && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -70,15 +55,17 @@ class BetaOrganizationRoleSchema private constructor(
         @JvmField val USER = BetaOrganizationRoleSchema("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaOrganizationRoleSchema(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaOrganizationRoleSchema(value)
     }
 }
 
-class BetaInviteStatusSchema private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaInviteStatusSchema && value == other.value
+class BetaInviteStatusSchema private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaInviteStatusSchema && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -89,13 +76,12 @@ class BetaInviteStatusSchema private constructor(
         @JvmField val PENDING = BetaInviteStatusSchema("pending")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaInviteStatusSchema(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaInviteStatusSchema(value)
     }
 }
 
-/**
- * Object type. For Invites, this is always `"invite"`.
- */
+/** Object type. For Invites, this is always `"invite"`. */
 enum class BetaInviteSchemaTypeEnum(@JsonValue val value: String) {
     INVITE("invite");
 
@@ -104,7 +90,8 @@ enum class BetaInviteSchemaTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

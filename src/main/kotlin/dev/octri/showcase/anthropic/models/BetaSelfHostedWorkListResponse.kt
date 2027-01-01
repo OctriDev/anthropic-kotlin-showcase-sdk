@@ -7,16 +7,10 @@ import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Response when listing work items with cursor-based pagination.
- */
+/** Response when listing work items with cursor-based pagination. */
 data class BetaSelfHostedWorkListResponse(
-    /**
-     * List of work items
-     */
+    /** List of work items */
     val data: List<BetaSelfHostedWork>,
-    /**
-     * Opaque cursor for fetching the next page of results
-     */
-    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
+    /** Opaque cursor for fetching the next page of results */
+    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
 ) : SdkResource()

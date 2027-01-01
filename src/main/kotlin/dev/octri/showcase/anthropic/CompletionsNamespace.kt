@@ -10,9 +10,10 @@ import dev.octri.showcase.anthropic.models.Model
 
 class CompletionsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Legacy] Create a Text Completion. The Text Completions API is a legacy API. We recommend using the \[Messages API
-     * going forward. Future models and features will not be compatible with Text Completions. See our migration guide
-     * for guidance in migrating from Text Completions to Messages.
+     * Legacy] Create a Text Completion. The Text Completions API is a legacy API. We recommend
+     * using the \[Messages API going forward. Future models and features will not be compatible
+     * with Text Completions. See our migration guide for guidance in migrating from Text
+     * Completions to Messages.
      */
     fun create(
         model: Model,
@@ -26,7 +27,7 @@ class CompletionsNamespace(private val clientConfig: ClientConfig) {
         topK: Long? = null,
         metadata: Metadata? = null,
         stream: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CompletionResponse {
         return dev.octri.showcase.anthropic.methods.Completions.createCompletions(
             clientConfig,
@@ -41,19 +42,26 @@ class CompletionsNamespace(private val clientConfig: ClientConfig) {
             topK,
             metadata,
             stream,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [CompletionsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [CompletionsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Legacy] Create a Text Completion. The Text Completions API is a legacy API. We recommend using the \[Messages
-         * API going forward. Future models and features will not be compatible with Text Completions. See our migration
-         * guide for guidance in migrating from Text Completions to Messages.
+         * Legacy] Create a Text Completion. The Text Completions API is a legacy API. We recommend
+         * using the \[Messages API going forward. Future models and features will not be compatible
+         * with Text Completions. See our migration guide for guidance in migrating from Text
+         * Completions to Messages.
          */
         fun create(
             model: Model,
@@ -67,24 +75,24 @@ class CompletionsNamespace(private val clientConfig: ClientConfig) {
             topK: Long? = null,
             metadata: Metadata? = null,
             stream: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CompletionResponse> {
-            return dev.octri.showcase.anthropic.methods.Completions.createCompletionsWithRawResponse(
-                clientConfig,
-                model,
-                prompt,
-                maxTokensToSample,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                stopSequences,
-                temperature,
-                topP,
-                topK,
-                metadata,
-                stream,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.Completions
+                .createCompletionsWithRawResponse(
+                    clientConfig,
+                    model,
+                    prompt,
+                    maxTokensToSample,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    stopSequences,
+                    temperature,
+                    topP,
+                    topK,
+                    metadata,
+                    stream,
+                    options,
+                )
         }
-
     }
 }

@@ -12,22 +12,19 @@ import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Confirmation of a deleted vault.
- */
+/** Confirmation of a deleted vault. */
 data class BetaManagedAgentsDeletedVault(
     val type: BetaManagedAgentsDeletedVaultTypeEnum,
-    /**
-     * Unique identifier of the deleted vault.
-     */
-    val id: String
+    /** Unique identifier of the deleted vault. */
+    val id: String,
 ) : SdkResource()
 
-class BetaManagedAgentsDeletedVaultTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaManagedAgentsDeletedVaultTypeEnum && value == other.value
+class BetaManagedAgentsDeletedVaultTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaManagedAgentsDeletedVaultTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -35,26 +32,25 @@ class BetaManagedAgentsDeletedVaultTypeEnum private constructor(
         @JvmField val VAULT_DELETED = BetaManagedAgentsDeletedVaultTypeEnum("vault_deleted")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaManagedAgentsDeletedVaultTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaManagedAgentsDeletedVaultTypeEnum(value)
     }
 }
 
 data class BetaManagedAgentsUpdateVaultRequestBody(
-    /**
-     * Updated human-readable name for the vault. 1-255 characters.
-     */
+    /** Updated human-readable name for the vault. 1-255 characters. */
     @JsonProperty("display_name") val displayName: String? = null,
     /**
-     * Metadata patch. Set a key to a string to upsert it, or to null to delete it. Omitted keys are preserved.
+     * Metadata patch. Set a key to a string to upsert it, or to null to delete it. Omitted keys are
+     * preserved.
      */
     val metadata: Map<String, String?>? = null,
     /**
-     * The fields to send as null, such as `BetaManagedAgentsUpdateVaultRequestBody::displayName`. Any other null is
-     * left out.
+     * The fields to send as null, such as `BetaManagedAgentsUpdateVaultRequestBody::displayName`.
+     * Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaManagedAgentsUpdateVaultRequestBody, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaManagedAgentsUpdateVaultRequestBody, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }

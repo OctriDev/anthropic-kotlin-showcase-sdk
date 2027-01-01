@@ -10,27 +10,25 @@ import dev.octri.showcase.anthropic.sdkNulls
 import kotlin.reflect.KProperty1
 
 data class BetaRotateTunnelTokenParams(
-    /**
-     * Optional free-text reason for the rotation, recorded for audit.
-     */
+    /** Optional free-text reason for the rotation, recorded for audit. */
     val reason: String? = null,
-    /** The fields to send as null, such as `BetaRotateTunnelTokenParams::reason`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaRotateTunnelTokenParams, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaRotateTunnelTokenParams::reason`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaRotateTunnelTokenParams, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 data class BetaRotateTunnelTokenRequestBody(
-    /**
-     * Optional free-text reason for the rotation, recorded for audit.
-     */
+    /** Optional free-text reason for the rotation, recorded for audit. */
     val reason: String? = null,
-    /** The fields to send as null, such as `BetaRotateTunnelTokenRequestBody::reason`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaRotateTunnelTokenRequestBody, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaRotateTunnelTokenRequestBody::reason`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaRotateTunnelTokenRequestBody, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }

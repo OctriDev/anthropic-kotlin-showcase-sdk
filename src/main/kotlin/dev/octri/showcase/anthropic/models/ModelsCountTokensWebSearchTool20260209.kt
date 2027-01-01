@@ -15,7 +15,8 @@ import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
 import kotlin.reflect.KProperty1
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class WebSearchTool20260209(
     /**
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
@@ -24,48 +25,42 @@ data class WebSearchTool20260209(
     val type: WebSearchTool20260209TypeEnum,
     @JsonProperty("allowed_callers") val allowedCallers: List<AllowedCaller>? = null,
     /**
-     * If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`.
+     * If provided, only these domains will be included in results. Cannot be used alongside
+     * `blocked_domains`.
      */
     @JsonProperty("allowed_domains") val allowedDomains: List<String>? = null,
     /**
-     * If provided, these domains will never appear in results. Cannot be used alongside `allowed_domains`.
+     * If provided, these domains will never appear in results. Cannot be used alongside
+     * `allowed_domains`.
      */
     @JsonProperty("blocked_domains") val blockedDomains: List<String>? = null,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: CacheControlEphemeral? = null,
     /**
-     * If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
-     * tool search.
+     * If true, tool will not be included in initial system prompt. Only loaded when returned via
+     * tool_reference from tool search.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
-    /**
-     * Maximum number of times the tool can be used in the API request.
-     */
+    /** Maximum number of times the tool can be used in the API request. */
     @JsonProperty("max_uses") val maxUses: Long? = null,
-    /**
-     * When true, guarantees schema validation on tool names and inputs
-     */
+    /** When true, guarantees schema validation on tool names and inputs */
     val strict: Boolean? = null,
-    /**
-     * Parameters for the user's location. Used to provide more relevant search results.
-     */
+    /** Parameters for the user's location. Used to provide more relevant search results. */
     @JsonProperty("user_location") val userLocation: UserLocation? = null,
-    /** The fields to send as null, such as `WebSearchTool20260209::allowedDomains`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<WebSearchTool20260209, Any?>> = emptySet()
-) : SdkResource(),
-CountMessageTokensParamsToolsItem,
-CreateMessageParamsToolsItem,
-CreateMessageParamsWithoutStreamToolsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `WebSearchTool20260209::allowedDomains`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<WebSearchTool20260209, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    CountMessageTokensParamsToolsItem,
+    CreateMessageParamsToolsItem,
+    CreateMessageParamsWithoutStreamToolsItem {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
- */
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
 enum class WebSearchTool20260209NameEnum(@JsonValue val value: String) {
     WEB_SEARCH("web_search");
 
@@ -74,8 +69,9 @@ enum class WebSearchTool20260209NameEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -87,12 +83,14 @@ enum class WebSearchTool20260209TypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class WebSearchTool20260318(
     /**
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
@@ -101,55 +99,51 @@ data class WebSearchTool20260318(
     val type: WebSearchTool20260318TypeEnum,
     @JsonProperty("allowed_callers") val allowedCallers: List<AllowedCaller>? = null,
     /**
-     * If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`.
+     * If provided, only these domains will be included in results. Cannot be used alongside
+     * `blocked_domains`.
      */
     @JsonProperty("allowed_domains") val allowedDomains: List<String>? = null,
     /**
-     * If provided, these domains will never appear in results. Cannot be used alongside `allowed_domains`.
+     * If provided, these domains will never appear in results. Cannot be used alongside
+     * `allowed_domains`.
      */
     @JsonProperty("blocked_domains") val blockedDomains: List<String>? = null,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: CacheControlEphemeral? = null,
     /**
-     * If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
-     * tool search.
+     * If true, tool will not be included in initial system prompt. Only loaded when returned via
+     * tool_reference from tool search.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
-    /**
-     * Maximum number of times the tool can be used in the API request.
-     */
+    /** Maximum number of times the tool can be used in the API request. */
     @JsonProperty("max_uses") val maxUses: Long? = null,
     /**
-     * How this tool's result blocks appear in the API response when the result was consumed by a completed
-     * code_execution call in the same turn. 'full' returns the complete content (default). 'excluded' drops the nested
-     * server_tool_use and result block pair entirely. Results from direct calls, or from code_execution calls that
-     * paused before completing, are always returned in full so they can be sent back on the next turn.
+     * How this tool's result blocks appear in the API response when the result was consumed by a
+     * completed code_execution call in the same turn. 'full' returns the complete content
+     * (default). 'excluded' drops the nested server_tool_use and result block pair entirely.
+     * Results from direct calls, or from code_execution calls that paused before completing, are
+     * always returned in full so they can be sent back on the next turn.
      */
-    @JsonProperty("response_inclusion") val responseInclusion: WebSearchTool20260318ResponseInclusionEnum? = null,
-    /**
-     * When true, guarantees schema validation on tool names and inputs
-     */
+    @JsonProperty("response_inclusion")
+    val responseInclusion: WebSearchTool20260318ResponseInclusionEnum? = null,
+    /** When true, guarantees schema validation on tool names and inputs */
     val strict: Boolean? = null,
-    /**
-     * Parameters for the user's location. Used to provide more relevant search results.
-     */
+    /** Parameters for the user's location. Used to provide more relevant search results. */
     @JsonProperty("user_location") val userLocation: UserLocation? = null,
-    /** The fields to send as null, such as `WebSearchTool20260318::allowedDomains`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<WebSearchTool20260318, Any?>> = emptySet()
-) : SdkResource(),
-CountMessageTokensParamsToolsItem,
-CreateMessageParamsToolsItem,
-CreateMessageParamsWithoutStreamToolsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `WebSearchTool20260318::allowedDomains`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<WebSearchTool20260318, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    CountMessageTokensParamsToolsItem,
+    CreateMessageParamsToolsItem,
+    CreateMessageParamsWithoutStreamToolsItem {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
- */
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
 enum class WebSearchTool20260318NameEnum(@JsonValue val value: String) {
     WEB_SEARCH("web_search");
 
@@ -158,8 +152,9 @@ enum class WebSearchTool20260318NameEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -171,23 +166,26 @@ enum class WebSearchTool20260318TypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * How this tool's result blocks appear in the API response when the result was consumed by a completed code_execution
- * call in the same turn. 'full' returns the complete content (default). 'excluded' drops the nested server_tool_use and
- * result block pair entirely. Results from direct calls, or from code_execution calls that paused before completing,
- * are always returned in full so they can be sent back on the next turn.
+ * How this tool's result blocks appear in the API response when the result was consumed by a
+ * completed code_execution call in the same turn. 'full' returns the complete content (default).
+ * 'excluded' drops the nested server_tool_use and result block pair entirely. Results from direct
+ * calls, or from code_execution calls that paused before completing, are always returned in full so
+ * they can be sent back on the next turn.
  */
-class WebSearchTool20260318ResponseInclusionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class WebSearchTool20260318ResponseInclusionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebSearchTool20260318ResponseInclusionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -196,6 +194,7 @@ class WebSearchTool20260318ResponseInclusionEnum private constructor(
         @JvmField val EXCLUDED = WebSearchTool20260318ResponseInclusionEnum("excluded")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebSearchTool20260318ResponseInclusionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebSearchTool20260318ResponseInclusionEnum(value)
     }
 }

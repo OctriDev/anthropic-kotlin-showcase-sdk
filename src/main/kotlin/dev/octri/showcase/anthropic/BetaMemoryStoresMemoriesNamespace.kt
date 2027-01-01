@@ -13,9 +13,9 @@ import dev.octri.showcase.anthropic.models.BetaManagedAgentsPrecondition
 
 class BetaMemoryStoresMemoriesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a memory at a hierarchical path in a memory store. Supply `path` and `content`; the path must be
-     * unoccupied, and content can be an empty string. Use `view` to choose whether the response includes the memory
-     * content.
+     * Creates a memory at a hierarchical path in a memory store. Supply `path` and `content`; the
+     * path must be unoccupied, and content can be an empty string. Use `view` to choose whether the
+     * response includes the memory content.
      */
     fun create(
         memoryStoreId: String,
@@ -24,24 +24,26 @@ class BetaMemoryStoresMemoriesNamespace(private val clientConfig: ClientConfig) 
         view: BetaManagedAgentsMemoryView? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsMemory {
-        return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemories.createBetaMemoryStoresMemories(
-            clientConfig,
-            memoryStoreId,
-            path,
-            content,
-            view,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemories
+            .createBetaMemoryStoresMemories(
+                clientConfig,
+                memoryStoreId,
+                path,
+                content,
+                view,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
     }
 
     /**
-     * Lists memories in a memory store, with optional path filtering and hierarchical depth control. Use `path_prefix`
-     * to scope results and `depth` to choose recursive results or immediate children; `view` controls whether item
-     * content is populated. Pass the response's `next_page` value as `page` to fetch another page.
+     * Lists memories in a memory store, with optional path filtering and hierarchical depth
+     * control. Use `path_prefix` to scope results and `depth` to choose recursive results or
+     * immediate children; `view` controls whether item content is populated. Pass the response's
+     * `next_page` value as `page` to fetch another page.
      */
     fun list(
         memoryStoreId: String,
@@ -52,26 +54,28 @@ class BetaMemoryStoresMemoriesNamespace(private val clientConfig: ClientConfig) 
         view: BetaManagedAgentsMemoryView? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsListMemoriesResult {
-        return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemories.listBetaMemoryStoresMemories(
-            clientConfig,
-            memoryStoreId,
-            pathPrefix,
-            depth,
-            limit,
-            page,
-            view,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemories
+            .listBetaMemoryStoresMemories(
+                clientConfig,
+                memoryStoreId,
+                pathPrefix,
+                depth,
+                limit,
+                page,
+                view,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
     }
 
     /**
-     * Lists memories in a memory store, with optional path filtering and hierarchical depth control. Use `path_prefix`
-     * to scope results and `depth` to choose recursive results or immediate children; `view` controls whether item
-     * content is populated. Pass the response's `next_page` value as `page` to fetch another page.
+     * Lists memories in a memory store, with optional path filtering and hierarchical depth
+     * control. Use `path_prefix` to scope results and `depth` to choose recursive results or
+     * immediate children; `view` controls whether item content is populated. Pass the response's
+     * `next_page` value as `page` to fetch another page.
      */
     fun listPaginated(
         memoryStoreId: String,
@@ -82,26 +86,28 @@ class BetaMemoryStoresMemoriesNamespace(private val clientConfig: ClientConfig) 
         view: BetaManagedAgentsMemoryView? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaManagedAgentsMemoryListItem> {
-        return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemories.listBetaMemoryStoresMemoriesPaginated(
-            clientConfig,
-            memoryStoreId,
-            pathPrefix,
-            depth,
-            limit,
-            page,
-            view,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemories
+            .listBetaMemoryStoresMemoriesPaginated(
+                clientConfig,
+                memoryStoreId,
+                pathPrefix,
+                depth,
+                limit,
+                page,
+                view,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
     }
 
     /**
-     * Lists memories in a memory store, with optional path filtering and hierarchical depth control. Use `path_prefix`
-     * to scope results and `depth` to choose recursive results or immediate children; `view` controls whether item
-     * content is populated. Pass the response's `next_page` value as `page` to fetch another page.
+     * Lists memories in a memory store, with optional path filtering and hierarchical depth
+     * control. Use `path_prefix` to scope results and `depth` to choose recursive results or
+     * immediate children; `view` controls whether item content is populated. Pass the response's
+     * `next_page` value as `page` to fetch another page.
      */
     fun listPages(
         memoryStoreId: String,
@@ -112,25 +118,27 @@ class BetaMemoryStoresMemoriesNamespace(private val clientConfig: ClientConfig) 
         view: BetaManagedAgentsMemoryView? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<BetaManagedAgentsListMemoriesResult, BetaManagedAgentsMemoryListItem>> {
-        return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemories.listBetaMemoryStoresMemoriesPages(
-            clientConfig,
-            memoryStoreId,
-            pathPrefix,
-            depth,
-            limit,
-            page,
-            view,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemories
+            .listBetaMemoryStoresMemoriesPages(
+                clientConfig,
+                memoryStoreId,
+                pathPrefix,
+                depth,
+                limit,
+                page,
+                view,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
     }
 
     /**
-     * Retrieves a specific memory from a memory store by its ID. Use `view` to choose whether the response includes the
-     * memory content; the response also includes content size and hash values regardless of that choice.
+     * Retrieves a specific memory from a memory store by its ID. Use `view` to choose whether the
+     * response includes the memory content; the response also includes content size and hash values
+     * regardless of that choice.
      */
     fun retrieve(
         memoryStoreId: String,
@@ -138,23 +146,25 @@ class BetaMemoryStoresMemoriesNamespace(private val clientConfig: ClientConfig) 
         view: BetaManagedAgentsMemoryView? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsMemory {
-        return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemories.retrieveBetaMemoryStoresMemories(
-            clientConfig,
-            memoryStoreId,
-            memoryId,
-            view,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemories
+            .retrieveBetaMemoryStoresMemories(
+                clientConfig,
+                memoryStoreId,
+                memoryId,
+                view,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
     }
 
     /**
-     * Updates a memory's content, path, or both within a memory store. Provide at least one of `content` or `path`; a
-     * path change renames the memory and does not overwrite another memory. Use `precondition` when you want the update
-     * to apply only if the memory's current state matches.
+     * Updates a memory's content, path, or both within a memory store. Provide at least one of
+     * `content` or `path`; a path change renames the memory and does not overwrite another memory.
+     * Use `precondition` when you want the update to apply only if the memory's current state
+     * matches.
      */
     fun update(
         memoryStoreId: String,
@@ -165,26 +175,28 @@ class BetaMemoryStoresMemoriesNamespace(private val clientConfig: ClientConfig) 
         content: String? = null,
         path: String? = null,
         precondition: BetaManagedAgentsPrecondition? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsMemory {
-        return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemories.updateBetaMemoryStoresMemories(
-            clientConfig,
-            memoryStoreId,
-            memoryId,
-            view,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            content,
-            path,
-            precondition,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemories
+            .updateBetaMemoryStoresMemories(
+                clientConfig,
+                memoryStoreId,
+                memoryId,
+                view,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                content,
+                path,
+                precondition,
+                options,
+            )
     }
 
     /**
-     * Deletes a memory from a memory store and returns a tombstone identifying the deleted memory. Supply
-     * `expected_content_sha256` when you want to guard against deleting content that has changed since you last read
-     * it; deleting the memory does not erase its retained version history.
+     * Deletes a memory from a memory store and returns a tombstone identifying the deleted memory.
+     * Supply `expected_content_sha256` when you want to guard against deleting content that has
+     * changed since you last read it; deleting the memory does not erase its retained version
+     * history.
      */
     fun delete(
         memoryStoreId: String,
@@ -192,30 +204,35 @@ class BetaMemoryStoresMemoriesNamespace(private val clientConfig: ClientConfig) 
         expectedContentSha256: String? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsDeletedMemory {
-        return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemories.deleteBetaMemoryStoresMemories(
-            clientConfig,
-            memoryStoreId,
-            memoryId,
-            expectedContentSha256,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemories
+            .deleteBetaMemoryStoresMemories(
+                clientConfig,
+                memoryStoreId,
+                memoryId,
+                expectedContentSha256,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
     /**
-     * The operations of [BetaMemoryStoresMemoriesNamespace], returning the [SdkResponse] envelope around each result.
+     * The operations of [BetaMemoryStoresMemoriesNamespace], returning the [SdkResponse] envelope
+     * around each result.
      */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a memory at a hierarchical path in a memory store. Supply `path` and `content`; the path must be
-         * unoccupied, and content can be an empty string. Use `view` to choose whether the response includes the memory
-         * content.
+         * Creates a memory at a hierarchical path in a memory store. Supply `path` and `content`;
+         * the path must be unoccupied, and content can be an empty string. Use `view` to choose
+         * whether the response includes the memory content.
          */
         fun create(
             memoryStoreId: String,
@@ -224,24 +241,26 @@ class BetaMemoryStoresMemoriesNamespace(private val clientConfig: ClientConfig) 
             view: BetaManagedAgentsMemoryView? = null,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaManagedAgentsMemory> {
-            return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemories.createBetaMemoryStoresMemoriesWithRawResponse(
-                clientConfig,
-                memoryStoreId,
-                path,
-                content,
-                view,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemories
+                .createBetaMemoryStoresMemoriesWithRawResponse(
+                    clientConfig,
+                    memoryStoreId,
+                    path,
+                    content,
+                    view,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
         }
 
         /**
-         * Lists memories in a memory store, with optional path filtering and hierarchical depth control. Use
-         * `path_prefix` to scope results and `depth` to choose recursive results or immediate children; `view` controls
-         * whether item content is populated. Pass the response's `next_page` value as `page` to fetch another page.
+         * Lists memories in a memory store, with optional path filtering and hierarchical depth
+         * control. Use `path_prefix` to scope results and `depth` to choose recursive results or
+         * immediate children; `view` controls whether item content is populated. Pass the
+         * response's `next_page` value as `page` to fetch another page.
          */
         fun list(
             memoryStoreId: String,
@@ -252,25 +271,27 @@ class BetaMemoryStoresMemoriesNamespace(private val clientConfig: ClientConfig) 
             view: BetaManagedAgentsMemoryView? = null,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaManagedAgentsListMemoriesResult> {
-            return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemories.listBetaMemoryStoresMemoriesWithRawResponse(
-                clientConfig,
-                memoryStoreId,
-                pathPrefix,
-                depth,
-                limit,
-                page,
-                view,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemories
+                .listBetaMemoryStoresMemoriesWithRawResponse(
+                    clientConfig,
+                    memoryStoreId,
+                    pathPrefix,
+                    depth,
+                    limit,
+                    page,
+                    view,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a specific memory from a memory store by its ID. Use `view` to choose whether the response includes
-         * the memory content; the response also includes content size and hash values regardless of that choice.
+         * Retrieves a specific memory from a memory store by its ID. Use `view` to choose whether
+         * the response includes the memory content; the response also includes content size and
+         * hash values regardless of that choice.
          */
         fun retrieve(
             memoryStoreId: String,
@@ -278,23 +299,25 @@ class BetaMemoryStoresMemoriesNamespace(private val clientConfig: ClientConfig) 
             view: BetaManagedAgentsMemoryView? = null,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaManagedAgentsMemory> {
-            return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemories.retrieveBetaMemoryStoresMemoriesWithRawResponse(
-                clientConfig,
-                memoryStoreId,
-                memoryId,
-                view,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemories
+                .retrieveBetaMemoryStoresMemoriesWithRawResponse(
+                    clientConfig,
+                    memoryStoreId,
+                    memoryId,
+                    view,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
         }
 
         /**
-         * Updates a memory's content, path, or both within a memory store. Provide at least one of `content` or `path`;
-         * a path change renames the memory and does not overwrite another memory. Use `precondition` when you want the
-         * update to apply only if the memory's current state matches.
+         * Updates a memory's content, path, or both within a memory store. Provide at least one of
+         * `content` or `path`; a path change renames the memory and does not overwrite another
+         * memory. Use `precondition` when you want the update to apply only if the memory's current
+         * state matches.
          */
         fun update(
             memoryStoreId: String,
@@ -305,26 +328,28 @@ class BetaMemoryStoresMemoriesNamespace(private val clientConfig: ClientConfig) 
             content: String? = null,
             path: String? = null,
             precondition: BetaManagedAgentsPrecondition? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaManagedAgentsMemory> {
-            return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemories.updateBetaMemoryStoresMemoriesWithRawResponse(
-                clientConfig,
-                memoryStoreId,
-                memoryId,
-                view,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                content,
-                path,
-                precondition,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemories
+                .updateBetaMemoryStoresMemoriesWithRawResponse(
+                    clientConfig,
+                    memoryStoreId,
+                    memoryId,
+                    view,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    content,
+                    path,
+                    precondition,
+                    options,
+                )
         }
 
         /**
-         * Deletes a memory from a memory store and returns a tombstone identifying the deleted memory. Supply
-         * `expected_content_sha256` when you want to guard against deleting content that has changed since you last
-         * read it; deleting the memory does not erase its retained version history.
+         * Deletes a memory from a memory store and returns a tombstone identifying the deleted
+         * memory. Supply `expected_content_sha256` when you want to guard against deleting content
+         * that has changed since you last read it; deleting the memory does not erase its retained
+         * version history.
          */
         fun delete(
             memoryStoreId: String,
@@ -332,18 +357,18 @@ class BetaMemoryStoresMemoriesNamespace(private val clientConfig: ClientConfig) 
             expectedContentSha256: String? = null,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaManagedAgentsDeletedMemory> {
-            return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemories.deleteBetaMemoryStoresMemoriesWithRawResponse(
-                clientConfig,
-                memoryStoreId,
-                memoryId,
-                expectedContentSha256,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.memoryStores.BetaMemoryStoresMemories
+                .deleteBetaMemoryStoresMemoriesWithRawResponse(
+                    clientConfig,
+                    memoryStoreId,
+                    memoryId,
+                    expectedContentSha256,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
         }
-
     }
 }

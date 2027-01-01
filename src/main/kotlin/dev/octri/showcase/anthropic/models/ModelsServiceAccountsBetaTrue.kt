@@ -15,36 +15,32 @@ import kotlin.reflect.KProperty1
 
 data class BetaServiceAccountCreateParams(
     /**
-     * Slug identifier (lowercase, digits, hyphens). Unique within the organization; a duplicate name returns 409.
+     * Slug identifier (lowercase, digits, hyphens). Unique within the organization; a duplicate
+     * name returns 409.
      */
     val name: String,
-    /**
-     * Optional free-text description.
-     */
+    /** Optional free-text description. */
     val description: String? = null,
+    /** Org-level role. Defaults to `developer`. */
+    @JsonProperty("organization_role")
+    val organizationRole: BetaServiceAccountCreateParamsOrganizationRoleEnum? = null,
     /**
-     * Org-level role. Defaults to `developer`.
+     * The fields to send as null, such as `BetaServiceAccountCreateParams::description`. Any other
+     * null is left out.
      */
-    @JsonProperty("organization_role") val organizationRole: BetaServiceAccountCreateParamsOrganizationRoleEnum? = null,
-    /**
-     * The fields to send as null, such as `BetaServiceAccountCreateParams::description`. Any other null is left out.
-     */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaServiceAccountCreateParams, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaServiceAccountCreateParams, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Org-level role. Defaults to `developer`.
- */
-class BetaServiceAccountCreateParamsOrganizationRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Org-level role. Defaults to `developer`. */
+class BetaServiceAccountCreateParamsOrganizationRoleEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is BetaServiceAccountCreateParamsOrganizationRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -53,25 +49,20 @@ class BetaServiceAccountCreateParamsOrganizationRoleEnum private constructor(
         @JvmField val DEVELOPER = BetaServiceAccountCreateParamsOrganizationRoleEnum("developer")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaServiceAccountCreateParamsOrganizationRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaServiceAccountCreateParamsOrganizationRoleEnum(value)
     }
 }
 
 data class BetaServiceAccountListResponse(
     val data: List<BetaServiceAccount>,
-    /**
-     * Opaque cursor for the next page, or null if no more results.
-     */
-    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
+    /** Opaque cursor for the next page, or null if no more results. */
+    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
 ) : SdkResource()
 
 data class BetaServiceAccountWorkspaceMemberCreateParams(
-    /**
-     * Tagged service account ID to add.
-     */
+    /** Tagged service account ID to add. */
     @JsonProperty("service_account_id") val serviceAccountId: String,
-    /**
-     * Role to assign to the service account in this workspace.
-     */
-    @JsonProperty("workspace_role") val workspaceRole: BetaNoBillingWorkspaceRoleSchema
+    /** Role to assign to the service account in this workspace. */
+    @JsonProperty("workspace_role") val workspaceRole: BetaNoBillingWorkspaceRoleSchema,
 ) : SdkResource()

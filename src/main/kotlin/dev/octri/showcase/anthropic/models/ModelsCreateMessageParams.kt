@@ -21,149 +21,146 @@ import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Container parameters with skills to be loaded.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Container parameters with skills to be loaded. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ContainerParams(
-    /**
-     * Container id
-     */
+    /** Container id */
     val id: String? = null,
-    /**
-     * List of skills to load in the container
-     */
+    /** List of skills to load in the container */
     val skills: List<SkillParams>? = null,
     /** The fields to send as null, such as `ContainerParams::id`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ContainerParams, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<ContainerParams, Any?>> = emptySet(),
 ) : SdkResource(), CreateMessageParamsContainer, CreateMessageParamsWithoutStreamContainer {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 data class CreateMessageParamsWithoutStream(
-    /**
-     * The model that will complete your prompt. See models for additional details and options.
-     */
+    /** The model that will complete your prompt. See models for additional details and options. */
     val model: String,
     /**
-     * Input messages. Our models are trained to operate on alternating `user` and `assistant` conversational turns.
-     * When creating a new `Message`, you specify the prior conversational turns with the `messages` parameter, and the
-     * model then generates the next `Message` in the conversation. Consecutive `user` or `assistant` turns in your
-     * request will be combined into a single turn. Each input message must be an object with a `role` and `content`.
-     * You can specify a single `user`-role…
+     * Input messages. Our models are trained to operate on alternating `user` and `assistant`
+     * conversational turns. When creating a new `Message`, you specify the prior conversational
+     * turns with the `messages` parameter, and the model then generates the next `Message` in the
+     * conversation. Consecutive `user` or `assistant` turns in your request will be combined into a
+     * single turn. Each input message must be an object with a `role` and `content`. You can
+     * specify a single `user`-role…
      */
     val messages: List<InputMessage>,
     /**
-     * The maximum number of tokens to generate before stopping. Note that our models may stop _before_ reaching this
-     * maximum. This parameter only specifies the absolute maximum number of tokens to generate. Set to `0` to populate
-     * the prompt cache without generating a response. Different models have different maximum values for this
-     * parameter. See models for details.
+     * The maximum number of tokens to generate before stopping. Note that our models may stop
+     * _before_ reaching this maximum. This parameter only specifies the absolute maximum number of
+     * tokens to generate. Set to `0` to populate the prompt cache without generating a response.
+     * Different models have different maximum values for this parameter. See models for details.
      */
     @JsonProperty("max_tokens") val maxTokens: Long,
     /**
-     * Top-level cache control automatically applies a cache_control marker to the last cacheable block in the request.
+     * Top-level cache control automatically applies a cache_control marker to the last cacheable
+     * block in the request.
      */
     @JsonProperty("cache_control") val cacheControl: CacheControlEphemeral? = null,
-    /**
-     * Container identifier for reuse across requests.
-     */
+    /** Container identifier for reuse across requests. */
     val container: CreateMessageParamsWithoutStreamContainer? = null,
     /**
      * Specifies the geographic region for inference processing. If not specified, the workspace's
      * `default_inference_geo` is used.
      */
     @JsonProperty("inference_geo") val inferenceGeo: String? = null,
-    /**
-     * An object describing metadata about the request.
-     */
+    /** An object describing metadata about the request. */
     val metadata: Metadata? = null,
-    /**
-     * Configuration options for the model's output, such as the output format.
-     */
+    /** Configuration options for the model's output, such as the output format. */
     @JsonProperty("output_config") val outputConfig: OutputConfig? = null,
     /**
-     * Determines whether to use priority capacity (if available) or standard capacity for this request. Anthropic
-     * offers different levels of service for your API requests. See service-tiers for details.
+     * Determines whether to use priority capacity (if available) or standard capacity for this
+     * request. Anthropic offers different levels of service for your API requests. See
+     * service-tiers for details.
      */
-    @JsonProperty("service_tier") val serviceTier: CreateMessageParamsWithoutStreamServiceTierEnum? = null,
+    @JsonProperty("service_tier")
+    val serviceTier: CreateMessageParamsWithoutStreamServiceTierEnum? = null,
     /**
-     * Custom text sequences that will cause the model to stop generating. Our models will normally stop when they have
-     * naturally completed their turn, which will result in a response `stop_reason` of `"end_turn"`. If you want the
-     * model to stop generating when it encounters custom strings of text, you can use the `stop_sequences` parameter.
-     * If the model encounters one of the custom sequences, the response `stop_reason` value will be `"stop_sequence"`
-     * and the response…
+     * Custom text sequences that will cause the model to stop generating. Our models will normally
+     * stop when they have naturally completed their turn, which will result in a response
+     * `stop_reason` of `"end_turn"`. If you want the model to stop generating when it encounters
+     * custom strings of text, you can use the `stop_sequences` parameter. If the model encounters
+     * one of the custom sequences, the response `stop_reason` value will be `"stop_sequence"` and
+     * the response…
      */
     @JsonProperty("stop_sequences") val stopSequences: List<String>? = null,
     /**
-     * System prompt. A system prompt is a way of providing context and instructions to Claude, such as specifying a
-     * particular goal or role. See our guide to system prompts.
+     * System prompt. A system prompt is a way of providing context and instructions to Claude, such
+     * as specifying a particular goal or role. See our guide to system prompts.
      */
     val system: CreateMessageParamsWithoutStreamSystem? = null,
     /**
-     * Amount of randomness injected into the response. Defaults to `1.0`. Ranges from `0.0` to `1.0`. Use `temperature`
-     * closer to `0.0` for analytical / multiple choice, and closer to `1.0` for creative and generative tasks. Note
-     * that even with `temperature` of `0.0`, the results will not be fully deterministic.
+     * Amount of randomness injected into the response. Defaults to `1.0`. Ranges from `0.0` to
+     * `1.0`. Use `temperature` closer to `0.0` for analytical / multiple choice, and closer to
+     * `1.0` for creative and generative tasks. Note that even with `temperature` of `0.0`, the
+     * results will not be fully deterministic.
      */
     val temperature: Double? = null,
     /**
-     * Configuration for enabling Claude's extended thinking. When enabled, responses include `thinking` content blocks
-     * showing Claude's thinking process before the final answer. Requires a minimum budget of 1,024 tokens and counts
-     * towards your `max_tokens` limit. See extended thinking for details.
+     * Configuration for enabling Claude's extended thinking. When enabled, responses include
+     * `thinking` content blocks showing Claude's thinking process before the final answer. Requires
+     * a minimum budget of 1,024 tokens and counts towards your `max_tokens` limit. See extended
+     * thinking for details.
      */
     val thinking: ThinkingConfigParam? = null,
     /**
-     * How the model should use the provided tools. The model can use a specific tool, any available tool, decide by
-     * itself, or not use tools at all.
+     * How the model should use the provided tools. The model can use a specific tool, any available
+     * tool, decide by itself, or not use tools at all.
      */
     @JsonProperty("tool_choice") val toolChoice: ToolChoice? = null,
     /**
-     * Definitions of tools that the model may use. If you include `tools` in your API request, the model may return
-     * `tool_use` content blocks that represent the model's use of those tools. You can then run those tools using the
-     * tool input generated by the model and then optionally return results back to the model using `tool_result`
-     * content blocks. There are two types of tools: **client tools** and **server tools**. The behavior described below
-     * applies to client tools. For server…
+     * Definitions of tools that the model may use. If you include `tools` in your API request, the
+     * model may return `tool_use` content blocks that represent the model's use of those tools. You
+     * can then run those tools using the tool input generated by the model and then optionally
+     * return results back to the model using `tool_result` content blocks. There are two types of
+     * tools: **client tools** and **server tools**. The behavior described below applies to client
+     * tools. For server…
      */
     val tools: List<CreateMessageParamsWithoutStreamToolsItem>? = null,
     /**
-     * Only sample from the top K options for each subsequent token. Used to remove "long tail" low probability
-     * responses. Learn more technical details here. Recommended for advanced use cases only.
+     * Only sample from the top K options for each subsequent token. Used to remove "long tail" low
+     * probability responses. Learn more technical details here. Recommended for advanced use cases
+     * only.
      */
     @JsonProperty("top_k") val topK: Long? = null,
     /**
-     * Use nucleus sampling. In nucleus sampling, we compute the cumulative distribution over all the options for each
-     * subsequent token in decreasing probability order and cut it off once it reaches a particular probability
-     * specified by `top_p`. Recommended for advanced use cases only.
+     * Use nucleus sampling. In nucleus sampling, we compute the cumulative distribution over all
+     * the options for each subsequent token in decreasing probability order and cut it off once it
+     * reaches a particular probability specified by `top_p`. Recommended for advanced use cases
+     * only.
      */
-    @JsonProperty("top_p") val topP: Double? = null
+    @JsonProperty("top_p") val topP: Double? = null,
 ) : SdkResource()
 
 /**
- * Determines whether to use priority capacity (if available) or standard capacity for this request. Anthropic offers
- * different levels of service for your API requests. See service-tiers for details.
+ * Determines whether to use priority capacity (if available) or standard capacity for this request.
+ * Anthropic offers different levels of service for your API requests. See service-tiers for
+ * details.
  */
-class CreateMessageParamsWithoutStreamServiceTierEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateMessageParamsWithoutStreamServiceTierEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateMessageParamsWithoutStreamServiceTierEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val AUTO = CreateMessageParamsWithoutStreamServiceTierEnum("auto")
-        @JvmField val STANDARD_ONLY = CreateMessageParamsWithoutStreamServiceTierEnum("standard_only")
+        @JvmField
+        val STANDARD_ONLY = CreateMessageParamsWithoutStreamServiceTierEnum("standard_only")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateMessageParamsWithoutStreamServiceTierEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateMessageParamsWithoutStreamServiceTierEnum(value)
     }
 }
 
-/**
- * Container identifier for reuse across requests.
- */
+/** Container identifier for reuse across requests. */
 @JsonDeserialize(using = CreateMessageParamsWithoutStreamContainer.Deserializer::class)
 sealed interface CreateMessageParamsWithoutStreamContainer {
     /** Chooses the branch this payload is shaped like. */
@@ -184,17 +181,22 @@ sealed interface CreateMessageParamsWithoutStreamContainer {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateMessageParamsWithoutStreamContainer::class.java,
-                    "no CreateMessageParamsWithoutStreamContainer branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateMessageParamsWithoutStreamContainer::class.java,
+                        "no CreateMessageParamsWithoutStreamContainer branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateMessageParamsWithoutStreamContainer
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateMessageParamsWithoutStreamContainer
 
     companion object {
         fun of(value: String): CreateMessageParamsWithoutStreamContainer = StringValue(value)
@@ -202,8 +204,8 @@ sealed interface CreateMessageParamsWithoutStreamContainer {
 }
 
 /**
- * System prompt. A system prompt is a way of providing context and instructions to Claude, such as specifying a
- * particular goal or role. See our guide to system prompts.
+ * System prompt. A system prompt is a way of providing context and instructions to Claude, such as
+ * specifying a particular goal or role. See our guide to system prompts.
  */
 @JsonDeserialize(using = CreateMessageParamsWithoutStreamSystem.Deserializer::class)
 sealed interface CreateMessageParamsWithoutStreamSystem {
@@ -216,27 +218,40 @@ sealed interface CreateMessageParamsWithoutStreamSystem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<RequestTextBlock>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateMessageParamsWithoutStreamSystem::class.java,
-                    "no CreateMessageParamsWithoutStreamSystem branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<RequestTextBlock>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateMessageParamsWithoutStreamSystem::class.java,
+                        "no CreateMessageParamsWithoutStreamSystem branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : CreateMessageParamsWithoutStreamSystem
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        CreateMessageParamsWithoutStreamSystem
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<RequestTextBlock>) : CreateMessageParamsWithoutStreamSystem
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<RequestTextBlock>) :
+        CreateMessageParamsWithoutStreamSystem
 
     companion object {
         fun of(value: String): CreateMessageParamsWithoutStreamSystem = StringValue(value)
-        fun of(value: List<RequestTextBlock>): CreateMessageParamsWithoutStreamSystem = ListValue(value)
+
+        fun of(value: List<RequestTextBlock>): CreateMessageParamsWithoutStreamSystem =
+            ListValue(value)
     }
 }
 
@@ -250,49 +265,59 @@ sealed interface CreateMessageParamsWithoutStreamToolsItem {
         ): CreateMessageParamsWithoutStreamToolsItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = CreateMessageParamsWithoutStreamToolsItemOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out CreateMessageParamsWithoutStreamToolsItem>> = listOf(
-                Tool::class.java,
-                BashTool20250124::class.java,
-                CodeExecutionTool20250522::class.java,
-                CodeExecutionTool20250825::class.java,
-                CodeExecutionTool20260120::class.java,
-                CodeExecutionTool20260521::class.java,
-                BrowserToolset20260801::class.java,
-                MemoryTool20250818::class.java,
-                ComputerToolset20260801::class.java,
-                TextEditor20250124::class.java,
-                TextEditor20250429::class.java,
-                TextEditor20250728::class.java,
-                WebSearchTool20250305::class.java,
-                WebFetchTool20250910::class.java,
-                WebSearchTool20260209::class.java,
-                WebFetchTool20260209::class.java,
-                WebFetchTool20260309::class.java,
-                WebSearchTool20260318::class.java,
-                WebFetchTool20260318::class.java,
-                ToolSearchToolBM2520251119::class.java,
-                ToolSearchToolRegex20251119::class.java
-            )
-            dev.octri.showcase.anthropic.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                CreateMessageParamsWithoutStreamToolsItemOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out CreateMessageParamsWithoutStreamToolsItem>> =
+                listOf(
+                    Tool::class.java,
+                    BashTool20250124::class.java,
+                    CodeExecutionTool20250522::class.java,
+                    CodeExecutionTool20250825::class.java,
+                    CodeExecutionTool20260120::class.java,
+                    CodeExecutionTool20260521::class.java,
+                    BrowserToolset20260801::class.java,
+                    MemoryTool20250818::class.java,
+                    ComputerToolset20260801::class.java,
+                    TextEditor20250124::class.java,
+                    TextEditor20250429::class.java,
+                    TextEditor20250728::class.java,
+                    WebSearchTool20250305::class.java,
+                    WebFetchTool20250910::class.java,
+                    WebSearchTool20260209::class.java,
+                    WebFetchTool20260209::class.java,
+                    WebFetchTool20260309::class.java,
+                    WebSearchTool20260318::class.java,
+                    WebFetchTool20260318::class.java,
+                    ToolSearchToolBM2520251119::class.java,
+                    ToolSearchToolRegex20251119::class.java,
+                )
+            dev.octri.showcase.anthropic
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateMessageParamsWithoutStreamToolsItem::class.java,
-                    "no CreateMessageParamsWithoutStreamToolsItem branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateMessageParamsWithoutStreamToolsItem::class.java,
+                        "no CreateMessageParamsWithoutStreamToolsItem branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val CreateMessageParamsWithoutStreamToolsItemOwnedTypes: List<Pair<List<String>, Class<out CreateMessageParamsWithoutStreamToolsItem>>> =
+internal val CreateMessageParamsWithoutStreamToolsItemOwnedTypes:
+    List<Pair<List<String>, Class<out CreateMessageParamsWithoutStreamToolsItem>>> =
     listOf(
-    listOf("description", "input_schema", "eager_input_streaming") to Tool::class.java,
-    listOf("max_characters") to TextEditor20250728::class.java,
-)
+        listOf("description", "input_schema", "eager_input_streaming") to Tool::class.java,
+        listOf("max_characters") to TextEditor20250728::class.java,
+    )

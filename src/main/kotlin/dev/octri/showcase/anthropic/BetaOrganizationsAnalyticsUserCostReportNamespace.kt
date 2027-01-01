@@ -17,11 +17,11 @@ import java.time.OffsetDateTime
 
 class BetaOrganizationsAnalyticsUserCostReportNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Get per-user cost in USD across a date range. Returns one row per user, ranked by spend. Use this to see which
-     * users account for the most cost. Only cost attributable to a seat user is included; for organization-wide totals
-     * including direct API-key and automation traffic, use the bucketed `/v1/organizations/analytics/cost_report`
-     * endpoint. Available to organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics`
-     * scope.
+     * Get per-user cost in USD across a date range. Returns one row per user, ranked by spend. Use
+     * this to see which users account for the most cost. Only cost attributable to a seat user is
+     * included; for organization-wide totals including direct API-key and automation traffic, use
+     * the bucketed `/v1/organizations/analytics/cost_report` endpoint. Available to organizations
+     * on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
      */
     fun retrieve(
         startingAt: OffsetDateTime,
@@ -41,37 +41,39 @@ class BetaOrganizationsAnalyticsUserCostReportNamespace(private val clientConfig
         page: String? = null,
         orderBy: BetaAnalyticsCostUsersOrderBy? = null,
         groupBy: List<RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaAnalyticsCostUsersResponse {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.BetaOrganizationsAnalyticsUserCostReport.retrieveBetaOrganizationsAnalyticsUserCostReport(
-            clientConfig,
-            startingAt,
-            endingAt,
-            products,
-            models,
-            contextWindows,
-            inferenceGeos,
-            speeds,
-            slackChannelIds,
-            rbacGroupIds,
-            userIds,
-            bucketWidth,
-            order,
-            excludeDeletedUsers,
-            limit,
-            page,
-            orderBy,
-            groupBy,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics
+            .BetaOrganizationsAnalyticsUserCostReport
+            .retrieveBetaOrganizationsAnalyticsUserCostReport(
+                clientConfig,
+                startingAt,
+                endingAt,
+                products,
+                models,
+                contextWindows,
+                inferenceGeos,
+                speeds,
+                slackChannelIds,
+                rbacGroupIds,
+                userIds,
+                bucketWidth,
+                order,
+                excludeDeletedUsers,
+                limit,
+                page,
+                orderBy,
+                groupBy,
+                options,
+            )
     }
 
     /**
-     * Get per-user cost in USD across a date range. Returns one row per user, ranked by spend. Use this to see which
-     * users account for the most cost. Only cost attributable to a seat user is included; for organization-wide totals
-     * including direct API-key and automation traffic, use the bucketed `/v1/organizations/analytics/cost_report`
-     * endpoint. Available to organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics`
-     * scope.
+     * Get per-user cost in USD across a date range. Returns one row per user, ranked by spend. Use
+     * this to see which users account for the most cost. Only cost attributable to a seat user is
+     * included; for organization-wide totals including direct API-key and automation traffic, use
+     * the bucketed `/v1/organizations/analytics/cost_report` endpoint. Available to organizations
+     * on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
      */
     fun retrievePaginated(
         startingAt: OffsetDateTime,
@@ -91,37 +93,39 @@ class BetaOrganizationsAnalyticsUserCostReportNamespace(private val clientConfig
         page: String? = null,
         orderBy: BetaAnalyticsCostUsersOrderBy? = null,
         groupBy: List<RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaAnalyticsCostUsersItem> {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.BetaOrganizationsAnalyticsUserCostReport.retrieveBetaOrganizationsAnalyticsUserCostReportPaginated(
-            clientConfig,
-            startingAt,
-            endingAt,
-            products,
-            models,
-            contextWindows,
-            inferenceGeos,
-            speeds,
-            slackChannelIds,
-            rbacGroupIds,
-            userIds,
-            bucketWidth,
-            order,
-            excludeDeletedUsers,
-            limit,
-            page,
-            orderBy,
-            groupBy,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics
+            .BetaOrganizationsAnalyticsUserCostReport
+            .retrieveBetaOrganizationsAnalyticsUserCostReportPaginated(
+                clientConfig,
+                startingAt,
+                endingAt,
+                products,
+                models,
+                contextWindows,
+                inferenceGeos,
+                speeds,
+                slackChannelIds,
+                rbacGroupIds,
+                userIds,
+                bucketWidth,
+                order,
+                excludeDeletedUsers,
+                limit,
+                page,
+                orderBy,
+                groupBy,
+                options,
+            )
     }
 
     /**
-     * Get per-user cost in USD across a date range. Returns one row per user, ranked by spend. Use this to see which
-     * users account for the most cost. Only cost attributable to a seat user is included; for organization-wide totals
-     * including direct API-key and automation traffic, use the bucketed `/v1/organizations/analytics/cost_report`
-     * endpoint. Available to organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics`
-     * scope.
+     * Get per-user cost in USD across a date range. Returns one row per user, ranked by spend. Use
+     * this to see which users account for the most cost. Only cost attributable to a seat user is
+     * included; for organization-wide totals including direct API-key and automation traffic, use
+     * the bucketed `/v1/organizations/analytics/cost_report` endpoint. Available to organizations
+     * on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
      */
     fun retrievePages(
         startingAt: OffsetDateTime,
@@ -141,67 +145,11 @@ class BetaOrganizationsAnalyticsUserCostReportNamespace(private val clientConfig
         page: String? = null,
         orderBy: BetaAnalyticsCostUsersOrderBy? = null,
         groupBy: List<RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<BetaAnalyticsCostUsersResponse, BetaAnalyticsCostUsersItem>> {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.BetaOrganizationsAnalyticsUserCostReport.retrieveBetaOrganizationsAnalyticsUserCostReportPages(
-            clientConfig,
-            startingAt,
-            endingAt,
-            products,
-            models,
-            contextWindows,
-            inferenceGeos,
-            speeds,
-            slackChannelIds,
-            rbacGroupIds,
-            userIds,
-            bucketWidth,
-            order,
-            excludeDeletedUsers,
-            limit,
-            page,
-            orderBy,
-            groupBy,
-            options
-        )
-    }
-
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
-    fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
-
-    /**
-     * The operations of [BetaOrganizationsAnalyticsUserCostReportNamespace], returning the [SdkResponse] envelope
-     * around each result.
-     */
-    class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
-        /**
-         * Get per-user cost in USD across a date range. Returns one row per user, ranked by spend. Use this to see
-         * which users account for the most cost. Only cost attributable to a seat user is included; for
-         * organization-wide totals including direct API-key and automation traffic, use the bucketed
-         * `/v1/organizations/analytics/cost_report` endpoint. Available to organizations on a Claude Enterprise plan.
-         * Requires an API key with the `read:analytics` scope.
-         */
-        fun retrieve(
-            startingAt: OffsetDateTime,
-            endingAt: String? = null,
-            products: List<BetaAnalyticsProductFilter>? = null,
-            models: List<String>? = null,
-            contextWindows: List<BetaMessagesUsageReportContextWindow>? = null,
-            inferenceGeos: List<BetaInferenceGeoFilter>? = null,
-            speeds: List<RetrieveBetaOrganizationsAnalyticsUserCostReportSpeeds>? = null,
-            slackChannelIds: List<String>? = null,
-            rbacGroupIds: List<String>? = null,
-            userIds: List<String>? = null,
-            bucketWidth: RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPresetEnum? = null,
-            order: BetaAnalyticsSortOrder? = null,
-            excludeDeletedUsers: Boolean? = null,
-            limit: Long? = null,
-            page: String? = null,
-            orderBy: BetaAnalyticsCostUsersOrderBy? = null,
-            groupBy: List<RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy>? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<BetaAnalyticsCostUsersResponse> {
-            return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.BetaOrganizationsAnalyticsUserCostReport.retrieveBetaOrganizationsAnalyticsUserCostReportWithRawResponse(
+        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics
+            .BetaOrganizationsAnalyticsUserCostReport
+            .retrieveBetaOrganizationsAnalyticsUserCostReportPages(
                 clientConfig,
                 startingAt,
                 endingAt,
@@ -220,9 +168,73 @@ class BetaOrganizationsAnalyticsUserCostReportNamespace(private val clientConfig
                 page,
                 orderBy,
                 groupBy,
-                options
+                options,
             )
-        }
+    }
 
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
+    fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
+
+    /**
+     * The operations of [BetaOrganizationsAnalyticsUserCostReportNamespace], returning the
+     * [SdkResponse] envelope around each result.
+     */
+    class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
+        /**
+         * Get per-user cost in USD across a date range. Returns one row per user, ranked by spend.
+         * Use this to see which users account for the most cost. Only cost attributable to a seat
+         * user is included; for organization-wide totals including direct API-key and automation
+         * traffic, use the bucketed `/v1/organizations/analytics/cost_report` endpoint. Available
+         * to organizations on a Claude Enterprise plan. Requires an API key with the
+         * `read:analytics` scope.
+         */
+        fun retrieve(
+            startingAt: OffsetDateTime,
+            endingAt: String? = null,
+            products: List<BetaAnalyticsProductFilter>? = null,
+            models: List<String>? = null,
+            contextWindows: List<BetaMessagesUsageReportContextWindow>? = null,
+            inferenceGeos: List<BetaInferenceGeoFilter>? = null,
+            speeds: List<RetrieveBetaOrganizationsAnalyticsUserCostReportSpeeds>? = null,
+            slackChannelIds: List<String>? = null,
+            rbacGroupIds: List<String>? = null,
+            userIds: List<String>? = null,
+            bucketWidth: RetrieveBetaOrganizationsAnalyticsUserCostReportBucketWidthPresetEnum? =
+                null,
+            order: BetaAnalyticsSortOrder? = null,
+            excludeDeletedUsers: Boolean? = null,
+            limit: Long? = null,
+            page: String? = null,
+            orderBy: BetaAnalyticsCostUsersOrderBy? = null,
+            groupBy: List<RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy>? = null,
+            options: RequestOptions? = null,
+        ): SdkResponse<BetaAnalyticsCostUsersResponse> {
+            return dev.octri.showcase.anthropic.methods.beta.organizations.analytics
+                .BetaOrganizationsAnalyticsUserCostReport
+                .retrieveBetaOrganizationsAnalyticsUserCostReportWithRawResponse(
+                    clientConfig,
+                    startingAt,
+                    endingAt,
+                    products,
+                    models,
+                    contextWindows,
+                    inferenceGeos,
+                    speeds,
+                    slackChannelIds,
+                    rbacGroupIds,
+                    userIds,
+                    bucketWidth,
+                    order,
+                    excludeDeletedUsers,
+                    limit,
+                    page,
+                    orderBy,
+                    groupBy,
+                    options,
+                )
+        }
     }
 }

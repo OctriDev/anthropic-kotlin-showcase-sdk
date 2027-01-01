@@ -19,16 +19,17 @@ import dev.octri.showcase.anthropic.sdkPages
 object BetaOrganizationsSpendLimitsEffective {
 
     /**
-     * List each member's effective spend limit and period-to-date spend. Returns one row per (member, period) the
-     * member resolves a spend limit for, with the `source` scope the spend limit was inherited from. Paginates by
-     * member, so a member's periods never split across pages.
+     * List each member's effective spend limit and period-to-date spend. Returns one row per
+     * (member, period) the member resolves a spend limit for, with the `source` scope the spend
+     * limit was inherited from. Paginates by member, so a member's periods never split across
+     * pages.
      *
-     * @param userIds Restrict the report to these members, by tagged user ID
-     *   (`user_...`). At most 100 entries.
-     * @param period Restrict the report to these limit periods. Omit to return one
-     *   row per period each member resolves a spend limit for.
-     * @param limit Maximum number of members per page. A member's period rows never
-     *   split across pages, so a page may carry more rows than this. Defaults to `20`.
+     * @param userIds Restrict the report to these members, by tagged user ID (`user_...`). At most
+     *   100 entries.
+     * @param period Restrict the report to these limit periods. Omit to return one row per period
+     *   each member resolves a spend limit for.
+     * @param limit Maximum number of members per page. A member's period rows never split across
+     *   pages, so a page may carry more rows than this. Defaults to `20`.
      * @param page Opaque cursor from a previous response's `next_page` field.
      */
     fun retrieveBetaOrganizationsSpendLimitsEffective(
@@ -37,21 +38,22 @@ object BetaOrganizationsSpendLimitsEffective {
         period: List<RetrieveBetaOrganizationsSpendLimitsEffectivePeriod>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaListEffectiveSpendLimitsResponse {
         return retrieveBetaOrganizationsSpendLimitsEffectiveWithRawResponse(
-            clientConfig,
-            userIds,
-            period,
-            limit,
-            page,
-            options
-        ).data
+                clientConfig,
+                userIds,
+                period,
+                limit,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [retrieveBetaOrganizationsSpendLimitsEffective], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [retrieveBetaOrganizationsSpendLimitsEffective], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     fun retrieveBetaOrganizationsSpendLimitsEffectiveWithRawResponse(
         clientConfig: ClientConfig,
@@ -59,7 +61,7 @@ object BetaOrganizationsSpendLimitsEffective {
         period: List<RetrieveBetaOrganizationsSpendLimitsEffectivePeriod>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaListEffectiveSpendLimitsResponse> {
         if (userIds != null) {
             Validation.validateItems("user_ids[]", userIds, Validation.LengthOpts(max = 100))
@@ -78,47 +80,50 @@ object BetaOrganizationsSpendLimitsEffective {
                 "GET",
                 "/v1/organizations/spend_limits/effective?beta=true",
                 config = clientConfig,
-                query = mapOf(
-                    "user_ids[]" to SdkClient.queryValue(userIds),
-                    "period[]" to SdkClient.queryValue(period),
-                    "limit" to SdkClient.queryValue(limit),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "user_ids[]" to SdkClient.queryValue(userIds),
+                        "period[]" to SdkClient.queryValue(period),
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "retrieveBetaOrganizationsSpendLimitsEffective",
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * List each member's effective spend limit and period-to-date spend. Returns one row per (member, period) the
-     * member resolves a spend limit for, with the `source` scope the spend limit was inherited from. Paginates by
-     * member, so a member's periods never split across pages.
+     * List each member's effective spend limit and period-to-date spend. Returns one row per
+     * (member, period) the member resolves a spend limit for, with the `source` scope the spend
+     * limit was inherited from. Paginates by member, so a member's periods never split across
+     * pages.
      *
-     * @param userIds Restrict the report to these members, by tagged user ID
-     *   (`user_...`). At most 100 entries.
-     * @param period Restrict the report to these limit periods. Omit to return one
-     *   row per period each member resolves a spend limit for.
-     * @param limit Maximum number of members per page. A member's period rows never
-     *   split across pages, so a page may carry more rows than this. Defaults to `20`.
+     * @param userIds Restrict the report to these members, by tagged user ID (`user_...`). At most
+     *   100 entries.
+     * @param period Restrict the report to these limit periods. Omit to return one row per period
+     *   each member resolves a spend limit for.
+     * @param limit Maximum number of members per page. A member's period rows never split across
+     *   pages, so a page may carry more rows than this. Defaults to `20`.
      * @param page Opaque cursor from a previous response's `next_page` field.
      */
     fun retrieveBetaOrganizationsSpendLimitsEffectivePaginated(
@@ -127,33 +132,44 @@ object BetaOrganizationsSpendLimitsEffective {
         period: List<RetrieveBetaOrganizationsSpendLimitsEffectivePeriod>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaSpendSummary> =
         sdkItems(
-            retrieveBetaOrganizationsSpendLimitsEffectivePages(clientConfig, userIds, period, limit, page, options)
+            retrieveBetaOrganizationsSpendLimitsEffectivePages(
+                clientConfig,
+                userIds,
+                period,
+                limit,
+                page,
+                options,
+            )
         )
 
-    /** The pages of [retrieveBetaOrganizationsSpendLimitsEffectivePaginated], each with the answer it came in. */
+    /**
+     * The pages of [retrieveBetaOrganizationsSpendLimitsEffectivePaginated], each with the answer
+     * it came in.
+     */
     fun retrieveBetaOrganizationsSpendLimitsEffectivePages(
         clientConfig: ClientConfig,
         userIds: List<String>? = null,
         period: List<RetrieveBetaOrganizationsSpendLimitsEffectivePeriod>? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
-    ): Sequence<SdkPage<BetaListEffectiveSpendLimitsResponse, BetaSpendSummary>> = sdkPages(page) { position ->
-        val answer = retrieveBetaOrganizationsSpendLimitsEffective(
-            clientConfig,
-            userIds,
-            period,
-            limit,
-            position,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPage?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
-
+        options: RequestOptions? = null,
+    ): Sequence<SdkPage<BetaListEffectiveSpendLimitsResponse, BetaSpendSummary>> =
+        sdkPages(page) { position ->
+            val answer =
+                retrieveBetaOrganizationsSpendLimitsEffective(
+                    clientConfig,
+                    userIds,
+                    period,
+                    limit,
+                    position,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPage?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }

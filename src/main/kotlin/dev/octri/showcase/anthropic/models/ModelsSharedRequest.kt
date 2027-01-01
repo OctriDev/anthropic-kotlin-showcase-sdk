@@ -5,33 +5,29 @@ package dev.octri.showcase.anthropic.models
 
 import dev.octri.showcase.anthropic.SdkResource
 
-data class RequestCitationsConfig(
-    val enabled: Boolean? = null
-) : SdkResource()
+data class RequestCitationsConfig(val enabled: Boolean? = null) : SdkResource()
 
 data class RequestCounts(
     /**
-     * Number of requests in the Message Batch that have been canceled. This is zero until processing of the entire
-     * Message Batch has ended.
+     * Number of requests in the Message Batch that have been canceled. This is zero until
+     * processing of the entire Message Batch has ended.
      */
     val canceled: Long,
     /**
-     * Number of requests in the Message Batch that encountered an error. This is zero until processing of the entire
-     * Message Batch has ended.
+     * Number of requests in the Message Batch that encountered an error. This is zero until
+     * processing of the entire Message Batch has ended.
      */
     val errored: Long,
     /**
-     * Number of requests in the Message Batch that have expired. This is zero until processing of the entire Message
-     * Batch has ended.
+     * Number of requests in the Message Batch that have expired. This is zero until processing of
+     * the entire Message Batch has ended.
      */
     val expired: Long,
-    /**
-     * Number of requests in the Message Batch that are processing.
-     */
+    /** Number of requests in the Message Batch that are processing. */
     val processing: Long,
     /**
-     * Number of requests in the Message Batch that have completed successfully. This is zero until processing of the
-     * entire Message Batch has ended.
+     * Number of requests in the Message Batch that have completed successfully. This is zero until
+     * processing of the entire Message Batch has ended.
      */
-    val succeeded: Long
+    val succeeded: Long,
 ) : SdkResource()

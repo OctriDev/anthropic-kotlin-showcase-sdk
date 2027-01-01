@@ -17,7 +17,7 @@ import dev.octri.showcase.anthropic.SdkResource
 data class BetaErrorResponse(
     val error: BetaErrorResponseError,
     @get:JsonInclude @JsonProperty("request_id") val requestId: String?,
-    val type: BetaErrorResponseTypeEnum
+    val type: BetaErrorResponseTypeEnum,
 ) : SdkResource(), dev.octri.showcase.anthropic.ErrorBody
 
 enum class BetaErrorResponseTypeEnum(@JsonValue val value: String) {
@@ -28,8 +28,9 @@ enum class BetaErrorResponseTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -37,7 +38,7 @@ enum class BetaErrorResponseTypeEnum(@JsonValue val value: String) {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaErrorResponseError.Unknown::class
+    defaultImpl = BetaErrorResponseError.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaInvalidRequestError::class, name = "invalid_request_error"),
@@ -48,15 +49,17 @@ enum class BetaErrorResponseTypeEnum(@JsonValue val value: String) {
     JsonSubTypes.Type(value = BetaRateLimitError::class, name = "rate_limit_error"),
     JsonSubTypes.Type(value = BetaGatewayTimeoutError::class, name = "timeout_error"),
     JsonSubTypes.Type(value = BetaAPIError::class, name = "api_error"),
-    JsonSubTypes.Type(value = BetaOverloadedError::class, name = "overloaded_error")
+    JsonSubTypes.Type(value = BetaOverloadedError::class, name = "overloaded_error"),
 )
 sealed interface BetaErrorResponseError {
     /** A [BetaErrorResponseError] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaErrorResponseError {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaErrorResponseError {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

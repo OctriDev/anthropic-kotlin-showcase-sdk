@@ -15,7 +15,7 @@ import dev.octri.showcase.anthropic.SdkResource
 
 data class RequestCodeExecutionOutputBlock(
     @JsonProperty("file_id") val fileId: String,
-    val type: RequestCodeExecutionOutputBlockTypeEnum
+    val type: RequestCodeExecutionOutputBlockTypeEnum,
 ) : SdkResource()
 
 enum class RequestCodeExecutionOutputBlockTypeEnum(@JsonValue val value: String) {
@@ -26,18 +26,20 @@ enum class RequestCodeExecutionOutputBlockTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RequestCodeExecutionResultBlock(
     val content: List<RequestCodeExecutionOutputBlock>,
     @JsonProperty("return_code") val returnCode: Long,
     val stderr: String,
     val stdout: String,
-    val type: RequestCodeExecutionResultBlockTypeEnum
+    val type: RequestCodeExecutionResultBlockTypeEnum,
 ) : SdkResource(), RequestCodeExecutionToolResultBlockContent
 
 enum class RequestCodeExecutionResultBlockTypeEnum(@JsonValue val value: String) {
@@ -48,8 +50,9 @@ enum class RequestCodeExecutionResultBlockTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -57,35 +60,51 @@ enum class RequestCodeExecutionResultBlockTypeEnum(@JsonValue val value: String)
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = RequestCodeExecutionToolResultBlockContent.Unknown::class
+    defaultImpl = RequestCodeExecutionToolResultBlockContent.Unknown::class,
 )
 @JsonSubTypes(
-    JsonSubTypes.Type(value = RequestCodeExecutionToolResultError::class, name = "code_execution_tool_result_error"),
-    JsonSubTypes.Type(value = RequestCodeExecutionResultBlock::class, name = "code_execution_result"),
-    JsonSubTypes.Type(value = RequestEncryptedCodeExecutionResultBlock::class, name = "encrypted_code_execution_result")
+    JsonSubTypes.Type(
+        value = RequestCodeExecutionToolResultError::class,
+        name = "code_execution_tool_result_error",
+    ),
+    JsonSubTypes.Type(
+        value = RequestCodeExecutionResultBlock::class,
+        name = "code_execution_result",
+    ),
+    JsonSubTypes.Type(
+        value = RequestEncryptedCodeExecutionResultBlock::class,
+        name = "encrypted_code_execution_result",
+    ),
 )
 sealed interface RequestCodeExecutionToolResultBlockContent {
-    /** A [RequestCodeExecutionToolResultBlockContent] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : RequestCodeExecutionToolResultBlockContent {
+    /**
+     * A [RequestCodeExecutionToolResultBlockContent] whose `type` names no branch this SDK knows,
+     * kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : RequestCodeExecutionToolResultBlockContent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RequestCodeExecutionToolResultError(
     @JsonProperty("error_code") val errorCode: CodeExecutionToolResultErrorCode,
-    val type: RequestCodeExecutionToolResultErrorTypeEnum
+    val type: RequestCodeExecutionToolResultErrorTypeEnum,
 ) : SdkResource(), RequestCodeExecutionToolResultBlockContent
 
-class CodeExecutionToolResultErrorCode private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CodeExecutionToolResultErrorCode && value == other.value
+class CodeExecutionToolResultErrorCode private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CodeExecutionToolResultErrorCode && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -93,10 +112,12 @@ class CodeExecutionToolResultErrorCode private constructor(
         @JvmField val INVALID_TOOL_INPUT = CodeExecutionToolResultErrorCode("invalid_tool_input")
         @JvmField val UNAVAILABLE = CodeExecutionToolResultErrorCode("unavailable")
         @JvmField val TOO_MANY_REQUESTS = CodeExecutionToolResultErrorCode("too_many_requests")
-        @JvmField val EXECUTION_TIME_EXCEEDED = CodeExecutionToolResultErrorCode("execution_time_exceeded")
+        @JvmField
+        val EXECUTION_TIME_EXCEEDED = CodeExecutionToolResultErrorCode("execution_time_exceeded")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CodeExecutionToolResultErrorCode(value)
+        @JvmStatic
+        fun fromValue(value: String) = CodeExecutionToolResultErrorCode(value)
     }
 }
 
@@ -108,21 +129,21 @@ enum class RequestCodeExecutionToolResultErrorTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Code execution result with encrypted stdout for PFC + web_search results.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Code execution result with encrypted stdout for PFC + web_search results. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RequestEncryptedCodeExecutionResultBlock(
     val content: List<RequestCodeExecutionOutputBlock>,
     @JsonProperty("encrypted_stdout") val encryptedStdout: String,
     @JsonProperty("return_code") val returnCode: Long,
     val stderr: String,
-    val type: RequestEncryptedCodeExecutionResultBlockTypeEnum
+    val type: RequestEncryptedCodeExecutionResultBlockTypeEnum,
 ) : SdkResource(), RequestCodeExecutionToolResultBlockContent
 
 enum class RequestEncryptedCodeExecutionResultBlockTypeEnum(@JsonValue val value: String) {
@@ -133,7 +154,8 @@ enum class RequestEncryptedCodeExecutionResultBlockTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

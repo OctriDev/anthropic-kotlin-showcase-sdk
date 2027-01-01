@@ -5,6 +5,4 @@ package dev.octri.showcase.anthropic.models
 
 import dev.octri.showcase.anthropic.SdkResource
 
-data class BetaResponseCitationsConfig(
-    val enabled: Boolean
-) : SdkResource()
+data class BetaResponseCitationsConfig(val enabled: Boolean) : SdkResource()

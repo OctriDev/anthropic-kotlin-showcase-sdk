@@ -9,5 +9,5 @@ import dev.octri.showcase.anthropic.SdkResource
 
 data class BetaListEffectiveSpendLimitsResponse(
     val data: List<BetaSpendSummary>,
-    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
+    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
 ) : SdkResource()

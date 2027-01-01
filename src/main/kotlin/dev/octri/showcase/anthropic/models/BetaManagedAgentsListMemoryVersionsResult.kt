@@ -6,17 +6,16 @@ package dev.octri.showcase.anthropic.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Response payload for List memory versions.
- */
+/** Response payload for List memory versions. */
 data class BetaManagedAgentsListMemoryVersionsResult(
     /**
-     * One page of `memory_version` objects, ordered by `created_at` descending (newest first), with `id` as tiebreak.
+     * One page of `memory_version` objects, ordered by `created_at` descending (newest first), with
+     * `id` as tiebreak.
      */
     val data: List<BetaManagedAgentsMemoryVersion>? = null,
     /**
-     * Opaque cursor for the next page (a `page_...` value), or `null` if there are no more results. Pass as `page` on
-     * the next request.
+     * Opaque cursor for the next page (a `page_...` value), or `null` if there are no more results.
+     * Pass as `page` on the next request.
      */
-    @JsonProperty("next_page") val nextPage: String? = null
+    @JsonProperty("next_page") val nextPage: String? = null,
 ) : SdkResource()

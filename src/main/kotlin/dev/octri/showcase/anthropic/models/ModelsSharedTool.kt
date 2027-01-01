@@ -14,38 +14,44 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.anthropic.SdkResource
 
 /**
- * How the model should use the provided tools. The model can use a specific tool, any available tool, decide by itself,
- * or not use tools at all.
+ * How the model should use the provided tools. The model can use a specific tool, any available
+ * tool, decide by itself, or not use tools at all.
  */
-@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true, defaultImpl = ToolChoice.Unknown::class)
+@JsonTypeInfo(
+    use = JsonTypeInfo.Id.NAME,
+    property = "type",
+    visible = true,
+    defaultImpl = ToolChoice.Unknown::class,
+)
 @JsonSubTypes(
     JsonSubTypes.Type(value = ToolChoiceAuto::class, name = "auto"),
     JsonSubTypes.Type(value = ToolChoiceAny::class, name = "any"),
     JsonSubTypes.Type(value = ToolChoiceTool::class, name = "tool"),
-    JsonSubTypes.Type(value = ToolChoiceNone::class, name = "none")
+    JsonSubTypes.Type(value = ToolChoiceNone::class, name = "none"),
 )
 sealed interface ToolChoice {
     /** A [ToolChoice] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ToolChoice {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ToolChoice {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * The model will use any available tools.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The model will use any available tools. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ToolChoiceAny(
     val type: ToolChoiceAnyTypeEnum,
     /**
-     * Whether to disable parallel tool use. Defaults to `false`. If set to `true`, the model will output exactly one
-     * tool use.
+     * Whether to disable parallel tool use. Defaults to `false`. If set to `true`, the model will
+     * output exactly one tool use.
      */
-    @JsonProperty("disable_parallel_tool_use") val disableParallelToolUse: Boolean? = null
+    @JsonProperty("disable_parallel_tool_use") val disableParallelToolUse: Boolean? = null,
 ) : SdkResource(), ToolChoice
 
 enum class ToolChoiceAnyTypeEnum(@JsonValue val value: String) {
@@ -56,22 +62,22 @@ enum class ToolChoiceAnyTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The model will automatically decide whether to use tools.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The model will automatically decide whether to use tools. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ToolChoiceAuto(
     val type: ToolChoiceAutoTypeEnum,
     /**
-     * Whether to disable parallel tool use. Defaults to `false`. If set to `true`, the model will output at most one
-     * tool use.
+     * Whether to disable parallel tool use. Defaults to `false`. If set to `true`, the model will
+     * output at most one tool use.
      */
-    @JsonProperty("disable_parallel_tool_use") val disableParallelToolUse: Boolean? = null
+    @JsonProperty("disable_parallel_tool_use") val disableParallelToolUse: Boolean? = null,
 ) : SdkResource(), ToolChoice
 
 enum class ToolChoiceAutoTypeEnum(@JsonValue val value: String) {
@@ -82,18 +88,16 @@ enum class ToolChoiceAutoTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The model will not be allowed to use tools.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class ToolChoiceNone(
-    val type: ToolChoiceNoneTypeEnum
-) : SdkResource(), ToolChoice
+/** The model will not be allowed to use tools. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class ToolChoiceNone(val type: ToolChoiceNoneTypeEnum) : SdkResource(), ToolChoice
 
 enum class ToolChoiceNoneTypeEnum(@JsonValue val value: String) {
     NONE("none");
@@ -103,26 +107,24 @@ enum class ToolChoiceNoneTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The model will use the specified tool with `tool_choice.name`.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The model will use the specified tool with `tool_choice.name`. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ToolChoiceTool(
-    /**
-     * The name of the tool to use.
-     */
+    /** The name of the tool to use. */
     val name: String,
     val type: ToolChoiceToolTypeEnum,
     /**
-     * Whether to disable parallel tool use. Defaults to `false`. If set to `true`, the model will output exactly one
-     * tool use.
+     * Whether to disable parallel tool use. Defaults to `false`. If set to `true`, the model will
+     * output exactly one tool use.
      */
-    @JsonProperty("disable_parallel_tool_use") val disableParallelToolUse: Boolean? = null
+    @JsonProperty("disable_parallel_tool_use") val disableParallelToolUse: Boolean? = null,
 ) : SdkResource(), ToolChoice
 
 enum class ToolChoiceToolTypeEnum(@JsonValue val value: String) {
@@ -133,7 +135,8 @@ enum class ToolChoiceToolTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

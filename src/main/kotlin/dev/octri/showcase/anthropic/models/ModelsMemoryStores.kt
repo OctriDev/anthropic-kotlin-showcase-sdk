@@ -16,17 +16,16 @@ import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Confirmation that a `memory_store` was deleted.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Confirmation that a `memory_store` was deleted. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsDeletedMemoryStore(
     val type: BetaManagedAgentsDeletedMemoryStoreTypeEnum,
     /**
-     * ID of the deleted memory store (a `memstore_...` identifier). The store and all its memories and versions are no
-     * longer retrievable.
+     * ID of the deleted memory store (a `memstore_...` identifier). The store and all its memories
+     * and versions are no longer retrievable.
      */
-    val id: String
+    val id: String,
 ) : SdkResource(), BetaManagedAgentsDeleteMemoryStoreResponse
 
 enum class BetaManagedAgentsDeletedMemoryStoreTypeEnum(@JsonValue val value: String) {
@@ -37,102 +36,109 @@ enum class BetaManagedAgentsDeletedMemoryStoreTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Response from deleting a `memory_store`. Confirms the deleted ID.
- */
+/** Response from deleting a `memory_store`. Confirms the deleted ID. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaManagedAgentsDeleteMemoryStoreResponse.Unknown::class
+    defaultImpl = BetaManagedAgentsDeleteMemoryStoreResponse.Unknown::class,
 )
 @JsonSubTypes(
-    JsonSubTypes.Type(value = BetaManagedAgentsDeletedMemoryStore::class, name = "memory_store_deleted")
+    JsonSubTypes.Type(
+        value = BetaManagedAgentsDeletedMemoryStore::class,
+        name = "memory_store_deleted",
+    )
 )
 sealed interface BetaManagedAgentsDeleteMemoryStoreResponse {
-    /** A [BetaManagedAgentsDeleteMemoryStoreResponse] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaManagedAgentsDeleteMemoryStoreResponse {
+    /**
+     * A [BetaManagedAgentsDeleteMemoryStoreResponse] whose `type` names no branch this SDK knows,
+     * kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaManagedAgentsDeleteMemoryStoreResponse {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Response from retrieving a `memory_store`. Returns the store, including archived stores.
- */
+/** Response from retrieving a `memory_store`. Returns the store, including archived stores. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaManagedAgentsGetMemoryStoreResponse.Unknown::class
+    defaultImpl = BetaManagedAgentsGetMemoryStoreResponse.Unknown::class,
 )
-@JsonSubTypes(
-    JsonSubTypes.Type(value = BetaManagedAgentsMemoryStore::class, name = "memory_store")
-)
+@JsonSubTypes(JsonSubTypes.Type(value = BetaManagedAgentsMemoryStore::class, name = "memory_store"))
 sealed interface BetaManagedAgentsGetMemoryStoreResponse {
-    /** A [BetaManagedAgentsGetMemoryStoreResponse] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaManagedAgentsGetMemoryStoreResponse {
+    /**
+     * A [BetaManagedAgentsGetMemoryStoreResponse] whose `type` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaManagedAgentsGetMemoryStoreResponse {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 data class BetaManagedAgentsUpdateMemoryStoreRequestBody(
     /**
-     * New human-readable name for the store. 1–255 characters; no control characters. Renaming changes the slug used
-     * for the store's `mount_path` in sessions created after the update.
+     * New human-readable name for the store. 1–255 characters; no control characters. Renaming
+     * changes the slug used for the store's `mount_path` in sessions created after the update.
      */
     val name: String? = null,
-    /**
-     * New description for the store, up to 1024 characters. Pass an empty string to clear it.
-     */
+    /** New description for the store, up to 1024 characters. Pass an empty string to clear it. */
     val description: String? = null,
     /**
-     * Metadata patch. Set a key to a string to upsert it, or to null to delete it. Omit the field to preserve. The
-     * stored bag is limited to 16 keys (up to 64 chars each) with values up to 512 chars.
+     * Metadata patch. Set a key to a string to upsert it, or to null to delete it. Omit the field
+     * to preserve. The stored bag is limited to 16 keys (up to 64 chars each) with values up to 512
+     * chars.
      */
     val metadata: Map<String, String?>? = null,
     /**
-     * The fields to send as null, such as `BetaManagedAgentsUpdateMemoryStoreRequestBody::name`. Any other null is left
-     * out.
+     * The fields to send as null, such as `BetaManagedAgentsUpdateMemoryStoreRequestBody::name`.
+     * Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaManagedAgentsUpdateMemoryStoreRequestBody, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaManagedAgentsUpdateMemoryStoreRequestBody, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Response from updating a `memory_store`. Returns the store with the changes applied.
- */
+/** Response from updating a `memory_store`. Returns the store with the changes applied. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaManagedAgentsUpdateMemoryStoreResponse.Unknown::class
+    defaultImpl = BetaManagedAgentsUpdateMemoryStoreResponse.Unknown::class,
 )
-@JsonSubTypes(
-    JsonSubTypes.Type(value = BetaManagedAgentsMemoryStore::class, name = "memory_store")
-)
+@JsonSubTypes(JsonSubTypes.Type(value = BetaManagedAgentsMemoryStore::class, name = "memory_store"))
 sealed interface BetaManagedAgentsUpdateMemoryStoreResponse {
-    /** A [BetaManagedAgentsUpdateMemoryStoreResponse] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaManagedAgentsUpdateMemoryStoreResponse {
+    /**
+     * A [BetaManagedAgentsUpdateMemoryStoreResponse] whose `type` names no branch this SDK knows,
+     * kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaManagedAgentsUpdateMemoryStoreResponse {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

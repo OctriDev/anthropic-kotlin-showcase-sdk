@@ -10,23 +10,23 @@ import dev.octri.showcase.anthropic.SdkResource
 
 data class BetaSetSpendLimitParams(
     /**
-     * Limit amount as a non-negative integer decimal string in the minor unit of the organization's billing currency
-     * (cents for USD): "50000" is $500.00. `null` sets an explicit no-limit override for this scope and `period` only —
-     * each period resolves independently, so caps for other periods still apply.
+     * Limit amount as a non-negative integer decimal string in the minor unit of the organization's
+     * billing currency (cents for USD): "50000" is $500.00. `null` sets an explicit no-limit
+     * override for this scope and `period` only — each period resolves independently, so caps for
+     * other periods still apply.
      */
     @get:JsonInclude val amount: String?,
-    /**
-     * Scope selecting a single member of the organization.
-     */
+    /** Scope selecting a single member of the organization. */
     val scope: BetaUserScope,
-    val period: BetaSetSpendLimitParamsPeriodEnum? = null
+    val period: BetaSetSpendLimitParamsPeriodEnum? = null,
 ) : SdkResource()
 
-class BetaSetSpendLimitParamsPeriodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaSetSpendLimitParamsPeriodEnum && value == other.value
+class BetaSetSpendLimitParamsPeriodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaSetSpendLimitParamsPeriodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -36,6 +36,7 @@ class BetaSetSpendLimitParamsPeriodEnum private constructor(
         @JvmField val WEEKLY = BetaSetSpendLimitParamsPeriodEnum("weekly")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaSetSpendLimitParamsPeriodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaSetSpendLimitParamsPeriodEnum(value)
     }
 }

@@ -10,169 +10,195 @@ import dev.octri.showcase.anthropic.models.BetaRbacRolePermissionList
 
 class BetaOrganizationsRbacRolesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * List RBAC Roles in the organization. The RBAC Roles API is available to Claude Enterprise organizations only.
+     * List RBAC Roles in the organization. The RBAC Roles API is available to Claude Enterprise
+     * organizations only.
      */
-    fun list(limit: Long? = null, page: String? = null, options: RequestOptions? = null): BetaRbacRoleList {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsRbacRoles.listBetaOrganizationsRbacRoles(
-            clientConfig,
-            limit,
-            page,
-            options
-        )
+    fun list(
+        limit: Long? = null,
+        page: String? = null,
+        options: RequestOptions? = null,
+    ): BetaRbacRoleList {
+        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsRbacRoles
+            .listBetaOrganizationsRbacRoles(
+                clientConfig,
+                limit,
+                page,
+                options,
+            )
     }
 
     /**
-     * List RBAC Roles in the organization. The RBAC Roles API is available to Claude Enterprise organizations only.
+     * List RBAC Roles in the organization. The RBAC Roles API is available to Claude Enterprise
+     * organizations only.
      */
     fun listPaginated(
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaRbacRole> {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsRbacRoles.listBetaOrganizationsRbacRolesPaginated(
-            clientConfig,
-            limit,
-            page,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsRbacRoles
+            .listBetaOrganizationsRbacRolesPaginated(
+                clientConfig,
+                limit,
+                page,
+                options,
+            )
     }
 
     /**
-     * List RBAC Roles in the organization. The RBAC Roles API is available to Claude Enterprise organizations only.
+     * List RBAC Roles in the organization. The RBAC Roles API is available to Claude Enterprise
+     * organizations only.
      */
     fun listPages(
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<BetaRbacRoleList, BetaRbacRole>> {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsRbacRoles.listBetaOrganizationsRbacRolesPages(
-            clientConfig,
-            limit,
-            page,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsRbacRoles
+            .listBetaOrganizationsRbacRolesPages(
+                clientConfig,
+                limit,
+                page,
+                options,
+            )
     }
 
     /**
-     * Retrieve an RBAC Role by ID. The RBAC Roles API is available to Claude Enterprise organizations only.
+     * Retrieve an RBAC Role by ID. The RBAC Roles API is available to Claude Enterprise
+     * organizations only.
      */
     fun retrieve(roleId: String, options: RequestOptions? = null): BetaRbacRole {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsRbacRoles.retrieveBetaOrganizationsRbacRoles(
-            clientConfig,
-            roleId,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsRbacRoles
+            .retrieveBetaOrganizationsRbacRoles(
+                clientConfig,
+                roleId,
+                options,
+            )
     }
 
     /**
-     * List the permissions an RBAC Role grants. The RBAC Roles API is available to Claude Enterprise organizations
-     * only.
+     * List the permissions an RBAC Role grants. The RBAC Roles API is available to Claude
+     * Enterprise organizations only.
      */
     fun permissions(
         roleId: String,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaRbacRolePermissionList {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsRbacRoles.permissionsBetaOrganizationsRbacRoles(
-            clientConfig,
-            roleId,
-            limit,
-            page,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsRbacRoles
+            .permissionsBetaOrganizationsRbacRoles(
+                clientConfig,
+                roleId,
+                limit,
+                page,
+                options,
+            )
     }
 
     /**
-     * List the permissions an RBAC Role grants. The RBAC Roles API is available to Claude Enterprise organizations
-     * only.
+     * List the permissions an RBAC Role grants. The RBAC Roles API is available to Claude
+     * Enterprise organizations only.
      */
     fun permissionsPaginated(
         roleId: String,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaRbacRolePermission> {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsRbacRoles.permissionsBetaOrganizationsRbacRolesPaginated(
-            clientConfig,
-            roleId,
-            limit,
-            page,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsRbacRoles
+            .permissionsBetaOrganizationsRbacRolesPaginated(
+                clientConfig,
+                roleId,
+                limit,
+                page,
+                options,
+            )
     }
 
     /**
-     * List the permissions an RBAC Role grants. The RBAC Roles API is available to Claude Enterprise organizations
-     * only.
+     * List the permissions an RBAC Role grants. The RBAC Roles API is available to Claude
+     * Enterprise organizations only.
      */
     fun permissionsPages(
         roleId: String,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<BetaRbacRolePermissionList, BetaRbacRolePermission>> {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsRbacRoles.permissionsBetaOrganizationsRbacRolesPages(
-            clientConfig,
-            roleId,
-            limit,
-            page,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsRbacRoles
+            .permissionsBetaOrganizationsRbacRolesPages(
+                clientConfig,
+                roleId,
+                limit,
+                page,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
     /**
-     * The operations of [BetaOrganizationsRbacRolesNamespace], returning the [SdkResponse] envelope around each result.
+     * The operations of [BetaOrganizationsRbacRolesNamespace], returning the [SdkResponse] envelope
+     * around each result.
      */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * List RBAC Roles in the organization. The RBAC Roles API is available to Claude Enterprise organizations only.
+         * List RBAC Roles in the organization. The RBAC Roles API is available to Claude Enterprise
+         * organizations only.
          */
         fun list(
             limit: Long? = null,
             page: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaRbacRoleList> {
-            return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsRbacRoles.listBetaOrganizationsRbacRolesWithRawResponse(
-                clientConfig,
-                limit,
-                page,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.organizations
+                .BetaOrganizationsRbacRoles
+                .listBetaOrganizationsRbacRolesWithRawResponse(
+                    clientConfig,
+                    limit,
+                    page,
+                    options,
+                )
         }
 
         /**
-         * Retrieve an RBAC Role by ID. The RBAC Roles API is available to Claude Enterprise organizations only.
+         * Retrieve an RBAC Role by ID. The RBAC Roles API is available to Claude Enterprise
+         * organizations only.
          */
         fun retrieve(roleId: String, options: RequestOptions? = null): SdkResponse<BetaRbacRole> {
-            return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsRbacRoles.retrieveBetaOrganizationsRbacRolesWithRawResponse(
-                clientConfig,
-                roleId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.organizations
+                .BetaOrganizationsRbacRoles
+                .retrieveBetaOrganizationsRbacRolesWithRawResponse(
+                    clientConfig,
+                    roleId,
+                    options,
+                )
         }
 
         /**
-         * List the permissions an RBAC Role grants. The RBAC Roles API is available to Claude Enterprise organizations
-         * only.
+         * List the permissions an RBAC Role grants. The RBAC Roles API is available to Claude
+         * Enterprise organizations only.
          */
         fun permissions(
             roleId: String,
             limit: Long? = null,
             page: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaRbacRolePermissionList> {
-            return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsRbacRoles.permissionsBetaOrganizationsRbacRolesWithRawResponse(
-                clientConfig,
-                roleId,
-                limit,
-                page,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.organizations
+                .BetaOrganizationsRbacRoles
+                .permissionsBetaOrganizationsRbacRolesWithRawResponse(
+                    clientConfig,
+                    roleId,
+                    limit,
+                    page,
+                    options,
+                )
         }
-
     }
 }

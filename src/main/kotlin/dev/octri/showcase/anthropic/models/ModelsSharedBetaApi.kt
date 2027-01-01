@@ -16,66 +16,54 @@ import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
 data class BetaApiKey(
-    /**
-     * RFC 3339 datetime string indicating when the API Key was created.
-     */
+    /** RFC 3339 datetime string indicating when the API Key was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     /**
-     * The ID and type of the actor that created the API key, or `null` when the creator is not recorded (legacy,
-     * workload-identity-federated, or system-created keys).
+     * The ID and type of the actor that created the API key, or `null` when the creator is not
+     * recorded (legacy, workload-identity-federated, or system-created keys).
      */
     @get:JsonInclude @JsonProperty("created_by") val createdBy: BetaCreatedBy?,
     /**
      * RFC 3339 datetime string indicating when the API Key expires, or `null` if it never expires.
      */
     @get:JsonInclude @JsonProperty("expires_at") val expiresAt: String?,
-    /**
-     * ID of the API key.
-     */
+    /** ID of the API key. */
     val id: String,
-    /**
-     * Name of the API key.
-     */
+    /** Name of the API key. */
     val name: String,
-    /**
-     * Partially redacted hint for the API key.
-     */
+    /** Partially redacted hint for the API key. */
     @get:JsonInclude @JsonProperty("partial_key_hint") val partialKeyHint: String?,
     /**
-     * The principal the API key acts as (a User or a Service Account), or `null` if the API key is not bound to a
-     * principal.
+     * The principal the API key acts as (a User or a Service Account), or `null` if the API key is
+     * not bound to a principal.
      */
     @get:JsonInclude val principal: BetaApiKeyPrincipal?,
     /**
-     * Where the API key belongs: its Workspace (`{"type": "workspace", "workspace_id": "wrkspc_..."}`, with the
-     * Workspace's real ID even when it is the organization's default Workspace), or the organization (`{"type":
-     * "organization"}`) for a principal-bound API key that has no Workspace.
+     * Where the API key belongs: its Workspace (`{"type": "workspace", "workspace_id":
+     * "wrkspc_..."}`, with the Workspace's real ID even when it is the organization's default
+     * Workspace), or the organization (`{"type": "organization"}`) for a principal-bound API key
+     * that has no Workspace.
      */
     val scope: BetaApiKeyScope,
-    /**
-     * Status of the API key.
-     */
+    /** Status of the API key. */
     val status: BetaApiKeyStatusEnum,
-    /**
-     * Object type. For API Keys, this is always `"api_key"`.
-     */
+    /** Object type. For API Keys, this is always `"api_key"`. */
     val type: BetaApiKeyTypeEnum,
     /**
-     * Deprecated: use `scope` instead. ID of the Workspace associated with the API key, or `null` if the API key
-     * belongs to the default Workspace. Also `null` for a principal-bound API key that has no Workspace; `scope` tells
-     * the two apart.
+     * Deprecated: use `scope` instead. ID of the Workspace associated with the API key, or `null`
+     * if the API key belongs to the default Workspace. Also `null` for a principal-bound API key
+     * that has no Workspace; `scope` tells the two apart.
      */
-    @get:JsonInclude @JsonProperty("workspace_id") val workspaceId: String?
+    @get:JsonInclude @JsonProperty("workspace_id") val workspaceId: String?,
 ) : SdkResource()
 
-/**
- * Status of the API key.
- */
-class BetaApiKeyStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaApiKeyStatusEnum && value == other.value
+/** Status of the API key. */
+class BetaApiKeyStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaApiKeyStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -86,13 +74,12 @@ class BetaApiKeyStatusEnum private constructor(
         @JvmField val INACTIVE = BetaApiKeyStatusEnum("inactive")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaApiKeyStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaApiKeyStatusEnum(value)
     }
 }
 
-/**
- * Object type. For API Keys, this is always `"api_key"`.
- */
+/** Object type. For API Keys, this is always `"api_key"`. */
 enum class BetaApiKeyTypeEnum(@JsonValue val value: String) {
     API_KEY("api_key");
 
@@ -101,23 +88,25 @@ enum class BetaApiKeyTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaApiKeyOrganizationScope(
     /**
-     * Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key can have this
-     * scope.
+     * Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API
+     * key can have this scope.
      */
     val type: BetaApiKeyOrganizationScopeTypeEnum
 ) : SdkResource(), BetaApiKeyScope
 
 /**
- * Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key can have this
- * scope.
+ * Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key
+ * can have this scope.
  */
 enum class BetaApiKeyOrganizationScopeTypeEnum(@JsonValue val value: String) {
     ORGANIZATION("organization");
@@ -127,77 +116,77 @@ enum class BetaApiKeyOrganizationScopeTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The principal the API key acts as (a User or a Service Account), or `null` if the API key is not bound to a
- * principal.
+ * The principal the API key acts as (a User or a Service Account), or `null` if the API key is not
+ * bound to a principal.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaApiKeyPrincipal.Unknown::class
+    defaultImpl = BetaApiKeyPrincipal.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaApiKeyUserActor::class, name = "user_actor"),
-    JsonSubTypes.Type(value = BetaApiKeyServiceAccountActor::class, name = "service_account_actor")
+    JsonSubTypes.Type(value = BetaApiKeyServiceAccountActor::class, name = "service_account_actor"),
 )
 sealed interface BetaApiKeyPrincipal {
     /** A [BetaApiKeyPrincipal] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaApiKeyPrincipal {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaApiKeyPrincipal {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * Where the API key belongs: its Workspace (`{"type": "workspace", "workspace_id": "wrkspc_..."}`, with the Workspace's
- * real ID even when it is the organization's default Workspace), or the organization (`{"type": "organization"}`) for a
- * principal-bound API key that has no Workspace.
+ * Where the API key belongs: its Workspace (`{"type": "workspace", "workspace_id": "wrkspc_..."}`,
+ * with the Workspace's real ID even when it is the organization's default Workspace), or the
+ * organization (`{"type": "organization"}`) for a principal-bound API key that has no Workspace.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaApiKeyScope.Unknown::class
+    defaultImpl = BetaApiKeyScope.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaApiKeyOrganizationScope::class, name = "organization"),
-    JsonSubTypes.Type(value = BetaApiKeyWorkspaceScope::class, name = "workspace")
+    JsonSubTypes.Type(value = BetaApiKeyWorkspaceScope::class, name = "workspace"),
 )
 sealed interface BetaApiKeyScope {
     /** A [BetaApiKeyScope] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaApiKeyScope {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaApiKeyScope {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaApiKeyServiceAccountActor(
-    /**
-     * ID of the Service Account the API key acts as.
-     */
+    /** ID of the Service Account the API key acts as. */
     @JsonProperty("service_account_id") val serviceAccountId: String,
-    /**
-     * Principal type. Always `"service_account_actor"` for a Service Account.
-     */
-    val type: BetaApiKeyServiceAccountActorTypeEnum
+    /** Principal type. Always `"service_account_actor"` for a Service Account. */
+    val type: BetaApiKeyServiceAccountActorTypeEnum,
 ) : SdkResource(), BetaApiKeyPrincipal
 
-/**
- * Principal type. Always `"service_account_actor"` for a Service Account.
- */
+/** Principal type. Always `"service_account_actor"` for a Service Account. */
 enum class BetaApiKeyServiceAccountActorTypeEnum(@JsonValue val value: String) {
     SERVICE_ACCOUNT_ACTOR("service_account_actor");
 
@@ -206,26 +195,22 @@ enum class BetaApiKeyServiceAccountActorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaApiKeyUserActor(
-    /**
-     * Principal type. Always `"user_actor"` for a User.
-     */
+    /** Principal type. Always `"user_actor"` for a User. */
     val type: BetaApiKeyUserActorTypeEnum,
-    /**
-     * ID of the User the API key acts as.
-     */
-    @JsonProperty("user_id") val userId: String
+    /** ID of the User the API key acts as. */
+    @JsonProperty("user_id") val userId: String,
 ) : SdkResource(), BetaApiKeyPrincipal
 
-/**
- * Principal type. Always `"user_actor"` for a User.
- */
+/** Principal type. Always `"user_actor"` for a User. */
 enum class BetaApiKeyUserActorTypeEnum(@JsonValue val value: String) {
     USER_ACTOR("user_actor");
 
@@ -234,27 +219,25 @@ enum class BetaApiKeyUserActorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaApiKeyWorkspaceScope(
-    /**
-     * Scope type. Always `"workspace"`: the API key belongs to one Workspace.
-     */
+    /** Scope type. Always `"workspace"`: the API key belongs to one Workspace. */
     val type: BetaApiKeyWorkspaceScopeTypeEnum,
     /**
-     * ID of the Workspace the API key belongs to. Unlike the deprecated top-level `workspace_id`, this is the
-     * Workspace's real ID even for the organization's default Workspace.
+     * ID of the Workspace the API key belongs to. Unlike the deprecated top-level `workspace_id`,
+     * this is the Workspace's real ID even for the organization's default Workspace.
      */
-    @JsonProperty("workspace_id") val workspaceId: String
+    @JsonProperty("workspace_id") val workspaceId: String,
 ) : SdkResource(), BetaApiKeyScope
 
-/**
- * Scope type. Always `"workspace"`: the API key belongs to one Workspace.
- */
+/** Scope type. Always `"workspace"`: the API key belongs to one Workspace. */
 enum class BetaApiKeyWorkspaceScopeTypeEnum(@JsonValue val value: String) {
     WORKSPACE("workspace");
 
@@ -263,7 +246,8 @@ enum class BetaApiKeyWorkspaceScopeTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -10,19 +10,13 @@ import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
 data class BetaFileDeleteResponse(
-    /**
-     * ID of the deleted file.
-     */
+    /** ID of the deleted file. */
     val id: String,
-    /**
-     * Deleted object type. For file deletion, this is always `"file_deleted"`.
-     */
-    val type: BetaFileDeleteResponseTypeEnum? = null
+    /** Deleted object type. For file deletion, this is always `"file_deleted"`. */
+    val type: BetaFileDeleteResponseTypeEnum? = null,
 ) : SdkResource()
 
-/**
- * Deleted object type. For file deletion, this is always `"file_deleted"`.
- */
+/** Deleted object type. For file deletion, this is always `"file_deleted"`. */
 enum class BetaFileDeleteResponseTypeEnum(@JsonValue val value: String) {
     FILE_DELETED("file_deleted");
 
@@ -31,25 +25,20 @@ enum class BetaFileDeleteResponseTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class FileDeleteResponse(
-    /**
-     * ID of the deleted file.
-     */
+    /** ID of the deleted file. */
     val id: String,
-    /**
-     * Deleted object type. For file deletion, this is always `"file_deleted"`.
-     */
-    val type: FileDeleteResponseTypeEnum? = null
+    /** Deleted object type. For file deletion, this is always `"file_deleted"`. */
+    val type: FileDeleteResponseTypeEnum? = null,
 ) : SdkResource()
 
-/**
- * Deleted object type. For file deletion, this is always `"file_deleted"`.
- */
+/** Deleted object type. For file deletion, this is always `"file_deleted"`. */
 enum class FileDeleteResponseTypeEnum(@JsonValue val value: String) {
     FILE_DELETED("file_deleted");
 
@@ -58,61 +47,46 @@ enum class FileDeleteResponseTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class FileListResponse(
-    /**
-     * List of file metadata objects.
-     */
+    /** List of file metadata objects. */
     val data: List<FileMetadataSchema>,
     /**
-     * Opaque cursor for the next page. Supply as `?page=` to fetch the next page; null when there are no more results.
+     * Opaque cursor for the next page. Supply as `?page=` to fetch the next page; null when there
+     * are no more results.
      */
-    @JsonProperty("next_page") val nextPage: String? = null
+    @JsonProperty("next_page") val nextPage: String? = null,
 ) : SdkResource()
 
 data class FileMetadataSchema(
-    /**
-     * RFC 3339 datetime string representing when the file was created.
-     */
+    /** RFC 3339 datetime string representing when the file was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * Original filename of the uploaded file.
-     */
+    /** Original filename of the uploaded file. */
     val filename: String,
-    /**
-     * Unique object identifier. The format and length of IDs may change over time.
-     */
+    /** Unique object identifier. The format and length of IDs may change over time. */
     val id: String,
-    /**
-     * MIME type of the file.
-     */
+    /** MIME type of the file. */
     @JsonProperty("mime_type") val mimeType: String,
-    /**
-     * Size of the file in bytes.
-     */
+    /** Size of the file in bytes. */
     @JsonProperty("size_bytes") val sizeBytes: Long,
-    /**
-     * Object type. For files, this is always `"file"`.
-     */
+    /** Object type. For files, this is always `"file"`. */
     val type: FileMetadataSchemaTypeEnum,
-    /**
-     * Whether the file can be downloaded.
-     */
+    /** Whether the file can be downloaded. */
     val downloadable: Boolean? = null,
     /**
-     * RFC 3339 datetime string representing when the file will expire and become unavailable for download. Null if the
-     * file does not expire. For files uploaded with `expires_in_seconds`, this is the upload time plus that value.
+     * RFC 3339 datetime string representing when the file will expire and become unavailable for
+     * download. Null if the file does not expire. For files uploaded with `expires_in_seconds`,
+     * this is the upload time plus that value.
      */
-    @JsonProperty("expires_at") val expiresAt: String? = null
+    @JsonProperty("expires_at") val expiresAt: String? = null,
 ) : SdkResource()
 
-/**
- * Object type. For files, this is always `"file"`.
- */
+/** Object type. For files, this is always `"file"`. */
 enum class FileMetadataSchemaTypeEnum(@JsonValue val value: String) {
     FILE("file");
 
@@ -121,7 +95,8 @@ enum class FileMetadataSchemaTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

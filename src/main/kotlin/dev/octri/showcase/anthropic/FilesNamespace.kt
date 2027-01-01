@@ -9,36 +9,37 @@ import dev.octri.showcase.anthropic.models.FileMetadataSchema
 
 class FilesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Uploads a file for use through the Files API. Send the file as multipart form data and optionally set
-     * `expires_in_seconds` to control how long its bytes remain available. The response includes file metadata and the
-     * expiration time when one is set.
+     * Uploads a file for use through the Files API. Send the file as multipart form data and
+     * optionally set `expires_in_seconds` to control how long its bytes remain available. The
+     * response includes file metadata and the expiration time when one is set.
      */
     fun upload(
         file: SdkClient.UploadFile,
         anthropicWorkspaceId: String? = null,
         expiresInSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FileMetadataSchema {
         return dev.octri.showcase.anthropic.methods.Files.uploadFiles(
             clientConfig,
             file,
             anthropicWorkspaceId,
             expiresInSeconds,
-            options
+            options,
         )
     }
 
     /**
-     * Lists file metadata for the authenticated user in the selected Workspace. Use `page` and `limit` to paginate the
-     * results, or use `ids[]` to request specific files; `ids[]` cannot be combined with either parameter and returns a
-     * single page. IDs that do not resolve to visible files are omitted.
+     * Lists file metadata for the authenticated user in the selected Workspace. Use `page` and
+     * `limit` to paginate the results, or use `ids[]` to request specific files; `ids[]` cannot be
+     * combined with either parameter and returns a single page. IDs that do not resolve to visible
+     * files are omitted.
      */
     fun list(
         page: String? = null,
         ids: List<String>? = null,
         limit: Long? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FileListResponse {
         return dev.octri.showcase.anthropic.methods.Files.listFiles(
             clientConfig,
@@ -46,21 +47,22 @@ class FilesNamespace(private val clientConfig: ClientConfig) {
             ids,
             limit,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists file metadata for the authenticated user in the selected Workspace. Use `page` and `limit` to paginate the
-     * results, or use `ids[]` to request specific files; `ids[]` cannot be combined with either parameter and returns a
-     * single page. IDs that do not resolve to visible files are omitted.
+     * Lists file metadata for the authenticated user in the selected Workspace. Use `page` and
+     * `limit` to paginate the results, or use `ids[]` to request specific files; `ids[]` cannot be
+     * combined with either parameter and returns a single page. IDs that do not resolve to visible
+     * files are omitted.
      */
     fun listPaginated(
         page: String? = null,
         ids: List<String>? = null,
         limit: Long? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<FileMetadataSchema> {
         return dev.octri.showcase.anthropic.methods.Files.listFilesPaginated(
             clientConfig,
@@ -68,21 +70,22 @@ class FilesNamespace(private val clientConfig: ClientConfig) {
             ids,
             limit,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists file metadata for the authenticated user in the selected Workspace. Use `page` and `limit` to paginate the
-     * results, or use `ids[]` to request specific files; `ids[]` cannot be combined with either parameter and returns a
-     * single page. IDs that do not resolve to visible files are omitted.
+     * Lists file metadata for the authenticated user in the selected Workspace. Use `page` and
+     * `limit` to paginate the results, or use `ids[]` to request specific files; `ids[]` cannot be
+     * combined with either parameter and returns a single page. IDs that do not resolve to visible
+     * files are omitted.
      */
     fun listPages(
         page: String? = null,
         ids: List<String>? = null,
         limit: Long? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<FileListResponse, FileMetadataSchema>> {
         return dev.octri.showcase.anthropic.methods.Files.listFilesPages(
             clientConfig,
@@ -90,94 +93,104 @@ class FilesNamespace(private val clientConfig: ClientConfig) {
             ids,
             limit,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves metadata for a specific file. Use `file_id` to identify the file whose metadata you need, including its
-     * filename, MIME type, size, and availability. The response also includes the file's expiration time when
-     * applicable.
+     * Retrieves metadata for a specific file. Use `file_id` to identify the file whose metadata you
+     * need, including its filename, MIME type, size, and availability. The response also includes
+     * the file's expiration time when applicable.
      */
     fun retrieve(
         fileId: String,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FileMetadataSchema {
         return dev.octri.showcase.anthropic.methods.Files.retrieveFiles(
             clientConfig,
             fileId,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a specific file. Supply the file's `file_id` to remove it from the Files API. A successful response
-     * identifies the deleted file.
+     * Deletes a specific file. Supply the file's `file_id` to remove it from the Files API. A
+     * successful response identifies the deleted file.
      */
     fun delete(
         fileId: String,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): FileDeleteResponse {
         return dev.octri.showcase.anthropic.methods.Files.deleteFiles(
             clientConfig,
             fileId,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves the file bytes for a specific file. Supply `file_id` for the file whose content you want to download.
-     * The response contains the file content as an octet stream.
+     * Retrieves the file bytes for a specific file. Supply `file_id` for the file whose content you
+     * want to download. The response contains the file content as an octet stream.
      */
-    fun download(fileId: String, anthropicWorkspaceId: String? = null, options: RequestOptions? = null): ByteArray {
+    fun download(
+        fileId: String,
+        anthropicWorkspaceId: String? = null,
+        options: RequestOptions? = null,
+    ): ByteArray {
         return dev.octri.showcase.anthropic.methods.Files.downloadFiles(
             clientConfig,
             fileId,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [FilesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [FilesNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Uploads a file for use through the Files API. Send the file as multipart form data and optionally set
-         * `expires_in_seconds` to control how long its bytes remain available. The response includes file metadata and
-         * the expiration time when one is set.
+         * Uploads a file for use through the Files API. Send the file as multipart form data and
+         * optionally set `expires_in_seconds` to control how long its bytes remain available. The
+         * response includes file metadata and the expiration time when one is set.
          */
         fun upload(
             file: SdkClient.UploadFile,
             anthropicWorkspaceId: String? = null,
             expiresInSeconds: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<FileMetadataSchema> {
             return dev.octri.showcase.anthropic.methods.Files.uploadFilesWithRawResponse(
                 clientConfig,
                 file,
                 anthropicWorkspaceId,
                 expiresInSeconds,
-                options
+                options,
             )
         }
 
         /**
-         * Lists file metadata for the authenticated user in the selected Workspace. Use `page` and `limit` to paginate
-         * the results, or use `ids[]` to request specific files; `ids[]` cannot be combined with either parameter and
-         * returns a single page. IDs that do not resolve to visible files are omitted.
+         * Lists file metadata for the authenticated user in the selected Workspace. Use `page` and
+         * `limit` to paginate the results, or use `ids[]` to request specific files; `ids[]` cannot
+         * be combined with either parameter and returns a single page. IDs that do not resolve to
+         * visible files are omitted.
          */
         fun list(
             page: String? = null,
             ids: List<String>? = null,
             limit: Long? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<FileListResponse> {
             return dev.octri.showcase.anthropic.methods.Files.listFilesWithRawResponse(
                 clientConfig,
@@ -185,61 +198,60 @@ class FilesNamespace(private val clientConfig: ClientConfig) {
                 ids,
                 limit,
                 anthropicWorkspaceId,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves metadata for a specific file. Use `file_id` to identify the file whose metadata you need, including
-         * its filename, MIME type, size, and availability. The response also includes the file's expiration time when
-         * applicable.
+         * Retrieves metadata for a specific file. Use `file_id` to identify the file whose metadata
+         * you need, including its filename, MIME type, size, and availability. The response also
+         * includes the file's expiration time when applicable.
          */
         fun retrieve(
             fileId: String,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<FileMetadataSchema> {
             return dev.octri.showcase.anthropic.methods.Files.retrieveFilesWithRawResponse(
                 clientConfig,
                 fileId,
                 anthropicWorkspaceId,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a specific file. Supply the file's `file_id` to remove it from the Files API. A successful response
-         * identifies the deleted file.
+         * Deletes a specific file. Supply the file's `file_id` to remove it from the Files API. A
+         * successful response identifies the deleted file.
          */
         fun delete(
             fileId: String,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<FileDeleteResponse> {
             return dev.octri.showcase.anthropic.methods.Files.deleteFilesWithRawResponse(
                 clientConfig,
                 fileId,
                 anthropicWorkspaceId,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves the file bytes for a specific file. Supply `file_id` for the file whose content you want to
-         * download. The response contains the file content as an octet stream.
+         * Retrieves the file bytes for a specific file. Supply `file_id` for the file whose content
+         * you want to download. The response contains the file content as an octet stream.
          */
         fun download(
             fileId: String,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ByteArray> {
             return dev.octri.showcase.anthropic.methods.Files.downloadFilesWithRawResponse(
                 clientConfig,
                 fileId,
                 anthropicWorkspaceId,
-                options
+                options,
             )
         }
-
     }
 }

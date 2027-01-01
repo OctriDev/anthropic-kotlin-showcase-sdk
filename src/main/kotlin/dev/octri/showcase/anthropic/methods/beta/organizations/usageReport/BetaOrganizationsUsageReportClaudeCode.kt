@@ -19,11 +19,10 @@ import java.time.LocalDate
 object BetaOrganizationsUsageReportClaudeCode {
 
     /**
-     * Retrieve daily aggregated usage metrics for Claude Code users. Enables organizations to analyze developer
-     * productivity and build custom dashboards.
+     * Retrieve daily aggregated usage metrics for Claude Code users. Enables organizations to
+     * analyze developer productivity and build custom dashboards.
      *
-     * @param startingAt UTC date in YYYY-MM-DD format. Returns metrics for this
-     *   single day only.
+     * @param startingAt UTC date in YYYY-MM-DD format. Returns metrics for this single day only.
      * @param limit Number of records per page (default: 20, max: 1000).
      * @param page Opaque cursor token from previous response's `next_page` field.
      */
@@ -32,32 +31,33 @@ object BetaOrganizationsUsageReportClaudeCode {
         startingAt: LocalDate,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaGetClaudeCodeUsageReportResponse {
         return retrieveBetaOrganizationsUsageReportClaudeCodeWithRawResponse(
-            clientConfig,
-            startingAt,
-            limit,
-            page,
-            options
-        ).data
+                clientConfig,
+                startingAt,
+                limit,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [retrieveBetaOrganizationsUsageReportClaudeCode], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [retrieveBetaOrganizationsUsageReportClaudeCode], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     fun retrieveBetaOrganizationsUsageReportClaudeCodeWithRawResponse(
         clientConfig: ClientConfig,
         startingAt: LocalDate,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaGetClaudeCodeUsageReportResponse> {
         Validation.validatePattern(
             "starting_at",
             SdkClient.parameterWireValue(startingAt, "date"),
-            "^\\d{4}-\\d{2}-\\d{2}$"
+            "^\\d{4}-\\d{2}-\\d{2}$",
         )
         Validation.validateDate("starting_at", startingAt)
 
@@ -70,40 +70,42 @@ object BetaOrganizationsUsageReportClaudeCode {
                 "GET",
                 "/v1/organizations/usage_report/claude_code?beta=true",
                 config = clientConfig,
-                query = mapOf("starting_at" to
-                        SdkClient.queryValue(startingAt, format = "date"),
+                query =
+                    mapOf(
+                        "starting_at" to SdkClient.queryValue(startingAt, format = "date"),
                         "limit" to SdkClient.queryValue(limit),
-                        "page" to SdkClient.queryValue(page)),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "retrieveBetaOrganizationsUsageReportClaudeCode",
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieve daily aggregated usage metrics for Claude Code users. Enables organizations to analyze developer
-     * productivity and build custom dashboards.
+     * Retrieve daily aggregated usage metrics for Claude Code users. Enables organizations to
+     * analyze developer productivity and build custom dashboards.
      *
-     * @param startingAt UTC date in YYYY-MM-DD format. Returns metrics for this
-     *   single day only.
+     * @param startingAt UTC date in YYYY-MM-DD format. Returns metrics for this single day only.
      * @param limit Number of records per page (default: 20, max: 1000).
      * @param page Opaque cursor token from previous response's `next_page` field.
      */
@@ -112,24 +114,41 @@ object BetaOrganizationsUsageReportClaudeCode {
         startingAt: LocalDate,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaClaudeCodeUsageReportItem> =
-        sdkItems(retrieveBetaOrganizationsUsageReportClaudeCodePages(clientConfig, startingAt, limit, page, options))
+        sdkItems(
+            retrieveBetaOrganizationsUsageReportClaudeCodePages(
+                clientConfig,
+                startingAt,
+                limit,
+                page,
+                options,
+            )
+        )
 
-    /** The pages of [retrieveBetaOrganizationsUsageReportClaudeCodePaginated], each with the answer it came in. */
+    /**
+     * The pages of [retrieveBetaOrganizationsUsageReportClaudeCodePaginated], each with the answer
+     * it came in.
+     */
     fun retrieveBetaOrganizationsUsageReportClaudeCodePages(
         clientConfig: ClientConfig,
         startingAt: LocalDate,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<BetaGetClaudeCodeUsageReportResponse, BetaClaudeCodeUsageReportItem>> =
         sdkPages(page) { position ->
-        val answer = retrieveBetaOrganizationsUsageReportClaudeCode(clientConfig, startingAt, limit, position, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.nextPage?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
-
+            val answer =
+                retrieveBetaOrganizationsUsageReportClaudeCode(
+                    clientConfig,
+                    startingAt,
+                    limit,
+                    position,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.nextPage?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }

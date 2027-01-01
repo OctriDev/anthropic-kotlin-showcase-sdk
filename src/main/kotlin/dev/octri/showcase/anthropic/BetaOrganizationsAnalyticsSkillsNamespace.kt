@@ -10,10 +10,11 @@ import dev.octri.showcase.anthropic.models.ListBetaOrganizationsAnalyticsSkillsO
 
 class BetaOrganizationsAnalyticsSkillsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Get per-skill usage for a given day, with cursor-based pagination. Returns skill usage metrics for the
-     * organization, sorted by skill name. Use `group_by[]` to break usage out per member, per RBAC group, or per
-     * product surface, and `filter[]` to scope results; the parameter descriptions list the supported dimensions.
-     * Available to organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
+     * Get per-skill usage for a given day, with cursor-based pagination. Returns skill usage
+     * metrics for the organization, sorted by skill name. Use `group_by[]` to break usage out per
+     * member, per RBAC group, or per product surface, and `filter[]` to scope results; the
+     * parameter descriptions list the supported dimensions. Available to organizations on a Claude
+     * Enterprise plan. Requires an API key with the `read:analytics` scope.
      */
     fun list(
         date: String? = null,
@@ -25,28 +26,31 @@ class BetaOrganizationsAnalyticsSkillsNamespace(private val clientConfig: Client
         filter: List<String>? = null,
         orderBy: String? = null,
         order: ListBetaOrganizationsAnalyticsSkillsOrderPresetEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaAnalyticsSkillsResponse {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.BetaOrganizationsAnalyticsSkills.listBetaOrganizationsAnalyticsSkills(
-            clientConfig,
-            date,
-            startingDate,
-            endingDate,
-            limit,
-            page,
-            groupBy,
-            filter,
-            orderBy,
-            order,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics
+            .BetaOrganizationsAnalyticsSkills
+            .listBetaOrganizationsAnalyticsSkills(
+                clientConfig,
+                date,
+                startingDate,
+                endingDate,
+                limit,
+                page,
+                groupBy,
+                filter,
+                orderBy,
+                order,
+                options,
+            )
     }
 
     /**
-     * Get per-skill usage for a given day, with cursor-based pagination. Returns skill usage metrics for the
-     * organization, sorted by skill name. Use `group_by[]` to break usage out per member, per RBAC group, or per
-     * product surface, and `filter[]` to scope results; the parameter descriptions list the supported dimensions.
-     * Available to organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
+     * Get per-skill usage for a given day, with cursor-based pagination. Returns skill usage
+     * metrics for the organization, sorted by skill name. Use `group_by[]` to break usage out per
+     * member, per RBAC group, or per product surface, and `filter[]` to scope results; the
+     * parameter descriptions list the supported dimensions. Available to organizations on a Claude
+     * Enterprise plan. Requires an API key with the `read:analytics` scope.
      */
     fun listPaginated(
         date: String? = null,
@@ -58,28 +62,31 @@ class BetaOrganizationsAnalyticsSkillsNamespace(private val clientConfig: Client
         filter: List<String>? = null,
         orderBy: String? = null,
         order: ListBetaOrganizationsAnalyticsSkillsOrderPresetEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaAnalyticsSkillActivity> {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.BetaOrganizationsAnalyticsSkills.listBetaOrganizationsAnalyticsSkillsPaginated(
-            clientConfig,
-            date,
-            startingDate,
-            endingDate,
-            limit,
-            page,
-            groupBy,
-            filter,
-            orderBy,
-            order,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics
+            .BetaOrganizationsAnalyticsSkills
+            .listBetaOrganizationsAnalyticsSkillsPaginated(
+                clientConfig,
+                date,
+                startingDate,
+                endingDate,
+                limit,
+                page,
+                groupBy,
+                filter,
+                orderBy,
+                order,
+                options,
+            )
     }
 
     /**
-     * Get per-skill usage for a given day, with cursor-based pagination. Returns skill usage metrics for the
-     * organization, sorted by skill name. Use `group_by[]` to break usage out per member, per RBAC group, or per
-     * product surface, and `filter[]` to scope results; the parameter descriptions list the supported dimensions.
-     * Available to organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
+     * Get per-skill usage for a given day, with cursor-based pagination. Returns skill usage
+     * metrics for the organization, sorted by skill name. Use `group_by[]` to break usage out per
+     * member, per RBAC group, or per product surface, and `filter[]` to scope results; the
+     * parameter descriptions list the supported dimensions. Available to organizations on a Claude
+     * Enterprise plan. Requires an API key with the `read:analytics` scope.
      */
     fun listPages(
         date: String? = null,
@@ -91,36 +98,42 @@ class BetaOrganizationsAnalyticsSkillsNamespace(private val clientConfig: Client
         filter: List<String>? = null,
         orderBy: String? = null,
         order: ListBetaOrganizationsAnalyticsSkillsOrderPresetEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<BetaAnalyticsSkillsResponse, BetaAnalyticsSkillActivity>> {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.BetaOrganizationsAnalyticsSkills.listBetaOrganizationsAnalyticsSkillsPages(
-            clientConfig,
-            date,
-            startingDate,
-            endingDate,
-            limit,
-            page,
-            groupBy,
-            filter,
-            orderBy,
-            order,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics
+            .BetaOrganizationsAnalyticsSkills
+            .listBetaOrganizationsAnalyticsSkillsPages(
+                clientConfig,
+                date,
+                startingDate,
+                endingDate,
+                limit,
+                page,
+                groupBy,
+                filter,
+                orderBy,
+                order,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
     /**
-     * The operations of [BetaOrganizationsAnalyticsSkillsNamespace], returning the [SdkResponse] envelope around each
-     * result.
+     * The operations of [BetaOrganizationsAnalyticsSkillsNamespace], returning the [SdkResponse]
+     * envelope around each result.
      */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Get per-skill usage for a given day, with cursor-based pagination. Returns skill usage metrics for the
-         * organization, sorted by skill name. Use `group_by[]` to break usage out per member, per RBAC group, or per
-         * product surface, and `filter[]` to scope results; the parameter descriptions list the supported dimensions.
-         * Available to organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
+         * Get per-skill usage for a given day, with cursor-based pagination. Returns skill usage
+         * metrics for the organization, sorted by skill name. Use `group_by[]` to break usage out
+         * per member, per RBAC group, or per product surface, and `filter[]` to scope results; the
+         * parameter descriptions list the supported dimensions. Available to organizations on a
+         * Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
          */
         fun list(
             date: String? = null,
@@ -132,22 +145,23 @@ class BetaOrganizationsAnalyticsSkillsNamespace(private val clientConfig: Client
             filter: List<String>? = null,
             orderBy: String? = null,
             order: ListBetaOrganizationsAnalyticsSkillsOrderPresetEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaAnalyticsSkillsResponse> {
-            return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.BetaOrganizationsAnalyticsSkills.listBetaOrganizationsAnalyticsSkillsWithRawResponse(
-                clientConfig,
-                date,
-                startingDate,
-                endingDate,
-                limit,
-                page,
-                groupBy,
-                filter,
-                orderBy,
-                order,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.organizations.analytics
+                .BetaOrganizationsAnalyticsSkills
+                .listBetaOrganizationsAnalyticsSkillsWithRawResponse(
+                    clientConfig,
+                    date,
+                    startingDate,
+                    endingDate,
+                    limit,
+                    page,
+                    groupBy,
+                    filter,
+                    orderBy,
+                    order,
+                    options,
+                )
         }
-
     }
 }

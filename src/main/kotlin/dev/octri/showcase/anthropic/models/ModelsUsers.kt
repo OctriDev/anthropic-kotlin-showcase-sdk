@@ -8,19 +8,13 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.anthropic.SdkResource
 
 data class BetaDeleteUserResponse(
-    /**
-     * ID of the User.
-     */
+    /** ID of the User. */
     val id: String,
-    /**
-     * Deleted object type. For Users, this is always `"user_deleted"`.
-     */
-    val type: BetaDeleteUserResponseTypeEnum
+    /** Deleted object type. For Users, this is always `"user_deleted"`. */
+    val type: BetaDeleteUserResponseTypeEnum,
 ) : SdkResource()
 
-/**
- * Deleted object type. For Users, this is always `"user_deleted"`.
- */
+/** Deleted object type. For Users, this is always `"user_deleted"`. */
 enum class BetaDeleteUserResponseTypeEnum(@JsonValue val value: String) {
     USER_DELETED("user_deleted");
 
@@ -29,30 +23,32 @@ enum class BetaDeleteUserResponseTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class BetaUpdateUserParams(
     /**
-     * New role for the User. The accepted values depend on the organization type. Console and API organizations accept
-     * `user`, `developer`, `billing`, and `claude_code_user`; `admin` cannot be assigned through the API. Claude
-     * Enterprise organizations accept `user` and `managed`.
+     * New role for the User. The accepted values depend on the organization type. Console and API
+     * organizations accept `user`, `developer`, `billing`, and `claude_code_user`; `admin` cannot
+     * be assigned through the API. Claude Enterprise organizations accept `user` and `managed`.
      */
     val role: BetaUpdateUserParamsRoleEnum
 ) : SdkResource()
 
 /**
- * New role for the User. The accepted values depend on the organization type. Console and API organizations accept
- * `user`, `developer`, `billing`, and `claude_code_user`; `admin` cannot be assigned through the API. Claude Enterprise
- * organizations accept `user` and `managed`.
+ * New role for the User. The accepted values depend on the organization type. Console and API
+ * organizations accept `user`, `developer`, `billing`, and `claude_code_user`; `admin` cannot be
+ * assigned through the API. Claude Enterprise organizations accept `user` and `managed`.
  */
-class BetaUpdateUserParamsRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaUpdateUserParamsRoleEnum && value == other.value
+class BetaUpdateUserParamsRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaUpdateUserParamsRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -64,6 +60,7 @@ class BetaUpdateUserParamsRoleEnum private constructor(
         @JvmField val USER = BetaUpdateUserParamsRoleEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaUpdateUserParamsRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaUpdateUserParamsRoleEnum(value)
     }
 }

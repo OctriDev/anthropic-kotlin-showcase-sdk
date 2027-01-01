@@ -21,17 +21,18 @@ import dev.octri.showcase.anthropic.sdkPages
 object BetaOrganizationsServiceAccounts {
 
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Create a
-     * service account. A service account is a named workload identity that federation rules target. `organization_role`
-     * is `developer` (default) or `admin`; a rule may only be created or retargeted to grant `org:admin` scope when the
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. Create a service account. A service account is a named
+     * workload identity that federation rules target. `organization_role` is `developer` (default)
+     * or `admin`; a rule may only be created or retargeted to grant `org:admin` scope when the
      * target's `organization_role` is…
      *
-     * @param name Slug identifier (lowercase, digits, hyphens). Unique within the
-     *   organization; a duplicate name returns 409.
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
+     * @param name Slug identifier (lowercase, digits, hyphens). Unique within the organization; a
+     *   duplicate name returns 409.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
      * @param description Optional free-text description.
      * @param organizationRole Org-level role. Defaults to `developer`.
      */
@@ -41,21 +42,22 @@ object BetaOrganizationsServiceAccounts {
         anthropicBeta: List<AnthropicBeta>? = null,
         description: String? = null,
         organizationRole: BetaServiceAccountCreateParamsOrganizationRoleEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaServiceAccount {
         return createBetaOrganizationsServiceAccountsWithRawResponse(
-            clientConfig,
-            name,
-            anthropicBeta,
-            description,
-            organizationRole,
-            options
-        ).data
+                clientConfig,
+                name,
+                anthropicBeta,
+                description,
+                organizationRole,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createBetaOrganizationsServiceAccounts], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [createBetaOrganizationsServiceAccounts], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     fun createBetaOrganizationsServiceAccountsWithRawResponse(
         clientConfig: ClientConfig,
@@ -63,7 +65,7 @@ object BetaOrganizationsServiceAccounts {
         anthropicBeta: List<AnthropicBeta>? = null,
         description: String? = null,
         organizationRole: BetaServiceAccountCreateParamsOrganizationRoleEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaServiceAccount> {
         Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 255))
 
@@ -72,48 +74,54 @@ object BetaOrganizationsServiceAccounts {
                 "POST",
                 "/v1/organizations/service_accounts?beta=true",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "description" to SdkClient.omitIfNull(description),
-                    "organization_role" to
-                            SdkClient.omitIfNull(organizationRole)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "description" to SdkClient.omitIfNull(description),
+                        "organization_role" to SdkClient.omitIfNull(organizationRole),
+                    ),
                 operationId = "createBetaOrganizationsServiceAccounts",
-                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List
-     * service accounts in the caller's organization. Results are ordered by creation time, newest first. Use `limit`
-     * and the `next_page` cursor to paginate; set `include_archived=true` to include archived service accounts.
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. List service accounts in the caller's organization. Results
+     * are ordered by creation time, newest first. Use `limit` and the `next_page` cursor to
+     * paginate; set `include_archived=true` to include archived service accounts.
      *
      * @param limit Number of results per page.
      * @param page Opaque cursor from a previous response's `next_page`.
      * @param includeArchived Include archived resources. Defaults to false.
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
      */
     fun listBetaOrganizationsServiceAccounts(
         clientConfig: ClientConfig,
@@ -121,21 +129,22 @@ object BetaOrganizationsServiceAccounts {
         page: String? = null,
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaServiceAccountListResponse {
         return listBetaOrganizationsServiceAccountsWithRawResponse(
-            clientConfig,
-            limit,
-            page,
-            includeArchived,
-            anthropicBeta,
-            options
-        ).data
+                clientConfig,
+                limit,
+                page,
+                includeArchived,
+                anthropicBeta,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listBetaOrganizationsServiceAccounts], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [listBetaOrganizationsServiceAccounts], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     fun listBetaOrganizationsServiceAccountsWithRawResponse(
         clientConfig: ClientConfig,
@@ -143,7 +152,7 @@ object BetaOrganizationsServiceAccounts {
         page: String? = null,
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaServiceAccountListResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -154,48 +163,54 @@ object BetaOrganizationsServiceAccounts {
                 "GET",
                 "/v1/organizations/service_accounts?beta=true",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "page" to SdkClient.queryValue(page),
-                    "include_archived" to SdkClient.queryValue(includeArchived)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                        "include_archived" to SdkClient.queryValue(includeArchived),
+                    ),
                 operationId = "listBetaOrganizationsServiceAccounts",
-                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List
-     * service accounts in the caller's organization. Results are ordered by creation time, newest first. Use `limit`
-     * and the `next_page` cursor to paginate; set `include_archived=true` to include archived service accounts.
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. List service accounts in the caller's organization. Results
+     * are ordered by creation time, newest first. Use `limit` and the `next_page` cursor to
+     * paginate; set `include_archived=true` to include archived service accounts.
      *
      * @param limit Number of results per page.
      * @param page Opaque cursor from a previous response's `next_page`.
      * @param includeArchived Include archived resources. Defaults to false.
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
      */
     fun listBetaOrganizationsServiceAccountsPaginated(
         clientConfig: ClientConfig,
@@ -203,7 +218,7 @@ object BetaOrganizationsServiceAccounts {
         page: String? = null,
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaServiceAccount> =
         sdkItems(
             listBetaOrganizationsServiceAccountsPages(
@@ -212,66 +227,72 @@ object BetaOrganizationsServiceAccounts {
                 page,
                 includeArchived,
                 anthropicBeta,
-                options
+                options,
             )
         )
 
-    /** The pages of [listBetaOrganizationsServiceAccountsPaginated], each with the answer it came in. */
+    /**
+     * The pages of [listBetaOrganizationsServiceAccountsPaginated], each with the answer it came
+     * in.
+     */
     fun listBetaOrganizationsServiceAccountsPages(
         clientConfig: ClientConfig,
         limit: Long? = null,
         page: String? = null,
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
-    ): Sequence<SdkPage<BetaServiceAccountListResponse, BetaServiceAccount>> = sdkPages(page) { position ->
-        val answer = listBetaOrganizationsServiceAccounts(
-            clientConfig,
-            limit,
-            position,
-            includeArchived,
-            anthropicBeta,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPage?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Sequence<SdkPage<BetaServiceAccountListResponse, BetaServiceAccount>> =
+        sdkPages(page) { position ->
+            val answer =
+                listBetaOrganizationsServiceAccounts(
+                    clientConfig,
+                    limit,
+                    position,
+                    includeArchived,
+                    anthropicBeta,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPage?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Retrieve a
-     * service account by its ID (`svac_...`).
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. Retrieve a service account by its ID (`svac_...`).
      *
      * @param serviceAccountId ID of the service account.
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
      */
     fun retrieveBetaOrganizationsServiceAccounts(
         clientConfig: ClientConfig,
         serviceAccountId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaServiceAccount {
         return retrieveBetaOrganizationsServiceAccountsWithRawResponse(
-            clientConfig,
-            serviceAccountId,
-            anthropicBeta,
-            options
-        ).data
+                clientConfig,
+                serviceAccountId,
+                anthropicBeta,
+                options,
+            )
+            .data
     }
 
     /**
-     * [retrieveBetaOrganizationsServiceAccounts], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [retrieveBetaOrganizationsServiceAccounts], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     fun retrieveBetaOrganizationsServiceAccountsWithRawResponse(
         clientConfig: ClientConfig,
         serviceAccountId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaServiceAccount> {
         return SdkClient.request<BetaServiceAccount>(
             SdkClient.RequestSpec(
@@ -280,45 +301,49 @@ object BetaOrganizationsServiceAccounts {
                     "/${SdkClient.encodePathSegment(serviceAccountId, name = "service_account_id")}?beta=true",
                 config = clientConfig,
                 operationId = "retrieveBetaOrganizationsServiceAccounts",
-                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Update a
-     * service account. Only `description` and `organization_role` are mutable; `name` cannot be changed. Archived
-     * service accounts cannot be updated; this returns 400. Setting `organization_role` to `admin` (even when
-     * unchanged) requires an interactive credential…
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. Update a service account. Only `description` and
+     * `organization_role` are mutable; `name` cannot be changed. Archived service accounts cannot
+     * be updated; this returns 400. Setting `organization_role` to `admin` (even when unchanged)
+     * requires an interactive credential…
      *
      * @param serviceAccountId ID of the service account to update.
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
-     * @param description Replaces the description. Omit to leave unchanged; send
-     *   `null` to clear (the field is stored as an empty string).
-     * @param organizationRole Replaces the org-level role. Omit or send `null` to
-     *   leave unchanged.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
+     * @param description Replaces the description. Omit to leave unchanged; send `null` to clear
+     *   (the field is stored as an empty string).
+     * @param organizationRole Replaces the org-level role. Omit or send `null` to leave unchanged.
      */
     fun updateBetaOrganizationsServiceAccounts(
         clientConfig: ClientConfig,
@@ -326,21 +351,22 @@ object BetaOrganizationsServiceAccounts {
         anthropicBeta: List<AnthropicBeta>? = null,
         description: String? = null,
         organizationRole: BetaServiceAccountUpdateParamsOrganizationRolePresetEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaServiceAccount {
         return updateBetaOrganizationsServiceAccountsWithRawResponse(
-            clientConfig,
-            serviceAccountId,
-            anthropicBeta,
-            description,
-            organizationRole,
-            options
-        ).data
+                clientConfig,
+                serviceAccountId,
+                anthropicBeta,
+                description,
+                organizationRole,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateBetaOrganizationsServiceAccounts], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [updateBetaOrganizationsServiceAccounts], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     fun updateBetaOrganizationsServiceAccountsWithRawResponse(
         clientConfig: ClientConfig,
@@ -348,7 +374,7 @@ object BetaOrganizationsServiceAccounts {
         anthropicBeta: List<AnthropicBeta>? = null,
         description: String? = null,
         organizationRole: BetaServiceAccountUpdateParamsOrganizationRolePresetEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaServiceAccount> {
         return SdkClient.request<BetaServiceAccount>(
             SdkClient.RequestSpec(
@@ -356,68 +382,77 @@ object BetaOrganizationsServiceAccounts {
                 "/v1/organizations/service_accounts" +
                     "/${SdkClient.encodePathSegment(serviceAccountId, name = "service_account_id")}?beta=true",
                 config = clientConfig,
-                body = SdkClient.bodyMap("description" to SdkClient.omitIfNull(description), "organization_role" to
-                        SdkClient.omitIfNull(organizationRole)),
+                body =
+                    SdkClient.bodyMap(
+                        "description" to SdkClient.omitIfNull(description),
+                        "organization_role" to SdkClient.omitIfNull(organizationRole),
+                    ),
                 operationId = "updateBetaOrganizationsServiceAccounts",
-                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Archive a
-     * service account. Idempotent; re-archiving returns the service account with its original `archived_at`. Rejected
-     * with 400 if any live (non-archived) federation rule still targets this service account, same as issuer archival;
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. Archive a service account. Idempotent; re-archiving returns
+     * the service account with its original `archived_at`. Rejected with 400 if any live
+     * (non-archived) federation rule still targets this service account, same as issuer archival;
      * archive those rules first or…
      *
      * @param serviceAccountId ID of the service account to archive.
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
      */
     fun archiveBetaOrganizationsServiceAccounts(
         clientConfig: ClientConfig,
         serviceAccountId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaServiceAccount {
         return archiveBetaOrganizationsServiceAccountsWithRawResponse(
-            clientConfig,
-            serviceAccountId,
-            anthropicBeta,
-            options
-        ).data
+                clientConfig,
+                serviceAccountId,
+                anthropicBeta,
+                options,
+            )
+            .data
     }
 
     /**
-     * [archiveBetaOrganizationsServiceAccounts], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [archiveBetaOrganizationsServiceAccounts], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     fun archiveBetaOrganizationsServiceAccountsWithRawResponse(
         clientConfig: ClientConfig,
         serviceAccountId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaServiceAccount> {
         return SdkClient.request<BetaServiceAccount>(
             SdkClient.RequestSpec(
@@ -427,28 +462,31 @@ object BetaOrganizationsServiceAccounts {
                     "/archive?beta=true",
                 config = clientConfig,
                 operationId = "archiveBetaOrganizationsServiceAccounts",
-                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

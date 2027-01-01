@@ -21,26 +21,26 @@ import dev.octri.showcase.anthropic.sdkPages
 object BetaOrganizationsFederationIssuers {
 
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Register
-     * an OIDC issuer that Anthropic will trust for workload identity federation in your organization. The `jwks` field
-     * controls how the issuer's signing keys are obtained and takes one of three shapes selected by `type`: `discovery`
-     * (resolve keys through OIDC…
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. Register an OIDC issuer that Anthropic will trust for workload
+     * identity federation in your organization. The `jwks` field controls how the issuer's signing
+     * keys are obtained and takes one of three shapes selected by `type`: `discovery` (resolve keys
+     * through OIDC…
      *
      * @param issuerUrl The `iss` claim value to match against.
-     * @param name Slug identifier (lowercase, digits, hyphens). Unique within the
-     *   organization; a duplicate name returns 409.
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
-     * @param checkJti Whether the jwt-bearer exchange enforces JTI single-use
-     *   (replay protection) for tokens from this issuer. Defaults to true. Applies
-     *   only to assertions carrying a `jti` claim; tokens without one are accepted
-     *   without single-use enforcement.
+     * @param name Slug identifier (lowercase, digits, hyphens). Unique within the organization; a
+     *   duplicate name returns 409.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
+     * @param checkJti Whether the jwt-bearer exchange enforces JTI single-use (replay protection)
+     *   for tokens from this issuer. Defaults to true. Applies only to assertions carrying a `jti`
+     *   claim; tokens without one are accepted without single-use enforcement.
      * @param jwks How signing keys are obtained. Defaults to OIDC discovery.
-     * @param maxJwtLifetimeSeconds Maximum allowed iat→exp spread for assertions
-     *   from this issuer (1-176400 seconds, i.e. up to 49h). Defaults to 3600 (1h).
-     *   Assertions must carry both `iat` and `exp`; a missing `iat` is rejected.
+     * @param maxJwtLifetimeSeconds Maximum allowed iat→exp spread for assertions from this issuer
+     *   (1-176400 seconds, i.e. up to 49h). Defaults to 3600 (1h). Assertions must carry both `iat`
+     *   and `exp`; a missing `iat` is rejected.
      */
     fun createBetaOrganizationsFederationIssuers(
         clientConfig: ClientConfig,
@@ -50,23 +50,24 @@ object BetaOrganizationsFederationIssuers {
         checkJti: Boolean? = null,
         jwks: BetaFederationIssuerCreateParamsJwks? = null,
         maxJwtLifetimeSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaFederationIssuer {
         return createBetaOrganizationsFederationIssuersWithRawResponse(
-            clientConfig,
-            issuerUrl,
-            name,
-            anthropicBeta,
-            checkJti,
-            jwks,
-            maxJwtLifetimeSeconds,
-            options
-        ).data
+                clientConfig,
+                issuerUrl,
+                name,
+                anthropicBeta,
+                checkJti,
+                jwks,
+                maxJwtLifetimeSeconds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createBetaOrganizationsFederationIssuers], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [createBetaOrganizationsFederationIssuers], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     fun createBetaOrganizationsFederationIssuersWithRawResponse(
         clientConfig: ClientConfig,
@@ -76,7 +77,7 @@ object BetaOrganizationsFederationIssuers {
         checkJti: Boolean? = null,
         jwks: BetaFederationIssuerCreateParamsJwks? = null,
         maxJwtLifetimeSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaFederationIssuer> {
         Validation.validateLength("issuer_url", issuerUrl, Validation.LengthOpts(min = 1))
 
@@ -87,49 +88,55 @@ object BetaOrganizationsFederationIssuers {
                 "POST",
                 "/v1/organizations/federation_issuers?beta=true",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "issuer_url" to issuerUrl,
-                    "name" to name,
-                    "check_jti" to SdkClient.omitIfNull(checkJti),
-                    "jwks" to SdkClient.omitIfNull(jwks),
-                    "max_jwt_lifetime_seconds" to
-                            SdkClient.omitIfNull(maxJwtLifetimeSeconds)),
+                body =
+                    SdkClient.bodyMap(
+                        "issuer_url" to issuerUrl,
+                        "name" to name,
+                        "check_jti" to SdkClient.omitIfNull(checkJti),
+                        "jwks" to SdkClient.omitIfNull(jwks),
+                        "max_jwt_lifetime_seconds" to SdkClient.omitIfNull(maxJwtLifetimeSeconds),
+                    ),
                 operationId = "createBetaOrganizationsFederationIssuers",
-                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List
-     * federation issuers in your organization. Archived issuers are excluded unless `include_archived=true`.
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. List federation issuers in your organization. Archived issuers
+     * are excluded unless `include_archived=true`.
      *
      * @param limit Number of results per page.
      * @param page Opaque cursor from a previous response's `next_page`.
      * @param includeArchived Include archived resources. Defaults to false.
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
      */
     fun listBetaOrganizationsFederationIssuers(
         clientConfig: ClientConfig,
@@ -137,21 +144,22 @@ object BetaOrganizationsFederationIssuers {
         page: String? = null,
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaFederationIssuerListResponse {
         return listBetaOrganizationsFederationIssuersWithRawResponse(
-            clientConfig,
-            limit,
-            page,
-            includeArchived,
-            anthropicBeta,
-            options
-        ).data
+                clientConfig,
+                limit,
+                page,
+                includeArchived,
+                anthropicBeta,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listBetaOrganizationsFederationIssuers], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [listBetaOrganizationsFederationIssuers], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     fun listBetaOrganizationsFederationIssuersWithRawResponse(
         clientConfig: ClientConfig,
@@ -159,7 +167,7 @@ object BetaOrganizationsFederationIssuers {
         page: String? = null,
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaFederationIssuerListResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 100.0))
@@ -170,47 +178,53 @@ object BetaOrganizationsFederationIssuers {
                 "GET",
                 "/v1/organizations/federation_issuers?beta=true",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "page" to SdkClient.queryValue(page),
-                    "include_archived" to SdkClient.queryValue(includeArchived)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                        "include_archived" to SdkClient.queryValue(includeArchived),
+                    ),
                 operationId = "listBetaOrganizationsFederationIssuers",
-                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List
-     * federation issuers in your organization. Archived issuers are excluded unless `include_archived=true`.
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. List federation issuers in your organization. Archived issuers
+     * are excluded unless `include_archived=true`.
      *
      * @param limit Number of results per page.
      * @param page Opaque cursor from a previous response's `next_page`.
      * @param includeArchived Include archived resources. Defaults to false.
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
      */
     fun listBetaOrganizationsFederationIssuersPaginated(
         clientConfig: ClientConfig,
@@ -218,7 +232,7 @@ object BetaOrganizationsFederationIssuers {
         page: String? = null,
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaFederationIssuer> =
         sdkItems(
             listBetaOrganizationsFederationIssuersPages(
@@ -227,66 +241,72 @@ object BetaOrganizationsFederationIssuers {
                 page,
                 includeArchived,
                 anthropicBeta,
-                options
+                options,
             )
         )
 
-    /** The pages of [listBetaOrganizationsFederationIssuersPaginated], each with the answer it came in. */
+    /**
+     * The pages of [listBetaOrganizationsFederationIssuersPaginated], each with the answer it came
+     * in.
+     */
     fun listBetaOrganizationsFederationIssuersPages(
         clientConfig: ClientConfig,
         limit: Long? = null,
         page: String? = null,
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
-    ): Sequence<SdkPage<BetaFederationIssuerListResponse, BetaFederationIssuer>> = sdkPages(page) { position ->
-        val answer = listBetaOrganizationsFederationIssuers(
-            clientConfig,
-            limit,
-            position,
-            includeArchived,
-            anthropicBeta,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPage?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Sequence<SdkPage<BetaFederationIssuerListResponse, BetaFederationIssuer>> =
+        sdkPages(page) { position ->
+            val answer =
+                listBetaOrganizationsFederationIssuers(
+                    clientConfig,
+                    limit,
+                    position,
+                    includeArchived,
+                    anthropicBeta,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPage?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Retrieve a
-     * federation issuer by its ID (`fdis_...`).
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. Retrieve a federation issuer by its ID (`fdis_...`).
      *
      * @param federationIssuerId ID of the federation issuer.
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
      */
     fun retrieveBetaOrganizationsFederationIssuers(
         clientConfig: ClientConfig,
         federationIssuerId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaFederationIssuer {
         return retrieveBetaOrganizationsFederationIssuersWithRawResponse(
-            clientConfig,
-            federationIssuerId,
-            anthropicBeta,
-            options
-        ).data
+                clientConfig,
+                federationIssuerId,
+                anthropicBeta,
+                options,
+            )
+            .data
     }
 
     /**
-     * [retrieveBetaOrganizationsFederationIssuers], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [retrieveBetaOrganizationsFederationIssuers], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     fun retrieveBetaOrganizationsFederationIssuersWithRawResponse(
         clientConfig: ClientConfig,
         federationIssuerId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaFederationIssuer> {
         return SdkClient.request<BetaFederationIssuer>(
             SdkClient.RequestSpec(
@@ -295,60 +315,62 @@ object BetaOrganizationsFederationIssuers {
                     "/${SdkClient.encodePathSegment(federationIssuerId, name = "federation_issuer_id")}?beta=true",
                 config = clientConfig,
                 operationId = "retrieveBetaOrganizationsFederationIssuers",
-                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Partially
-     * update a federation issuer. Setting `jwks` replaces the full JWKS shape at once. Archived issuers cannot be
-     * updated; this returns 400. Create a new issuer instead. Updating an issuer that backs a rule with a scope outside
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. Partially update a federation issuer. Setting `jwks` replaces
+     * the full JWKS shape at once. Archived issuers cannot be updated; this returns 400. Create a
+     * new issuer instead. Updating an issuer that backs a rule with a scope outside
      * `workspace:developer` or…
      *
      * @param federationIssuerId ID of the federation issuer to update.
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
-     * @param checkJti Whether the jwt-bearer exchange enforces JTI single-use
-     *   (replay protection) for tokens from this issuer. Applies only to assertions
-     *   carrying a `jti` claim; tokens without one are accepted without single-use
-     *   enforcement.
-     * @param issuerUrl Replaces the `iss` claim value to match against. For
-     *   discovery-mode issuers without a `discovery_base`, this is also the URL
-     *   Anthropic fetches the OIDC discovery document and signing keys from, so
-     *   changing it repoints the JWKS source. Changing the issuer URL to a well-known
-     *   shared platform is rejected while any live rule under this issuer would not
-     *   constrain tenant identity.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
+     * @param checkJti Whether the jwt-bearer exchange enforces JTI single-use (replay protection)
+     *   for tokens from this issuer. Applies only to assertions carrying a `jti` claim; tokens
+     *   without one are accepted without single-use enforcement.
+     * @param issuerUrl Replaces the `iss` claim value to match against. For discovery-mode issuers
+     *   without a `discovery_base`, this is also the URL Anthropic fetches the OIDC discovery
+     *   document and signing keys from, so changing it repoints the JWKS source. Changing the
+     *   issuer URL to a well-known shared platform is rejected while any live rule under this
+     *   issuer would not constrain tenant identity.
      * @param jwks Replaces the entire JWKS configuration.
-     * @param jwksPollingDisabled Only `false` is accepted, to re-enable polling
-     *   after the system pauses it. Polling is paused automatically; sending `true` is
-     *   rejected.
-     * @param maxJwtLifetimeSeconds Maximum allowed iat→exp spread for assertions
-     *   from this issuer (1-176400 seconds, i.e. up to 49h). Assertions must carry
-     *   both `iat` and `exp`; a missing `iat` is rejected.
-     * @param name Replaces the slug identifier (lowercase, digits, hyphens). Unique
-     *   within the organization; a duplicate name returns 409.
+     * @param jwksPollingDisabled Only `false` is accepted, to re-enable polling after the system
+     *   pauses it. Polling is paused automatically; sending `true` is rejected.
+     * @param maxJwtLifetimeSeconds Maximum allowed iat→exp spread for assertions from this issuer
+     *   (1-176400 seconds, i.e. up to 49h). Assertions must carry both `iat` and `exp`; a missing
+     *   `iat` is rejected.
+     * @param name Replaces the slug identifier (lowercase, digits, hyphens). Unique within the
+     *   organization; a duplicate name returns 409.
      */
     fun updateBetaOrganizationsFederationIssuers(
         clientConfig: ClientConfig,
@@ -360,25 +382,26 @@ object BetaOrganizationsFederationIssuers {
         jwksPollingDisabled: Boolean? = null,
         maxJwtLifetimeSeconds: Long? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaFederationIssuer {
         return updateBetaOrganizationsFederationIssuersWithRawResponse(
-            clientConfig,
-            federationIssuerId,
-            anthropicBeta,
-            checkJti,
-            issuerUrl,
-            jwks,
-            jwksPollingDisabled,
-            maxJwtLifetimeSeconds,
-            name,
-            options
-        ).data
+                clientConfig,
+                federationIssuerId,
+                anthropicBeta,
+                checkJti,
+                issuerUrl,
+                jwks,
+                jwksPollingDisabled,
+                maxJwtLifetimeSeconds,
+                name,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateBetaOrganizationsFederationIssuers], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [updateBetaOrganizationsFederationIssuers], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     fun updateBetaOrganizationsFederationIssuersWithRawResponse(
         clientConfig: ClientConfig,
@@ -390,7 +413,7 @@ object BetaOrganizationsFederationIssuers {
         jwksPollingDisabled: Boolean? = null,
         maxJwtLifetimeSeconds: Long? = null,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaFederationIssuer> {
         return SdkClient.request<BetaFederationIssuer>(
             SdkClient.RequestSpec(
@@ -398,73 +421,81 @@ object BetaOrganizationsFederationIssuers {
                 "/v1/organizations/federation_issuers" +
                     "/${SdkClient.encodePathSegment(federationIssuerId, name = "federation_issuer_id")}?beta=true",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "check_jti" to SdkClient.omitIfNull(checkJti),
-                    "issuer_url" to SdkClient.omitIfNull(issuerUrl),
-                    "jwks" to SdkClient.omitIfNull(jwks),
-                    "jwks_polling_disabled" to
-                            SdkClient.omitIfNull(jwksPollingDisabled), "max_jwt_lifetime_seconds" to
-                            SdkClient.omitIfNull(maxJwtLifetimeSeconds), "name" to SdkClient.omitIfNull(name)),
+                body =
+                    SdkClient.bodyMap(
+                        "check_jti" to SdkClient.omitIfNull(checkJti),
+                        "issuer_url" to SdkClient.omitIfNull(issuerUrl),
+                        "jwks" to SdkClient.omitIfNull(jwks),
+                        "jwks_polling_disabled" to SdkClient.omitIfNull(jwksPollingDisabled),
+                        "max_jwt_lifetime_seconds" to SdkClient.omitIfNull(maxJwtLifetimeSeconds),
+                        "name" to SdkClient.omitIfNull(name),
+                    ),
                 operationId = "updateBetaOrganizationsFederationIssuers",
-                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
-     * workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Archive a
-     * federation issuer. Idempotent; re-archiving returns the issuer with its original `archived_at`. Rejected with 400
-     * if any live (non-archived) federation rule still references the issuer; archive those rules first (a rule's
-     * issuer cannot be changed), or…
+     * **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope
+     * org:admin` or a workload identity federation rule; Admin API keys are not accepted. See
+     * Manage WIF with the Admin API. Archive a federation issuer. Idempotent; re-archiving returns
+     * the issuer with its original `archived_at`. Rejected with 400 if any live (non-archived)
+     * federation rule still references the issuer; archive those rules first (a rule's issuer
+     * cannot be changed), or…
      *
      * @param federationIssuerId ID of the federation issuer to archive.
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
      */
     fun archiveBetaOrganizationsFederationIssuers(
         clientConfig: ClientConfig,
         federationIssuerId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaFederationIssuer {
         return archiveBetaOrganizationsFederationIssuersWithRawResponse(
-            clientConfig,
-            federationIssuerId,
-            anthropicBeta,
-            options
-        ).data
+                clientConfig,
+                federationIssuerId,
+                anthropicBeta,
+                options,
+            )
+            .data
     }
 
     /**
-     * [archiveBetaOrganizationsFederationIssuers], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [archiveBetaOrganizationsFederationIssuers], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     fun archiveBetaOrganizationsFederationIssuersWithRawResponse(
         clientConfig: ClientConfig,
         federationIssuerId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaFederationIssuer> {
         return SdkClient.request<BetaFederationIssuer>(
             SdkClient.RequestSpec(
@@ -474,28 +505,31 @@ object BetaOrganizationsFederationIssuers {
                     "/archive?beta=true",
                 config = clientConfig,
                 operationId = "archiveBetaOrganizationsFederationIssuers",
-                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

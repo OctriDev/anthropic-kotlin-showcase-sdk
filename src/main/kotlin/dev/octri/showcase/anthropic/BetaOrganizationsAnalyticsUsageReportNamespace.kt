@@ -15,9 +15,10 @@ import java.time.OffsetDateTime
 
 class BetaOrganizationsAnalyticsUsageReportNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Get token usage over time across a date range. Returns token usage bucketed by minute, hour, or day, optionally
-     * broken down by product, model, context window, inference region, or speed. Available to organizations on a Claude
-     * Enterprise plan. Requires an API key with the `read:analytics` scope.
+     * Get token usage over time across a date range. Returns token usage bucketed by minute, hour,
+     * or day, optionally broken down by product, model, context window, inference region, or speed.
+     * Available to organizations on a Claude Enterprise plan. Requires an API key with the
+     * `read:analytics` scope.
      */
     fun retrieve(
         startingAt: OffsetDateTime,
@@ -34,32 +35,35 @@ class BetaOrganizationsAnalyticsUsageReportNamespace(private val clientConfig: C
         limit: Long? = null,
         page: String? = null,
         groupBy: List<RetrieveBetaOrganizationsAnalyticsUsageReportGroupBy>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaAnalyticsUsageBucketedResponse {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.BetaOrganizationsAnalyticsUsageReport.retrieveBetaOrganizationsAnalyticsUsageReport(
-            clientConfig,
-            startingAt,
-            endingAt,
-            bucketWidth,
-            products,
-            models,
-            contextWindows,
-            inferenceGeos,
-            speeds,
-            slackChannelIds,
-            rbacGroupIds,
-            userIds,
-            limit,
-            page,
-            groupBy,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics
+            .BetaOrganizationsAnalyticsUsageReport
+            .retrieveBetaOrganizationsAnalyticsUsageReport(
+                clientConfig,
+                startingAt,
+                endingAt,
+                bucketWidth,
+                products,
+                models,
+                contextWindows,
+                inferenceGeos,
+                speeds,
+                slackChannelIds,
+                rbacGroupIds,
+                userIds,
+                limit,
+                page,
+                groupBy,
+                options,
+            )
     }
 
     /**
-     * Get token usage over time across a date range. Returns token usage bucketed by minute, hour, or day, optionally
-     * broken down by product, model, context window, inference region, or speed. Available to organizations on a Claude
-     * Enterprise plan. Requires an API key with the `read:analytics` scope.
+     * Get token usage over time across a date range. Returns token usage bucketed by minute, hour,
+     * or day, optionally broken down by product, model, context window, inference region, or speed.
+     * Available to organizations on a Claude Enterprise plan. Requires an API key with the
+     * `read:analytics` scope.
      */
     fun retrievePaginated(
         startingAt: OffsetDateTime,
@@ -76,32 +80,35 @@ class BetaOrganizationsAnalyticsUsageReportNamespace(private val clientConfig: C
         limit: Long? = null,
         page: String? = null,
         groupBy: List<RetrieveBetaOrganizationsAnalyticsUsageReportGroupBy>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaAnalyticsUsageReportTimeBucket> {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.BetaOrganizationsAnalyticsUsageReport.retrieveBetaOrganizationsAnalyticsUsageReportPaginated(
-            clientConfig,
-            startingAt,
-            endingAt,
-            bucketWidth,
-            products,
-            models,
-            contextWindows,
-            inferenceGeos,
-            speeds,
-            slackChannelIds,
-            rbacGroupIds,
-            userIds,
-            limit,
-            page,
-            groupBy,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics
+            .BetaOrganizationsAnalyticsUsageReport
+            .retrieveBetaOrganizationsAnalyticsUsageReportPaginated(
+                clientConfig,
+                startingAt,
+                endingAt,
+                bucketWidth,
+                products,
+                models,
+                contextWindows,
+                inferenceGeos,
+                speeds,
+                slackChannelIds,
+                rbacGroupIds,
+                userIds,
+                limit,
+                page,
+                groupBy,
+                options,
+            )
     }
 
     /**
-     * Get token usage over time across a date range. Returns token usage bucketed by minute, hour, or day, optionally
-     * broken down by product, model, context window, inference region, or speed. Available to organizations on a Claude
-     * Enterprise plan. Requires an API key with the `read:analytics` scope.
+     * Get token usage over time across a date range. Returns token usage bucketed by minute, hour,
+     * or day, optionally broken down by product, model, context window, inference region, or speed.
+     * Available to organizations on a Claude Enterprise plan. Requires an API key with the
+     * `read:analytics` scope.
      */
     fun retrievePages(
         startingAt: OffsetDateTime,
@@ -118,40 +125,46 @@ class BetaOrganizationsAnalyticsUsageReportNamespace(private val clientConfig: C
         limit: Long? = null,
         page: String? = null,
         groupBy: List<RetrieveBetaOrganizationsAnalyticsUsageReportGroupBy>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<BetaAnalyticsUsageBucketedResponse, BetaAnalyticsUsageReportTimeBucket>> {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.BetaOrganizationsAnalyticsUsageReport.retrieveBetaOrganizationsAnalyticsUsageReportPages(
-            clientConfig,
-            startingAt,
-            endingAt,
-            bucketWidth,
-            products,
-            models,
-            contextWindows,
-            inferenceGeos,
-            speeds,
-            slackChannelIds,
-            rbacGroupIds,
-            userIds,
-            limit,
-            page,
-            groupBy,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics
+            .BetaOrganizationsAnalyticsUsageReport
+            .retrieveBetaOrganizationsAnalyticsUsageReportPages(
+                clientConfig,
+                startingAt,
+                endingAt,
+                bucketWidth,
+                products,
+                models,
+                contextWindows,
+                inferenceGeos,
+                speeds,
+                slackChannelIds,
+                rbacGroupIds,
+                userIds,
+                limit,
+                page,
+                groupBy,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
     /**
-     * The operations of [BetaOrganizationsAnalyticsUsageReportNamespace], returning the [SdkResponse] envelope around
-     * each result.
+     * The operations of [BetaOrganizationsAnalyticsUsageReportNamespace], returning the
+     * [SdkResponse] envelope around each result.
      */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Get token usage over time across a date range. Returns token usage bucketed by minute, hour, or day,
-         * optionally broken down by product, model, context window, inference region, or speed. Available to
-         * organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
+         * Get token usage over time across a date range. Returns token usage bucketed by minute,
+         * hour, or day, optionally broken down by product, model, context window, inference region,
+         * or speed. Available to organizations on a Claude Enterprise plan. Requires an API key
+         * with the `read:analytics` scope.
          */
         fun retrieve(
             startingAt: OffsetDateTime,
@@ -168,27 +181,28 @@ class BetaOrganizationsAnalyticsUsageReportNamespace(private val clientConfig: C
             limit: Long? = null,
             page: String? = null,
             groupBy: List<RetrieveBetaOrganizationsAnalyticsUsageReportGroupBy>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaAnalyticsUsageBucketedResponse> {
-            return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.BetaOrganizationsAnalyticsUsageReport.retrieveBetaOrganizationsAnalyticsUsageReportWithRawResponse(
-                clientConfig,
-                startingAt,
-                endingAt,
-                bucketWidth,
-                products,
-                models,
-                contextWindows,
-                inferenceGeos,
-                speeds,
-                slackChannelIds,
-                rbacGroupIds,
-                userIds,
-                limit,
-                page,
-                groupBy,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.organizations.analytics
+                .BetaOrganizationsAnalyticsUsageReport
+                .retrieveBetaOrganizationsAnalyticsUsageReportWithRawResponse(
+                    clientConfig,
+                    startingAt,
+                    endingAt,
+                    bucketWidth,
+                    products,
+                    models,
+                    contextWindows,
+                    inferenceGeos,
+                    speeds,
+                    slackChannelIds,
+                    rbacGroupIds,
+                    userIds,
+                    limit,
+                    page,
+                    groupBy,
+                    options,
+                )
         }
-
     }
 }

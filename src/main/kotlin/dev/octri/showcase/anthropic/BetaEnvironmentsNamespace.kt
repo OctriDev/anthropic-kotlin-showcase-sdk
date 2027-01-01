@@ -14,12 +14,12 @@ import dev.octri.showcase.anthropic.models.BetaPublicEnvironmentUpdateRequestSco
 
 class BetaEnvironmentsNamespace(private val clientConfig: ClientConfig) {
     val work: BetaEnvironmentsWorkNamespace
+
     init {
         work = BetaEnvironmentsWorkNamespace(clientConfig)
     }
-    /**
-     * Create a new environment with the specified configuration.
-     */
+
+    /** Create a new environment with the specified configuration. */
     fun create(
         name: String,
         anthropicBeta: List<AnthropicBeta>? = null,
@@ -28,7 +28,7 @@ class BetaEnvironmentsNamespace(private val clientConfig: ClientConfig) {
         description: String? = null,
         metadata: Map<String, String>? = null,
         scope: BetaPublicEnvironmentCreateRequestScopePresetEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaEnvironment {
         return dev.octri.showcase.anthropic.methods.beta.BetaEnvironments.createBetaEnvironments(
             clientConfig,
@@ -39,13 +39,14 @@ class BetaEnvironmentsNamespace(private val clientConfig: ClientConfig) {
             description,
             metadata,
             scope,
-            options
+            options,
         )
     }
 
     /**
-     * Lists environments using cursor-based pagination. Set `include_archived` to include archived environments, and
-     * pass the previous response's `next_page` value in `page` to retrieve the next page.
+     * Lists environments using cursor-based pagination. Set `include_archived` to include archived
+     * environments, and pass the previous response's `next_page` value in `page` to retrieve the
+     * next page.
      *
      * List environments with pagination support.
      */
@@ -55,7 +56,7 @@ class BetaEnvironmentsNamespace(private val clientConfig: ClientConfig) {
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaEnvironmentListResponse {
         return dev.octri.showcase.anthropic.methods.beta.BetaEnvironments.listBetaEnvironments(
             clientConfig,
@@ -64,13 +65,14 @@ class BetaEnvironmentsNamespace(private val clientConfig: ClientConfig) {
             includeArchived,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists environments using cursor-based pagination. Set `include_archived` to include archived environments, and
-     * pass the previous response's `next_page` value in `page` to retrieve the next page.
+     * Lists environments using cursor-based pagination. Set `include_archived` to include archived
+     * environments, and pass the previous response's `next_page` value in `page` to retrieve the
+     * next page.
      *
      * List environments with pagination support.
      */
@@ -80,22 +82,24 @@ class BetaEnvironmentsNamespace(private val clientConfig: ClientConfig) {
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaEnvironment> {
-        return dev.octri.showcase.anthropic.methods.beta.BetaEnvironments.listBetaEnvironmentsPaginated(
-            clientConfig,
-            limit,
-            page,
-            includeArchived,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.BetaEnvironments
+            .listBetaEnvironmentsPaginated(
+                clientConfig,
+                limit,
+                page,
+                includeArchived,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
     }
 
     /**
-     * Lists environments using cursor-based pagination. Set `include_archived` to include archived environments, and
-     * pass the previous response's `next_page` value in `page` to retrieve the next page.
+     * Lists environments using cursor-based pagination. Set `include_archived` to include archived
+     * environments, and pass the previous response's `next_page` value in `page` to retrieve the
+     * next page.
      *
      * List environments with pagination support.
      */
@@ -105,7 +109,7 @@ class BetaEnvironmentsNamespace(private val clientConfig: ClientConfig) {
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<BetaEnvironmentListResponse, BetaEnvironment>> {
         return dev.octri.showcase.anthropic.methods.beta.BetaEnvironments.listBetaEnvironmentsPages(
             clientConfig,
@@ -114,13 +118,14 @@ class BetaEnvironmentsNamespace(private val clientConfig: ClientConfig) {
             includeArchived,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a specific environment by its identifier. Use `environment_id` to select the environment, and supply
-     * `anthropic-workspace-id` when your credentials can access multiple workspaces.
+     * Retrieves a specific environment by its identifier. Use `environment_id` to select the
+     * environment, and supply `anthropic-workspace-id` when your credentials can access multiple
+     * workspaces.
      *
      * Retrieve a specific environment by ID.
      */
@@ -128,21 +133,21 @@ class BetaEnvironmentsNamespace(private val clientConfig: ClientConfig) {
         environmentId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaEnvironment {
         return dev.octri.showcase.anthropic.methods.beta.BetaEnvironments.retrieveBetaEnvironments(
             clientConfig,
             environmentId,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the configuration and other editable properties of an existing environment. Send only the properties you
-     * want to change; use `scope` to control whether the environment is visible to the organization or only its owning
-     * account.
+     * Updates the configuration and other editable properties of an existing environment. Send only
+     * the properties you want to change; use `scope` to control whether the environment is visible
+     * to the organization or only its owning account.
      *
      * Update an existing environment's configuration.
      */
@@ -155,7 +160,7 @@ class BetaEnvironmentsNamespace(private val clientConfig: ClientConfig) {
         metadata: Map<String, String?>? = null,
         name: String? = null,
         scope: BetaPublicEnvironmentUpdateRequestScopePresetEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaEnvironment {
         return dev.octri.showcase.anthropic.methods.beta.BetaEnvironments.updateBetaEnvironments(
             clientConfig,
@@ -167,13 +172,13 @@ class BetaEnvironmentsNamespace(private val clientConfig: ClientConfig) {
             metadata,
             name,
             scope,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes an environment by its identifier and returns a deletion confirmation. Use this operation when you want to
-     * remove an environment rather than archive it.
+     * Deletes an environment by its identifier and returns a deletion confirmation. Use this
+     * operation when you want to remove an environment rather than archive it.
      *
      * Delete an environment by ID. Returns a confirmation of the deletion.
      */
@@ -181,20 +186,20 @@ class BetaEnvironmentsNamespace(private val clientConfig: ClientConfig) {
         environmentId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaEnvironmentDeleteResponse {
         return dev.octri.showcase.anthropic.methods.beta.BetaEnvironments.deleteBetaEnvironments(
             clientConfig,
             environmentId,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Archives an environment so it can no longer be used to create new sessions. Use this operation to retire an
-     * environment while retaining its resource record.
+     * Archives an environment so it can no longer be used to create new sessions. Use this
+     * operation to retire an environment while retaining its resource record.
      *
      * Archive an environment by ID. Archived environments cannot be used to create new sessions.
      */
@@ -202,25 +207,29 @@ class BetaEnvironmentsNamespace(private val clientConfig: ClientConfig) {
         environmentId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaEnvironment {
         return dev.octri.showcase.anthropic.methods.beta.BetaEnvironments.archiveBetaEnvironments(
             clientConfig,
             environmentId,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [BetaEnvironmentsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [BetaEnvironmentsNamespace], returning the [SdkResponse] envelope around
+     * each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
-        /**
-         * Create a new environment with the specified configuration.
-         */
+        /** Create a new environment with the specified configuration. */
         fun create(
             name: String,
             anthropicBeta: List<AnthropicBeta>? = null,
@@ -229,24 +238,26 @@ class BetaEnvironmentsNamespace(private val clientConfig: ClientConfig) {
             description: String? = null,
             metadata: Map<String, String>? = null,
             scope: BetaPublicEnvironmentCreateRequestScopePresetEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaEnvironment> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaEnvironments.createBetaEnvironmentsWithRawResponse(
-                clientConfig,
-                name,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                config,
-                description,
-                metadata,
-                scope,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaEnvironments
+                .createBetaEnvironmentsWithRawResponse(
+                    clientConfig,
+                    name,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    config,
+                    description,
+                    metadata,
+                    scope,
+                    options,
+                )
         }
 
         /**
-         * Lists environments using cursor-based pagination. Set `include_archived` to include archived environments,
-         * and pass the previous response's `next_page` value in `page` to retrieve the next page.
+         * Lists environments using cursor-based pagination. Set `include_archived` to include
+         * archived environments, and pass the previous response's `next_page` value in `page` to
+         * retrieve the next page.
          *
          * List environments with pagination support.
          */
@@ -256,22 +267,24 @@ class BetaEnvironmentsNamespace(private val clientConfig: ClientConfig) {
             includeArchived: Boolean? = null,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaEnvironmentListResponse> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaEnvironments.listBetaEnvironmentsWithRawResponse(
-                clientConfig,
-                limit,
-                page,
-                includeArchived,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaEnvironments
+                .listBetaEnvironmentsWithRawResponse(
+                    clientConfig,
+                    limit,
+                    page,
+                    includeArchived,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a specific environment by its identifier. Use `environment_id` to select the environment, and
-         * supply `anthropic-workspace-id` when your credentials can access multiple workspaces.
+         * Retrieves a specific environment by its identifier. Use `environment_id` to select the
+         * environment, and supply `anthropic-workspace-id` when your credentials can access
+         * multiple workspaces.
          *
          * Retrieve a specific environment by ID.
          */
@@ -279,21 +292,22 @@ class BetaEnvironmentsNamespace(private val clientConfig: ClientConfig) {
             environmentId: String,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaEnvironment> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaEnvironments.retrieveBetaEnvironmentsWithRawResponse(
-                clientConfig,
-                environmentId,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaEnvironments
+                .retrieveBetaEnvironmentsWithRawResponse(
+                    clientConfig,
+                    environmentId,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
         }
 
         /**
-         * Updates the configuration and other editable properties of an existing environment. Send only the properties
-         * you want to change; use `scope` to control whether the environment is visible to the organization or only its
-         * owning account.
+         * Updates the configuration and other editable properties of an existing environment. Send
+         * only the properties you want to change; use `scope` to control whether the environment is
+         * visible to the organization or only its owning account.
          *
          * Update an existing environment's configuration.
          */
@@ -306,25 +320,26 @@ class BetaEnvironmentsNamespace(private val clientConfig: ClientConfig) {
             metadata: Map<String, String?>? = null,
             name: String? = null,
             scope: BetaPublicEnvironmentUpdateRequestScopePresetEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaEnvironment> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaEnvironments.updateBetaEnvironmentsWithRawResponse(
-                clientConfig,
-                environmentId,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                config,
-                description,
-                metadata,
-                name,
-                scope,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaEnvironments
+                .updateBetaEnvironmentsWithRawResponse(
+                    clientConfig,
+                    environmentId,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    config,
+                    description,
+                    metadata,
+                    name,
+                    scope,
+                    options,
+                )
         }
 
         /**
-         * Deletes an environment by its identifier and returns a deletion confirmation. Use this operation when you
-         * want to remove an environment rather than archive it.
+         * Deletes an environment by its identifier and returns a deletion confirmation. Use this
+         * operation when you want to remove an environment rather than archive it.
          *
          * Delete an environment by ID. Returns a confirmation of the deletion.
          */
@@ -332,37 +347,39 @@ class BetaEnvironmentsNamespace(private val clientConfig: ClientConfig) {
             environmentId: String,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaEnvironmentDeleteResponse> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaEnvironments.deleteBetaEnvironmentsWithRawResponse(
-                clientConfig,
-                environmentId,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaEnvironments
+                .deleteBetaEnvironmentsWithRawResponse(
+                    clientConfig,
+                    environmentId,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
         }
 
         /**
-         * Archives an environment so it can no longer be used to create new sessions. Use this operation to retire an
-         * environment while retaining its resource record.
+         * Archives an environment so it can no longer be used to create new sessions. Use this
+         * operation to retire an environment while retaining its resource record.
          *
-         * Archive an environment by ID. Archived environments cannot be used to create new sessions.
+         * Archive an environment by ID. Archived environments cannot be used to create new
+         * sessions.
          */
         fun archive(
             environmentId: String,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaEnvironment> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaEnvironments.archiveBetaEnvironmentsWithRawResponse(
-                clientConfig,
-                environmentId,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaEnvironments
+                .archiveBetaEnvironmentsWithRawResponse(
+                    clientConfig,
+                    environmentId,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
         }
-
     }
 }

@@ -9,8 +9,8 @@ import dev.octri.showcase.anthropic.models.ModelInfo
 
 class ModelsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * List available models. The Models API response can be used to determine which models are available for use in the
-     * API. More recently released models are listed first.
+     * List available models. The Models API response can be used to determine which models are
+     * available for use in the API. More recently released models are listed first.
      */
     fun list(
         beforeId: String? = null,
@@ -18,7 +18,7 @@ class ModelsNamespace(private val clientConfig: ClientConfig) {
         limit: Long? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListResponseModelInfo {
         return dev.octri.showcase.anthropic.methods.Models.listModels(
             clientConfig,
@@ -27,37 +27,42 @@ class ModelsNamespace(private val clientConfig: ClientConfig) {
             limit,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Get a specific model. The Models API response can be used to determine information about a specific model or
-     * resolve a model alias to a model ID.
+     * Get a specific model. The Models API response can be used to determine information about a
+     * specific model or resolve a model alias to a model ID.
      */
     fun retrieve(
         modelId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ModelInfo {
         return dev.octri.showcase.anthropic.methods.Models.retrieveModels(
             clientConfig,
             modelId,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ModelsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ModelsNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * List available models. The Models API response can be used to determine which models are available for use in
-         * the API. More recently released models are listed first.
+         * List available models. The Models API response can be used to determine which models are
+         * available for use in the API. More recently released models are listed first.
          */
         fun list(
             beforeId: String? = null,
@@ -65,7 +70,7 @@ class ModelsNamespace(private val clientConfig: ClientConfig) {
             limit: Long? = null,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListResponseModelInfo> {
             return dev.octri.showcase.anthropic.methods.Models.listModelsWithRawResponse(
                 clientConfig,
@@ -74,28 +79,27 @@ class ModelsNamespace(private val clientConfig: ClientConfig) {
                 limit,
                 anthropicBeta,
                 anthropicWorkspaceId,
-                options
+                options,
             )
         }
 
         /**
-         * Get a specific model. The Models API response can be used to determine information about a specific model or
-         * resolve a model alias to a model ID.
+         * Get a specific model. The Models API response can be used to determine information about
+         * a specific model or resolve a model alias to a model ID.
          */
         fun retrieve(
             modelId: String,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ModelInfo> {
             return dev.octri.showcase.anthropic.methods.Models.retrieveModelsWithRawResponse(
                 clientConfig,
                 modelId,
                 anthropicBeta,
                 anthropicWorkspaceId,
-                options
+                options,
             )
         }
-
     }
 }

@@ -27,57 +27,54 @@ import java.time.OffsetDateTime
 object BetaOrganizationsAnalyticsUserCostReport {
 
     /**
-     * Get per-user cost in USD across a date range. Returns one row per user, ranked by spend. Use this to see which
-     * users account for the most cost. Only cost attributable to a seat user is included; for organization-wide totals
-     * including direct API-key and automation traffic, use the bucketed `/v1/organizations/analytics/cost_report`
-     * endpoint. Available to organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics`
-     * scope.
+     * Get per-user cost in USD across a date range. Returns one row per user, ranked by spend. Use
+     * this to see which users account for the most cost. Only cost attributable to a seat user is
+     * included; for organization-wide totals including direct API-key and automation traffic, use
+     * the bucketed `/v1/organizations/analytics/cost_report` endpoint. Available to organizations
+     * on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
      *
-     * @param startingAt Start of range, inclusive. RFC 3339 tz-aware. Must be within
-     *   the last 365 days and no earlier than 2026-01-01T00:00:00Z.
-     * @param endingAt End of range, exclusive. When omitted, defaults to the earlier
-     *   of now and `starting_at` + 31 days. The range may span at most 31 days.
+     * @param startingAt Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365
+     *   days and no earlier than 2026-01-01T00:00:00Z.
+     * @param endingAt End of range, exclusive. When omitted, defaults to the earlier of now and
+     *   `starting_at` + 31 days. The range may span at most 31 days.
      * @param products Product surfaces to include. Defaults to all products.
-     * @param models Models to include. Defaults to all models. Use
-     *   `group_by[]=model` to break out per-model values.
+     * @param models Models to include. Defaults to all models. Use `group_by[]=model` to break out
+     *   per-model values.
      * @param contextWindows Filter to specific context-window pricing tiers. Use
      *   `group_by[]=context_window` to break out per-tier values.
-     * @param inferenceGeos Filter to specific inference regions. `not_available`
-     *   matches rows where the region is unset. Use `group_by[]=inference_geo` to
-     *   break out per-region values.
-     * @param speeds Filter to fast or standard inference mode. Use
-     *   `group_by[]=speed` to break out per-mode values.
-     * @param slackChannelIds Filter to usage originating from specific Slack
-     *   channels. Use `group_by[]=slack_channel_id` to break out per-channel values.
-     * @param rbacGroupIds Filter to usage attributed to specific RBAC groups.
-     *   Accepts tagged RBAC group IDs (`rbac_group_...`) or bare group UUIDs. A row
-     *   matches when the user belonged to any of the listed groups on the (UTC) day
-     *   the usage occurred; usage with no group attribution never matches.
+     * @param inferenceGeos Filter to specific inference regions. `not_available` matches rows where
+     *   the region is unset. Use `group_by[]=inference_geo` to break out per-region values.
+     * @param speeds Filter to fast or standard inference mode. Use `group_by[]=speed` to break out
+     *   per-mode values.
+     * @param slackChannelIds Filter to usage originating from specific Slack channels. Use
+     *   `group_by[]=slack_channel_id` to break out per-channel values.
+     * @param rbacGroupIds Filter to usage attributed to specific RBAC groups. Accepts tagged RBAC
+     *   group IDs (`rbac_group_...`) or bare group UUIDs. A row matches when the user belonged to
+     *   any of the listed groups on the (UTC) day the usage occurred; usage with no group
+     *   attribution never matches.
      * @param userIds Filter to specific users by tagged user ID.
-     * @param bucketWidth Time-bucket granularity. When set, each row's `starting_at`
-     *   and `ending_at` are populated and one actor may span several rows (one per
-     *   time bucket with usage). The time bucket counts toward `limit`, so one page
-     *   can return multiple rows for the same actor. `ending_at` is required when
-     *   `bucket_width` is set, and with `bucket_width="1m"` the range may span at most
-     *   24 hours. When omitted, each row aggregates the full `[starting_at,
-     *   ending_at)` range.
+     * @param bucketWidth Time-bucket granularity. When set, each row's `starting_at` and
+     *   `ending_at` are populated and one actor may span several rows (one per time bucket with
+     *   usage). The time bucket counts toward `limit`, so one page can return multiple rows for the
+     *   same actor. `ending_at` is required when `bucket_width` is set, and with
+     *   `bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates
+     *   the full `[starting_at, ending_at)` range.
      * @param order Sort direction. Defaults to `desc`.
-     * @param excludeDeletedUsers If true, omit rows for users who are deleted
-     *   (`deleted: true`). A page may contain fewer than `limit` rows; use `has_more`
-     *   and `next_page` to paginate as usual.
-     * @param limit Number of rows per page (1-1000, default 20). One row per actor
-     *   unless `group_by[]` or `bucket_width` splits an actor across rows;
-     *   `cost_type`/`token_type` fan-out rows (cost endpoint only) are the exception —
-     *   they do not count toward this limit, so `data` can exceed it.
+     * @param excludeDeletedUsers If true, omit rows for users who are deleted (`deleted: true`). A
+     *   page may contain fewer than `limit` rows; use `has_more` and `next_page` to paginate as
+     *   usual.
+     * @param limit Number of rows per page (1-1000, default 20). One row per actor unless
+     *   `group_by[]` or `bucket_width` splits an actor across rows; `cost_type`/`token_type`
+     *   fan-out rows (cost endpoint only) are the exception — they do not count toward this limit,
+     *   so `data` can exceed it.
      * @param page Opaque cursor from a previous response's `next_page` field.
      * @param orderBy Metric to rank actors by. Defaults to `amount`.
-     * @param groupBy Break each actor's row out by the given dimensions. Accepts the
-     *   same values as the bucketed `/cost_report` endpoint. The `product`, `model`,
-     *   `context_window`, `inference_geo`, and `speed` dimensions — and the time
-     *   bucket, when `bucket_width` is set — count toward `limit`. `cost_type` and
-     *   `token_type` do not: `cost_type` returns one row per cost component (tokens,
-     *   web search, code execution); `token_type` returns one row per token type, each
-     *   with `cost_type: "tokens"`;…
+     * @param groupBy Break each actor's row out by the given dimensions. Accepts the same values as
+     *   the bucketed `/cost_report` endpoint. The `product`, `model`, `context_window`,
+     *   `inference_geo`, and `speed` dimensions — and the time bucket, when `bucket_width` is set —
+     *   count toward `limit`. `cost_type` and `token_type` do not: `cost_type` returns one row per
+     *   cost component (tokens, web search, code execution); `token_type` returns one row per token
+     *   type, each with `cost_type: "tokens"`;…
      */
     fun retrieveBetaOrganizationsAnalyticsUserCostReport(
         clientConfig: ClientConfig,
@@ -98,34 +95,35 @@ object BetaOrganizationsAnalyticsUserCostReport {
         page: String? = null,
         orderBy: BetaAnalyticsCostUsersOrderBy? = null,
         groupBy: List<RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaAnalyticsCostUsersResponse {
         return retrieveBetaOrganizationsAnalyticsUserCostReportWithRawResponse(
-            clientConfig,
-            startingAt,
-            endingAt,
-            products,
-            models,
-            contextWindows,
-            inferenceGeos,
-            speeds,
-            slackChannelIds,
-            rbacGroupIds,
-            userIds,
-            bucketWidth,
-            order,
-            excludeDeletedUsers,
-            limit,
-            page,
-            orderBy,
-            groupBy,
-            options
-        ).data
+                clientConfig,
+                startingAt,
+                endingAt,
+                products,
+                models,
+                contextWindows,
+                inferenceGeos,
+                speeds,
+                slackChannelIds,
+                rbacGroupIds,
+                userIds,
+                bucketWidth,
+                order,
+                excludeDeletedUsers,
+                limit,
+                page,
+                orderBy,
+                groupBy,
+                options,
+            )
+            .data
     }
 
     /**
-     * [retrieveBetaOrganizationsAnalyticsUserCostReport], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [retrieveBetaOrganizationsAnalyticsUserCostReport], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     fun retrieveBetaOrganizationsAnalyticsUserCostReportWithRawResponse(
         clientConfig: ClientConfig,
@@ -146,7 +144,7 @@ object BetaOrganizationsAnalyticsUserCostReport {
         page: String? = null,
         orderBy: BetaAnalyticsCostUsersOrderBy? = null,
         groupBy: List<RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaAnalyticsCostUsersResponse> {
         Validation.validateDateTime("starting_at", startingAt)
 
@@ -159,11 +157,19 @@ object BetaOrganizationsAnalyticsUserCostReport {
         }
 
         if (contextWindows != null) {
-            Validation.validateItems("context_windows[]", contextWindows, Validation.LengthOpts(max = 100))
+            Validation.validateItems(
+                "context_windows[]",
+                contextWindows,
+                Validation.LengthOpts(max = 100),
+            )
         }
 
         if (inferenceGeos != null) {
-            Validation.validateItems("inference_geos[]", inferenceGeos, Validation.LengthOpts(max = 100))
+            Validation.validateItems(
+                "inference_geos[]",
+                inferenceGeos,
+                Validation.LengthOpts(max = 100),
+            )
         }
 
         if (speeds != null) {
@@ -171,11 +177,19 @@ object BetaOrganizationsAnalyticsUserCostReport {
         }
 
         if (slackChannelIds != null) {
-            Validation.validateItems("slack_channel_ids[]", slackChannelIds, Validation.LengthOpts(max = 100))
+            Validation.validateItems(
+                "slack_channel_ids[]",
+                slackChannelIds,
+                Validation.LengthOpts(max = 100),
+            )
         }
 
         if (rbacGroupIds != null) {
-            Validation.validateItems("rbac_group_ids[]", rbacGroupIds, Validation.LengthOpts(max = 100))
+            Validation.validateItems(
+                "rbac_group_ids[]",
+                rbacGroupIds,
+                Validation.LengthOpts(max = 100),
+            )
         }
 
         if (userIds != null) {
@@ -195,102 +209,100 @@ object BetaOrganizationsAnalyticsUserCostReport {
                 "GET",
                 "/v1/organizations/analytics/user_cost_report?beta=true",
                 config = clientConfig,
-                query = mapOf("starting_at" to
-                        SdkClient.queryValue(startingAt, format = "date-time"),
+                query =
+                    mapOf(
+                        "starting_at" to SdkClient.queryValue(startingAt, format = "date-time"),
                         "ending_at" to SdkClient.queryValue(endingAt),
                         "products[]" to SdkClient.queryValue(products),
                         "models[]" to SdkClient.queryValue(models),
                         "context_windows[]" to SdkClient.queryValue(contextWindows),
                         "inference_geos[]" to SdkClient.queryValue(inferenceGeos),
                         "speeds[]" to SdkClient.queryValue(speeds),
-                        "slack_channel_ids[]" to
-                        SdkClient.queryValue(slackChannelIds),
+                        "slack_channel_ids[]" to SdkClient.queryValue(slackChannelIds),
                         "rbac_group_ids[]" to SdkClient.queryValue(rbacGroupIds),
                         "user_ids[]" to SdkClient.queryValue(userIds),
                         "bucket_width" to SdkClient.queryValue(bucketWidth),
                         "order" to SdkClient.queryValue(order),
-                        "exclude_deleted_users" to
-                        SdkClient.queryValue(excludeDeletedUsers),
+                        "exclude_deleted_users" to SdkClient.queryValue(excludeDeletedUsers),
                         "limit" to SdkClient.queryValue(limit),
                         "page" to SdkClient.queryValue(page),
                         "order_by" to SdkClient.queryValue(orderBy),
-                        "group_by[]" to SdkClient.queryValue(groupBy)),
+                        "group_by[]" to SdkClient.queryValue(groupBy),
+                    ),
                 operationId = "retrieveBetaOrganizationsAnalyticsUserCostReport",
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Get per-user cost in USD across a date range. Returns one row per user, ranked by spend. Use this to see which
-     * users account for the most cost. Only cost attributable to a seat user is included; for organization-wide totals
-     * including direct API-key and automation traffic, use the bucketed `/v1/organizations/analytics/cost_report`
-     * endpoint. Available to organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics`
-     * scope.
+     * Get per-user cost in USD across a date range. Returns one row per user, ranked by spend. Use
+     * this to see which users account for the most cost. Only cost attributable to a seat user is
+     * included; for organization-wide totals including direct API-key and automation traffic, use
+     * the bucketed `/v1/organizations/analytics/cost_report` endpoint. Available to organizations
+     * on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
      *
-     * @param startingAt Start of range, inclusive. RFC 3339 tz-aware. Must be within
-     *   the last 365 days and no earlier than 2026-01-01T00:00:00Z.
-     * @param endingAt End of range, exclusive. When omitted, defaults to the earlier
-     *   of now and `starting_at` + 31 days. The range may span at most 31 days.
+     * @param startingAt Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365
+     *   days and no earlier than 2026-01-01T00:00:00Z.
+     * @param endingAt End of range, exclusive. When omitted, defaults to the earlier of now and
+     *   `starting_at` + 31 days. The range may span at most 31 days.
      * @param products Product surfaces to include. Defaults to all products.
-     * @param models Models to include. Defaults to all models. Use
-     *   `group_by[]=model` to break out per-model values.
+     * @param models Models to include. Defaults to all models. Use `group_by[]=model` to break out
+     *   per-model values.
      * @param contextWindows Filter to specific context-window pricing tiers. Use
      *   `group_by[]=context_window` to break out per-tier values.
-     * @param inferenceGeos Filter to specific inference regions. `not_available`
-     *   matches rows where the region is unset. Use `group_by[]=inference_geo` to
-     *   break out per-region values.
-     * @param speeds Filter to fast or standard inference mode. Use
-     *   `group_by[]=speed` to break out per-mode values.
-     * @param slackChannelIds Filter to usage originating from specific Slack
-     *   channels. Use `group_by[]=slack_channel_id` to break out per-channel values.
-     * @param rbacGroupIds Filter to usage attributed to specific RBAC groups.
-     *   Accepts tagged RBAC group IDs (`rbac_group_...`) or bare group UUIDs. A row
-     *   matches when the user belonged to any of the listed groups on the (UTC) day
-     *   the usage occurred; usage with no group attribution never matches.
+     * @param inferenceGeos Filter to specific inference regions. `not_available` matches rows where
+     *   the region is unset. Use `group_by[]=inference_geo` to break out per-region values.
+     * @param speeds Filter to fast or standard inference mode. Use `group_by[]=speed` to break out
+     *   per-mode values.
+     * @param slackChannelIds Filter to usage originating from specific Slack channels. Use
+     *   `group_by[]=slack_channel_id` to break out per-channel values.
+     * @param rbacGroupIds Filter to usage attributed to specific RBAC groups. Accepts tagged RBAC
+     *   group IDs (`rbac_group_...`) or bare group UUIDs. A row matches when the user belonged to
+     *   any of the listed groups on the (UTC) day the usage occurred; usage with no group
+     *   attribution never matches.
      * @param userIds Filter to specific users by tagged user ID.
-     * @param bucketWidth Time-bucket granularity. When set, each row's `starting_at`
-     *   and `ending_at` are populated and one actor may span several rows (one per
-     *   time bucket with usage). The time bucket counts toward `limit`, so one page
-     *   can return multiple rows for the same actor. `ending_at` is required when
-     *   `bucket_width` is set, and with `bucket_width="1m"` the range may span at most
-     *   24 hours. When omitted, each row aggregates the full `[starting_at,
-     *   ending_at)` range.
+     * @param bucketWidth Time-bucket granularity. When set, each row's `starting_at` and
+     *   `ending_at` are populated and one actor may span several rows (one per time bucket with
+     *   usage). The time bucket counts toward `limit`, so one page can return multiple rows for the
+     *   same actor. `ending_at` is required when `bucket_width` is set, and with
+     *   `bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates
+     *   the full `[starting_at, ending_at)` range.
      * @param order Sort direction. Defaults to `desc`.
-     * @param excludeDeletedUsers If true, omit rows for users who are deleted
-     *   (`deleted: true`). A page may contain fewer than `limit` rows; use `has_more`
-     *   and `next_page` to paginate as usual.
-     * @param limit Number of rows per page (1-1000, default 20). One row per actor
-     *   unless `group_by[]` or `bucket_width` splits an actor across rows;
-     *   `cost_type`/`token_type` fan-out rows (cost endpoint only) are the exception —
-     *   they do not count toward this limit, so `data` can exceed it.
+     * @param excludeDeletedUsers If true, omit rows for users who are deleted (`deleted: true`). A
+     *   page may contain fewer than `limit` rows; use `has_more` and `next_page` to paginate as
+     *   usual.
+     * @param limit Number of rows per page (1-1000, default 20). One row per actor unless
+     *   `group_by[]` or `bucket_width` splits an actor across rows; `cost_type`/`token_type`
+     *   fan-out rows (cost endpoint only) are the exception — they do not count toward this limit,
+     *   so `data` can exceed it.
      * @param page Opaque cursor from a previous response's `next_page` field.
      * @param orderBy Metric to rank actors by. Defaults to `amount`.
-     * @param groupBy Break each actor's row out by the given dimensions. Accepts the
-     *   same values as the bucketed `/cost_report` endpoint. The `product`, `model`,
-     *   `context_window`, `inference_geo`, and `speed` dimensions — and the time
-     *   bucket, when `bucket_width` is set — count toward `limit`. `cost_type` and
-     *   `token_type` do not: `cost_type` returns one row per cost component (tokens,
-     *   web search, code execution); `token_type` returns one row per token type, each
-     *   with `cost_type: "tokens"`;…
+     * @param groupBy Break each actor's row out by the given dimensions. Accepts the same values as
+     *   the bucketed `/cost_report` endpoint. The `product`, `model`, `context_window`,
+     *   `inference_geo`, and `speed` dimensions — and the time bucket, when `bucket_width` is set —
+     *   count toward `limit`. `cost_type` and `token_type` do not: `cost_type` returns one row per
+     *   cost component (tokens, web search, code execution); `token_type` returns one row per token
+     *   type, each with `cost_type: "tokens"`;…
      */
     fun retrieveBetaOrganizationsAnalyticsUserCostReportPaginated(
         clientConfig: ClientConfig,
@@ -311,7 +323,7 @@ object BetaOrganizationsAnalyticsUserCostReport {
         page: String? = null,
         orderBy: BetaAnalyticsCostUsersOrderBy? = null,
         groupBy: List<RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaAnalyticsCostUsersItem> =
         sdkItems(
             retrieveBetaOrganizationsAnalyticsUserCostReportPages(
@@ -333,11 +345,14 @@ object BetaOrganizationsAnalyticsUserCostReport {
                 page,
                 orderBy,
                 groupBy,
-                options
+                options,
             )
         )
 
-    /** The pages of [retrieveBetaOrganizationsAnalyticsUserCostReportPaginated], each with the answer it came in. */
+    /**
+     * The pages of [retrieveBetaOrganizationsAnalyticsUserCostReportPaginated], each with the
+     * answer it came in.
+     */
     fun retrieveBetaOrganizationsAnalyticsUserCostReportPages(
         clientConfig: ClientConfig,
         startingAt: OffsetDateTime,
@@ -357,33 +372,34 @@ object BetaOrganizationsAnalyticsUserCostReport {
         page: String? = null,
         orderBy: BetaAnalyticsCostUsersOrderBy? = null,
         groupBy: List<RetrieveBetaOrganizationsAnalyticsUserCostReportGroupBy>? = null,
-        options: RequestOptions? = null
-    ): Sequence<SdkPage<BetaAnalyticsCostUsersResponse, BetaAnalyticsCostUsersItem>> = sdkPages(page) { position ->
-        val answer = retrieveBetaOrganizationsAnalyticsUserCostReport(
-            clientConfig,
-            startingAt,
-            endingAt,
-            products,
-            models,
-            contextWindows,
-            inferenceGeos,
-            speeds,
-            slackChannelIds,
-            rbacGroupIds,
-            userIds,
-            bucketWidth,
-            order,
-            excludeDeletedUsers,
-            limit,
-            position,
-            orderBy,
-            groupBy,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.nextPage?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
-
+        options: RequestOptions? = null,
+    ): Sequence<SdkPage<BetaAnalyticsCostUsersResponse, BetaAnalyticsCostUsersItem>> =
+        sdkPages(page) { position ->
+            val answer =
+                retrieveBetaOrganizationsAnalyticsUserCostReport(
+                    clientConfig,
+                    startingAt,
+                    endingAt,
+                    products,
+                    models,
+                    contextWindows,
+                    inferenceGeos,
+                    speeds,
+                    slackChannelIds,
+                    rbacGroupIds,
+                    userIds,
+                    bucketWidth,
+                    order,
+                    excludeDeletedUsers,
+                    limit,
+                    position,
+                    orderBy,
+                    groupBy,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.nextPage?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }

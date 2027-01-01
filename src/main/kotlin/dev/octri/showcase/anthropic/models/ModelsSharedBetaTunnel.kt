@@ -9,32 +9,25 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * An MCP tunnel.
- */
+/** An MCP tunnel. */
 data class BetaTunnel(
     val type: BetaTunnelTypeEnum,
-    /**
-     * Unique identifier for the tunnel, prefixed with `tnl_`.
-     */
+    /** Unique identifier for the tunnel, prefixed with `tnl_`. */
     val id: String,
     /**
-     * Anthropic-assigned hostname for the tunnel. MCP server URLs whose host is a subdomain of this value are routed
-     * through the tunnel. Globally unique and never reused, even after the tunnel is archived.
+     * Anthropic-assigned hostname for the tunnel. MCP server URLs whose host is a subdomain of this
+     * value are routed through the tunnel. Globally unique and never reused, even after the tunnel
+     * is archived.
      */
     val domain: String,
-    /**
-     * Human-readable name for the tunnel (1-255 characters). Null if unset.
-     */
+    /** Human-readable name for the tunnel (1-255 characters). Null if unset. */
     @get:JsonInclude @JsonProperty("display_name") val displayName: String?,
-    /**
-     * RFC 3339 datetime string indicating when the tunnel was created.
-     */
+    /** RFC 3339 datetime string indicating when the tunnel was created. */
     @JsonProperty("created_at") val createdAt: BetaTimestamp,
     /**
      * RFC 3339 datetime string indicating when the tunnel was archived. Null if it is not archived.
      */
-    @get:JsonInclude @JsonProperty("archived_at") val archivedAt: BetaTimestamp?
+    @get:JsonInclude @JsonProperty("archived_at") val archivedAt: BetaTimestamp?,
 ) : SdkResource()
 
 enum class BetaTunnelTypeEnum(@JsonValue val value: String) {
@@ -45,40 +38,33 @@ enum class BetaTunnelTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A CA certificate attached to a tunnel.
- */
+/** A CA certificate attached to a tunnel. */
 data class BetaTunnelCertificate(
     val type: BetaTunnelCertificateTypeEnum,
-    /**
-     * Unique identifier for the certificate, prefixed with `tcrt_`.
-     */
+    /** Unique identifier for the certificate, prefixed with `tcrt_`. */
     val id: String,
-    /**
-     * ID of the tunnel the certificate is registered against.
-     */
+    /** ID of the tunnel the certificate is registered against. */
     @JsonProperty("tunnel_id") val tunnelId: String,
-    /**
-     * Lowercase hex SHA-256 fingerprint of the certificate's DER encoding.
-     */
+    /** Lowercase hex SHA-256 fingerprint of the certificate's DER encoding. */
     val fingerprint: String,
     /**
-     * RFC 3339 datetime string indicating when the certificate expires, or `null` if it does not expire.
+     * RFC 3339 datetime string indicating when the certificate expires, or `null` if it does not
+     * expire.
      */
     @get:JsonInclude @JsonProperty("expires_at") val expiresAt: BetaTimestamp?,
-    /**
-     * RFC 3339 datetime string indicating when the certificate was registered.
-     */
+    /** RFC 3339 datetime string indicating when the certificate was registered. */
     @JsonProperty("created_at") val createdAt: BetaTimestamp,
     /**
-     * RFC 3339 datetime string indicating when the certificate was archived. Null if it is still in the trusted set.
+     * RFC 3339 datetime string indicating when the certificate was archived. Null if it is still in
+     * the trusted set.
      */
-    @get:JsonInclude @JsonProperty("archived_at") val archivedAt: BetaTimestamp?
+    @get:JsonInclude @JsonProperty("archived_at") val archivedAt: BetaTimestamp?,
 ) : SdkResource()
 
 enum class BetaTunnelCertificateTypeEnum(@JsonValue val value: String) {
@@ -89,24 +75,19 @@ enum class BetaTunnelCertificateTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A tunnel's connector token.
- */
+/** A tunnel's connector token. */
 data class BetaTunnelToken(
     val type: BetaTunnelTokenTypeEnum,
-    /**
-     * Stable identifier for the current token value. Changes when the token is rotated.
-     */
+    /** Stable identifier for the current token value. Changes when the token is rotated. */
     val id: String,
-    /**
-     * The connector token used to run the tunnel. Treat as a credential.
-     */
-    @JsonProperty("tunnel_token") val tunnelToken: String
+    /** The connector token used to run the tunnel. Treat as a credential. */
+    @JsonProperty("tunnel_token") val tunnelToken: String,
 ) : SdkResource()
 
 enum class BetaTunnelTokenTypeEnum(@JsonValue val value: String) {
@@ -117,7 +98,8 @@ enum class BetaTunnelTokenTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

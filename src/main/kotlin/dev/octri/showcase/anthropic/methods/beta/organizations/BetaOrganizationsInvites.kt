@@ -18,45 +18,56 @@ import dev.octri.showcase.anthropic.models.ListBetaOrganizationsInvitesStatuses
 object BetaOrganizationsInvites {
 
     /**
-     * Invite a user to join the organization by email. On plans that draw members from a finite pool of purchased
-     * seats, the invite automatically consumes a seat from the lowest tier with availability; there is no seat-tier
-     * parameter. When no seat is free the request fails with a 400 error rather than purchasing a seat.
+     * Invite a user to join the organization by email. On plans that draw members from a finite
+     * pool of purchased seats, the invite automatically consumes a seat from the lowest tier with
+     * availability; there is no seat-tier parameter. When no seat is free the request fails with a
+     * 400 error rather than purchasing a seat.
      *
      * @param email Email of the User.
-     * @param role Role for the invited User. The accepted values depend on the
-     *   organization type. Console and API organizations accept `user`, `developer`,
-     *   `billing`, and `claude_code_user`; `admin` cannot be assigned through the API.
-     *   Claude Enterprise organizations accept `user` and `managed`.
-     * @param rbacGroupIds RBAC group IDs to assign to the User when the Invite is
-     *   accepted. A non-empty array is accepted only for a Claude Enterprise
-     *   organization with RBAC groups, and requires the key to carry the
-     *   `write:rbac_groups` scope.
+     * @param role Role for the invited User. The accepted values depend on the organization type.
+     *   Console and API organizations accept `user`, `developer`, `billing`, and
+     *   `claude_code_user`; `admin` cannot be assigned through the API. Claude Enterprise
+     *   organizations accept `user` and `managed`.
+     * @param rbacGroupIds RBAC group IDs to assign to the User when the Invite is accepted. A
+     *   non-empty array is accepted only for a Claude Enterprise organization with RBAC groups, and
+     *   requires the key to carry the `write:rbac_groups` scope.
      */
     fun createBetaOrganizationsInvites(
         clientConfig: ClientConfig,
         email: String,
         role: BetaCreateInviteParamsRoleEnum,
         rbacGroupIds: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaInviteSchema {
-        return createBetaOrganizationsInvitesWithRawResponse(clientConfig, email, role, rbacGroupIds, options).data
+        return createBetaOrganizationsInvitesWithRawResponse(
+                clientConfig,
+                email,
+                role,
+                rbacGroupIds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createBetaOrganizationsInvites], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [createBetaOrganizationsInvites], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun createBetaOrganizationsInvitesWithRawResponse(
         clientConfig: ClientConfig,
         email: String,
         role: BetaCreateInviteParamsRoleEnum,
         rbacGroupIds: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaInviteSchema> {
         Validation.validateEmail("email", email)
 
         if (rbacGroupIds != null) {
-            Validation.validateItems("rbac_group_ids", rbacGroupIds, Validation.LengthOpts(max = 100))
+            Validation.validateItems(
+                "rbac_group_ids",
+                rbacGroupIds,
+                Validation.LengthOpts(max = 100),
+            )
         }
 
         return SdkClient.request<BetaInviteSchema>(
@@ -64,57 +75,58 @@ object BetaOrganizationsInvites {
                 "POST",
                 "/v1/organizations/invites?beta=true",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "email" to email,
-                    "role" to role,
-                    "rbac_group_ids" to SdkClient.omitIfNull(rbacGroupIds)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "email" to email,
+                        "role" to role,
+                        "rbac_group_ids" to SdkClient.omitIfNull(rbacGroupIds),
+                    ),
                 operationId = "createBetaOrganizationsInvites",
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists organization invites with optional cursor pagination and filters. Use `before_id` or `after_id` to navigate
-     * pages, and filter by invite status, email address, or role as needed. Results include pagination cursors and a
-     * `has_more` indicator.
+     * Lists organization invites with optional cursor pagination and filters. Use `before_id` or
+     * `after_id` to navigate pages, and filter by invite status, email address, or role as needed.
+     * Results include pagination cursors and a `has_more` indicator.
      *
      * List the organization's invites.
      *
-     * @param beforeId ID of the object to use as a cursor for pagination. When
-     *   provided, returns the page of results immediately before this object.
-     * @param afterId ID of the object to use as a cursor for pagination. When
-     *   provided, returns the page of results immediately after this object.
-     * @param limit Number of items to return per page. Defaults to `20`. Ranges from
-     *   `1` to `1000`.
-     * @param statuses Filter by Invite status. Repeatable; values are OR'ed
-     *   together. Omit to return `pending`, `accepted`, and `expired` Invites alike.
-     * @param email Filter by the email address the Invite was sent to. Matches the
-     *   same way as the Users list's `email` filter (normalized, case-insensitive).
-     * @param roles Filter to items whose `role` equals one of the supplied values.
-     *   Repeatable; values are OR'ed together. Accepted values depend on the
-     *   organization type: Console and API organizations accept `user`, `developer`,
-     *   `billing`, `admin`, and `claude_code_user`; Claude Enterprise organizations
-     *   accept `user`, `owner`, `primary_owner`, `membership_admin`, and `managed`.
+     * @param beforeId ID of the object to use as a cursor for pagination. When provided, returns
+     *   the page of results immediately before this object.
+     * @param afterId ID of the object to use as a cursor for pagination. When provided, returns the
+     *   page of results immediately after this object.
+     * @param limit Number of items to return per page. Defaults to `20`. Ranges from `1` to `1000`.
+     * @param statuses Filter by Invite status. Repeatable; values are OR'ed together. Omit to
+     *   return `pending`, `accepted`, and `expired` Invites alike.
+     * @param email Filter by the email address the Invite was sent to. Matches the same way as the
+     *   Users list's `email` filter (normalized, case-insensitive).
+     * @param roles Filter to items whose `role` equals one of the supplied values. Repeatable;
+     *   values are OR'ed together. Accepted values depend on the organization type: Console and API
+     *   organizations accept `user`, `developer`, `billing`, `admin`, and `claude_code_user`;
+     *   Claude Enterprise organizations accept `user`, `owner`, `primary_owner`,
+     *   `membership_admin`, and `managed`.
      */
     fun listBetaOrganizationsInvites(
         clientConfig: ClientConfig,
@@ -124,23 +136,24 @@ object BetaOrganizationsInvites {
         statuses: List<ListBetaOrganizationsInvitesStatuses>? = null,
         email: String? = null,
         roles: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaListResponseInviteSchema {
         return listBetaOrganizationsInvitesWithRawResponse(
-            clientConfig,
-            beforeId,
-            afterId,
-            limit,
-            statuses,
-            email,
-            roles,
-            options
-        ).data
+                clientConfig,
+                beforeId,
+                afterId,
+                limit,
+                statuses,
+                email,
+                roles,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listBetaOrganizationsInvites], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listBetaOrganizationsInvites], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun listBetaOrganizationsInvitesWithRawResponse(
         clientConfig: ClientConfig,
@@ -150,7 +163,7 @@ object BetaOrganizationsInvites {
         statuses: List<ListBetaOrganizationsInvitesStatuses>? = null,
         email: String? = null,
         roles: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaListResponseInviteSchema> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
@@ -165,42 +178,44 @@ object BetaOrganizationsInvites {
                 "GET",
                 "/v1/organizations/invites?beta=true",
                 config = clientConfig,
-                query = mapOf(
-                    "before_id" to SdkClient.queryValue(beforeId),
-                    "after_id" to SdkClient.queryValue(afterId),
-                    "limit" to SdkClient.queryValue(limit),
-                    "statuses[]" to SdkClient.queryValue(statuses),
-                    "email" to SdkClient.queryValue(email),
-                    "roles[]" to SdkClient.queryValue(roles)
-                ),
+                query =
+                    mapOf(
+                        "before_id" to SdkClient.queryValue(beforeId),
+                        "after_id" to SdkClient.queryValue(afterId),
+                        "limit" to SdkClient.queryValue(limit),
+                        "statuses[]" to SdkClient.queryValue(statuses),
+                        "email" to SdkClient.queryValue(email),
+                        "roles[]" to SdkClient.queryValue(roles),
+                    ),
                 operationId = "listBetaOrganizationsInvites",
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieves an organization invite by its identifier. Use this endpoint to inspect the recipient, assigned role,
-     * status, and expiration details for a specific invite. The invite status indicates whether it is accepted,
-     * deleted, expired, or pending.
+     * Retrieves an organization invite by its identifier. Use this endpoint to inspect the
+     * recipient, assigned role, status, and expiration details for a specific invite. The invite
+     * status indicates whether it is accepted, deleted, expired, or pending.
      *
      * Retrieve an invite by ID.
      *
@@ -209,19 +224,19 @@ object BetaOrganizationsInvites {
     fun retrieveBetaOrganizationsInvites(
         clientConfig: ClientConfig,
         inviteId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaInviteSchema {
         return retrieveBetaOrganizationsInvitesWithRawResponse(clientConfig, inviteId, options).data
     }
 
     /**
-     * [retrieveBetaOrganizationsInvites], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [retrieveBetaOrganizationsInvites], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     fun retrieveBetaOrganizationsInvitesWithRawResponse(
         clientConfig: ClientConfig,
         inviteId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaInviteSchema> {
         return SdkClient.request<BetaInviteSchema>(
             SdkClient.RequestSpec(
@@ -231,31 +246,32 @@ object BetaOrganizationsInvites {
                 config = clientConfig,
                 operationId = "retrieveBetaOrganizationsInvites",
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes a pending organization invite. Provide the invite's identifier to remove it. The response confirms
-     * deletion with the invite ID and a deleted-object type.
+     * Deletes a pending organization invite. Provide the invite's identifier to remove it. The
+     * response confirms deletion with the invite ID and a deleted-object type.
      *
      * Delete a pending invite.
      *
@@ -264,19 +280,19 @@ object BetaOrganizationsInvites {
     fun deleteBetaOrganizationsInvites(
         clientConfig: ClientConfig,
         inviteId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaDeleteInviteResponse {
         return deleteBetaOrganizationsInvitesWithRawResponse(clientConfig, inviteId, options).data
     }
 
     /**
-     * [deleteBetaOrganizationsInvites], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [deleteBetaOrganizationsInvites], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun deleteBetaOrganizationsInvitesWithRawResponse(
         clientConfig: ClientConfig,
         inviteId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaDeleteInviteResponse> {
         return SdkClient.request<BetaDeleteInviteResponse>(
             SdkClient.RequestSpec(
@@ -286,26 +302,26 @@ object BetaOrganizationsInvites {
                 config = clientConfig,
                 operationId = "deleteBetaOrganizationsInvites",
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

@@ -15,6 +15,7 @@ class BetaOrganizationsAnalyticsNamespace(clientConfig: ClientConfig) {
     val connectors: BetaOrganizationsAnalyticsConnectorsNamespace
     val plugins: BetaOrganizationsAnalyticsPluginsNamespace
     val artifacts: BetaOrganizationsAnalyticsArtifactsNamespace
+
     init {
         userUsageReport = BetaOrganizationsAnalyticsUserUsageReportNamespace(clientConfig)
         userCostReport = BetaOrganizationsAnalyticsUserCostReportNamespace(clientConfig)

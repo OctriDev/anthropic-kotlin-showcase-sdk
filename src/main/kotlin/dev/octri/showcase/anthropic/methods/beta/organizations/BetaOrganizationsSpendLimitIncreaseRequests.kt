@@ -21,31 +21,32 @@ import dev.octri.showcase.anthropic.sdkPages
 object BetaOrganizationsSpendLimitIncreaseRequests {
 
     /**
-     * Retrieve a spend limit increase request. While `pending`, the response includes a live `spend_summary` for the
-     * requester at the request's period.
+     * Retrieve a spend limit increase request. While `pending`, the response includes a live
+     * `spend_summary` for the requester at the request's period.
      *
      * @param spendLimitIncreaseRequestId ID of the spend limit increase request.
      */
     fun retrieveBetaOrganizationsSpendLimitIncreaseRequests(
         clientConfig: ClientConfig,
         spendLimitIncreaseRequestId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaSpendLimitIncreaseRequestSchema {
         return retrieveBetaOrganizationsSpendLimitIncreaseRequestsWithRawResponse(
-            clientConfig,
-            spendLimitIncreaseRequestId,
-            options
-        ).data
+                clientConfig,
+                spendLimitIncreaseRequestId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [retrieveBetaOrganizationsSpendLimitIncreaseRequests], returning the [SdkResponse] envelope: status code,
-     * headers, request ID and latency.
+     * [retrieveBetaOrganizationsSpendLimitIncreaseRequests], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     fun retrieveBetaOrganizationsSpendLimitIncreaseRequestsWithRawResponse(
         clientConfig: ClientConfig,
         spendLimitIncreaseRequestId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaSpendLimitIncreaseRequestSchema> {
         return SdkClient.request<BetaSpendLimitIncreaseRequestSchema>(
             SdkClient.RequestSpec(
@@ -55,35 +56,37 @@ object BetaOrganizationsSpendLimitIncreaseRequests {
                 config = clientConfig,
                 operationId = "retrieveBetaOrganizationsSpendLimitIncreaseRequests",
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Denies a pending spend limit increase request and records the request as denied. Denying an already-denied
-     * request is idempotent, while denying an approved request is rejected; the requester is emailed unless
-     * `suppress_notification` is set.
+     * Denies a pending spend limit increase request and records the request as denied. Denying an
+     * already-denied request is idempotent, while denying an approved request is rejected; the
+     * requester is emailed unless `suppress_notification` is set.
      *
-     * Deny a pending spend limit increase request. Idempotent on `denied`; denying an already-`approved` request
-     * returns 400. Anthropic emails the requester unless `suppress_notification` is set.
+     * Deny a pending spend limit increase request. Idempotent on `denied`; denying an
+     * already-`approved` request returns 400. Anthropic emails the requester unless
+     * `suppress_notification` is set.
      *
      * @param spendLimitIncreaseRequestId ID of the spend limit increase request.
      */
@@ -91,25 +94,26 @@ object BetaOrganizationsSpendLimitIncreaseRequests {
         clientConfig: ClientConfig,
         spendLimitIncreaseRequestId: String,
         suppressNotification: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaSpendLimitIncreaseRequestSchema {
         return denyBetaOrganizationsSpendLimitIncreaseRequestsWithRawResponse(
-            clientConfig,
-            spendLimitIncreaseRequestId,
-            suppressNotification,
-            options
-        ).data
+                clientConfig,
+                spendLimitIncreaseRequestId,
+                suppressNotification,
+                options,
+            )
+            .data
     }
 
     /**
-     * [denyBetaOrganizationsSpendLimitIncreaseRequests], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [denyBetaOrganizationsSpendLimitIncreaseRequests], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     fun denyBetaOrganizationsSpendLimitIncreaseRequestsWithRawResponse(
         clientConfig: ClientConfig,
         spendLimitIncreaseRequestId: String,
         suppressNotification: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaSpendLimitIncreaseRequestSchema> {
         return SdkClient.request<BetaSpendLimitIncreaseRequestSchema>(
             SdkClient.RequestSpec(
@@ -118,44 +122,48 @@ object BetaOrganizationsSpendLimitIncreaseRequests {
                     "/${SdkClient.encodePathSegment(spendLimitIncreaseRequestId, name = "spend_limit_increase_request_id")}" +
                     "/deny?beta=true",
                 config = clientConfig,
-                body = SdkClient.bodyMap("suppress_notification" to
-                        SdkClient.omitIfNull(suppressNotification)),
+                body =
+                    SdkClient.bodyMap(
+                        "suppress_notification" to SdkClient.omitIfNull(suppressNotification)
+                    ),
                 operationId = "denyBetaOrganizationsSpendLimitIncreaseRequests",
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Approves a pending spend limit increase request and creates a per-user spend limit for the requester. Supply
-     * `amount` as a non-negative integer decimal string in minor units; `period` defaults to the period the member was
-     * blocked on, and the requester is emailed unless `suppress_notification` is set.
+     * Approves a pending spend limit increase request and creates a per-user spend limit for the
+     * requester. Supply `amount` as a non-negative integer decimal string in minor units; `period`
+     * defaults to the period the member was blocked on, and the requester is emailed unless
+     * `suppress_notification` is set.
      *
-     * Approve a pending spend limit increase request. Writes a per-user spend limit at `amount` for the requester and
-     * transitions the request to `approved`. `period` defaults to the period the member was blocked on. Anthropic
-     * emails the requester unless `suppress_notification` is set.
+     * Approve a pending spend limit increase request. Writes a per-user spend limit at `amount` for
+     * the requester and transitions the request to `approved`. `period` defaults to the period the
+     * member was blocked on. Anthropic emails the requester unless `suppress_notification` is set.
      *
      * @param spendLimitIncreaseRequestId ID of the spend limit increase request.
-     * @param amount New per-user spend limit as a non-negative integer decimal
-     *   string (minor units).
+     * @param amount New per-user spend limit as a non-negative integer decimal string (minor
+     *   units).
      */
     fun approveBetaOrganizationsSpendLimitIncreaseRequests(
         clientConfig: ClientConfig,
@@ -163,21 +171,22 @@ object BetaOrganizationsSpendLimitIncreaseRequests {
         amount: String,
         period: BetaApproveSpendLimitIncreaseRequestParamsPeriodPresetEnum? = null,
         suppressNotification: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaApproveSpendLimitIncreaseRequestResponse {
         return approveBetaOrganizationsSpendLimitIncreaseRequestsWithRawResponse(
-            clientConfig,
-            spendLimitIncreaseRequestId,
-            amount,
-            period,
-            suppressNotification,
-            options
-        ).data
+                clientConfig,
+                spendLimitIncreaseRequestId,
+                amount,
+                period,
+                suppressNotification,
+                options,
+            )
+            .data
     }
 
     /**
-     * [approveBetaOrganizationsSpendLimitIncreaseRequests], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [approveBetaOrganizationsSpendLimitIncreaseRequests], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     fun approveBetaOrganizationsSpendLimitIncreaseRequestsWithRawResponse(
         clientConfig: ClientConfig,
@@ -185,7 +194,7 @@ object BetaOrganizationsSpendLimitIncreaseRequests {
         amount: String,
         period: BetaApproveSpendLimitIncreaseRequestParamsPeriodPresetEnum? = null,
         suppressNotification: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaApproveSpendLimitIncreaseRequestResponse> {
         return SdkClient.request<BetaApproveSpendLimitIncreaseRequestResponse>(
             SdkClient.RequestSpec(
@@ -194,42 +203,46 @@ object BetaOrganizationsSpendLimitIncreaseRequests {
                     "/${SdkClient.encodePathSegment(spendLimitIncreaseRequestId, name = "spend_limit_increase_request_id")}" +
                     "/approve?beta=true",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "amount" to amount,
-                    "period" to SdkClient.omitIfNull(period),
-                    "suppress_notification" to
-                            SdkClient.omitIfNull(suppressNotification)),
+                body =
+                    SdkClient.bodyMap(
+                        "amount" to amount,
+                        "period" to SdkClient.omitIfNull(period),
+                        "suppress_notification" to SdkClient.omitIfNull(suppressNotification),
+                    ),
                 operationId = "approveBetaOrganizationsSpendLimitIncreaseRequests",
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists spend limit increase requests, ordered from most recent to oldest. Filter by request status or requester,
-     * and use the `page` cursor from a previous response to continue through the results; pending requests include a
-     * live `spend_summary`, while requests from former members are excluded.
+     * Lists spend limit increase requests, ordered from most recent to oldest. Filter by request
+     * status or requester, and use the `page` cursor from a previous response to continue through
+     * the results; pending requests include a live `spend_summary`, while requests from former
+     * members are excluded.
      *
-     * List spend limit increase requests, most recent first. Pending requests include a live `spend_summary` for the
-     * requester. Requests whose requester is no longer a member are excluded.
+     * List spend limit increase requests, most recent first. Pending requests include a live
+     * `spend_summary` for the requester. Requests whose requester is no longer a member are
+     * excluded.
      *
      * @param status Filter by status. Omit to return all.
      * @param actorIds Filter by requester, as `user_...` tagged IDs.
@@ -241,21 +254,22 @@ object BetaOrganizationsSpendLimitIncreaseRequests {
         actorIds: List<String>? = null,
         page: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaSpendLimitIncreaseRequestListResponse {
         return listBetaOrganizationsSpendLimitIncreaseRequestsWithRawResponse(
-            clientConfig,
-            status,
-            actorIds,
-            page,
-            limit,
-            options
-        ).data
+                clientConfig,
+                status,
+                actorIds,
+                page,
+                limit,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listBetaOrganizationsSpendLimitIncreaseRequests], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [listBetaOrganizationsSpendLimitIncreaseRequests], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     fun listBetaOrganizationsSpendLimitIncreaseRequestsWithRawResponse(
         clientConfig: ClientConfig,
@@ -263,7 +277,7 @@ object BetaOrganizationsSpendLimitIncreaseRequests {
         actorIds: List<String>? = null,
         page: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaSpendLimitIncreaseRequestListResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
@@ -274,43 +288,47 @@ object BetaOrganizationsSpendLimitIncreaseRequests {
                 "GET",
                 "/v1/organizations/spend_limit_increase_requests?beta=true",
                 config = clientConfig,
-                query = mapOf(
-                    "status[]" to SdkClient.queryValue(status),
-                    "actor_ids[]" to SdkClient.queryValue(actorIds),
-                    "page" to SdkClient.queryValue(page),
-                    "limit" to SdkClient.queryValue(limit)
-                ),
+                query =
+                    mapOf(
+                        "status[]" to SdkClient.queryValue(status),
+                        "actor_ids[]" to SdkClient.queryValue(actorIds),
+                        "page" to SdkClient.queryValue(page),
+                        "limit" to SdkClient.queryValue(limit),
+                    ),
                 operationId = "listBetaOrganizationsSpendLimitIncreaseRequests",
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists spend limit increase requests, ordered from most recent to oldest. Filter by request status or requester,
-     * and use the `page` cursor from a previous response to continue through the results; pending requests include a
-     * live `spend_summary`, while requests from former members are excluded.
+     * Lists spend limit increase requests, ordered from most recent to oldest. Filter by request
+     * status or requester, and use the `page` cursor from a previous response to continue through
+     * the results; pending requests include a live `spend_summary`, while requests from former
+     * members are excluded.
      *
-     * List spend limit increase requests, most recent first. Pending requests include a live `spend_summary` for the
-     * requester. Requests whose requester is no longer a member are excluded.
+     * List spend limit increase requests, most recent first. Pending requests include a live
+     * `spend_summary` for the requester. Requests whose requester is no longer a member are
+     * excluded.
      *
      * @param status Filter by status. Omit to return all.
      * @param actorIds Filter by requester, as `user_...` tagged IDs.
@@ -322,34 +340,46 @@ object BetaOrganizationsSpendLimitIncreaseRequests {
         actorIds: List<String>? = null,
         page: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaSpendLimitIncreaseRequestSchema> =
         sdkItems(
-            listBetaOrganizationsSpendLimitIncreaseRequestsPages(clientConfig, status, actorIds, page, limit, options)
+            listBetaOrganizationsSpendLimitIncreaseRequestsPages(
+                clientConfig,
+                status,
+                actorIds,
+                page,
+                limit,
+                options,
+            )
         )
 
-    /** The pages of [listBetaOrganizationsSpendLimitIncreaseRequestsPaginated], each with the answer it came in. */
+    /**
+     * The pages of [listBetaOrganizationsSpendLimitIncreaseRequestsPaginated], each with the answer
+     * it came in.
+     */
     fun listBetaOrganizationsSpendLimitIncreaseRequestsPages(
         clientConfig: ClientConfig,
         status: List<ListBetaOrganizationsSpendLimitIncreaseRequestsStatus>? = null,
         actorIds: List<String>? = null,
         page: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
-    ): Sequence<SdkPage<BetaSpendLimitIncreaseRequestListResponse, BetaSpendLimitIncreaseRequestSchema>> =
+        options: RequestOptions? = null,
+    ): Sequence<
+        SdkPage<BetaSpendLimitIncreaseRequestListResponse, BetaSpendLimitIncreaseRequestSchema>
+    > =
         sdkPages(page) { position ->
-        val answer = listBetaOrganizationsSpendLimitIncreaseRequests(
-            clientConfig,
-            status,
-            actorIds,
-            position,
-            limit,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPage?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
-
+            val answer =
+                listBetaOrganizationsSpendLimitIncreaseRequests(
+                    clientConfig,
+                    status,
+                    actorIds,
+                    position,
+                    limit,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPage?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }

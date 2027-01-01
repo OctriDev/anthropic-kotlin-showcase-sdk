@@ -14,7 +14,9 @@ import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
 import kotlin.reflect.KProperty1
 
-enum class TextEditor20250728TypeEnum(@com.fasterxml.jackson.annotation.JsonValue val value: String) {
+enum class TextEditor20250728TypeEnum(
+    @com.fasterxml.jackson.annotation.JsonValue val value: String
+) {
     TEXT_EDITOR_20250728("text_editor_20250728");
 
     override fun toString() = value
@@ -22,60 +24,59 @@ enum class TextEditor20250728TypeEnum(@com.fasterxml.jackson.annotation.JsonValu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class Tool(
     /**
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
      */
     val name: String,
     /**
-     * JSON schema for this tool's input. This defines the shape of the `input` that your tool accepts and that the
-     * model will produce.
+     * JSON schema for this tool's input. This defines the shape of the `input` that your tool
+     * accepts and that the model will produce.
      */
     @JsonProperty("input_schema") val inputSchema: InputSchema,
     val type: ToolTypeCustomEnum? = null,
     /**
-     * Description of what this tool does. Tool descriptions should be as detailed as possible. The more information
-     * that the model has about what the tool is and how to use it, the better it will perform. You can use natural
-     * language descriptions to reinforce important aspects of the tool input JSON schema.
+     * Description of what this tool does. Tool descriptions should be as detailed as possible. The
+     * more information that the model has about what the tool is and how to use it, the better it
+     * will perform. You can use natural language descriptions to reinforce important aspects of the
+     * tool input JSON schema.
      */
     val description: String? = null,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: CacheControlEphemeral? = null,
-    /**
-     * When true, guarantees schema validation on tool names and inputs
-     */
+    /** When true, guarantees schema validation on tool names and inputs */
     val strict: Boolean? = null,
     /**
-     * Enable eager input streaming for this tool. When true, tool input parameters will be streamed incrementally as
-     * they are generated, and types will be inferred on-the-fly rather than buffering the full JSON output. When false,
-     * streaming is disabled for this tool even if the fine-grained-tool-streaming beta is active. When null (default),
-     * uses the default behavior based on beta headers.
+     * Enable eager input streaming for this tool. When true, tool input parameters will be streamed
+     * incrementally as they are generated, and types will be inferred on-the-fly rather than
+     * buffering the full JSON output. When false, streaming is disabled for this tool even if the
+     * fine-grained-tool-streaming beta is active. When null (default), uses the default behavior
+     * based on beta headers.
      */
     @JsonProperty("eager_input_streaming") val eagerInputStreaming: Boolean? = null,
     @JsonProperty("allowed_callers") val allowedCallers: List<AllowedCaller>? = null,
     /**
-     * If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
-     * tool search.
+     * If true, tool will not be included in initial system prompt. Only loaded when returned via
+     * tool_reference from tool search.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     @JsonProperty("input_examples") val inputExamples: List<Map<String, JsonValue>>? = null,
     /** The fields to send as null, such as `Tool::type`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<Tool, Any?>> = emptySet()
-) : SdkResource(),
-CountMessageTokensParamsToolsItem,
-CreateMessageParamsToolsItem,
-CreateMessageParamsWithoutStreamToolsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @get:JsonIgnore val clear: Set<KProperty1<Tool, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    CountMessageTokensParamsToolsItem,
+    CreateMessageParamsToolsItem,
+    CreateMessageParamsWithoutStreamToolsItem {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class ToolTypeCustomEnum(@com.fasterxml.jackson.annotation.JsonValue val value: String) {
@@ -86,12 +87,14 @@ enum class ToolTypeCustomEnum(@com.fasterxml.jackson.annotation.JsonValue val va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ToolSearchToolBM2520251119(
     /**
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
@@ -99,34 +102,32 @@ data class ToolSearchToolBM2520251119(
     val name: ToolSearchToolBM2520251119NameEnum,
     val type: ToolSearchToolBM2520251119TypeEnum,
     @JsonProperty("allowed_callers") val allowedCallers: List<AllowedCaller>? = null,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: CacheControlEphemeral? = null,
     /**
-     * If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
-     * tool search.
+     * If true, tool will not be included in initial system prompt. Only loaded when returned via
+     * tool_reference from tool search.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
-    /**
-     * When true, guarantees schema validation on tool names and inputs
-     */
+    /** When true, guarantees schema validation on tool names and inputs */
     val strict: Boolean? = null,
-    /** The fields to send as null, such as `ToolSearchToolBM2520251119::cacheControl`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ToolSearchToolBM2520251119, Any?>> = emptySet()
-) : SdkResource(),
-CountMessageTokensParamsToolsItem,
-CreateMessageParamsToolsItem,
-CreateMessageParamsWithoutStreamToolsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `ToolSearchToolBM2520251119::cacheControl`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ToolSearchToolBM2520251119, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    CountMessageTokensParamsToolsItem,
+    CreateMessageParamsToolsItem,
+    CreateMessageParamsWithoutStreamToolsItem {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
- */
-enum class ToolSearchToolBM2520251119NameEnum(@com.fasterxml.jackson.annotation.JsonValue val value: String) {
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+enum class ToolSearchToolBM2520251119NameEnum(
+    @com.fasterxml.jackson.annotation.JsonValue val value: String
+) {
     TOOL_SEARCH_TOOL_BM25("tool_search_tool_bm25");
 
     override fun toString() = value
@@ -134,30 +135,37 @@ enum class ToolSearchToolBM2520251119NameEnum(@com.fasterxml.jackson.annotation.
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class ToolSearchToolBM2520251119TypeEnum private constructor(
-    @get:com.fasterxml.jackson.annotation.JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ToolSearchToolBM2520251119TypeEnum && value == other.value
+class ToolSearchToolBM2520251119TypeEnum
+private constructor(@get:com.fasterxml.jackson.annotation.JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ToolSearchToolBM2520251119TypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val TOOL_SEARCH_TOOL_BM25_20251119 = ToolSearchToolBM2520251119TypeEnum("tool_search_tool_bm25_20251119")
-        @JvmField val TOOL_SEARCH_TOOL_BM25 = ToolSearchToolBM2520251119TypeEnum("tool_search_tool_bm25")
+        val TOOL_SEARCH_TOOL_BM25_20251119 =
+            ToolSearchToolBM2520251119TypeEnum("tool_search_tool_bm25_20251119")
+        @JvmField
+        val TOOL_SEARCH_TOOL_BM25 = ToolSearchToolBM2520251119TypeEnum("tool_search_tool_bm25")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ToolSearchToolBM2520251119TypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ToolSearchToolBM2520251119TypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ToolSearchToolRegex20251119(
     /**
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
@@ -165,34 +173,32 @@ data class ToolSearchToolRegex20251119(
     val name: ToolSearchToolRegex20251119NameEnum,
     val type: ToolSearchToolRegex20251119TypeEnum,
     @JsonProperty("allowed_callers") val allowedCallers: List<AllowedCaller>? = null,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: CacheControlEphemeral? = null,
     /**
-     * If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
-     * tool search.
+     * If true, tool will not be included in initial system prompt. Only loaded when returned via
+     * tool_reference from tool search.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
-    /**
-     * When true, guarantees schema validation on tool names and inputs
-     */
+    /** When true, guarantees schema validation on tool names and inputs */
     val strict: Boolean? = null,
-    /** The fields to send as null, such as `ToolSearchToolRegex20251119::cacheControl`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ToolSearchToolRegex20251119, Any?>> = emptySet()
-) : SdkResource(),
-CountMessageTokensParamsToolsItem,
-CreateMessageParamsToolsItem,
-CreateMessageParamsWithoutStreamToolsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `ToolSearchToolRegex20251119::cacheControl`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ToolSearchToolRegex20251119, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    CountMessageTokensParamsToolsItem,
+    CreateMessageParamsToolsItem,
+    CreateMessageParamsWithoutStreamToolsItem {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
- */
-enum class ToolSearchToolRegex20251119NameEnum(@com.fasterxml.jackson.annotation.JsonValue val value: String) {
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+enum class ToolSearchToolRegex20251119NameEnum(
+    @com.fasterxml.jackson.annotation.JsonValue val value: String
+) {
     TOOL_SEARCH_TOOL_REGEX("tool_search_tool_regex");
 
     override fun toString() = value
@@ -200,30 +206,37 @@ enum class ToolSearchToolRegex20251119NameEnum(@com.fasterxml.jackson.annotation
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class ToolSearchToolRegex20251119TypeEnum private constructor(
-    @get:com.fasterxml.jackson.annotation.JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ToolSearchToolRegex20251119TypeEnum && value == other.value
+class ToolSearchToolRegex20251119TypeEnum
+private constructor(@get:com.fasterxml.jackson.annotation.JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ToolSearchToolRegex20251119TypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val TOOL_SEARCH_TOOL_REGEX_20251119 = ToolSearchToolRegex20251119TypeEnum("tool_search_tool_regex_20251119")
-        @JvmField val TOOL_SEARCH_TOOL_REGEX = ToolSearchToolRegex20251119TypeEnum("tool_search_tool_regex")
+        val TOOL_SEARCH_TOOL_REGEX_20251119 =
+            ToolSearchToolRegex20251119TypeEnum("tool_search_tool_regex_20251119")
+        @JvmField
+        val TOOL_SEARCH_TOOL_REGEX = ToolSearchToolRegex20251119TypeEnum("tool_search_tool_regex")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ToolSearchToolRegex20251119TypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ToolSearchToolRegex20251119TypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class WebFetchTool20250910(
     /**
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
@@ -231,55 +244,45 @@ data class WebFetchTool20250910(
     val name: WebFetchTool20250910NameEnum,
     val type: WebFetchTool20250910TypeEnum,
     @JsonProperty("allowed_callers") val allowedCallers: List<AllowedCaller>? = null,
-    /**
-     * List of domains to allow fetching from
-     */
+    /** List of domains to allow fetching from */
     @JsonProperty("allowed_domains") val allowedDomains: List<String>? = null,
-    /**
-     * List of domains to block fetching from
-     */
+    /** List of domains to block fetching from */
     @JsonProperty("blocked_domains") val blockedDomains: List<String>? = null,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: CacheControlEphemeral? = null,
-    /**
-     * Citations configuration for fetched documents. Citations are disabled by default.
-     */
+    /** Citations configuration for fetched documents. Citations are disabled by default. */
     val citations: RequestCitationsConfig? = null,
     /**
-     * If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
-     * tool search.
+     * If true, tool will not be included in initial system prompt. Only loaded when returned via
+     * tool_reference from tool search.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Maximum number of tokens used by including web page text content in the context. The limit is approximate and
-     * does not apply to binary content such as PDFs.
+     * Maximum number of tokens used by including web page text content in the context. The limit is
+     * approximate and does not apply to binary content such as PDFs.
      */
     @JsonProperty("max_content_tokens") val maxContentTokens: Long? = null,
-    /**
-     * Maximum number of times the tool can be used in the API request.
-     */
+    /** Maximum number of times the tool can be used in the API request. */
     @JsonProperty("max_uses") val maxUses: Long? = null,
-    /**
-     * When true, guarantees schema validation on tool names and inputs
-     */
+    /** When true, guarantees schema validation on tool names and inputs */
     val strict: Boolean? = null,
-    /** The fields to send as null, such as `WebFetchTool20250910::allowedDomains`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<WebFetchTool20250910, Any?>> = emptySet()
-) : SdkResource(),
-CountMessageTokensParamsToolsItem,
-CreateMessageParamsToolsItem,
-CreateMessageParamsWithoutStreamToolsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `WebFetchTool20250910::allowedDomains`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<WebFetchTool20250910, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    CountMessageTokensParamsToolsItem,
+    CreateMessageParamsToolsItem,
+    CreateMessageParamsWithoutStreamToolsItem {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
- */
-enum class WebFetchTool20250910NameEnum(@com.fasterxml.jackson.annotation.JsonValue val value: String) {
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+enum class WebFetchTool20250910NameEnum(
+    @com.fasterxml.jackson.annotation.JsonValue val value: String
+) {
     WEB_FETCH("web_fetch");
 
     override fun toString() = value
@@ -287,12 +290,15 @@ enum class WebFetchTool20250910NameEnum(@com.fasterxml.jackson.annotation.JsonVa
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-enum class WebFetchTool20250910TypeEnum(@com.fasterxml.jackson.annotation.JsonValue val value: String) {
+enum class WebFetchTool20250910TypeEnum(
+    @com.fasterxml.jackson.annotation.JsonValue val value: String
+) {
     WEB_FETCH_20250910("web_fetch_20250910");
 
     override fun toString() = value
@@ -300,12 +306,14 @@ enum class WebFetchTool20250910TypeEnum(@com.fasterxml.jackson.annotation.JsonVa
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class WebFetchTool20260209(
     /**
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
@@ -313,55 +321,45 @@ data class WebFetchTool20260209(
     val name: WebFetchTool20260209NameEnum,
     val type: WebFetchTool20260209TypeEnum,
     @JsonProperty("allowed_callers") val allowedCallers: List<AllowedCaller>? = null,
-    /**
-     * List of domains to allow fetching from
-     */
+    /** List of domains to allow fetching from */
     @JsonProperty("allowed_domains") val allowedDomains: List<String>? = null,
-    /**
-     * List of domains to block fetching from
-     */
+    /** List of domains to block fetching from */
     @JsonProperty("blocked_domains") val blockedDomains: List<String>? = null,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: CacheControlEphemeral? = null,
-    /**
-     * Citations configuration for fetched documents. Citations are disabled by default.
-     */
+    /** Citations configuration for fetched documents. Citations are disabled by default. */
     val citations: RequestCitationsConfig? = null,
     /**
-     * If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
-     * tool search.
+     * If true, tool will not be included in initial system prompt. Only loaded when returned via
+     * tool_reference from tool search.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Maximum number of tokens used by including web page text content in the context. The limit is approximate and
-     * does not apply to binary content such as PDFs.
+     * Maximum number of tokens used by including web page text content in the context. The limit is
+     * approximate and does not apply to binary content such as PDFs.
      */
     @JsonProperty("max_content_tokens") val maxContentTokens: Long? = null,
-    /**
-     * Maximum number of times the tool can be used in the API request.
-     */
+    /** Maximum number of times the tool can be used in the API request. */
     @JsonProperty("max_uses") val maxUses: Long? = null,
-    /**
-     * When true, guarantees schema validation on tool names and inputs
-     */
+    /** When true, guarantees schema validation on tool names and inputs */
     val strict: Boolean? = null,
-    /** The fields to send as null, such as `WebFetchTool20260209::allowedDomains`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<WebFetchTool20260209, Any?>> = emptySet()
-) : SdkResource(),
-CountMessageTokensParamsToolsItem,
-CreateMessageParamsToolsItem,
-CreateMessageParamsWithoutStreamToolsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `WebFetchTool20260209::allowedDomains`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<WebFetchTool20260209, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    CountMessageTokensParamsToolsItem,
+    CreateMessageParamsToolsItem,
+    CreateMessageParamsWithoutStreamToolsItem {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
- */
-enum class WebFetchTool20260209NameEnum(@com.fasterxml.jackson.annotation.JsonValue val value: String) {
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+enum class WebFetchTool20260209NameEnum(
+    @com.fasterxml.jackson.annotation.JsonValue val value: String
+) {
     WEB_FETCH("web_fetch");
 
     override fun toString() = value
@@ -369,12 +367,15 @@ enum class WebFetchTool20260209NameEnum(@com.fasterxml.jackson.annotation.JsonVa
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-enum class WebFetchTool20260209TypeEnum(@com.fasterxml.jackson.annotation.JsonValue val value: String) {
+enum class WebFetchTool20260209TypeEnum(
+    @com.fasterxml.jackson.annotation.JsonValue val value: String
+) {
     WEB_FETCH_20260209("web_fetch_20260209");
 
     override fun toString() = value
@@ -382,15 +383,15 @@ enum class WebFetchTool20260209TypeEnum(@com.fasterxml.jackson.annotation.JsonVa
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Web fetch tool with use_cache parameter for bypassing cached content.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Web fetch tool with use_cache parameter for bypassing cached content. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class WebFetchTool20260309(
     /**
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
@@ -398,60 +399,51 @@ data class WebFetchTool20260309(
     val name: WebFetchTool20260309NameEnum,
     val type: WebFetchTool20260309TypeEnum,
     @JsonProperty("allowed_callers") val allowedCallers: List<AllowedCaller>? = null,
-    /**
-     * List of domains to allow fetching from
-     */
+    /** List of domains to allow fetching from */
     @JsonProperty("allowed_domains") val allowedDomains: List<String>? = null,
-    /**
-     * List of domains to block fetching from
-     */
+    /** List of domains to block fetching from */
     @JsonProperty("blocked_domains") val blockedDomains: List<String>? = null,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: CacheControlEphemeral? = null,
-    /**
-     * Citations configuration for fetched documents. Citations are disabled by default.
-     */
+    /** Citations configuration for fetched documents. Citations are disabled by default. */
     val citations: RequestCitationsConfig? = null,
     /**
-     * If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
-     * tool search.
+     * If true, tool will not be included in initial system prompt. Only loaded when returned via
+     * tool_reference from tool search.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Maximum number of tokens used by including web page text content in the context. The limit is approximate and
-     * does not apply to binary content such as PDFs.
+     * Maximum number of tokens used by including web page text content in the context. The limit is
+     * approximate and does not apply to binary content such as PDFs.
      */
     @JsonProperty("max_content_tokens") val maxContentTokens: Long? = null,
-    /**
-     * Maximum number of times the tool can be used in the API request.
-     */
+    /** Maximum number of times the tool can be used in the API request. */
     @JsonProperty("max_uses") val maxUses: Long? = null,
-    /**
-     * When true, guarantees schema validation on tool names and inputs
-     */
+    /** When true, guarantees schema validation on tool names and inputs */
     val strict: Boolean? = null,
     /**
-     * Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only set to false when
-     * the user explicitly requests fresh content or when fetching rapidly-changing sources.
+     * Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only
+     * set to false when the user explicitly requests fresh content or when fetching
+     * rapidly-changing sources.
      */
     @JsonProperty("use_cache") val useCache: Boolean? = null,
-    /** The fields to send as null, such as `WebFetchTool20260309::allowedDomains`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<WebFetchTool20260309, Any?>> = emptySet()
-) : SdkResource(),
-CountMessageTokensParamsToolsItem,
-CreateMessageParamsToolsItem,
-CreateMessageParamsWithoutStreamToolsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `WebFetchTool20260309::allowedDomains`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<WebFetchTool20260309, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    CountMessageTokensParamsToolsItem,
+    CreateMessageParamsToolsItem,
+    CreateMessageParamsWithoutStreamToolsItem {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
- */
-enum class WebFetchTool20260309NameEnum(@com.fasterxml.jackson.annotation.JsonValue val value: String) {
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+enum class WebFetchTool20260309NameEnum(
+    @com.fasterxml.jackson.annotation.JsonValue val value: String
+) {
     WEB_FETCH("web_fetch");
 
     override fun toString() = value
@@ -459,12 +451,15 @@ enum class WebFetchTool20260309NameEnum(@com.fasterxml.jackson.annotation.JsonVa
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-enum class WebFetchTool20260309TypeEnum(@com.fasterxml.jackson.annotation.JsonValue val value: String) {
+enum class WebFetchTool20260309TypeEnum(
+    @com.fasterxml.jackson.annotation.JsonValue val value: String
+) {
     WEB_FETCH_20260309("web_fetch_20260309");
 
     override fun toString() = value
@@ -472,12 +467,14 @@ enum class WebFetchTool20260309TypeEnum(@com.fasterxml.jackson.annotation.JsonVa
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class WebFetchTool20260318(
     /**
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
@@ -485,67 +482,60 @@ data class WebFetchTool20260318(
     val name: WebFetchTool20260318NameEnum,
     val type: WebFetchTool20260318TypeEnum,
     @JsonProperty("allowed_callers") val allowedCallers: List<AllowedCaller>? = null,
-    /**
-     * List of domains to allow fetching from
-     */
+    /** List of domains to allow fetching from */
     @JsonProperty("allowed_domains") val allowedDomains: List<String>? = null,
-    /**
-     * List of domains to block fetching from
-     */
+    /** List of domains to block fetching from */
     @JsonProperty("blocked_domains") val blockedDomains: List<String>? = null,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: CacheControlEphemeral? = null,
-    /**
-     * Citations configuration for fetched documents. Citations are disabled by default.
-     */
+    /** Citations configuration for fetched documents. Citations are disabled by default. */
     val citations: RequestCitationsConfig? = null,
     /**
-     * If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
-     * tool search.
+     * If true, tool will not be included in initial system prompt. Only loaded when returned via
+     * tool_reference from tool search.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Maximum number of tokens used by including web page text content in the context. The limit is approximate and
-     * does not apply to binary content such as PDFs.
+     * Maximum number of tokens used by including web page text content in the context. The limit is
+     * approximate and does not apply to binary content such as PDFs.
      */
     @JsonProperty("max_content_tokens") val maxContentTokens: Long? = null,
-    /**
-     * Maximum number of times the tool can be used in the API request.
-     */
+    /** Maximum number of times the tool can be used in the API request. */
     @JsonProperty("max_uses") val maxUses: Long? = null,
     /**
-     * How this tool's result blocks appear in the API response when the result was consumed by a completed
-     * code_execution call in the same turn. 'full' returns the complete content (default). 'excluded' drops the nested
-     * server_tool_use and result block pair entirely. Results from direct calls, or from code_execution calls that
-     * paused before completing, are always returned in full so they can be sent back on the next turn.
+     * How this tool's result blocks appear in the API response when the result was consumed by a
+     * completed code_execution call in the same turn. 'full' returns the complete content
+     * (default). 'excluded' drops the nested server_tool_use and result block pair entirely.
+     * Results from direct calls, or from code_execution calls that paused before completing, are
+     * always returned in full so they can be sent back on the next turn.
      */
-    @JsonProperty("response_inclusion") val responseInclusion: WebFetchTool20260318ResponseInclusionEnum? = null,
-    /**
-     * When true, guarantees schema validation on tool names and inputs
-     */
+    @JsonProperty("response_inclusion")
+    val responseInclusion: WebFetchTool20260318ResponseInclusionEnum? = null,
+    /** When true, guarantees schema validation on tool names and inputs */
     val strict: Boolean? = null,
     /**
-     * Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only set to false when
-     * the user explicitly requests fresh content or when fetching rapidly-changing sources.
+     * Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only
+     * set to false when the user explicitly requests fresh content or when fetching
+     * rapidly-changing sources.
      */
     @JsonProperty("use_cache") val useCache: Boolean? = null,
-    /** The fields to send as null, such as `WebFetchTool20260318::allowedDomains`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<WebFetchTool20260318, Any?>> = emptySet()
-) : SdkResource(),
-CountMessageTokensParamsToolsItem,
-CreateMessageParamsToolsItem,
-CreateMessageParamsWithoutStreamToolsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `WebFetchTool20260318::allowedDomains`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<WebFetchTool20260318, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    CountMessageTokensParamsToolsItem,
+    CreateMessageParamsToolsItem,
+    CreateMessageParamsWithoutStreamToolsItem {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
- */
-enum class WebFetchTool20260318NameEnum(@com.fasterxml.jackson.annotation.JsonValue val value: String) {
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+enum class WebFetchTool20260318NameEnum(
+    @com.fasterxml.jackson.annotation.JsonValue val value: String
+) {
     WEB_FETCH("web_fetch");
 
     override fun toString() = value
@@ -553,12 +543,15 @@ enum class WebFetchTool20260318NameEnum(@com.fasterxml.jackson.annotation.JsonVa
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-enum class WebFetchTool20260318TypeEnum(@com.fasterxml.jackson.annotation.JsonValue val value: String) {
+enum class WebFetchTool20260318TypeEnum(
+    @com.fasterxml.jackson.annotation.JsonValue val value: String
+) {
     WEB_FETCH_20260318("web_fetch_20260318");
 
     override fun toString() = value
@@ -566,23 +559,26 @@ enum class WebFetchTool20260318TypeEnum(@com.fasterxml.jackson.annotation.JsonVa
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * How this tool's result blocks appear in the API response when the result was consumed by a completed code_execution
- * call in the same turn. 'full' returns the complete content (default). 'excluded' drops the nested server_tool_use and
- * result block pair entirely. Results from direct calls, or from code_execution calls that paused before completing,
- * are always returned in full so they can be sent back on the next turn.
+ * How this tool's result blocks appear in the API response when the result was consumed by a
+ * completed code_execution call in the same turn. 'full' returns the complete content (default).
+ * 'excluded' drops the nested server_tool_use and result block pair entirely. Results from direct
+ * calls, or from code_execution calls that paused before completing, are always returned in full so
+ * they can be sent back on the next turn.
  */
-class WebFetchTool20260318ResponseInclusionEnum private constructor(
-    @get:com.fasterxml.jackson.annotation.JsonValue val value: String,
-) {
+class WebFetchTool20260318ResponseInclusionEnum
+private constructor(@get:com.fasterxml.jackson.annotation.JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WebFetchTool20260318ResponseInclusionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -591,11 +587,13 @@ class WebFetchTool20260318ResponseInclusionEnum private constructor(
         @JvmField val EXCLUDED = WebFetchTool20260318ResponseInclusionEnum("excluded")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WebFetchTool20260318ResponseInclusionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WebFetchTool20260318ResponseInclusionEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class WebSearchTool20250305(
     /**
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
@@ -604,49 +602,45 @@ data class WebSearchTool20250305(
     val type: WebSearchTool20250305TypeEnum,
     @JsonProperty("allowed_callers") val allowedCallers: List<AllowedCaller>? = null,
     /**
-     * If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`.
+     * If provided, only these domains will be included in results. Cannot be used alongside
+     * `blocked_domains`.
      */
     @JsonProperty("allowed_domains") val allowedDomains: List<String>? = null,
     /**
-     * If provided, these domains will never appear in results. Cannot be used alongside `allowed_domains`.
+     * If provided, these domains will never appear in results. Cannot be used alongside
+     * `allowed_domains`.
      */
     @JsonProperty("blocked_domains") val blockedDomains: List<String>? = null,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: CacheControlEphemeral? = null,
     /**
-     * If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
-     * tool search.
+     * If true, tool will not be included in initial system prompt. Only loaded when returned via
+     * tool_reference from tool search.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
-    /**
-     * Maximum number of times the tool can be used in the API request.
-     */
+    /** Maximum number of times the tool can be used in the API request. */
     @JsonProperty("max_uses") val maxUses: Long? = null,
-    /**
-     * When true, guarantees schema validation on tool names and inputs
-     */
+    /** When true, guarantees schema validation on tool names and inputs */
     val strict: Boolean? = null,
-    /**
-     * Parameters for the user's location. Used to provide more relevant search results.
-     */
+    /** Parameters for the user's location. Used to provide more relevant search results. */
     @JsonProperty("user_location") val userLocation: UserLocation? = null,
-    /** The fields to send as null, such as `WebSearchTool20250305::allowedDomains`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<WebSearchTool20250305, Any?>> = emptySet()
-) : SdkResource(),
-CountMessageTokensParamsToolsItem,
-CreateMessageParamsToolsItem,
-CreateMessageParamsWithoutStreamToolsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `WebSearchTool20250305::allowedDomains`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<WebSearchTool20250305, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    CountMessageTokensParamsToolsItem,
+    CreateMessageParamsToolsItem,
+    CreateMessageParamsWithoutStreamToolsItem {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
- */
-enum class WebSearchTool20250305NameEnum(@com.fasterxml.jackson.annotation.JsonValue val value: String) {
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+enum class WebSearchTool20250305NameEnum(
+    @com.fasterxml.jackson.annotation.JsonValue val value: String
+) {
     WEB_SEARCH("web_search");
 
     override fun toString() = value
@@ -654,12 +648,15 @@ enum class WebSearchTool20250305NameEnum(@com.fasterxml.jackson.annotation.JsonV
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-enum class WebSearchTool20250305TypeEnum(@com.fasterxml.jackson.annotation.JsonValue val value: String) {
+enum class WebSearchTool20250305TypeEnum(
+    @com.fasterxml.jackson.annotation.JsonValue val value: String
+) {
     WEB_SEARCH_20250305("web_search_20250305");
 
     override fun toString() = value
@@ -667,7 +664,8 @@ enum class WebSearchTool20250305TypeEnum(@com.fasterxml.jackson.annotation.JsonV
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

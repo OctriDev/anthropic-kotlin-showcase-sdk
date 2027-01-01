@@ -13,11 +13,12 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.anthropic.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class Base64PDFSource(
     val data: ByteArray,
     @JsonProperty("media_type") val mediaType: Base64PDFSourceMediaTypeEnum,
-    val type: Base64PDFSourceTypeEnum
+    val type: Base64PDFSourceTypeEnum,
 ) : SdkResource(), ResponseDocumentBlockSource, RequestDocumentBlockSource
 
 enum class Base64PDFSourceMediaTypeEnum(@JsonValue val value: String) {
@@ -28,8 +29,9 @@ enum class Base64PDFSourceMediaTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -41,15 +43,17 @@ enum class Base64PDFSourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ContentBlockSource(
     val content: ContentBlockSourceContent,
-    val type: ContentBlockSourceTypeEnum
+    val type: ContentBlockSourceTypeEnum,
 ) : SdkResource(), RequestDocumentBlockSource
 
 enum class ContentBlockSourceTypeEnum(@JsonValue val value: String) {
@@ -60,15 +64,17 @@ enum class ContentBlockSourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class FileDocumentSource(
     @JsonProperty("file_id") val fileId: String,
-    val type: FileDocumentSourceTypeEnum
+    val type: FileDocumentSourceTypeEnum,
 ) : SdkResource(), RequestDocumentBlockSource
 
 enum class FileDocumentSourceTypeEnum(@JsonValue val value: String) {
@@ -79,16 +85,18 @@ enum class FileDocumentSourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class PlainTextSource(
     val data: String,
     @JsonProperty("media_type") val mediaType: PlainTextSourceMediaTypeEnum,
-    val type: PlainTextSourceTypeEnum
+    val type: PlainTextSourceTypeEnum,
 ) : SdkResource(), ResponseDocumentBlockSource, RequestDocumentBlockSource
 
 enum class PlainTextSourceMediaTypeEnum(@JsonValue val value: String) {
@@ -99,8 +107,9 @@ enum class PlainTextSourceMediaTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -112,8 +121,9 @@ enum class PlainTextSourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -121,30 +131,35 @@ enum class PlainTextSourceTypeEnum(@JsonValue val value: String) {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = RequestDocumentBlockSource.Unknown::class
+    defaultImpl = RequestDocumentBlockSource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = Base64PDFSource::class, name = "base64"),
     JsonSubTypes.Type(value = PlainTextSource::class, name = "text"),
     JsonSubTypes.Type(value = ContentBlockSource::class, name = "content"),
     JsonSubTypes.Type(value = URLPDFSource::class, name = "url"),
-    JsonSubTypes.Type(value = FileDocumentSource::class, name = "file")
+    JsonSubTypes.Type(value = FileDocumentSource::class, name = "file"),
 )
 sealed interface RequestDocumentBlockSource {
-    /** A [RequestDocumentBlockSource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : RequestDocumentBlockSource {
+    /**
+     * A [RequestDocumentBlockSource] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : RequestDocumentBlockSource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class URLPDFSource(
     val type: URLPDFSourceTypeEnum,
-    val url: String
+    val url: String,
 ) : SdkResource(), RequestDocumentBlockSource
 
 enum class URLPDFSourceTypeEnum(@JsonValue val value: String) {
@@ -155,7 +170,8 @@ enum class URLPDFSourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -25,31 +25,29 @@ import dev.octri.showcase.anthropic.sdkPages
 object BetaAgents {
 
     /**
-     * Creates an agent with a name, model, and optional configuration for its instructions, tools, skills, and
-     * connected MCP servers. Supply `name` and `model` at minimum; configure `tools` and `mcp_servers` together when
-     * connecting an MCP server.
+     * Creates an agent with a name, model, and optional configuration for its instructions, tools,
+     * skills, and connected MCP servers. Supply `name` and `model` at minimum; configure `tools`
+     * and `mcp_servers` together when connecting an MCP server.
      *
      * @param name Human-readable name for the agent.
-     * @param model Model identifier. Accepts the model string, e.g. `claude-opus-5`,
-     *   or a `model_config` object for additional configuration control
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param model Model identifier. Accepts the model string, e.g. `claude-opus-5`, or a
+     *   `model_config` object for additional configuration control
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      * @param description Description of what the agent does.
      * @param system System prompt for the agent.
-     * @param tools Tool configurations available to the agent. Maximum of 128 tools
-     *   across all toolsets allowed.
-     * @param mcpServers MCP servers this agent connects to. Maximum 20. Names must
-     *   be unique within the array. Every server must be referenced by an
-     *   `mcp_toolset` in `tools`; unreferenced servers are rejected. See the MCP
-     *   connector guide.
+     * @param tools Tool configurations available to the agent. Maximum of 128 tools across all
+     *   toolsets allowed.
+     * @param mcpServers MCP servers this agent connects to. Maximum 20. Names must be unique within
+     *   the array. Every server must be referenced by an `mcp_toolset` in `tools`; unreferenced
+     *   servers are rejected. See the MCP connector guide.
      * @param skills Skills available to the agent.
-     * @param metadata Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64
-     *   chars, values up to 512 chars.
-     * @param multiagent Multiagent orchestration configuration. Currently supports
-     *   the `coordinator` topology with a roster of 1-20 agents.
+     * @param metadata Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values
+     *   up to 512 chars.
+     * @param multiagent Multiagent orchestration configuration. Currently supports the
+     *   `coordinator` topology with a roster of 1-20 agents.
      */
     fun createBetaAgents(
         clientConfig: ClientConfig,
@@ -64,26 +62,30 @@ object BetaAgents {
         skills: List<BetaManagedAgentsSkillParams>? = null,
         metadata: Map<String, String>? = null,
         multiagent: BetaManagedAgentsMultiagentParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsAgent {
         return createBetaAgentsWithRawResponse(
-            clientConfig,
-            name,
-            model,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            description,
-            system,
-            tools,
-            mcpServers,
-            skills,
-            metadata,
-            multiagent,
-            options
-        ).data
+                clientConfig,
+                name,
+                model,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                description,
+                system,
+                tools,
+                mcpServers,
+                skills,
+                metadata,
+                multiagent,
+                options,
+            )
+            .data
     }
 
-    /** [createBetaAgents], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createBetaAgents], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun createBetaAgentsWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -97,7 +99,7 @@ object BetaAgents {
         skills: List<BetaManagedAgentsSkillParams>? = null,
         metadata: Map<String, String>? = null,
         multiagent: BetaManagedAgentsMultiagentParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaManagedAgentsAgent> {
         Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 256))
 
@@ -106,58 +108,62 @@ object BetaAgents {
                 "POST",
                 "/v1/agents?beta=true",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "model" to model,
-                    "description" to SdkClient.omitIfNull(description),
-                    "system" to SdkClient.omitIfNull(system),
-                    "tools" to SdkClient.omitIfNull(tools),
-                    "mcp_servers" to SdkClient.omitIfNull(mcpServers),
-                    "skills" to SdkClient.omitIfNull(skills),
-                    "metadata" to SdkClient.omitIfNull(metadata),
-                    "multiagent" to SdkClient.omitIfNull(multiagent)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "model" to model,
+                        "description" to SdkClient.omitIfNull(description),
+                        "system" to SdkClient.omitIfNull(system),
+                        "tools" to SdkClient.omitIfNull(tools),
+                        "mcp_servers" to SdkClient.omitIfNull(mcpServers),
+                        "skills" to SdkClient.omitIfNull(skills),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                        "multiagent" to SdkClient.omitIfNull(multiagent),
+                    ),
                 operationId = "createBetaAgents",
-                extraHeaders = SdkClient.headers(
-                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-                ),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists agents in the selected Workspace, with optional filters for creation time and archived status. Use `page`
-     * to continue from a previous response and `limit` to set the page size; archived agents are excluded by default.
+     * Lists agents in the selected Workspace, with optional filters for creation time and archived
+     * status. Use `page` to continue from a previous response and `limit` to set the page size;
+     * archived agents are excluded by default.
      *
      * @param limit Maximum results per page. Default 20, maximum 100.
      * @param page Opaque pagination cursor from a previous response.
      * @param createdAtGte Return agents created at or after this time (inclusive).
      * @param createdAtLte Return agents created at or before this time (inclusive).
      * @param includeArchived Include archived agents in results. Defaults to false.
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun listBetaAgents(
         clientConfig: ClientConfig,
@@ -168,22 +174,26 @@ object BetaAgents {
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsListAgents {
         return listBetaAgentsWithRawResponse(
-            clientConfig,
-            limit,
-            page,
-            createdAtGte,
-            createdAtLte,
-            includeArchived,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                limit,
+                page,
+                createdAtGte,
+                createdAtLte,
+                includeArchived,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
-    /** [listBetaAgents], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listBetaAgents], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun listBetaAgentsWithRawResponse(
         clientConfig: ClientConfig,
         limit: Int? = null,
@@ -193,7 +203,7 @@ object BetaAgents {
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaManagedAgentsListAgents> {
         if (createdAtGte != null) {
             Validation.validateDateTime("created_at[gte]", createdAtGte)
@@ -208,54 +218,60 @@ object BetaAgents {
                 "GET",
                 "/v1/agents?beta=true",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "page" to SdkClient.queryValue(page),
-                    "created_at[gte]" to
-                            SdkClient.queryValue(createdAtGte, format = "date-time"), "created_at[lte]" to
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                        "created_at[gte]" to
+                            SdkClient.queryValue(createdAtGte, format = "date-time"),
+                        "created_at[lte]" to
                             SdkClient.queryValue(createdAtLte, format = "date-time"),
-                            "include_archived" to SdkClient.queryValue(includeArchived)),
+                        "include_archived" to SdkClient.queryValue(includeArchived),
+                    ),
                 operationId = "listBetaAgents",
-                extraHeaders = SdkClient.headers(
-                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-                ),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists agents in the selected Workspace, with optional filters for creation time and archived status. Use `page`
-     * to continue from a previous response and `limit` to set the page size; archived agents are excluded by default.
+     * Lists agents in the selected Workspace, with optional filters for creation time and archived
+     * status. Use `page` to continue from a previous response and `limit` to set the page size;
+     * archived agents are excluded by default.
      *
      * @param limit Maximum results per page. Default 20, maximum 100.
      * @param page Opaque pagination cursor from a previous response.
      * @param createdAtGte Return agents created at or after this time (inclusive).
      * @param createdAtLte Return agents created at or before this time (inclusive).
      * @param includeArchived Include archived agents in results. Defaults to false.
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun listBetaAgentsPaginated(
         clientConfig: ClientConfig,
@@ -266,7 +282,7 @@ object BetaAgents {
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaManagedAgentsAgent> =
         sdkItems(
             listBetaAgentsPages(
@@ -278,7 +294,7 @@ object BetaAgents {
                 includeArchived,
                 anthropicBeta,
                 anthropicWorkspaceId,
-                options
+                options,
             )
         )
 
@@ -292,37 +308,39 @@ object BetaAgents {
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
-    ): Sequence<SdkPage<BetaManagedAgentsListAgents, BetaManagedAgentsAgent>> = sdkPages(page) { position ->
-        val answer = listBetaAgents(
-            clientConfig,
-            limit,
-            position,
-            createdAtGte,
-            createdAtLte,
-            includeArchived,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPage?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Sequence<SdkPage<BetaManagedAgentsListAgents, BetaManagedAgentsAgent>> =
+        sdkPages(page) { position ->
+            val answer =
+                listBetaAgents(
+                    clientConfig,
+                    limit,
+                    position,
+                    createdAtGte,
+                    createdAtLte,
+                    includeArchived,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPage?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves an agent by its identifier, with the option to retrieve a specific version. Omit `version` to retrieve
-     * the most recent version; provide a value of at least 1 to select a version.
+     * Retrieves an agent by its identifier, with the option to retrieve a specific version. Omit
+     * `version` to retrieve the most recent version; provide a value of at least 1 to select a
+     * version.
      *
      * @param agentId Path parameter agent_id
-     * @param version Agent version. Omit for the most recent version. Must be at
-     *   least 1 if specified.
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param version Agent version. Omit for the most recent version. Must be at least 1 if
+     *   specified.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun retrieveBetaAgents(
         clientConfig: ClientConfig,
@@ -330,26 +348,30 @@ object BetaAgents {
         version: Int? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsAgent {
         return retrieveBetaAgentsWithRawResponse(
-            clientConfig,
-            agentId,
-            version,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                agentId,
+                version,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
-    /** [retrieveBetaAgents], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveBetaAgents], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun retrieveBetaAgentsWithRawResponse(
         clientConfig: ClientConfig,
         agentId: String,
         version: Int? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaManagedAgentsAgent> {
         return SdkClient.request<BetaManagedAgentsAgent>(
             SdkClient.RequestSpec(
@@ -358,70 +380,67 @@ object BetaAgents {
                 config = clientConfig,
                 query = mapOf("version" to SdkClient.queryValue(version)),
                 operationId = "retrieveBetaAgents",
-                extraHeaders = SdkClient.headers(
-                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-                ),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Updates an agent by replacing only the configuration fields you include in the request. Omitted fields retain
-     * their current values; use an empty value or `null` to clear fields where supported, and send the current
-     * `version` to guard against concurrent changes.
+     * Updates an agent by replacing only the configuration fields you include in the request.
+     * Omitted fields retain their current values; use an empty value or `null` to clear fields
+     * where supported, and send the current `version` to guard against concurrent changes.
      *
      * @param agentId Path parameter agent_id
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
-     * @param version The agent's current version, used to prevent concurrent
-     *   overwrites. Obtain this value from a create or retrieve response. Must be at
-     *   least 1 if specified. When supplied, the request fails if it does not match
-     *   the server's current version; omit to apply the update unconditionally.
-     * @param name Human-readable name. Must be non-empty. Omit to preserve. Cannot
-     *   be cleared.
-     * @param description Description. Omit to preserve; send empty string or null to
-     *   clear.
-     * @param model Model identifier. Accepts the model string, e.g. `claude-opus-5`,
-     *   or a `model_config` object for additional configuration control. Omit to
-     *   preserve. Cannot be cleared.
-     * @param system System prompt. Omit to preserve; send empty string or null to
-     *   clear.
-     * @param tools Tool configurations available to the agent. Full replacement.
-     *   Omit to preserve; send empty array or null to clear. Maximum of 128 tools
-     *   across all toolsets allowed.
-     * @param mcpServers MCP servers. Full replacement. Omit to preserve; send empty
-     *   array or `null` to clear. Names must be unique. Maximum 20. Every server must
-     *   be referenced by an `mcp_toolset` in the agent's resulting `tools`;
-     *   unreferenced servers are rejected. See the MCP connector guide.
-     * @param skills Skills. Full replacement. Omit to preserve; send empty array or
-     *   null to clear.
-     * @param metadata Metadata patch. Set a key to a string to upsert it, or to null
-     *   to delete it. Omit the field to preserve. The stored bag is limited to 16 keys
-     *   (up to 64 chars each) with values up to 512 chars.
-     * @param multiagent Multiagent orchestration configuration. Full replacement.
-     *   Omit to preserve; send null to clear.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
+     * @param version The agent's current version, used to prevent concurrent overwrites. Obtain
+     *   this value from a create or retrieve response. Must be at least 1 if specified. When
+     *   supplied, the request fails if it does not match the server's current version; omit to
+     *   apply the update unconditionally.
+     * @param name Human-readable name. Must be non-empty. Omit to preserve. Cannot be cleared.
+     * @param description Description. Omit to preserve; send empty string or null to clear.
+     * @param model Model identifier. Accepts the model string, e.g. `claude-opus-5`, or a
+     *   `model_config` object for additional configuration control. Omit to preserve. Cannot be
+     *   cleared.
+     * @param system System prompt. Omit to preserve; send empty string or null to clear.
+     * @param tools Tool configurations available to the agent. Full replacement. Omit to preserve;
+     *   send empty array or null to clear. Maximum of 128 tools across all toolsets allowed.
+     * @param mcpServers MCP servers. Full replacement. Omit to preserve; send empty array or `null`
+     *   to clear. Names must be unique. Maximum 20. Every server must be referenced by an
+     *   `mcp_toolset` in the agent's resulting `tools`; unreferenced servers are rejected. See the
+     *   MCP connector guide.
+     * @param skills Skills. Full replacement. Omit to preserve; send empty array or null to clear.
+     * @param metadata Metadata patch. Set a key to a string to upsert it, or to null to delete it.
+     *   Omit the field to preserve. The stored bag is limited to 16 keys (up to 64 chars each) with
+     *   values up to 512 chars.
+     * @param multiagent Multiagent orchestration configuration. Full replacement. Omit to preserve;
+     *   send null to clear.
      */
     fun updateBetaAgents(
         clientConfig: ClientConfig,
@@ -438,28 +457,32 @@ object BetaAgents {
         skills: List<BetaManagedAgentsSkillParams>? = null,
         metadata: Map<String, String?>? = null,
         multiagent: BetaManagedAgentsMultiagentParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsAgent {
         return updateBetaAgentsWithRawResponse(
-            clientConfig,
-            agentId,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            version,
-            name,
-            description,
-            model,
-            system,
-            tools,
-            mcpServers,
-            skills,
-            metadata,
-            multiagent,
-            options
-        ).data
+                clientConfig,
+                agentId,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                version,
+                name,
+                description,
+                model,
+                system,
+                tools,
+                mcpServers,
+                skills,
+                metadata,
+                multiagent,
+                options,
+            )
+            .data
     }
 
-    /** [updateBetaAgents], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateBetaAgents], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun updateBetaAgentsWithRawResponse(
         clientConfig: ClientConfig,
         agentId: String,
@@ -475,7 +498,7 @@ object BetaAgents {
         skills: List<BetaManagedAgentsSkillParams>? = null,
         metadata: Map<String, String?>? = null,
         multiagent: BetaManagedAgentsMultiagentParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaManagedAgentsAgent> {
         if (name != null) {
             Validation.validateLength("name", name, Validation.LengthOpts(max = 256))
@@ -486,79 +509,87 @@ object BetaAgents {
                 "POST",
                 "/v1/agents/${SdkClient.encodePathSegment(agentId, name = "agent_id")}?beta=true",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "version" to SdkClient.omitIfNull(version),
-                    "name" to SdkClient.omitIfNull(name),
-                    "description" to SdkClient.omitIfNull(description),
-                    "model" to SdkClient.omitIfNull(model),
-                    "system" to SdkClient.omitIfNull(system),
-                    "tools" to SdkClient.omitIfNull(tools),
-                    "mcp_servers" to SdkClient.omitIfNull(mcpServers),
-                    "skills" to SdkClient.omitIfNull(skills),
-                    "metadata" to SdkClient.omitIfNull(metadata),
-                    "multiagent" to SdkClient.omitIfNull(multiagent)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "version" to SdkClient.omitIfNull(version),
+                        "name" to SdkClient.omitIfNull(name),
+                        "description" to SdkClient.omitIfNull(description),
+                        "model" to SdkClient.omitIfNull(model),
+                        "system" to SdkClient.omitIfNull(system),
+                        "tools" to SdkClient.omitIfNull(tools),
+                        "mcp_servers" to SdkClient.omitIfNull(mcpServers),
+                        "skills" to SdkClient.omitIfNull(skills),
+                        "metadata" to SdkClient.omitIfNull(metadata),
+                        "multiagent" to SdkClient.omitIfNull(multiagent),
+                    ),
                 operationId = "updateBetaAgents",
-                extraHeaders = SdkClient.headers(
-                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-                ),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Archives an agent so it is marked as archived rather than removed from the API. Use the agent identifier to
-     * select the agent; the response contains the agent record with its archived state.
+     * Archives an agent so it is marked as archived rather than removed from the API. Use the agent
+     * identifier to select the agent; the response contains the agent record with its archived
+     * state.
      *
      * @param agentId Path parameter agent_id
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun archiveBetaAgents(
         clientConfig: ClientConfig,
         agentId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsAgent {
         return archiveBetaAgentsWithRawResponse(
-            clientConfig,
-            agentId,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                agentId,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
-    /** [archiveBetaAgents], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [archiveBetaAgents], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun archiveBetaAgentsWithRawResponse(
         clientConfig: ClientConfig,
         agentId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaManagedAgentsAgent> {
         return SdkClient.request<BetaManagedAgentsAgent>(
             SdkClient.RequestSpec(
@@ -567,30 +598,32 @@ object BetaAgents {
                     "/archive?beta=true",
                 config = clientConfig,
                 operationId = "archiveBetaAgents",
-                extraHeaders = SdkClient.headers(
-                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-                ),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

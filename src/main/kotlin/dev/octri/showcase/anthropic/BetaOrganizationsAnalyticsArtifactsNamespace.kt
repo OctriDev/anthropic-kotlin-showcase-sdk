@@ -10,10 +10,11 @@ import java.time.LocalDate
 
 class BetaOrganizationsAnalyticsArtifactsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Get artifact-creation activity for a given day, broken out by MIME type. Returns the full (`artifact_type`,
-     * `is_shared`) cube for the organization; `next_page` is null except for grouped queries, which paginate. The cube
-     * can be broken out per product, per member, or per RBAC group via `group_by[]`, and scoped via `filter[]`.
-     * Requires an API key with the `read:analytics` scope.
+     * Get artifact-creation activity for a given day, broken out by MIME type. Returns the full
+     * (`artifact_type`, `is_shared`) cube for the organization; `next_page` is null except for
+     * grouped queries, which paginate. The cube can be broken out per product, per member, or per
+     * RBAC group via `group_by[]`, and scoped via `filter[]`. Requires an API key with the
+     * `read:analytics` scope.
      */
     fun list(
         date: LocalDate,
@@ -21,24 +22,27 @@ class BetaOrganizationsAnalyticsArtifactsNamespace(private val clientConfig: Cli
         page: String? = null,
         groupBy: List<ListBetaOrganizationsAnalyticsArtifactsGroupBy>? = null,
         filter: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaAnalyticsArtifactsResponse {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.BetaOrganizationsAnalyticsArtifacts.listBetaOrganizationsAnalyticsArtifacts(
-            clientConfig,
-            date,
-            limit,
-            page,
-            groupBy,
-            filter,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics
+            .BetaOrganizationsAnalyticsArtifacts
+            .listBetaOrganizationsAnalyticsArtifacts(
+                clientConfig,
+                date,
+                limit,
+                page,
+                groupBy,
+                filter,
+                options,
+            )
     }
 
     /**
-     * Get artifact-creation activity for a given day, broken out by MIME type. Returns the full (`artifact_type`,
-     * `is_shared`) cube for the organization; `next_page` is null except for grouped queries, which paginate. The cube
-     * can be broken out per product, per member, or per RBAC group via `group_by[]`, and scoped via `filter[]`.
-     * Requires an API key with the `read:analytics` scope.
+     * Get artifact-creation activity for a given day, broken out by MIME type. Returns the full
+     * (`artifact_type`, `is_shared`) cube for the organization; `next_page` is null except for
+     * grouped queries, which paginate. The cube can be broken out per product, per member, or per
+     * RBAC group via `group_by[]`, and scoped via `filter[]`. Requires an API key with the
+     * `read:analytics` scope.
      */
     fun listPaginated(
         date: LocalDate,
@@ -46,24 +50,27 @@ class BetaOrganizationsAnalyticsArtifactsNamespace(private val clientConfig: Cli
         page: String? = null,
         groupBy: List<ListBetaOrganizationsAnalyticsArtifactsGroupBy>? = null,
         filter: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaAnalyticsArtifactActivity> {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.BetaOrganizationsAnalyticsArtifacts.listBetaOrganizationsAnalyticsArtifactsPaginated(
-            clientConfig,
-            date,
-            limit,
-            page,
-            groupBy,
-            filter,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics
+            .BetaOrganizationsAnalyticsArtifacts
+            .listBetaOrganizationsAnalyticsArtifactsPaginated(
+                clientConfig,
+                date,
+                limit,
+                page,
+                groupBy,
+                filter,
+                options,
+            )
     }
 
     /**
-     * Get artifact-creation activity for a given day, broken out by MIME type. Returns the full (`artifact_type`,
-     * `is_shared`) cube for the organization; `next_page` is null except for grouped queries, which paginate. The cube
-     * can be broken out per product, per member, or per RBAC group via `group_by[]`, and scoped via `filter[]`.
-     * Requires an API key with the `read:analytics` scope.
+     * Get artifact-creation activity for a given day, broken out by MIME type. Returns the full
+     * (`artifact_type`, `is_shared`) cube for the organization; `next_page` is null except for
+     * grouped queries, which paginate. The cube can be broken out per product, per member, or per
+     * RBAC group via `group_by[]`, and scoped via `filter[]`. Requires an API key with the
+     * `read:analytics` scope.
      */
     fun listPages(
         date: LocalDate,
@@ -71,32 +78,38 @@ class BetaOrganizationsAnalyticsArtifactsNamespace(private val clientConfig: Cli
         page: String? = null,
         groupBy: List<ListBetaOrganizationsAnalyticsArtifactsGroupBy>? = null,
         filter: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<BetaAnalyticsArtifactsResponse, BetaAnalyticsArtifactActivity>> {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.BetaOrganizationsAnalyticsArtifacts.listBetaOrganizationsAnalyticsArtifactsPages(
-            clientConfig,
-            date,
-            limit,
-            page,
-            groupBy,
-            filter,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics
+            .BetaOrganizationsAnalyticsArtifacts
+            .listBetaOrganizationsAnalyticsArtifactsPages(
+                clientConfig,
+                date,
+                limit,
+                page,
+                groupBy,
+                filter,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
     /**
-     * The operations of [BetaOrganizationsAnalyticsArtifactsNamespace], returning the [SdkResponse] envelope around
-     * each result.
+     * The operations of [BetaOrganizationsAnalyticsArtifactsNamespace], returning the [SdkResponse]
+     * envelope around each result.
      */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Get artifact-creation activity for a given day, broken out by MIME type. Returns the full (`artifact_type`,
-         * `is_shared`) cube for the organization; `next_page` is null except for grouped queries, which paginate. The
-         * cube can be broken out per product, per member, or per RBAC group via `group_by[]`, and scoped via
-         * `filter[]`. Requires an API key with the `read:analytics` scope.
+         * Get artifact-creation activity for a given day, broken out by MIME type. Returns the full
+         * (`artifact_type`, `is_shared`) cube for the organization; `next_page` is null except for
+         * grouped queries, which paginate. The cube can be broken out per product, per member, or
+         * per RBAC group via `group_by[]`, and scoped via `filter[]`. Requires an API key with the
+         * `read:analytics` scope.
          */
         fun list(
             date: LocalDate,
@@ -104,18 +117,19 @@ class BetaOrganizationsAnalyticsArtifactsNamespace(private val clientConfig: Cli
             page: String? = null,
             groupBy: List<ListBetaOrganizationsAnalyticsArtifactsGroupBy>? = null,
             filter: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaAnalyticsArtifactsResponse> {
-            return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.BetaOrganizationsAnalyticsArtifacts.listBetaOrganizationsAnalyticsArtifactsWithRawResponse(
-                clientConfig,
-                date,
-                limit,
-                page,
-                groupBy,
-                filter,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.organizations.analytics
+                .BetaOrganizationsAnalyticsArtifacts
+                .listBetaOrganizationsAnalyticsArtifactsWithRawResponse(
+                    clientConfig,
+                    date,
+                    limit,
+                    page,
+                    groupBy,
+                    filter,
+                    options,
+                )
         }
-
     }
 }

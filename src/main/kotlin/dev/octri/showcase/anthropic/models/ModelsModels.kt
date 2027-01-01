@@ -10,161 +10,100 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Indicates whether a capability is supported.
- */
+/** Indicates whether a capability is supported. */
 data class CapabilitySupport(
-    /**
-     * Whether this capability is supported by the model.
-     */
+    /** Whether this capability is supported by the model. */
     val supported: Boolean
 ) : SdkResource()
 
-/**
- * Context management capability details.
- */
+/** Context management capability details. */
 data class ContextManagementCapability(
-    /**
-     * Whether the clear_thinking_20251015 strategy is supported.
-     */
-    @get:JsonInclude @JsonProperty("clear_thinking_20251015") val clearThinking20251015: CapabilitySupport?,
-    /**
-     * Whether the clear_tool_uses_20250919 strategy is supported.
-     */
-    @get:JsonInclude @JsonProperty("clear_tool_uses_20250919") val clearToolUses20250919: CapabilitySupport?,
-    /**
-     * Whether the compact_20260112 strategy is supported.
-     */
+    /** Whether the clear_thinking_20251015 strategy is supported. */
+    @get:JsonInclude
+    @JsonProperty("clear_thinking_20251015")
+    val clearThinking20251015: CapabilitySupport?,
+    /** Whether the clear_tool_uses_20250919 strategy is supported. */
+    @get:JsonInclude
+    @JsonProperty("clear_tool_uses_20250919")
+    val clearToolUses20250919: CapabilitySupport?,
+    /** Whether the compact_20260112 strategy is supported. */
     @get:JsonInclude @JsonProperty("compact_20260112") val compact20260112: CapabilitySupport?,
-    /**
-     * Whether this capability is supported by the model.
-     */
-    val supported: Boolean
+    /** Whether this capability is supported by the model. */
+    val supported: Boolean,
 ) : SdkResource()
 
-/**
- * Effort (reasoning_effort) capability details.
- */
+/** Effort (reasoning_effort) capability details. */
 data class EffortCapability(
-    /**
-     * Whether the model supports high effort level.
-     */
+    /** Whether the model supports high effort level. */
     val high: CapabilitySupport,
-    /**
-     * Whether the model supports low effort level.
-     */
+    /** Whether the model supports low effort level. */
     val low: CapabilitySupport,
-    /**
-     * Whether the model supports max effort level.
-     */
+    /** Whether the model supports max effort level. */
     val max: CapabilitySupport,
-    /**
-     * Whether the model supports medium effort level.
-     */
+    /** Whether the model supports medium effort level. */
     val medium: CapabilitySupport,
-    /**
-     * Whether this capability is supported by the model.
-     */
+    /** Whether this capability is supported by the model. */
     val supported: Boolean,
-    /**
-     * Whether the model supports xhigh effort level.
-     */
-    @get:JsonInclude val xhigh: CapabilitySupport?
+    /** Whether the model supports xhigh effort level. */
+    @get:JsonInclude val xhigh: CapabilitySupport?,
 ) : SdkResource()
 
 data class ListResponseModelInfo(
     val data: List<ModelInfo>,
-    /**
-     * First ID in the `data` list. Can be used as the `before_id` for the previous page.
-     */
+    /** First ID in the `data` list. Can be used as the `before_id` for the previous page. */
     @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
-    /**
-     * Indicates if there are more results in the requested page direction.
-     */
+    /** Indicates if there are more results in the requested page direction. */
     @JsonProperty("has_more") val hasMore: Boolean,
-    /**
-     * Last ID in the `data` list. Can be used as the `after_id` for the next page.
-     */
-    @get:JsonInclude @JsonProperty("last_id") val lastId: String?
+    /** Last ID in the `data` list. Can be used as the `after_id` for the next page. */
+    @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
 ) : SdkResource()
 
-/**
- * Model capability information.
- */
+/** Model capability information. */
 data class ModelCapabilities(
-    /**
-     * Whether the model supports the Batch API.
-     */
+    /** Whether the model supports the Batch API. */
     val batch: CapabilitySupport,
-    /**
-     * Whether the model supports citation generation.
-     */
+    /** Whether the model supports citation generation. */
     val citations: CapabilitySupport,
-    /**
-     * Whether the model supports code execution tools.
-     */
+    /** Whether the model supports code execution tools. */
     @JsonProperty("code_execution") val codeExecution: CapabilitySupport,
-    /**
-     * Context management support and available strategies.
-     */
+    /** Context management support and available strategies. */
     @JsonProperty("context_management") val contextManagement: ContextManagementCapability,
-    /**
-     * Effort (reasoning_effort) support and available levels.
-     */
+    /** Effort (reasoning_effort) support and available levels. */
     val effort: EffortCapability,
-    /**
-     * Whether the model accepts image content blocks.
-     */
+    /** Whether the model accepts image content blocks. */
     @JsonProperty("image_input") val imageInput: CapabilitySupport,
-    /**
-     * Whether the model accepts PDF content blocks.
-     */
+    /** Whether the model accepts PDF content blocks. */
     @JsonProperty("pdf_input") val pdfInput: CapabilitySupport,
-    /**
-     * Whether the model supports structured output / JSON mode / strict tool schemas.
-     */
+    /** Whether the model supports structured output / JSON mode / strict tool schemas. */
     @JsonProperty("structured_outputs") val structuredOutputs: CapabilitySupport,
-    /**
-     * Thinking capability and supported type configurations.
-     */
-    val thinking: ThinkingCapability
+    /** Thinking capability and supported type configurations. */
+    val thinking: ThinkingCapability,
 ) : SdkResource()
 
 data class ModelInfo(
     /**
-     * Object mapping capability names to their support details. Keys are always present for all known capabilities.
+     * Object mapping capability names to their support details. Keys are always present for all
+     * known capabilities.
      */
     @get:JsonInclude val capabilities: ModelCapabilities?,
     /**
-     * RFC 3339 datetime string representing the time at which the model was released. May be set to an epoch value if
-     * the release date is unknown.
+     * RFC 3339 datetime string representing the time at which the model was released. May be set to
+     * an epoch value if the release date is unknown.
      */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * A human-readable name for the model.
-     */
+    /** A human-readable name for the model. */
     @JsonProperty("display_name") val displayName: String,
-    /**
-     * Unique model identifier.
-     */
+    /** Unique model identifier. */
     val id: String,
-    /**
-     * Maximum input context window size in tokens for this model.
-     */
+    /** Maximum input context window size in tokens for this model. */
     @get:JsonInclude @JsonProperty("max_input_tokens") val maxInputTokens: Long?,
-    /**
-     * Maximum value for the `max_tokens` parameter when using this model.
-     */
+    /** Maximum value for the `max_tokens` parameter when using this model. */
     @get:JsonInclude @JsonProperty("max_tokens") val maxTokens: Long?,
-    /**
-     * Object type. For Models, this is always `"model"`.
-     */
-    val type: ModelInfoTypeEnum
+    /** Object type. For Models, this is always `"model"`. */
+    val type: ModelInfoTypeEnum,
 ) : SdkResource()
 
-/**
- * Object type. For Models, this is always `"model"`.
- */
+/** Object type. For Models, this is always `"model"`. */
 enum class ModelInfoTypeEnum(@JsonValue val value: String) {
     MODEL("model");
 
@@ -173,35 +112,24 @@ enum class ModelInfoTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Thinking capability details.
- */
+/** Thinking capability details. */
 data class ThinkingCapability(
-    /**
-     * Whether this capability is supported by the model.
-     */
+    /** Whether this capability is supported by the model. */
     val supported: Boolean,
-    /**
-     * Supported thinking type configurations.
-     */
-    val types: ThinkingTypes
+    /** Supported thinking type configurations. */
+    val types: ThinkingTypes,
 ) : SdkResource()
 
-/**
- * Supported thinking type configurations.
- */
+/** Supported thinking type configurations. */
 data class ThinkingTypes(
-    /**
-     * Whether the model supports thinking with type 'adaptive' (auto).
-     */
+    /** Whether the model supports thinking with type 'adaptive' (auto). */
     val adaptive: CapabilitySupport,
-    /**
-     * Whether the model supports thinking with type 'enabled'.
-     */
-    val enabled: CapabilitySupport
+    /** Whether the model supports thinking with type 'enabled'. */
+    val enabled: CapabilitySupport,
 ) : SdkResource()

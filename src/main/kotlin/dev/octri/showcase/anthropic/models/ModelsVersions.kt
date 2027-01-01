@@ -12,18 +12,15 @@ import java.time.OffsetDateTime
 
 data class BetaDeletedSkillVersion(
     /**
-     * Unique identifier for this Skill Version. The id addresses the version in paths and pins it in references.
+     * Unique identifier for this Skill Version. The id addresses the version in paths and pins it
+     * in references.
      */
     val id: String,
-    /**
-     * Deleted object type. For Skill Versions, this is always `"skill_version_deleted"`.
-     */
-    val type: BetaDeletedSkillVersionTypeEnum
+    /** Deleted object type. For Skill Versions, this is always `"skill_version_deleted"`. */
+    val type: BetaDeletedSkillVersionTypeEnum,
 ) : SdkResource()
 
-/**
- * Deleted object type. For Skill Versions, this is always `"skill_version_deleted"`.
- */
+/** Deleted object type. For Skill Versions, this is always `"skill_version_deleted"`. */
 enum class BetaDeletedSkillVersionTypeEnum(@JsonValue val value: String) {
     SKILL_VERSION_DELETED("skill_version_deleted");
 
@@ -32,33 +29,31 @@ enum class BetaDeletedSkillVersionTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class BodyCreateSkillVersionV1SkillsSkillIdVersionsPost(
     /**
-     * Files to upload for the skill. All files must be in the same top-level directory and must include a SKILL.md file
-     * at the root of that directory.
+     * Files to upload for the skill. All files must be in the same top-level directory and must
+     * include a SKILL.md file at the root of that directory.
      */
     val files: List<ByteArray>
 ) : SdkResource()
 
 data class DeletedSkillVersion(
     /**
-     * Unique identifier for this Skill Version. The id addresses the version in paths and pins it in references.
+     * Unique identifier for this Skill Version. The id addresses the version in paths and pins it
+     * in references.
      */
     val id: String,
-    /**
-     * Deleted object type. For Skill Versions, this is always `"skill_version_deleted"`.
-     */
-    val type: DeletedSkillVersionTypeEnum
+    /** Deleted object type. For Skill Versions, this is always `"skill_version_deleted"`. */
+    val type: DeletedSkillVersionTypeEnum,
 ) : SdkResource()
 
-/**
- * Deleted object type. For Skill Versions, this is always `"skill_version_deleted"`.
- */
+/** Deleted object type. For Skill Versions, this is always `"skill_version_deleted"`. */
 enum class DeletedSkillVersionTypeEnum(@JsonValue val value: String) {
     SKILL_VERSION_DELETED("skill_version_deleted");
 
@@ -67,55 +62,49 @@ enum class DeletedSkillVersionTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class ListSkillVersionsResponse(
-    /**
-     * List of skills.
-     */
+    /** List of skills. */
     val data: List<SkillVersion>,
     /**
-     * Token for fetching the next page of results. If `null`, there are no more results available. Pass this value to
-     * the `page` parameter in the next request to get the next page.
+     * Token for fetching the next page of results. If `null`, there are no more results available.
+     * Pass this value to the `page` parameter in the next request to get the next page.
      */
-    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
+    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
 ) : SdkResource()
 
 data class SkillVersion(
-    /**
-     * ISO 8601 timestamp of when the skill was created.
-     */
+    /** ISO 8601 timestamp of when the skill was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     /**
-     * Description of the skill version. This is extracted from the SKILL.md file in the skill upload.
+     * Description of the skill version. This is extracted from the SKILL.md file in the skill
+     * upload.
      */
     val description: String,
     /**
-     * Unique identifier for this Skill Version. The id addresses the version in paths and pins it in references.
+     * Unique identifier for this Skill Version. The id addresses the version in paths and pins it
+     * in references.
      */
     val id: String,
     /**
-     * The Skill's immutable kebab-case slug, set at creation from the first upload's SKILL.md frontmatter `name` (or
-     * its enclosing directory). Every later upload must resolve to the same value. Also the top-level directory of the
-     * Skill's mounted files and the base name of a downloaded archive.
+     * The Skill's immutable kebab-case slug, set at creation from the first upload's SKILL.md
+     * frontmatter `name` (or its enclosing directory). Every later upload must resolve to the same
+     * value. Also the top-level directory of the Skill's mounted files and the base name of a
+     * downloaded archive.
      */
     val name: String,
-    /**
-     * Unique identifier for the skill. The format and length of IDs may change over time.
-     */
+    /** Unique identifier for the skill. The format and length of IDs may change over time. */
     @JsonProperty("skill_id") val skillId: String,
-    /**
-     * Object type. For Skill Versions, this is always `"skill_version"`.
-     */
-    val type: SkillVersionTypeEnum
+    /** Object type. For Skill Versions, this is always `"skill_version"`. */
+    val type: SkillVersionTypeEnum,
 ) : SdkResource()
 
-/**
- * Object type. For Skill Versions, this is always `"skill_version"`.
- */
+/** Object type. For Skill Versions, this is always `"skill_version"`. */
 enum class SkillVersionTypeEnum(@JsonValue val value: String) {
     SKILL_VERSION("skill_version");
 
@@ -124,7 +113,8 @@ enum class SkillVersionTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -14,11 +14,12 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.anthropic.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaContentBlockDeltaEvent(
     val delta: BetaContentBlockDeltaEventDelta,
     val index: Long,
-    val type: BetaContentBlockDeltaEventTypeEnum
+    val type: BetaContentBlockDeltaEventTypeEnum,
 ) : SdkResource(), BetaMessageStreamEvent
 
 enum class BetaContentBlockDeltaEventTypeEnum(@JsonValue val value: String) {
@@ -29,16 +30,18 @@ enum class BetaContentBlockDeltaEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaContentBlockStartEvent(
     @JsonProperty("content_block") val contentBlock: BetaContentBlockStartEventContentBlock,
     val index: Long,
-    val type: BetaContentBlockStartEventTypeEnum
+    val type: BetaContentBlockStartEventTypeEnum,
 ) : SdkResource(), BetaMessageStreamEvent
 
 enum class BetaContentBlockStartEventTypeEnum(@JsonValue val value: String) {
@@ -49,15 +52,17 @@ enum class BetaContentBlockStartEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaContentBlockStopEvent(
     val index: Long,
-    val type: BetaContentBlockStopEventTypeEnum
+    val type: BetaContentBlockStopEventTypeEnum,
 ) : SdkResource(), BetaMessageStreamEvent
 
 enum class BetaContentBlockStopEventTypeEnum(@JsonValue val value: String) {
@@ -68,31 +73,32 @@ enum class BetaContentBlockStopEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class BetaMessageDelta(
     /**
-     * Information about the container used in this request. This will be non-null if a container tool (e.g. code
-     * execution) was used.
+     * Information about the container used in this request. This will be non-null if a container
+     * tool (e.g. code execution) was used.
      */
     @get:JsonInclude val container: BetaContainer?,
     /**
-     * Structured information about why model output stopped. This is `null` when the `stop_reason` has no additional
-     * detail to report.
+     * Structured information about why model output stopped. This is `null` when the `stop_reason`
+     * has no additional detail to report.
      */
     @get:JsonInclude @JsonProperty("stop_details") val stopDetails: BetaRefusalStopDetails?,
     @get:JsonInclude @JsonProperty("stop_reason") val stopReason: BetaStopReason?,
-    @get:JsonInclude @JsonProperty("stop_sequence") val stopSequence: String?
+    @get:JsonInclude @JsonProperty("stop_sequence") val stopSequence: String?,
 ) : SdkResource()
 
-class BetaStopReason private constructor(
-    @get:JsonValue val value: String,
-) {
+class BetaStopReason private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is BetaStopReason && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -104,38 +110,43 @@ class BetaStopReason private constructor(
         @JvmField val PAUSE_TURN = BetaStopReason("pause_turn")
         @JvmField val COMPACTION = BetaStopReason("compaction")
         @JvmField val REFUSAL = BetaStopReason("refusal")
-        @JvmField val MODEL_CONTEXT_WINDOW_EXCEEDED = BetaStopReason("model_context_window_exceeded")
+        @JvmField
+        val MODEL_CONTEXT_WINDOW_EXCEEDED = BetaStopReason("model_context_window_exceeded")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaStopReason(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaStopReason(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaMessageDeltaEvent(
-    /**
-     * Information about context management strategies applied during the request
-     */
-    @get:JsonInclude @JsonProperty("context_management") val contextManagement: BetaResponseContextManagement?,
+    /** Information about context management strategies applied during the request */
+    @get:JsonInclude
+    @JsonProperty("context_management")
+    val contextManagement: BetaResponseContextManagement?,
     val delta: BetaMessageDelta,
     val type: BetaMessageDeltaEventTypeEnum,
     /**
-     * Billing and rate-limit usage. Anthropic's API bills and rate-limits by token counts, as tokens represent the
-     * underlying cost to our systems. Under the hood, the API transforms requests into a format suitable for the model.
-     * The model's output then goes through a parsing stage before becoming an API response. As a result, the token
-     * counts in `usage` will not match one-to-one with the exact visible content of an API request or response. For
-     * example, `output_tokens` will be…
+     * Billing and rate-limit usage. Anthropic's API bills and rate-limits by token counts, as
+     * tokens represent the underlying cost to our systems. Under the hood, the API transforms
+     * requests into a format suitable for the model. The model's output then goes through a parsing
+     * stage before becoming an API response. As a result, the token counts in `usage` will not
+     * match one-to-one with the exact visible content of an API request or response. For example,
+     * `output_tokens` will be…
      */
     val usage: BetaMessageDeltaUsage,
     /**
-     * Changes the API made to the request's input before showing it to the model: one entry per change, in request
-     * order. Today the only entry type is `thinking_dropped` — a `thinking`, `redacted_thinking` or `connector_text`
-     * block from the request's `messages` that was removed from the prompt instead of being shown to the model because
-     * it failed a binding check. More entry types may be added over time; ignore types you do not recognize. Requires
+     * Changes the API made to the request's input before showing it to the model: one entry per
+     * change, in request order. Today the only entry type is `thinking_dropped` — a `thinking`,
+     * `redacted_thinking` or `connector_text` block from the request's `messages` that was removed
+     * from the prompt instead of being shown to the model because it failed a binding check. More
+     * entry types may be added over time; ignore types you do not recognize. Requires
      * `anthropic-beta:…
      */
     @JsonProperty("input_transformations")
-    val inputTransformations: List<BetaThinkingDroppedInputTransformation>? = null
+    val inputTransformations: List<BetaThinkingDroppedInputTransformation>? = null,
 ) : SdkResource(), BetaMessageStreamEvent
 
 enum class BetaMessageDeltaEventTypeEnum(@JsonValue val value: String) {
@@ -146,58 +157,56 @@ enum class BetaMessageDeltaEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class BetaMessageDeltaUsage(
-    /**
-     * The cumulative number of input tokens used to create the cache entry.
-     */
-    @get:JsonInclude @JsonProperty("cache_creation_input_tokens") val cacheCreationInputTokens: Long?,
-    /**
-     * The cumulative number of input tokens read from the cache.
-     */
+    /** The cumulative number of input tokens used to create the cache entry. */
+    @get:JsonInclude
+    @JsonProperty("cache_creation_input_tokens")
+    val cacheCreationInputTokens: Long?,
+    /** The cumulative number of input tokens read from the cache. */
     @get:JsonInclude @JsonProperty("cache_read_input_tokens") val cacheReadInputTokens: Long?,
     /**
-     * Outcome of the `fallback_credit_token` presented on this request. Present on every response to a non-batch
-     * request that carried a `fallback_credit_token`, in either redemption mode; absent otherwise (batch items accept
-     * and ignore the token and carry no outcome object).
+     * Outcome of the `fallback_credit_token` presented on this request. Present on every response
+     * to a non-batch request that carried a `fallback_credit_token`, in either redemption mode;
+     * absent otherwise (batch items accept and ignore the token and carry no outcome object).
      */
     @get:JsonInclude @JsonProperty("fallback_credit") val fallbackCredit: BetaFallbackCreditUsage?,
-    /**
-     * The cumulative number of input tokens which were used.
-     */
+    /** The cumulative number of input tokens which were used. */
     @get:JsonInclude @JsonProperty("input_tokens") val inputTokens: Long?,
     /**
-     * Per-iteration token usage breakdown. Each entry represents one sampling iteration, with its own input/output
-     * token counts and cache statistics, discriminated by `type`. For `message` entries (model sampling iterations,
-     * such as the turns of a server-side tool use loop), this allows you to: - Determine which iterations exceeded long
-     * context thresholds (>=200k tokens) - Calculate the context window size from the last `message` entry - Understand
-     * token accumulation across…
+     * Per-iteration token usage breakdown. Each entry represents one sampling iteration, with its
+     * own input/output token counts and cache statistics, discriminated by `type`. For `message`
+     * entries (model sampling iterations, such as the turns of a server-side tool use loop), this
+     * allows you to: - Determine which iterations exceeded long context thresholds (>=200k
+     * tokens) - Calculate the context window size from the last `message` entry - Understand token
+     * accumulation across…
      */
     @get:JsonInclude val iterations: BetaIterationsUsage?,
-    /**
-     * The cumulative number of output tokens which were used.
-     */
+    /** The cumulative number of output tokens which were used. */
     @JsonProperty("output_tokens") val outputTokens: Long,
     /**
-     * Breakdown of output tokens by category. `output_tokens` remains the inclusive, authoritative total used for
-     * billing. This object provides a read-only decomposition for observability — for example, how many of the billed
-     * output tokens were spent on internal reasoning that may have been summarized before being returned to you.
+     * Breakdown of output tokens by category. `output_tokens` remains the inclusive, authoritative
+     * total used for billing. This object provides a read-only decomposition for observability —
+     * for example, how many of the billed output tokens were spent on internal reasoning that may
+     * have been summarized before being returned to you.
      */
-    @get:JsonInclude @JsonProperty("output_tokens_details") val outputTokensDetails: BetaOutputTokensDetails?,
-    /**
-     * The number of server tool requests.
-     */
-    @get:JsonInclude @JsonProperty("server_tool_use") val serverToolUse: BetaServerToolUsage?
+    @get:JsonInclude
+    @JsonProperty("output_tokens_details")
+    val outputTokensDetails: BetaOutputTokensDetails?,
+    /** The number of server tool requests. */
+    @get:JsonInclude @JsonProperty("server_tool_use") val serverToolUse: BetaServerToolUsage?,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaMessageStartEvent(
     val message: BetaMessage,
-    val type: BetaMessageStartEventTypeEnum
+    val type: BetaMessageStartEventTypeEnum,
 ) : SdkResource(), BetaMessageStreamEvent
 
 enum class BetaMessageStartEventTypeEnum(@JsonValue val value: String) {
@@ -208,15 +217,16 @@ enum class BetaMessageStartEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class BetaMessageStopEvent(
-    val type: BetaMessageStopEventTypeEnum
-) : SdkResource(), BetaMessageStreamEvent
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaMessageStopEvent(val type: BetaMessageStopEventTypeEnum) :
+    SdkResource(), BetaMessageStreamEvent
 
 enum class BetaMessageStopEventTypeEnum(@JsonValue val value: String) {
     MESSAGE_STOP("message_stop");
@@ -226,8 +236,9 @@ enum class BetaMessageStopEventTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -235,7 +246,7 @@ enum class BetaMessageStopEventTypeEnum(@JsonValue val value: String) {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaMessageStreamEvent.Unknown::class
+    defaultImpl = BetaMessageStreamEvent.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaMessageStartEvent::class, name = "message_start"),
@@ -243,15 +254,17 @@ enum class BetaMessageStopEventTypeEnum(@JsonValue val value: String) {
     JsonSubTypes.Type(value = BetaMessageStopEvent::class, name = "message_stop"),
     JsonSubTypes.Type(value = BetaContentBlockStartEvent::class, name = "content_block_start"),
     JsonSubTypes.Type(value = BetaContentBlockDeltaEvent::class, name = "content_block_delta"),
-    JsonSubTypes.Type(value = BetaContentBlockStopEvent::class, name = "content_block_stop")
+    JsonSubTypes.Type(value = BetaContentBlockStopEvent::class, name = "content_block_stop"),
 )
 sealed interface BetaMessageStreamEvent {
     /** A [BetaMessageStreamEvent] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaMessageStreamEvent {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaMessageStreamEvent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

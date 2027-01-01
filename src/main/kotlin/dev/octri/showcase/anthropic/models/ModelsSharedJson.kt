@@ -7,11 +7,9 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import dev.octri.showcase.anthropic.SdkResource
 
 data class JsonOutputFormat(
-    /**
-     * The JSON schema of the format
-     */
+    /** The JSON schema of the format */
     val schema: Map<String, Any>,
-    val type: JsonOutputFormatTypeEnum
+    val type: JsonOutputFormatTypeEnum,
 ) : SdkResource()
 
 enum class JsonOutputFormatTypeEnum(@com.fasterxml.jackson.annotation.JsonValue val value: String) {
@@ -22,8 +20,9 @@ enum class JsonOutputFormatTypeEnum(@com.fasterxml.jackson.annotation.JsonValue 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 

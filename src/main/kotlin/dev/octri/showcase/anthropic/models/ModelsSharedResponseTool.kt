@@ -16,7 +16,7 @@ import dev.octri.showcase.anthropic.SdkResource
 
 data class ResponseToolReferenceBlock(
     @JsonProperty("tool_name") val toolName: String,
-    val type: ResponseToolReferenceBlockTypeEnum
+    val type: ResponseToolReferenceBlockTypeEnum,
 ) : SdkResource()
 
 enum class ResponseToolReferenceBlockTypeEnum(@JsonValue val value: String) {
@@ -27,8 +27,9 @@ enum class ResponseToolReferenceBlockTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -36,28 +37,40 @@ enum class ResponseToolReferenceBlockTypeEnum(@JsonValue val value: String) {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ResponseToolSearchToolResultBlockContent.Unknown::class
+    defaultImpl = ResponseToolSearchToolResultBlockContent.Unknown::class,
 )
 @JsonSubTypes(
-    JsonSubTypes.Type(value = ResponseToolSearchToolResultError::class, name = "tool_search_tool_result_error"),
-    JsonSubTypes.Type(value = ResponseToolSearchToolSearchResultBlock::class, name = "tool_search_tool_search_result")
+    JsonSubTypes.Type(
+        value = ResponseToolSearchToolResultError::class,
+        name = "tool_search_tool_result_error",
+    ),
+    JsonSubTypes.Type(
+        value = ResponseToolSearchToolSearchResultBlock::class,
+        name = "tool_search_tool_search_result",
+    ),
 )
 sealed interface ResponseToolSearchToolResultBlockContent {
-    /** A [ResponseToolSearchToolResultBlockContent] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ResponseToolSearchToolResultBlockContent {
+    /**
+     * A [ResponseToolSearchToolResultBlockContent] whose `type` names no branch this SDK knows,
+     * kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ResponseToolSearchToolResultBlockContent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseToolSearchToolResultError(
     @JsonProperty("error_code") val errorCode: ToolSearchToolResultErrorCode,
     @get:JsonInclude @JsonProperty("error_message") val errorMessage: String?,
-    val type: ResponseToolSearchToolResultErrorTypeEnum
+    val type: ResponseToolSearchToolResultErrorTypeEnum,
 ) : SdkResource(), ResponseToolSearchToolResultBlockContent
 
 enum class ResponseToolSearchToolResultErrorTypeEnum(@JsonValue val value: String) {
@@ -68,15 +81,17 @@ enum class ResponseToolSearchToolResultErrorTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseToolSearchToolSearchResultBlock(
     @JsonProperty("tool_references") val toolReferences: List<ResponseToolReferenceBlock>,
-    val type: ResponseToolSearchToolSearchResultBlockTypeEnum
+    val type: ResponseToolSearchToolSearchResultBlockTypeEnum,
 ) : SdkResource(), ResponseToolSearchToolResultBlockContent
 
 enum class ResponseToolSearchToolSearchResultBlockTypeEnum(@JsonValue val value: String) {
@@ -87,8 +102,9 @@ enum class ResponseToolSearchToolSearchResultBlockTypeEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -96,20 +112,24 @@ enum class ResponseToolSearchToolSearchResultBlockTypeEnum(@JsonValue val value:
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ResponseToolUseBlockCaller.Unknown::class
+    defaultImpl = ResponseToolUseBlockCaller.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = DirectCaller::class, name = "direct"),
     JsonSubTypes.Type(value = ServerToolCaller::class, name = "code_execution_20250825"),
-    JsonSubTypes.Type(value = ServerToolCaller20260120::class, name = "code_execution_20260120")
+    JsonSubTypes.Type(value = ServerToolCaller20260120::class, name = "code_execution_20260120"),
 )
 sealed interface ResponseToolUseBlockCaller {
-    /** A [ResponseToolUseBlockCaller] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ResponseToolUseBlockCaller {
+    /**
+     * A [ResponseToolUseBlockCaller] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ResponseToolUseBlockCaller {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

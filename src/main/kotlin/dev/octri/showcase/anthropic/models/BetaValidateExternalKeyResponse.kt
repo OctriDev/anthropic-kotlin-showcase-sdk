@@ -9,30 +9,31 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.anthropic.SdkResource
 
 /**
- * Result of a validation roundtrip against the customer's KMS. HTTP 200 for both outcomes — the operation completed;
- * `status` says whether the key works.
+ * Result of a validation roundtrip against the customer's KMS. HTTP 200 for both outcomes — the
+ * operation completed; `status` says whether the key works.
  */
 data class BetaValidateExternalKeyResponse(
-    /**
-     * Error message when status is `failure`. Null otherwise.
-     */
+    /** Error message when status is `failure`. Null otherwise. */
     @get:JsonInclude val error: String?,
     /**
-     * `success` — encrypt/decrypt roundtrip succeeded. `failure` — the roundtrip failed or timed out; see `error`.
+     * `success` — encrypt/decrypt roundtrip succeeded. `failure` — the roundtrip failed or timed
+     * out; see `error`.
      */
     val status: BetaValidateExternalKeyResponseStatusEnum,
-    val type: BetaValidateExternalKeyResponseTypeEnum
+    val type: BetaValidateExternalKeyResponseTypeEnum,
 ) : SdkResource()
 
 /**
- * `success` — encrypt/decrypt roundtrip succeeded. `failure` — the roundtrip failed or timed out; see `error`.
+ * `success` — encrypt/decrypt roundtrip succeeded. `failure` — the roundtrip failed or timed out;
+ * see `error`.
  */
-class BetaValidateExternalKeyResponseStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class BetaValidateExternalKeyResponseStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is BetaValidateExternalKeyResponseStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -41,7 +42,8 @@ class BetaValidateExternalKeyResponseStatusEnum private constructor(
         @JvmField val SUCCESS = BetaValidateExternalKeyResponseStatusEnum("success")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaValidateExternalKeyResponseStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaValidateExternalKeyResponseStatusEnum(value)
     }
 }
 
@@ -53,7 +55,8 @@ enum class BetaValidateExternalKeyResponseTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -15,13 +15,15 @@ import dev.octri.showcase.anthropic.models.BetaTimestamp
 
 class BetaAgentsNamespace(private val clientConfig: ClientConfig) {
     val versions: BetaAgentsVersionsNamespace
+
     init {
         versions = BetaAgentsVersionsNamespace(clientConfig)
     }
+
     /**
-     * Creates an agent with a name, model, and optional configuration for its instructions, tools, skills, and
-     * connected MCP servers. Supply `name` and `model` at minimum; configure `tools` and `mcp_servers` together when
-     * connecting an MCP server.
+     * Creates an agent with a name, model, and optional configuration for its instructions, tools,
+     * skills, and connected MCP servers. Supply `name` and `model` at minimum; configure `tools`
+     * and `mcp_servers` together when connecting an MCP server.
      */
     fun create(
         name: String,
@@ -35,7 +37,7 @@ class BetaAgentsNamespace(private val clientConfig: ClientConfig) {
         skills: List<BetaManagedAgentsSkillParams>? = null,
         metadata: Map<String, String>? = null,
         multiagent: BetaManagedAgentsMultiagentParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsAgent {
         return dev.octri.showcase.anthropic.methods.beta.BetaAgents.createBetaAgents(
             clientConfig,
@@ -50,13 +52,14 @@ class BetaAgentsNamespace(private val clientConfig: ClientConfig) {
             skills,
             metadata,
             multiagent,
-            options
+            options,
         )
     }
 
     /**
-     * Lists agents in the selected Workspace, with optional filters for creation time and archived status. Use `page`
-     * to continue from a previous response and `limit` to set the page size; archived agents are excluded by default.
+     * Lists agents in the selected Workspace, with optional filters for creation time and archived
+     * status. Use `page` to continue from a previous response and `limit` to set the page size;
+     * archived agents are excluded by default.
      */
     fun list(
         limit: Int? = null,
@@ -66,7 +69,7 @@ class BetaAgentsNamespace(private val clientConfig: ClientConfig) {
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsListAgents {
         return dev.octri.showcase.anthropic.methods.beta.BetaAgents.listBetaAgents(
             clientConfig,
@@ -77,13 +80,14 @@ class BetaAgentsNamespace(private val clientConfig: ClientConfig) {
             includeArchived,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists agents in the selected Workspace, with optional filters for creation time and archived status. Use `page`
-     * to continue from a previous response and `limit` to set the page size; archived agents are excluded by default.
+     * Lists agents in the selected Workspace, with optional filters for creation time and archived
+     * status. Use `page` to continue from a previous response and `limit` to set the page size;
+     * archived agents are excluded by default.
      */
     fun listPaginated(
         limit: Int? = null,
@@ -93,7 +97,7 @@ class BetaAgentsNamespace(private val clientConfig: ClientConfig) {
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaManagedAgentsAgent> {
         return dev.octri.showcase.anthropic.methods.beta.BetaAgents.listBetaAgentsPaginated(
             clientConfig,
@@ -104,13 +108,14 @@ class BetaAgentsNamespace(private val clientConfig: ClientConfig) {
             includeArchived,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists agents in the selected Workspace, with optional filters for creation time and archived status. Use `page`
-     * to continue from a previous response and `limit` to set the page size; archived agents are excluded by default.
+     * Lists agents in the selected Workspace, with optional filters for creation time and archived
+     * status. Use `page` to continue from a previous response and `limit` to set the page size;
+     * archived agents are excluded by default.
      */
     fun listPages(
         limit: Int? = null,
@@ -120,7 +125,7 @@ class BetaAgentsNamespace(private val clientConfig: ClientConfig) {
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<BetaManagedAgentsListAgents, BetaManagedAgentsAgent>> {
         return dev.octri.showcase.anthropic.methods.beta.BetaAgents.listBetaAgentsPages(
             clientConfig,
@@ -131,20 +136,21 @@ class BetaAgentsNamespace(private val clientConfig: ClientConfig) {
             includeArchived,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves an agent by its identifier, with the option to retrieve a specific version. Omit `version` to retrieve
-     * the most recent version; provide a value of at least 1 to select a version.
+     * Retrieves an agent by its identifier, with the option to retrieve a specific version. Omit
+     * `version` to retrieve the most recent version; provide a value of at least 1 to select a
+     * version.
      */
     fun retrieve(
         agentId: String,
         version: Int? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsAgent {
         return dev.octri.showcase.anthropic.methods.beta.BetaAgents.retrieveBetaAgents(
             clientConfig,
@@ -152,14 +158,14 @@ class BetaAgentsNamespace(private val clientConfig: ClientConfig) {
             version,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Updates an agent by replacing only the configuration fields you include in the request. Omitted fields retain
-     * their current values; use an empty value or `null` to clear fields where supported, and send the current
-     * `version` to guard against concurrent changes.
+     * Updates an agent by replacing only the configuration fields you include in the request.
+     * Omitted fields retain their current values; use an empty value or `null` to clear fields
+     * where supported, and send the current `version` to guard against concurrent changes.
      */
     fun update(
         agentId: String,
@@ -175,7 +181,7 @@ class BetaAgentsNamespace(private val clientConfig: ClientConfig) {
         skills: List<BetaManagedAgentsSkillParams>? = null,
         metadata: Map<String, String?>? = null,
         multiagent: BetaManagedAgentsMultiagentParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsAgent {
         return dev.octri.showcase.anthropic.methods.beta.BetaAgents.updateBetaAgents(
             clientConfig,
@@ -192,38 +198,45 @@ class BetaAgentsNamespace(private val clientConfig: ClientConfig) {
             skills,
             metadata,
             multiagent,
-            options
+            options,
         )
     }
 
     /**
-     * Archives an agent so it is marked as archived rather than removed from the API. Use the agent identifier to
-     * select the agent; the response contains the agent record with its archived state.
+     * Archives an agent so it is marked as archived rather than removed from the API. Use the agent
+     * identifier to select the agent; the response contains the agent record with its archived
+     * state.
      */
     fun archive(
         agentId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsAgent {
         return dev.octri.showcase.anthropic.methods.beta.BetaAgents.archiveBetaAgents(
             clientConfig,
             agentId,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [BetaAgentsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [BetaAgentsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates an agent with a name, model, and optional configuration for its instructions, tools, skills, and
-         * connected MCP servers. Supply `name` and `model` at minimum; configure `tools` and `mcp_servers` together
-         * when connecting an MCP server.
+         * Creates an agent with a name, model, and optional configuration for its instructions,
+         * tools, skills, and connected MCP servers. Supply `name` and `model` at minimum; configure
+         * `tools` and `mcp_servers` together when connecting an MCP server.
          */
         fun create(
             name: String,
@@ -237,29 +250,30 @@ class BetaAgentsNamespace(private val clientConfig: ClientConfig) {
             skills: List<BetaManagedAgentsSkillParams>? = null,
             metadata: Map<String, String>? = null,
             multiagent: BetaManagedAgentsMultiagentParams? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaManagedAgentsAgent> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaAgents.createBetaAgentsWithRawResponse(
-                clientConfig,
-                name,
-                model,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                description,
-                system,
-                tools,
-                mcpServers,
-                skills,
-                metadata,
-                multiagent,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaAgents
+                .createBetaAgentsWithRawResponse(
+                    clientConfig,
+                    name,
+                    model,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    description,
+                    system,
+                    tools,
+                    mcpServers,
+                    skills,
+                    metadata,
+                    multiagent,
+                    options,
+                )
         }
 
         /**
-         * Lists agents in the selected Workspace, with optional filters for creation time and archived status. Use
-         * `page` to continue from a previous response and `limit` to set the page size; archived agents are excluded by
-         * default.
+         * Lists agents in the selected Workspace, with optional filters for creation time and
+         * archived status. Use `page` to continue from a previous response and `limit` to set the
+         * page size; archived agents are excluded by default.
          */
         fun list(
             limit: Int? = null,
@@ -269,46 +283,49 @@ class BetaAgentsNamespace(private val clientConfig: ClientConfig) {
             includeArchived: Boolean? = null,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaManagedAgentsListAgents> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaAgents.listBetaAgentsWithRawResponse(
-                clientConfig,
-                limit,
-                page,
-                createdAtGte,
-                createdAtLte,
-                includeArchived,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaAgents
+                .listBetaAgentsWithRawResponse(
+                    clientConfig,
+                    limit,
+                    page,
+                    createdAtGte,
+                    createdAtLte,
+                    includeArchived,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
         }
 
         /**
-         * Retrieves an agent by its identifier, with the option to retrieve a specific version. Omit `version` to
-         * retrieve the most recent version; provide a value of at least 1 to select a version.
+         * Retrieves an agent by its identifier, with the option to retrieve a specific version.
+         * Omit `version` to retrieve the most recent version; provide a value of at least 1 to
+         * select a version.
          */
         fun retrieve(
             agentId: String,
             version: Int? = null,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaManagedAgentsAgent> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaAgents.retrieveBetaAgentsWithRawResponse(
-                clientConfig,
-                agentId,
-                version,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaAgents
+                .retrieveBetaAgentsWithRawResponse(
+                    clientConfig,
+                    agentId,
+                    version,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
         }
 
         /**
-         * Updates an agent by replacing only the configuration fields you include in the request. Omitted fields retain
-         * their current values; use an empty value or `null` to clear fields where supported, and send the current
-         * `version` to guard against concurrent changes.
+         * Updates an agent by replacing only the configuration fields you include in the request.
+         * Omitted fields retain their current values; use an empty value or `null` to clear fields
+         * where supported, and send the current `version` to guard against concurrent changes.
          */
         fun update(
             agentId: String,
@@ -324,45 +341,47 @@ class BetaAgentsNamespace(private val clientConfig: ClientConfig) {
             skills: List<BetaManagedAgentsSkillParams>? = null,
             metadata: Map<String, String?>? = null,
             multiagent: BetaManagedAgentsMultiagentParams? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaManagedAgentsAgent> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaAgents.updateBetaAgentsWithRawResponse(
-                clientConfig,
-                agentId,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                version,
-                name,
-                description,
-                model,
-                system,
-                tools,
-                mcpServers,
-                skills,
-                metadata,
-                multiagent,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaAgents
+                .updateBetaAgentsWithRawResponse(
+                    clientConfig,
+                    agentId,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    version,
+                    name,
+                    description,
+                    model,
+                    system,
+                    tools,
+                    mcpServers,
+                    skills,
+                    metadata,
+                    multiagent,
+                    options,
+                )
         }
 
         /**
-         * Archives an agent so it is marked as archived rather than removed from the API. Use the agent identifier to
-         * select the agent; the response contains the agent record with its archived state.
+         * Archives an agent so it is marked as archived rather than removed from the API. Use the
+         * agent identifier to select the agent; the response contains the agent record with its
+         * archived state.
          */
         fun archive(
             agentId: String,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaManagedAgentsAgent> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaAgents.archiveBetaAgentsWithRawResponse(
-                clientConfig,
-                agentId,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaAgents
+                .archiveBetaAgentsWithRawResponse(
+                    clientConfig,
+                    agentId,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
         }
-
     }
 }

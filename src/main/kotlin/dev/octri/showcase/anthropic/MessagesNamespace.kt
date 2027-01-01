@@ -22,13 +22,16 @@ import dev.octri.showcase.anthropic.models.ToolChoice
 
 class MessagesNamespace(private val clientConfig: ClientConfig) {
     val batches: MessagesBatchesNamespace
+
     init {
         batches = MessagesBatchesNamespace(clientConfig)
     }
+
     /**
-     * Send a structured list of input messages with text and/or image content, and the model will generate the next
-     * message in the conversation. The Messages API can be used for either single queries or stateless multi-turn
-     * conversations. Learn more about the Messages API in our user guide
+     * Send a structured list of input messages with text and/or image content, and the model will
+     * generate the next message in the conversation. The Messages API can be used for either single
+     * queries or stateless multi-turn conversations. Learn more about the Messages API in our user
+     * guide
      */
     fun create(
         model: Model,
@@ -51,7 +54,7 @@ class MessagesNamespace(private val clientConfig: ClientConfig) {
         tools: List<CreateMessageParamsToolsItem>? = null,
         topK: Long? = null,
         topP: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Message {
         return dev.octri.showcase.anthropic.methods.Messages.createMessages(
             clientConfig,
@@ -75,14 +78,15 @@ class MessagesNamespace(private val clientConfig: ClientConfig) {
             tools,
             topK,
             topP,
-            options
+            options,
         )
     }
 
     /**
-     * Send a structured list of input messages with text and/or image content, and the model will generate the next
-     * message in the conversation. The Messages API can be used for either single queries or stateless multi-turn
-     * conversations. Learn more about the Messages API in our user guide
+     * Send a structured list of input messages with text and/or image content, and the model will
+     * generate the next message in the conversation. The Messages API can be used for either single
+     * queries or stateless multi-turn conversations. Learn more about the Messages API in our user
+     * guide
      */
     fun createStream(
         model: Model,
@@ -104,7 +108,7 @@ class MessagesNamespace(private val clientConfig: ClientConfig) {
         tools: List<CreateMessageParamsToolsItem>? = null,
         topK: Long? = null,
         topP: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkStream<MessageStreamEvent> {
         return dev.octri.showcase.anthropic.methods.Messages.createMessagesStream(
             clientConfig,
@@ -127,14 +131,14 @@ class MessagesNamespace(private val clientConfig: ClientConfig) {
             tools,
             topK,
             topP,
-            options
+            options,
         )
     }
 
     /**
-     * Count the number of tokens in a Message. The Token Count API can be used to count the number of tokens in a
-     * Message, including tools, images, and documents, without creating it. Learn more about token counting in our user
-     * guide
+     * Count the number of tokens in a Message. The Token Count API can be used to count the number
+     * of tokens in a Message, including tools, images, and documents, without creating it. Learn
+     * more about token counting in our user guide
      */
     fun countTokens(
         messages: List<InputMessage>,
@@ -147,7 +151,7 @@ class MessagesNamespace(private val clientConfig: ClientConfig) {
         thinking: ThinkingConfigParam? = null,
         toolChoice: ToolChoice? = null,
         tools: List<CountMessageTokensParamsToolsItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CountMessageTokensResponse {
         return dev.octri.showcase.anthropic.methods.Messages.countMessagesTokens(
             clientConfig,
@@ -161,19 +165,26 @@ class MessagesNamespace(private val clientConfig: ClientConfig) {
             thinking,
             toolChoice,
             tools,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [MessagesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [MessagesNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Send a structured list of input messages with text and/or image content, and the model will generate the next
-         * message in the conversation. The Messages API can be used for either single queries or stateless multi-turn
-         * conversations. Learn more about the Messages API in our user guide
+         * Send a structured list of input messages with text and/or image content, and the model
+         * will generate the next message in the conversation. The Messages API can be used for
+         * either single queries or stateless multi-turn conversations. Learn more about the
+         * Messages API in our user guide
          */
         fun create(
             model: Model,
@@ -196,7 +207,7 @@ class MessagesNamespace(private val clientConfig: ClientConfig) {
             tools: List<CreateMessageParamsToolsItem>? = null,
             topK: Long? = null,
             topP: Double? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Message> {
             return dev.octri.showcase.anthropic.methods.Messages.createMessagesWithRawResponse(
                 clientConfig,
@@ -220,14 +231,14 @@ class MessagesNamespace(private val clientConfig: ClientConfig) {
                 tools,
                 topK,
                 topP,
-                options
+                options,
             )
         }
 
         /**
-         * Count the number of tokens in a Message. The Token Count API can be used to count the number of tokens in a
-         * Message, including tools, images, and documents, without creating it. Learn more about token counting in our
-         * user guide
+         * Count the number of tokens in a Message. The Token Count API can be used to count the
+         * number of tokens in a Message, including tools, images, and documents, without creating
+         * it. Learn more about token counting in our user guide
          */
         fun countTokens(
             messages: List<InputMessage>,
@@ -240,7 +251,7 @@ class MessagesNamespace(private val clientConfig: ClientConfig) {
             thinking: ThinkingConfigParam? = null,
             toolChoice: ToolChoice? = null,
             tools: List<CountMessageTokensParamsToolsItem>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CountMessageTokensResponse> {
             return dev.octri.showcase.anthropic.methods.Messages.countMessagesTokensWithRawResponse(
                 clientConfig,
@@ -254,9 +265,8 @@ class MessagesNamespace(private val clientConfig: ClientConfig) {
                 thinking,
                 toolChoice,
                 tools,
-                options
+                options,
             )
         }
-
     }
 }

@@ -6,18 +6,14 @@ package dev.octri.showcase.anthropic.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Configuration for a specific tool in an MCP toolset.
- */
+/** Configuration for a specific tool in an MCP toolset. */
 data class BetaMCPToolConfig(
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
-    val enabled: Boolean? = null
+    val enabled: Boolean? = null,
 ) : SdkResource()
 
-/**
- * Default configuration for tools in an MCP toolset.
- */
+/** Default configuration for tools in an MCP toolset. */
 data class BetaMCPToolDefaultConfig(
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
-    val enabled: Boolean? = null
+    val enabled: Boolean? = null,
 ) : SdkResource()

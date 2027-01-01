@@ -22,35 +22,54 @@ import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
 import kotlin.reflect.KProperty1
 
-@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true, defaultImpl = ContentBlock.Unknown::class)
+@JsonTypeInfo(
+    use = JsonTypeInfo.Id.NAME,
+    property = "type",
+    visible = true,
+    defaultImpl = ContentBlock.Unknown::class,
+)
 @JsonSubTypes(
     JsonSubTypes.Type(value = ResponseTextBlock::class, name = "text"),
     JsonSubTypes.Type(value = ResponseThinkingBlock::class, name = "thinking"),
     JsonSubTypes.Type(value = ResponseRedactedThinkingBlock::class, name = "redacted_thinking"),
     JsonSubTypes.Type(value = ResponseToolUseBlock::class, name = "tool_use"),
     JsonSubTypes.Type(value = ResponseServerToolUseBlock::class, name = "server_tool_use"),
-    JsonSubTypes.Type(value = ResponseWebSearchToolResultBlock::class, name = "web_search_tool_result"),
-    JsonSubTypes.Type(value = ResponseWebFetchToolResultBlock::class, name = "web_fetch_tool_result"),
-    JsonSubTypes.Type(value = ResponseCodeExecutionToolResultBlock::class, name = "code_execution_tool_result"),
+    JsonSubTypes.Type(
+        value = ResponseWebSearchToolResultBlock::class,
+        name = "web_search_tool_result",
+    ),
+    JsonSubTypes.Type(
+        value = ResponseWebFetchToolResultBlock::class,
+        name = "web_fetch_tool_result",
+    ),
+    JsonSubTypes.Type(
+        value = ResponseCodeExecutionToolResultBlock::class,
+        name = "code_execution_tool_result",
+    ),
     JsonSubTypes.Type(
         value = ResponseBashCodeExecutionToolResultBlock::class,
-        name = "bash_code_execution_tool_result"
+        name = "bash_code_execution_tool_result",
     ),
     JsonSubTypes.Type(
         value = ResponseTextEditorCodeExecutionToolResultBlock::class,
-        name = "text_editor_code_execution_tool_result"
+        name = "text_editor_code_execution_tool_result",
     ),
-    JsonSubTypes.Type(value = ResponseToolSearchToolResultBlock::class, name = "tool_search_tool_result"),
-    JsonSubTypes.Type(value = ResponseContainerUploadBlock::class, name = "container_upload")
+    JsonSubTypes.Type(
+        value = ResponseToolSearchToolResultBlock::class,
+        name = "tool_search_tool_result",
+    ),
+    JsonSubTypes.Type(value = ResponseContainerUploadBlock::class, name = "container_upload"),
 )
 sealed interface ContentBlock {
     /** A [ContentBlock] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ContentBlock {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ContentBlock {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
@@ -65,27 +84,39 @@ sealed interface ContentBlockSourceContent {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<ContentBlockSourceContentItem>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ContentBlockSourceContent::class.java,
-                    "no ContentBlockSourceContent branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<ContentBlockSourceContentItem>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ContentBlockSourceContent::class.java,
+                        "no ContentBlockSourceContent branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : ContentBlockSourceContent
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<ContentBlockSourceContentItem>) : ContentBlockSourceContent
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<ContentBlockSourceContentItem>) :
+        ContentBlockSourceContent
 
     companion object {
         fun of(value: String): ContentBlockSourceContent = StringValue(value)
-        fun of(value: List<ContentBlockSourceContentItem>): ContentBlockSourceContent = ListValue(value)
+
+        fun of(value: List<ContentBlockSourceContentItem>): ContentBlockSourceContent =
+            ListValue(value)
     }
 }
 
@@ -93,43 +124,53 @@ sealed interface ContentBlockSourceContent {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ContentBlockSourceContentItem.Unknown::class
+    defaultImpl = ContentBlockSourceContentItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = RequestTextBlock::class, name = "text"),
-    JsonSubTypes.Type(value = RequestImageBlock::class, name = "image")
+    JsonSubTypes.Type(value = RequestImageBlock::class, name = "image"),
 )
 sealed interface ContentBlockSourceContentItem {
-    /** A [ContentBlockSourceContentItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ContentBlockSourceContentItem {
+    /**
+     * A [ContentBlockSourceContentItem] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ContentBlockSourceContentItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RequestImageBlock(
     val source: RequestImageBlockSource,
     val type: RequestImageBlockTypeEnum,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: CacheControlEphemeral? = null,
     /**
-     * Configures the transformations the server applies to this image before the model observes it. Each key names a
-     * condition the server transforms images for; its value selects the transformation applied. Omitted keys keep their
-     * default behavior, and an empty object is equivalent to omitting the field.
+     * Configures the transformations the server applies to this image before the model observes it.
+     * Each key names a condition the server transforms images for; its value selects the
+     * transformation applied. Omitted keys keep their default behavior, and an empty object is
+     * equivalent to omitting the field.
      */
     val transformations: RequestImageTransformations? = null,
-    /** The fields to send as null, such as `RequestImageBlock::cacheControl`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<RequestImageBlock, Any?>> = emptySet()
-) : SdkResource(), InputContentBlock, ContentBlockSourceContentItem, RequestToolResultBlockContentItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `RequestImageBlock::cacheControl`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<RequestImageBlock, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    InputContentBlock,
+    ContentBlockSourceContentItem,
+    RequestToolResultBlockContentItem {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class RequestImageBlockTypeEnum(@JsonValue val value: String) {
@@ -140,26 +181,31 @@ enum class RequestImageBlockTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RequestTextBlock(
     val text: String,
     val type: RequestTextBlockTypeEnum,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: CacheControlEphemeral? = null,
     val citations: List<RequestTextBlockCitationsItem>? = null,
-    /** The fields to send as null, such as `RequestTextBlock::cacheControl`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<RequestTextBlock, Any?>> = emptySet()
-) : SdkResource(), InputContentBlock, ContentBlockSourceContentItem, RequestToolResultBlockContentItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `RequestTextBlock::cacheControl`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<RequestTextBlock, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    InputContentBlock,
+    ContentBlockSourceContentItem,
+    RequestToolResultBlockContentItem {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class RequestTextBlockTypeEnum(@JsonValue val value: String) {
@@ -170,7 +216,8 @@ enum class RequestTextBlockTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

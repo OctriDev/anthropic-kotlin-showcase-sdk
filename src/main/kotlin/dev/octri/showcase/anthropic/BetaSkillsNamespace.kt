@@ -10,20 +10,22 @@ import dev.octri.showcase.anthropic.models.BetaSkill
 
 class BetaSkillsNamespace(private val clientConfig: ClientConfig) {
     val versions: BetaSkillsVersionsNamespace
+
     init {
         versions = BetaSkillsVersionsNamespace(clientConfig)
     }
+
     /**
-     * Creates a skill by uploading its files. Include all skill files in the same top-level directory, with `SKILL.md`
-     * at that directory's root; you can also provide a display name. The response returns the created skill and its
-     * latest version identifier.
+     * Creates a skill by uploading its files. Include all skill files in the same top-level
+     * directory, with `SKILL.md` at that directory's root; you can also provide a display name. The
+     * response returns the created skill and its latest version identifier.
      */
     fun create(
         files: List<SdkClient.UploadFile>,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
         displayName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaSkill {
         return dev.octri.showcase.anthropic.methods.beta.BetaSkills.createBetaSkills(
             clientConfig,
@@ -31,14 +33,14 @@ class BetaSkillsNamespace(private val clientConfig: ClientConfig) {
             anthropicBeta,
             anthropicWorkspaceId,
             displayName,
-            options
+            options,
         )
     }
 
     /**
-     * Lists skills available in the selected workspace, with cursor-based pagination and optional filtering by source.
-     * Pass `page` from a previous response to continue, and use `source` to return only custom or Anthropic-created
-     * skills.
+     * Lists skills available in the selected workspace, with cursor-based pagination and optional
+     * filtering by source. Pass `page` from a previous response to continue, and use `source` to
+     * return only custom or Anthropic-created skills.
      */
     fun list(
         page: String? = null,
@@ -46,7 +48,7 @@ class BetaSkillsNamespace(private val clientConfig: ClientConfig) {
         source: String? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaListSkillsResponse {
         return dev.octri.showcase.anthropic.methods.beta.BetaSkills.listBetaSkills(
             clientConfig,
@@ -55,14 +57,14 @@ class BetaSkillsNamespace(private val clientConfig: ClientConfig) {
             source,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists skills available in the selected workspace, with cursor-based pagination and optional filtering by source.
-     * Pass `page` from a previous response to continue, and use `source` to return only custom or Anthropic-created
-     * skills.
+     * Lists skills available in the selected workspace, with cursor-based pagination and optional
+     * filtering by source. Pass `page` from a previous response to continue, and use `source` to
+     * return only custom or Anthropic-created skills.
      */
     fun listPaginated(
         page: String? = null,
@@ -70,7 +72,7 @@ class BetaSkillsNamespace(private val clientConfig: ClientConfig) {
         source: String? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaSkill> {
         return dev.octri.showcase.anthropic.methods.beta.BetaSkills.listBetaSkillsPaginated(
             clientConfig,
@@ -79,14 +81,14 @@ class BetaSkillsNamespace(private val clientConfig: ClientConfig) {
             source,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists skills available in the selected workspace, with cursor-based pagination and optional filtering by source.
-     * Pass `page` from a previous response to continue, and use `source` to return only custom or Anthropic-created
-     * skills.
+     * Lists skills available in the selected workspace, with cursor-based pagination and optional
+     * filtering by source. Pass `page` from a previous response to continue, and use `source` to
+     * return only custom or Anthropic-created skills.
      */
     fun listPages(
         page: String? = null,
@@ -94,7 +96,7 @@ class BetaSkillsNamespace(private val clientConfig: ClientConfig) {
         source: String? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<BetaListSkillsResponse, BetaSkill>> {
         return dev.octri.showcase.anthropic.methods.beta.BetaSkills.listBetaSkillsPages(
             clientConfig,
@@ -103,79 +105,86 @@ class BetaSkillsNamespace(private val clientConfig: ClientConfig) {
             source,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a skill by its unique identifier. Use `skill_id` to select the skill; the response includes its display
-     * name, source, latest version identifier, and timestamps.
+     * Retrieves a skill by its unique identifier. Use `skill_id` to select the skill; the response
+     * includes its display name, source, latest version identifier, and timestamps.
      */
     fun retrieve(
         skillId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaSkill {
         return dev.octri.showcase.anthropic.methods.beta.BetaSkills.retrieveBetaSkills(
             clientConfig,
             skillId,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a skill from the workspace. Supply the skill's `skill_id` to identify the skill to remove; the response
-     * confirms deletion with the deleted skill's identifier.
+     * Deletes a skill from the workspace. Supply the skill's `skill_id` to identify the skill to
+     * remove; the response confirms deletion with the deleted skill's identifier.
      */
     fun delete(
         skillId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaDeletedSkill {
         return dev.octri.showcase.anthropic.methods.beta.BetaSkills.deleteBetaSkills(
             clientConfig,
             skillId,
             anthropicBeta,
             anthropicWorkspaceId,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [BetaSkillsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [BetaSkillsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a skill by uploading its files. Include all skill files in the same top-level directory, with
-         * `SKILL.md` at that directory's root; you can also provide a display name. The response returns the created
-         * skill and its latest version identifier.
+         * Creates a skill by uploading its files. Include all skill files in the same top-level
+         * directory, with `SKILL.md` at that directory's root; you can also provide a display name.
+         * The response returns the created skill and its latest version identifier.
          */
         fun create(
             files: List<SdkClient.UploadFile>,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
             displayName: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaSkill> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaSkills.createBetaSkillsWithRawResponse(
-                clientConfig,
-                files,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                displayName,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaSkills
+                .createBetaSkillsWithRawResponse(
+                    clientConfig,
+                    files,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    displayName,
+                    options,
+                )
         }
 
         /**
-         * Lists skills available in the selected workspace, with cursor-based pagination and optional filtering by
-         * source. Pass `page` from a previous response to continue, and use `source` to return only custom or
-         * Anthropic-created skills.
+         * Lists skills available in the selected workspace, with cursor-based pagination and
+         * optional filtering by source. Pass `page` from a previous response to continue, and use
+         * `source` to return only custom or Anthropic-created skills.
          */
         fun list(
             page: String? = null,
@@ -183,56 +192,58 @@ class BetaSkillsNamespace(private val clientConfig: ClientConfig) {
             source: String? = null,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaListSkillsResponse> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaSkills.listBetaSkillsWithRawResponse(
-                clientConfig,
-                page,
-                limit,
-                source,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaSkills
+                .listBetaSkillsWithRawResponse(
+                    clientConfig,
+                    page,
+                    limit,
+                    source,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a skill by its unique identifier. Use `skill_id` to select the skill; the response includes its
-         * display name, source, latest version identifier, and timestamps.
+         * Retrieves a skill by its unique identifier. Use `skill_id` to select the skill; the
+         * response includes its display name, source, latest version identifier, and timestamps.
          */
         fun retrieve(
             skillId: String,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaSkill> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaSkills.retrieveBetaSkillsWithRawResponse(
-                clientConfig,
-                skillId,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaSkills
+                .retrieveBetaSkillsWithRawResponse(
+                    clientConfig,
+                    skillId,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
         }
 
         /**
-         * Deletes a skill from the workspace. Supply the skill's `skill_id` to identify the skill to remove; the
-         * response confirms deletion with the deleted skill's identifier.
+         * Deletes a skill from the workspace. Supply the skill's `skill_id` to identify the skill
+         * to remove; the response confirms deletion with the deleted skill's identifier.
          */
         fun delete(
             skillId: String,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaDeletedSkill> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaSkills.deleteBetaSkillsWithRawResponse(
-                clientConfig,
-                skillId,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaSkills
+                .deleteBetaSkillsWithRawResponse(
+                    clientConfig,
+                    skillId,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
         }
-
     }
 }

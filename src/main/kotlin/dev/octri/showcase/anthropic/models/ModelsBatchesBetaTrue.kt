@@ -16,29 +16,24 @@ data class BetaCreateMessageBatchParams(
 
 data class BetaListResponseMessageBatch(
     val data: List<BetaMessageBatch>,
-    /**
-     * First ID in the `data` list. Can be used as the `before_id` for the previous page.
-     */
+    /** First ID in the `data` list. Can be used as the `before_id` for the previous page. */
     @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
-    /**
-     * Indicates if there are more results in the requested page direction.
-     */
+    /** Indicates if there are more results in the requested page direction. */
     @JsonProperty("has_more") val hasMore: Boolean,
-    /**
-     * Last ID in the `data` list. Can be used as the `after_id` for the next page.
-     */
-    @get:JsonInclude @JsonProperty("last_id") val lastId: String?
+    /** Last ID in the `data` list. Can be used as the `after_id` for the next page. */
+    @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
 ) : SdkResource()
 
 data class BetaMessageBatchIndividualRequestParams(
     /**
-     * Developer-provided ID created for each request in a Message Batch. Useful for matching results to requests, as
-     * results may be given out of request order. Must be unique for each request within the Message Batch.
+     * Developer-provided ID created for each request in a Message Batch. Useful for matching
+     * results to requests, as results may be given out of request order. Must be unique for each
+     * request within the Message Batch.
      */
     @JsonProperty("custom_id") val customId: String,
     /**
-     * Messages API creation parameters for the individual request. See the Messages API reference for full
-     * documentation on available parameters.
+     * Messages API creation parameters for the individual request. See the Messages API reference
+     * for full documentation on available parameters.
      */
-    val params: BetaCreateMessageParams
+    val params: BetaCreateMessageParams,
 ) : SdkResource()

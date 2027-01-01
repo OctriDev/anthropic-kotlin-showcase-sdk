@@ -20,46 +20,47 @@ import java.time.OffsetDateTime
 import kotlin.reflect.KProperty1
 
 data class BetaApproveSpendLimitIncreaseRequestParams(
-    /**
-     * New per-user spend limit as a non-negative integer decimal string (minor units).
-     */
+    /** New per-user spend limit as a non-negative integer decimal string (minor units). */
     val amount: String,
     val period: BetaApproveSpendLimitIncreaseRequestParamsPeriodPresetEnum? = null,
     @JsonProperty("suppress_notification") val suppressNotification: Boolean? = null,
     /**
-     * The fields to send as null, such as `BetaApproveSpendLimitIncreaseRequestParams::period`. Any other null is left
-     * out.
+     * The fields to send as null, such as `BetaApproveSpendLimitIncreaseRequestParams::period`. Any
+     * other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaApproveSpendLimitIncreaseRequestParams, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaApproveSpendLimitIncreaseRequestParams, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-class BetaApproveSpendLimitIncreaseRequestParamsPeriodPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class BetaApproveSpendLimitIncreaseRequestParamsPeriodPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is BetaApproveSpendLimitIncreaseRequestParamsPeriodPresetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val DAILY = BetaApproveSpendLimitIncreaseRequestParamsPeriodPresetEnum("daily")
-        @JvmField val MONTHLY = BetaApproveSpendLimitIncreaseRequestParamsPeriodPresetEnum("monthly")
+        @JvmField
+        val MONTHLY = BetaApproveSpendLimitIncreaseRequestParamsPeriodPresetEnum("monthly")
         @JvmField val WEEKLY = BetaApproveSpendLimitIncreaseRequestParamsPeriodPresetEnum("weekly")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaApproveSpendLimitIncreaseRequestParamsPeriodPresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            BetaApproveSpendLimitIncreaseRequestParamsPeriodPresetEnum(value)
     }
 }
 
 data class BetaApproveSpendLimitIncreaseRequestResponse(
     /**
-     * A user within the organization. `name` and `email_address` are null when the underlying account is unavailable or
-     * has been deleted; `deleted` is true only for deleted accounts.
+     * A user within the organization. `name` and `email_address` are null when the underlying
+     * account is unavailable or has been deleted; `deleted` is true only for deleted accounts.
      */
     val actor: BetaUserActorSchema,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
@@ -67,22 +68,22 @@ data class BetaApproveSpendLimitIncreaseRequestResponse(
     val period: BetaApproveSpendLimitIncreaseRequestResponsePeriodEnum,
     @get:JsonInclude @JsonProperty("resolved_at") val resolvedAt: String?,
     @get:JsonInclude
-    @JsonProperty("resolved_by") val resolvedBy: BetaApproveSpendLimitIncreaseRequestResponseResolvedBy?,
-    /**
-     * A configured spend limit: a cap on metered spend for one scope and period.
-     */
+    @JsonProperty("resolved_by")
+    val resolvedBy: BetaApproveSpendLimitIncreaseRequestResponseResolvedBy?,
+    /** A configured spend limit: a cap on metered spend for one scope and period. */
     @JsonProperty("spend_limit") val spendLimit: BetaSpendLimit,
     @get:JsonInclude @JsonProperty("spend_summary") val spendSummary: BetaSpendSummary?,
     val status: BetaApproveSpendLimitIncreaseRequestResponseStatusEnum,
-    val type: BetaApproveSpendLimitIncreaseRequestResponseTypeEnum
+    val type: BetaApproveSpendLimitIncreaseRequestResponseTypeEnum,
 ) : SdkResource()
 
-class BetaApproveSpendLimitIncreaseRequestResponsePeriodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class BetaApproveSpendLimitIncreaseRequestResponsePeriodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is BetaApproveSpendLimitIncreaseRequestResponsePeriodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -92,16 +93,18 @@ class BetaApproveSpendLimitIncreaseRequestResponsePeriodEnum private constructor
         @JvmField val WEEKLY = BetaApproveSpendLimitIncreaseRequestResponsePeriodEnum("weekly")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaApproveSpendLimitIncreaseRequestResponsePeriodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaApproveSpendLimitIncreaseRequestResponsePeriodEnum(value)
     }
 }
 
-class BetaApproveSpendLimitIncreaseRequestResponseStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class BetaApproveSpendLimitIncreaseRequestResponseStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is BetaApproveSpendLimitIncreaseRequestResponseStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -111,7 +114,8 @@ class BetaApproveSpendLimitIncreaseRequestResponseStatusEnum private constructor
         @JvmField val PENDING = BetaApproveSpendLimitIncreaseRequestResponseStatusEnum("pending")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaApproveSpendLimitIncreaseRequestResponseStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaApproveSpendLimitIncreaseRequestResponseStatusEnum(value)
     }
 }
 
@@ -123,8 +127,9 @@ enum class BetaApproveSpendLimitIncreaseRequestResponseTypeEnum(@JsonValue val v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -132,34 +137,39 @@ enum class BetaApproveSpendLimitIncreaseRequestResponseTypeEnum(@JsonValue val v
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaApproveSpendLimitIncreaseRequestResponseResolvedBy.Unknown::class
+    defaultImpl = BetaApproveSpendLimitIncreaseRequestResponseResolvedBy.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaUserActorSchema::class, name = "user_actor"),
-    JsonSubTypes.Type(value = BetaScopedApiKeyActorSchema::class, name = "scoped_api_key_actor")
+    JsonSubTypes.Type(value = BetaScopedApiKeyActorSchema::class, name = "scoped_api_key_actor"),
 )
 sealed interface BetaApproveSpendLimitIncreaseRequestResponseResolvedBy {
     /**
-     * A [BetaApproveSpendLimitIncreaseRequestResponseResolvedBy] whose `type` names no branch this SDK knows, kept as
-     * received.
+     * A [BetaApproveSpendLimitIncreaseRequestResponseResolvedBy] whose `type` names no branch this
+     * SDK knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaApproveSpendLimitIncreaseRequestResponseResolvedBy {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) :
+        BetaApproveSpendLimitIncreaseRequestResponseResolvedBy {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * A scoped Admin API key acting on behalf of the organization.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A scoped Admin API key acting on behalf of the organization. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaScopedApiKeyActorSchema(
     @JsonProperty("scoped_api_key_id") val scopedApiKeyId: String,
-    val type: BetaScopedApiKeyActorSchemaTypeEnum
-) : SdkResource(), BetaApproveSpendLimitIncreaseRequestResponseResolvedBy, BetaSpendLimitIncreaseRequestSchemaResolvedBy
+    val type: BetaScopedApiKeyActorSchemaTypeEnum,
+) :
+    SdkResource(),
+    BetaApproveSpendLimitIncreaseRequestResponseResolvedBy,
+    BetaSpendLimitIncreaseRequestSchemaResolvedBy
 
 enum class BetaScopedApiKeyActorSchemaTypeEnum(@JsonValue val value: String) {
     SCOPED_API_KEY_ACTOR("scoped_api_key_actor");
@@ -169,42 +179,38 @@ enum class BetaScopedApiKeyActorSchemaTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * A user within the organization. `name` and `email_address` are null when the underlying account is unavailable or has
- * been deleted; `deleted` is true only for deleted accounts.
+ * A user within the organization. `name` and `email_address` are null when the underlying account
+ * is unavailable or has been deleted; `deleted` is true only for deleted accounts.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaUserActorSchema(
-    /**
-     * True only when the underlying account has been deleted.
-     */
+    /** True only when the underlying account has been deleted. */
     val deleted: Boolean,
-    /**
-     * The user's email address. Null when the account is unavailable or has been deleted.
-     */
+    /** The user's email address. Null when the account is unavailable or has been deleted. */
     @get:JsonInclude @JsonProperty("email_address") val emailAddress: String?,
     /**
-     * The user's current display name. Null when the account is unavailable, has been deleted, or has no name set.
+     * The user's current display name. Null when the account is unavailable, has been deleted, or
+     * has no name set.
      */
     @get:JsonInclude val name: String?,
-    /**
-     * Actor type. Always `user_actor`.
-     */
+    /** Actor type. Always `user_actor`. */
     val type: BetaUserActorSchemaTypeEnum,
-    /**
-     * Tagged ID of the user.
-     */
-    @JsonProperty("user_id") val userId: String
-) : SdkResource(), BetaApproveSpendLimitIncreaseRequestResponseResolvedBy, BetaSpendLimitIncreaseRequestSchemaResolvedBy
+    /** Tagged ID of the user. */
+    @JsonProperty("user_id") val userId: String,
+) :
+    SdkResource(),
+    BetaApproveSpendLimitIncreaseRequestResponseResolvedBy,
+    BetaSpendLimitIncreaseRequestSchemaResolvedBy
 
-/**
- * Actor type. Always `user_actor`.
- */
+/** Actor type. Always `user_actor`. */
 enum class BetaUserActorSchemaTypeEnum(@JsonValue val value: String) {
     USER_ACTOR("user_actor");
 
@@ -213,7 +219,8 @@ enum class BetaUserActorSchemaTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

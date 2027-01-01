@@ -9,34 +9,26 @@ import dev.octri.showcase.anthropic.SdkResource
 
 data class BetaBodyCreateSkillVersionV1SkillsSkillIdVersionsPost(
     /**
-     * Files to upload for the skill. All files must be in the same top-level directory and must include a SKILL.md file
-     * at the root of that directory.
+     * Files to upload for the skill. All files must be in the same top-level directory and must
+     * include a SKILL.md file at the root of that directory.
      */
     val files: List<ByteArray>
 ) : SdkResource()
 
 data class BetaListSkillVersionsResponse(
-    /**
-     * List of skills.
-     */
+    /** List of skills. */
     val data: List<BetaSkillVersion>,
     /**
-     * Token for fetching the next page of results. If `null`, there are no more results available. Pass this value to
-     * the `page` parameter in the next request to get the next page.
+     * Token for fetching the next page of results. If `null`, there are no more results available.
+     * Pass this value to the `page` parameter in the next request to get the next page.
      */
-    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
+    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
 ) : SdkResource()
 
-/**
- * Paginated list of agent versions.
- */
+/** Paginated list of agent versions. */
 data class BetaManagedAgentsListAgentVersions(
-    /**
-     * Agent versions.
-     */
+    /** Agent versions. */
     val data: List<BetaManagedAgentsAgent>,
-    /**
-     * Opaque cursor for the next page. Null when no more results.
-     */
-    @JsonProperty("next_page") val nextPage: String? = null
+    /** Opaque cursor for the next page. Null when no more results. */
+    @JsonProperty("next_page") val nextPage: String? = null,
 ) : SdkResource()

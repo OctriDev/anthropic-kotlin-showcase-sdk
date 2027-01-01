@@ -18,18 +18,17 @@ import dev.octri.showcase.anthropic.sdkPages
 object BetaOrganizationsRateLimits {
 
     /**
-     * List Messages API rate limits for your organization. Each entry corresponds to one rate-limit group (either a
-     * model family or an API-surface category such as the Files API or Message Batches) and contains the set of limiter
-     * values that apply to it. When `limit` is omitted, every matching entry is returned in a single page; when `limit`
-     * truncates the result, follow `next_page` to fetch the remaining entries.
+     * List Messages API rate limits for your organization. Each entry corresponds to one rate-limit
+     * group (either a model family or an API-surface category such as the Files API or Message
+     * Batches) and contains the set of limiter values that apply to it. When `limit` is omitted,
+     * every matching entry is returned in a single page; when `limit` truncates the result, follow
+     * `next_page` to fetch the remaining entries.
      *
-     * @param model Filter to the single entry containing this model. Accepts full
-     *   model names and aliases. Returns 404 if the model is not found or has no rate
-     *   limits for this organization.
+     * @param model Filter to the single entry containing this model. Accepts full model names and
+     *   aliases. Returns 404 if the model is not found or has no rate limits for this organization.
      * @param groupType Filter by group type.
-     * @param limit Maximum number of items to return per page. Ranges from `1` to
-     *   `1000`. When omitted, every remaining entry is returned in a single page and
-     *   `next_page` is `null`.
+     * @param limit Maximum number of items to return per page. Ranges from `1` to `1000`. When
+     *   omitted, every remaining entry is returned in a single page and `next_page` is `null`.
      * @param page Opaque cursor from a previous response's `next_page`.
      */
     fun listBetaOrganizationsRateLimits(
@@ -38,14 +37,22 @@ object BetaOrganizationsRateLimits {
         groupType: ListBetaOrganizationsRateLimitsGroupTypePresetEnum? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaRateLimitListResponse {
-        return listBetaOrganizationsRateLimitsWithRawResponse(clientConfig, model, groupType, limit, page, options).data
+        return listBetaOrganizationsRateLimitsWithRawResponse(
+                clientConfig,
+                model,
+                groupType,
+                limit,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listBetaOrganizationsRateLimits], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listBetaOrganizationsRateLimits], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     fun listBetaOrganizationsRateLimitsWithRawResponse(
         clientConfig: ClientConfig,
@@ -53,56 +60,57 @@ object BetaOrganizationsRateLimits {
         groupType: ListBetaOrganizationsRateLimitsGroupTypePresetEnum? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaRateLimitListResponse> {
         return SdkClient.request<BetaRateLimitListResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/v1/organizations/rate_limits?beta=true",
                 config = clientConfig,
-                query = mapOf(
-                    "model" to SdkClient.queryValue(model),
-                    "group_type" to SdkClient.queryValue(groupType),
-                    "limit" to SdkClient.queryValue(limit),
-                    "page" to SdkClient.queryValue(page)
-                ),
+                query =
+                    mapOf(
+                        "model" to SdkClient.queryValue(model),
+                        "group_type" to SdkClient.queryValue(groupType),
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "listBetaOrganizationsRateLimits",
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * List Messages API rate limits for your organization. Each entry corresponds to one rate-limit group (either a
-     * model family or an API-surface category such as the Files API or Message Batches) and contains the set of limiter
-     * values that apply to it. When `limit` is omitted, every matching entry is returned in a single page; when `limit`
-     * truncates the result, follow `next_page` to fetch the remaining entries.
+     * List Messages API rate limits for your organization. Each entry corresponds to one rate-limit
+     * group (either a model family or an API-surface category such as the Files API or Message
+     * Batches) and contains the set of limiter values that apply to it. When `limit` is omitted,
+     * every matching entry is returned in a single page; when `limit` truncates the result, follow
+     * `next_page` to fetch the remaining entries.
      *
-     * @param model Filter to the single entry containing this model. Accepts full
-     *   model names and aliases. Returns 404 if the model is not found or has no rate
-     *   limits for this organization.
+     * @param model Filter to the single entry containing this model. Accepts full model names and
+     *   aliases. Returns 404 if the model is not found or has no rate limits for this organization.
      * @param groupType Filter by group type.
-     * @param limit Maximum number of items to return per page. Ranges from `1` to
-     *   `1000`. When omitted, every remaining entry is returned in a single page and
-     *   `next_page` is `null`.
+     * @param limit Maximum number of items to return per page. Ranges from `1` to `1000`. When
+     *   omitted, every remaining entry is returned in a single page and `next_page` is `null`.
      * @param page Opaque cursor from a previous response's `next_page`.
      */
     fun listBetaOrganizationsRateLimitsPaginated(
@@ -111,9 +119,18 @@ object BetaOrganizationsRateLimits {
         groupType: ListBetaOrganizationsRateLimitsGroupTypePresetEnum? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaRateLimit> =
-        sdkItems(listBetaOrganizationsRateLimitsPages(clientConfig, model, groupType, limit, page, options))
+        sdkItems(
+            listBetaOrganizationsRateLimitsPages(
+                clientConfig,
+                model,
+                groupType,
+                limit,
+                page,
+                options,
+            )
+        )
 
     /** The pages of [listBetaOrganizationsRateLimitsPaginated], each with the answer it came in. */
     fun listBetaOrganizationsRateLimitsPages(
@@ -122,13 +139,21 @@ object BetaOrganizationsRateLimits {
         groupType: ListBetaOrganizationsRateLimitsGroupTypePresetEnum? = null,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
-    ): Sequence<SdkPage<BetaRateLimitListResponse, BetaRateLimit>> = sdkPages(page) { position ->
-        val answer = listBetaOrganizationsRateLimits(clientConfig, model, groupType, limit, position, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPage?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
-
+        options: RequestOptions? = null,
+    ): Sequence<SdkPage<BetaRateLimitListResponse, BetaRateLimit>> =
+        sdkPages(page) { position ->
+            val answer =
+                listBetaOrganizationsRateLimits(
+                    clientConfig,
+                    model,
+                    groupType,
+                    limit,
+                    position,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPage?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }

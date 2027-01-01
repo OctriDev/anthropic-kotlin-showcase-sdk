@@ -15,7 +15,7 @@ import dev.octri.showcase.anthropic.SdkResource
 
 data class ResponseBashCodeExecutionOutputBlock(
     @JsonProperty("file_id") val fileId: String,
-    val type: ResponseBashCodeExecutionOutputBlockTypeEnum
+    val type: ResponseBashCodeExecutionOutputBlockTypeEnum,
 ) : SdkResource()
 
 enum class ResponseBashCodeExecutionOutputBlockTypeEnum(@JsonValue val value: String) {
@@ -26,18 +26,20 @@ enum class ResponseBashCodeExecutionOutputBlockTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseBashCodeExecutionResultBlock(
     val content: List<ResponseBashCodeExecutionOutputBlock>,
     @JsonProperty("return_code") val returnCode: Long,
     val stderr: String,
     val stdout: String,
-    val type: ResponseBashCodeExecutionResultBlockTypeEnum
+    val type: ResponseBashCodeExecutionResultBlockTypeEnum,
 ) : SdkResource(), ResponseBashCodeExecutionToolResultBlockContent
 
 enum class ResponseBashCodeExecutionResultBlockTypeEnum(@JsonValue val value: String) {
@@ -48,8 +50,9 @@ enum class ResponseBashCodeExecutionResultBlockTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -57,33 +60,40 @@ enum class ResponseBashCodeExecutionResultBlockTypeEnum(@JsonValue val value: St
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ResponseBashCodeExecutionToolResultBlockContent.Unknown::class
+    defaultImpl = ResponseBashCodeExecutionToolResultBlockContent.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = ResponseBashCodeExecutionToolResultError::class,
-        name = "bash_code_execution_tool_result_error"
+        name = "bash_code_execution_tool_result_error",
     ),
-    JsonSubTypes.Type(value = ResponseBashCodeExecutionResultBlock::class, name = "bash_code_execution_result")
+    JsonSubTypes.Type(
+        value = ResponseBashCodeExecutionResultBlock::class,
+        name = "bash_code_execution_result",
+    ),
 )
 sealed interface ResponseBashCodeExecutionToolResultBlockContent {
     /**
-     * A [ResponseBashCodeExecutionToolResultBlockContent] whose `type` names no branch this SDK knows, kept as
-     * received.
+     * A [ResponseBashCodeExecutionToolResultBlockContent] whose `type` names no branch this SDK
+     * knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ResponseBashCodeExecutionToolResultBlockContent {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) :
+        ResponseBashCodeExecutionToolResultBlockContent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseBashCodeExecutionToolResultError(
     @JsonProperty("error_code") val errorCode: BashCodeExecutionToolResultErrorCode,
-    val type: ResponseBashCodeExecutionToolResultErrorTypeEnum
+    val type: ResponseBashCodeExecutionToolResultErrorTypeEnum,
 ) : SdkResource(), ResponseBashCodeExecutionToolResultBlockContent
 
 enum class ResponseBashCodeExecutionToolResultErrorTypeEnum(@JsonValue val value: String) {
@@ -94,7 +104,8 @@ enum class ResponseBashCodeExecutionToolResultErrorTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -15,10 +15,10 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class BetaAttachedAttachment(
-    val type: BetaAttachedAttachmentTypeEnum
-) : SdkResource(), BetaExternalKeyAttachment
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaAttachedAttachment(val type: BetaAttachedAttachmentTypeEnum) :
+    SdkResource(), BetaExternalKeyAttachment
 
 enum class BetaAttachedAttachmentTypeEnum(@JsonValue val value: String) {
     ATTACHED("attached");
@@ -28,31 +28,30 @@ enum class BetaAttachedAttachmentTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaAzureExternalKeyConfig(
-    /**
-     * Name of the key within the vault.
-     */
+    /** Name of the key within the vault. */
     @JsonProperty("key_name") val keyName: String,
-    /**
-     * Azure AD tenant ID.
-     */
+    /** Azure AD tenant ID. */
     @JsonProperty("tenant_id") val tenantId: String,
     val type: BetaAzureExternalKeyConfigTypeEnum,
     /**
-     * Key Vault data-plane URI — `{vault-name}.vault.azure.net` or `{hsm-name}.managedhsm.azure.net`.
+     * Key Vault data-plane URI — `{vault-name}.vault.azure.net` or
+     * `{hsm-name}.managedhsm.azure.net`.
      */
     @JsonProperty("vault_uri") val vaultUri: String,
     /**
-     * Azure AD application (client) ID. Omit to use Anthropic's multitenant app. Provide only if using a single-tenant
-     * app registration in the customer's directory.
+     * Azure AD application (client) ID. Omit to use Anthropic's multitenant app. Provide only if
+     * using a single-tenant app registration in the customer's directory.
      */
-    @JsonProperty("client_id") val clientId: String? = null
+    @JsonProperty("client_id") val clientId: String? = null,
 ) : SdkResource(), BetaExternalKeyProviderConfig
 
 enum class BetaAzureExternalKeyConfigTypeEnum(@JsonValue val value: String) {
@@ -63,43 +62,42 @@ enum class BetaAzureExternalKeyConfigTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * CMEK external key config belonging to the caller's organization. Configs are organization-scoped. Workspaces attach
- * to a config; once any workspace references it, the provider fields become effectively immutable (existing encrypted
- * data needs the config for decrypt).
+ * CMEK external key config belonging to the caller's organization. Configs are organization-scoped.
+ * Workspaces attach to a config; once any workspace references it, the provider fields become
+ * effectively immutable (existing encrypted data needs the config for decrypt).
  */
 data class BetaExternalKey(
     /**
-     * Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived
-     * workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by
-     * the encryption path; an `unattached` config is inert and can be deleted.
+     * Whether any workspace uses this config to encrypt its data — counting live and archived
+     * workspaces (an archived workspace's data remains encrypted under the config), excluding
+     * deleted ones. Only an attached config is used by the encryption path; an `unattached` config
+     * is inert and can be deleted.
      */
     val attachment: BetaExternalKeyAttachment,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * Human-friendly display name. Null if none was set.
-     */
+    /** Human-friendly display name. Null if none was set. */
     @get:JsonInclude @JsonProperty("display_name") val displayName: String?,
     /**
-     * Data residency geo. Selects which regional validator handles this key's encrypt/decrypt roundtrips.
+     * Data residency geo. Selects which regional validator handles this key's encrypt/decrypt
+     * roundtrips.
      */
     val geo: String,
     /**
-     * Identifier of the external key config. A tagged ID prefixed `ekey_`, or — for organizations on the Claude
-     * Platform on AWS — the AWS KMS key ARN.
+     * Identifier of the external key config. A tagged ID prefixed `ekey_`, or — for organizations
+     * on the Claude Platform on AWS — the AWS KMS key ARN.
      */
     val id: String,
-    /**
-     * KMS provider identity and auth coordinates.
-     */
+    /** KMS provider identity and auth coordinates. */
     @JsonProperty("provider_config") val providerConfig: BetaExternalKeyProviderConfig,
     val type: BetaExternalKeyTypeEnum,
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
 ) : SdkResource()
 
 enum class BetaExternalKeyTypeEnum(@JsonValue val value: String) {
@@ -110,66 +108,75 @@ enum class BetaExternalKeyTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived
- * workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the
- * encryption path; an `unattached` config is inert and can be deleted.
+ * Whether any workspace uses this config to encrypt its data — counting live and archived
+ * workspaces (an archived workspace's data remains encrypted under the config), excluding deleted
+ * ones. Only an attached config is used by the encryption path; an `unattached` config is inert and
+ * can be deleted.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaExternalKeyAttachment.Unknown::class
+    defaultImpl = BetaExternalKeyAttachment.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaAttachedAttachment::class, name = "attached"),
-    JsonSubTypes.Type(value = BetaUnattachedAttachment::class, name = "unattached")
+    JsonSubTypes.Type(value = BetaUnattachedAttachment::class, name = "unattached"),
 )
 sealed interface BetaExternalKeyAttachment {
-    /** A [BetaExternalKeyAttachment] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaExternalKeyAttachment {
+    /**
+     * A [BetaExternalKeyAttachment] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaExternalKeyAttachment {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * KMS provider identity and auth coordinates.
- */
+/** KMS provider identity and auth coordinates. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaExternalKeyProviderConfig.Unknown::class
+    defaultImpl = BetaExternalKeyProviderConfig.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaAwsExternalKeyConfig::class, name = "aws"),
     JsonSubTypes.Type(value = BetaGcpExternalKeyConfig::class, name = "gcp"),
-    JsonSubTypes.Type(value = BetaAzureExternalKeyConfig::class, name = "azure")
+    JsonSubTypes.Type(value = BetaAzureExternalKeyConfig::class, name = "azure"),
 )
 sealed interface BetaExternalKeyProviderConfig {
-    /** A [BetaExternalKeyProviderConfig] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaExternalKeyProviderConfig {
+    /**
+     * A [BetaExternalKeyProviderConfig] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaExternalKeyProviderConfig {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class BetaUnattachedAttachment(
-    val type: BetaUnattachedAttachmentTypeEnum
-) : SdkResource(), BetaExternalKeyAttachment
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaUnattachedAttachment(val type: BetaUnattachedAttachmentTypeEnum) :
+    SdkResource(), BetaExternalKeyAttachment
 
 enum class BetaUnattachedAttachmentTypeEnum(@JsonValue val value: String) {
     UNATTACHED("unattached");
@@ -179,7 +186,8 @@ enum class BetaUnattachedAttachmentTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

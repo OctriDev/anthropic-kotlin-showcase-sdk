@@ -15,7 +15,8 @@ import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
 import kotlin.reflect.KProperty1
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaToolSearchToolRegex20251119(
     /**
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
@@ -23,32 +24,25 @@ data class BetaToolSearchToolRegex20251119(
     val name: BetaToolSearchToolRegex20251119NameEnum,
     val type: BetaToolSearchToolRegex20251119TypeEnum,
     @JsonProperty("allowed_callers") val allowedCallers: List<BetaAllowedCaller>? = null,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
     /**
-     * If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
-     * tool search.
+     * If true, tool will not be included in initial system prompt. Only loaded when returned via
+     * tool_reference from tool search.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
-    /**
-     * When true, guarantees schema validation on tool names and inputs
-     */
+    /** When true, guarantees schema validation on tool names and inputs */
     val strict: Boolean? = null,
     /**
-     * The fields to send as null, such as `BetaToolSearchToolRegex20251119::cacheControl`. Any other null is left out.
+     * The fields to send as null, such as `BetaToolSearchToolRegex20251119::cacheControl`. Any
+     * other null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaToolSearchToolRegex20251119, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaToolSearchToolRegex20251119, Any?>> = emptySet(),
 ) : SdkResource(), BetaCountMessageTokensParamsToolsItem, BetaCreateMessageParamsToolsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
- */
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
 enum class BetaToolSearchToolRegex20251119NameEnum(@JsonValue val value: String) {
     TOOL_SEARCH_TOOL_REGEX("tool_search_tool_regex");
 
@@ -57,30 +51,38 @@ enum class BetaToolSearchToolRegex20251119NameEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class BetaToolSearchToolRegex20251119TypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaToolSearchToolRegex20251119TypeEnum && value == other.value
+class BetaToolSearchToolRegex20251119TypeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaToolSearchToolRegex20251119TypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val TOOL_SEARCH_TOOL_REGEX_20251119 = BetaToolSearchToolRegex20251119TypeEnum("tool_search_tool_regex_20251119")
-        @JvmField val TOOL_SEARCH_TOOL_REGEX = BetaToolSearchToolRegex20251119TypeEnum("tool_search_tool_regex")
+        val TOOL_SEARCH_TOOL_REGEX_20251119 =
+            BetaToolSearchToolRegex20251119TypeEnum("tool_search_tool_regex_20251119")
+        @JvmField
+        val TOOL_SEARCH_TOOL_REGEX =
+            BetaToolSearchToolRegex20251119TypeEnum("tool_search_tool_regex")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaToolSearchToolRegex20251119TypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaToolSearchToolRegex20251119TypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebFetchTool20250910(
     /**
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
@@ -88,51 +90,38 @@ data class BetaWebFetchTool20250910(
     val name: BetaWebFetchTool20250910NameEnum,
     val type: BetaWebFetchTool20250910TypeEnum,
     @JsonProperty("allowed_callers") val allowedCallers: List<BetaAllowedCaller>? = null,
-    /**
-     * List of domains to allow fetching from
-     */
+    /** List of domains to allow fetching from */
     @JsonProperty("allowed_domains") val allowedDomains: List<String>? = null,
-    /**
-     * List of domains to block fetching from
-     */
+    /** List of domains to block fetching from */
     @JsonProperty("blocked_domains") val blockedDomains: List<String>? = null,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
-    /**
-     * Citations configuration for fetched documents. Citations are disabled by default.
-     */
+    /** Citations configuration for fetched documents. Citations are disabled by default. */
     val citations: BetaRequestCitationsConfig? = null,
     /**
-     * If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
-     * tool search.
+     * If true, tool will not be included in initial system prompt. Only loaded when returned via
+     * tool_reference from tool search.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Maximum number of tokens used by including web page text content in the context. The limit is approximate and
-     * does not apply to binary content such as PDFs.
+     * Maximum number of tokens used by including web page text content in the context. The limit is
+     * approximate and does not apply to binary content such as PDFs.
      */
     @JsonProperty("max_content_tokens") val maxContentTokens: Long? = null,
-    /**
-     * Maximum number of times the tool can be used in the API request.
-     */
+    /** Maximum number of times the tool can be used in the API request. */
     @JsonProperty("max_uses") val maxUses: Long? = null,
-    /**
-     * When true, guarantees schema validation on tool names and inputs
-     */
+    /** When true, guarantees schema validation on tool names and inputs */
     val strict: Boolean? = null,
-    /** The fields to send as null, such as `BetaWebFetchTool20250910::allowedDomains`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaWebFetchTool20250910, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaWebFetchTool20250910::allowedDomains`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaWebFetchTool20250910, Any?>> = emptySet(),
 ) : SdkResource(), BetaCountMessageTokensParamsToolsItem, BetaCreateMessageParamsToolsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
- */
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
 enum class BetaWebFetchTool20250910NameEnum(@JsonValue val value: String) {
     WEB_FETCH("web_fetch");
 
@@ -141,8 +130,9 @@ enum class BetaWebFetchTool20250910NameEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -154,12 +144,14 @@ enum class BetaWebFetchTool20250910TypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebFetchTool20260209(
     /**
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
@@ -167,51 +159,38 @@ data class BetaWebFetchTool20260209(
     val name: BetaWebFetchTool20260209NameEnum,
     val type: BetaWebFetchTool20260209TypeEnum,
     @JsonProperty("allowed_callers") val allowedCallers: List<BetaAllowedCaller>? = null,
-    /**
-     * List of domains to allow fetching from
-     */
+    /** List of domains to allow fetching from */
     @JsonProperty("allowed_domains") val allowedDomains: List<String>? = null,
-    /**
-     * List of domains to block fetching from
-     */
+    /** List of domains to block fetching from */
     @JsonProperty("blocked_domains") val blockedDomains: List<String>? = null,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
-    /**
-     * Citations configuration for fetched documents. Citations are disabled by default.
-     */
+    /** Citations configuration for fetched documents. Citations are disabled by default. */
     val citations: BetaRequestCitationsConfig? = null,
     /**
-     * If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
-     * tool search.
+     * If true, tool will not be included in initial system prompt. Only loaded when returned via
+     * tool_reference from tool search.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Maximum number of tokens used by including web page text content in the context. The limit is approximate and
-     * does not apply to binary content such as PDFs.
+     * Maximum number of tokens used by including web page text content in the context. The limit is
+     * approximate and does not apply to binary content such as PDFs.
      */
     @JsonProperty("max_content_tokens") val maxContentTokens: Long? = null,
-    /**
-     * Maximum number of times the tool can be used in the API request.
-     */
+    /** Maximum number of times the tool can be used in the API request. */
     @JsonProperty("max_uses") val maxUses: Long? = null,
-    /**
-     * When true, guarantees schema validation on tool names and inputs
-     */
+    /** When true, guarantees schema validation on tool names and inputs */
     val strict: Boolean? = null,
-    /** The fields to send as null, such as `BetaWebFetchTool20260209::allowedDomains`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaWebFetchTool20260209, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaWebFetchTool20260209::allowedDomains`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaWebFetchTool20260209, Any?>> = emptySet(),
 ) : SdkResource(), BetaCountMessageTokensParamsToolsItem, BetaCreateMessageParamsToolsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
- */
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
 enum class BetaWebFetchTool20260209NameEnum(@JsonValue val value: String) {
     WEB_FETCH("web_fetch");
 
@@ -220,8 +199,9 @@ enum class BetaWebFetchTool20260209NameEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -233,15 +213,15 @@ enum class BetaWebFetchTool20260209TypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Web fetch tool with use_cache parameter for bypassing cached content.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Web fetch tool with use_cache parameter for bypassing cached content. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebFetchTool20260309(
     /**
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
@@ -249,56 +229,44 @@ data class BetaWebFetchTool20260309(
     val name: BetaWebFetchTool20260309NameEnum,
     val type: BetaWebFetchTool20260309TypeEnum,
     @JsonProperty("allowed_callers") val allowedCallers: List<BetaAllowedCaller>? = null,
-    /**
-     * List of domains to allow fetching from
-     */
+    /** List of domains to allow fetching from */
     @JsonProperty("allowed_domains") val allowedDomains: List<String>? = null,
-    /**
-     * List of domains to block fetching from
-     */
+    /** List of domains to block fetching from */
     @JsonProperty("blocked_domains") val blockedDomains: List<String>? = null,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
-    /**
-     * Citations configuration for fetched documents. Citations are disabled by default.
-     */
+    /** Citations configuration for fetched documents. Citations are disabled by default. */
     val citations: BetaRequestCitationsConfig? = null,
     /**
-     * If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
-     * tool search.
+     * If true, tool will not be included in initial system prompt. Only loaded when returned via
+     * tool_reference from tool search.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Maximum number of tokens used by including web page text content in the context. The limit is approximate and
-     * does not apply to binary content such as PDFs.
+     * Maximum number of tokens used by including web page text content in the context. The limit is
+     * approximate and does not apply to binary content such as PDFs.
      */
     @JsonProperty("max_content_tokens") val maxContentTokens: Long? = null,
-    /**
-     * Maximum number of times the tool can be used in the API request.
-     */
+    /** Maximum number of times the tool can be used in the API request. */
     @JsonProperty("max_uses") val maxUses: Long? = null,
-    /**
-     * When true, guarantees schema validation on tool names and inputs
-     */
+    /** When true, guarantees schema validation on tool names and inputs */
     val strict: Boolean? = null,
     /**
-     * Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only set to false when
-     * the user explicitly requests fresh content or when fetching rapidly-changing sources.
+     * Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only
+     * set to false when the user explicitly requests fresh content or when fetching
+     * rapidly-changing sources.
      */
     @JsonProperty("use_cache") val useCache: Boolean? = null,
-    /** The fields to send as null, such as `BetaWebFetchTool20260309::allowedDomains`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaWebFetchTool20260309, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaWebFetchTool20260309::allowedDomains`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaWebFetchTool20260309, Any?>> = emptySet(),
 ) : SdkResource(), BetaCountMessageTokensParamsToolsItem, BetaCreateMessageParamsToolsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
- */
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
 enum class BetaWebFetchTool20260309NameEnum(@JsonValue val value: String) {
     WEB_FETCH("web_fetch");
 
@@ -307,8 +275,9 @@ enum class BetaWebFetchTool20260309NameEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -320,12 +289,14 @@ enum class BetaWebFetchTool20260309TypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebFetchTool20260318(
     /**
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
@@ -333,63 +304,53 @@ data class BetaWebFetchTool20260318(
     val name: BetaWebFetchTool20260318NameEnum,
     val type: BetaWebFetchTool20260318TypeEnum,
     @JsonProperty("allowed_callers") val allowedCallers: List<BetaAllowedCaller>? = null,
-    /**
-     * List of domains to allow fetching from
-     */
+    /** List of domains to allow fetching from */
     @JsonProperty("allowed_domains") val allowedDomains: List<String>? = null,
-    /**
-     * List of domains to block fetching from
-     */
+    /** List of domains to block fetching from */
     @JsonProperty("blocked_domains") val blockedDomains: List<String>? = null,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
-    /**
-     * Citations configuration for fetched documents. Citations are disabled by default.
-     */
+    /** Citations configuration for fetched documents. Citations are disabled by default. */
     val citations: BetaRequestCitationsConfig? = null,
     /**
-     * If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
-     * tool search.
+     * If true, tool will not be included in initial system prompt. Only loaded when returned via
+     * tool_reference from tool search.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Maximum number of tokens used by including web page text content in the context. The limit is approximate and
-     * does not apply to binary content such as PDFs.
+     * Maximum number of tokens used by including web page text content in the context. The limit is
+     * approximate and does not apply to binary content such as PDFs.
      */
     @JsonProperty("max_content_tokens") val maxContentTokens: Long? = null,
-    /**
-     * Maximum number of times the tool can be used in the API request.
-     */
+    /** Maximum number of times the tool can be used in the API request. */
     @JsonProperty("max_uses") val maxUses: Long? = null,
     /**
-     * How this tool's result blocks appear in the API response when the result was consumed by a completed
-     * code_execution call in the same turn. 'full' returns the complete content (default). 'excluded' drops the nested
-     * server_tool_use and result block pair entirely. Results from direct calls, or from code_execution calls that
-     * paused before completing, are always returned in full so they can be sent back on the next turn.
+     * How this tool's result blocks appear in the API response when the result was consumed by a
+     * completed code_execution call in the same turn. 'full' returns the complete content
+     * (default). 'excluded' drops the nested server_tool_use and result block pair entirely.
+     * Results from direct calls, or from code_execution calls that paused before completing, are
+     * always returned in full so they can be sent back on the next turn.
      */
-    @JsonProperty("response_inclusion") val responseInclusion: BetaWebFetchTool20260318ResponseInclusionEnum? = null,
-    /**
-     * When true, guarantees schema validation on tool names and inputs
-     */
+    @JsonProperty("response_inclusion")
+    val responseInclusion: BetaWebFetchTool20260318ResponseInclusionEnum? = null,
+    /** When true, guarantees schema validation on tool names and inputs */
     val strict: Boolean? = null,
     /**
-     * Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only set to false when
-     * the user explicitly requests fresh content or when fetching rapidly-changing sources.
+     * Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only
+     * set to false when the user explicitly requests fresh content or when fetching
+     * rapidly-changing sources.
      */
     @JsonProperty("use_cache") val useCache: Boolean? = null,
-    /** The fields to send as null, such as `BetaWebFetchTool20260318::allowedDomains`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaWebFetchTool20260318, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaWebFetchTool20260318::allowedDomains`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaWebFetchTool20260318, Any?>> = emptySet(),
 ) : SdkResource(), BetaCountMessageTokensParamsToolsItem, BetaCreateMessageParamsToolsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
- */
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
 enum class BetaWebFetchTool20260318NameEnum(@JsonValue val value: String) {
     WEB_FETCH("web_fetch");
 
@@ -398,8 +359,9 @@ enum class BetaWebFetchTool20260318NameEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -411,23 +373,26 @@ enum class BetaWebFetchTool20260318TypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * How this tool's result blocks appear in the API response when the result was consumed by a completed code_execution
- * call in the same turn. 'full' returns the complete content (default). 'excluded' drops the nested server_tool_use and
- * result block pair entirely. Results from direct calls, or from code_execution calls that paused before completing,
- * are always returned in full so they can be sent back on the next turn.
+ * How this tool's result blocks appear in the API response when the result was consumed by a
+ * completed code_execution call in the same turn. 'full' returns the complete content (default).
+ * 'excluded' drops the nested server_tool_use and result block pair entirely. Results from direct
+ * calls, or from code_execution calls that paused before completing, are always returned in full so
+ * they can be sent back on the next turn.
  */
-class BetaWebFetchTool20260318ResponseInclusionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class BetaWebFetchTool20260318ResponseInclusionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is BetaWebFetchTool20260318ResponseInclusionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -436,11 +401,13 @@ class BetaWebFetchTool20260318ResponseInclusionEnum private constructor(
         @JvmField val EXCLUDED = BetaWebFetchTool20260318ResponseInclusionEnum("excluded")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaWebFetchTool20260318ResponseInclusionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaWebFetchTool20260318ResponseInclusionEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebSearchTool20250305(
     /**
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
@@ -449,45 +416,38 @@ data class BetaWebSearchTool20250305(
     val type: BetaWebSearchTool20250305TypeEnum,
     @JsonProperty("allowed_callers") val allowedCallers: List<BetaAllowedCaller>? = null,
     /**
-     * If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`.
+     * If provided, only these domains will be included in results. Cannot be used alongside
+     * `blocked_domains`.
      */
     @JsonProperty("allowed_domains") val allowedDomains: List<String>? = null,
     /**
-     * If provided, these domains will never appear in results. Cannot be used alongside `allowed_domains`.
+     * If provided, these domains will never appear in results. Cannot be used alongside
+     * `allowed_domains`.
      */
     @JsonProperty("blocked_domains") val blockedDomains: List<String>? = null,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
     /**
-     * If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
-     * tool search.
+     * If true, tool will not be included in initial system prompt. Only loaded when returned via
+     * tool_reference from tool search.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
-    /**
-     * Maximum number of times the tool can be used in the API request.
-     */
+    /** Maximum number of times the tool can be used in the API request. */
     @JsonProperty("max_uses") val maxUses: Long? = null,
-    /**
-     * When true, guarantees schema validation on tool names and inputs
-     */
+    /** When true, guarantees schema validation on tool names and inputs */
     val strict: Boolean? = null,
-    /**
-     * Parameters for the user's location. Used to provide more relevant search results.
-     */
+    /** Parameters for the user's location. Used to provide more relevant search results. */
     @JsonProperty("user_location") val userLocation: BetaUserLocation? = null,
-    /** The fields to send as null, such as `BetaWebSearchTool20250305::allowedDomains`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaWebSearchTool20250305, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaWebSearchTool20250305::allowedDomains`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaWebSearchTool20250305, Any?>> = emptySet(),
 ) : SdkResource(), BetaCountMessageTokensParamsToolsItem, BetaCreateMessageParamsToolsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
- */
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
 enum class BetaWebSearchTool20250305NameEnum(@JsonValue val value: String) {
     WEB_SEARCH("web_search");
 
@@ -496,8 +456,9 @@ enum class BetaWebSearchTool20250305NameEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -509,12 +470,14 @@ enum class BetaWebSearchTool20250305TypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebSearchTool20260209(
     /**
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
@@ -523,45 +486,38 @@ data class BetaWebSearchTool20260209(
     val type: BetaWebSearchTool20260209TypeEnum,
     @JsonProperty("allowed_callers") val allowedCallers: List<BetaAllowedCaller>? = null,
     /**
-     * If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`.
+     * If provided, only these domains will be included in results. Cannot be used alongside
+     * `blocked_domains`.
      */
     @JsonProperty("allowed_domains") val allowedDomains: List<String>? = null,
     /**
-     * If provided, these domains will never appear in results. Cannot be used alongside `allowed_domains`.
+     * If provided, these domains will never appear in results. Cannot be used alongside
+     * `allowed_domains`.
      */
     @JsonProperty("blocked_domains") val blockedDomains: List<String>? = null,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
     /**
-     * If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
-     * tool search.
+     * If true, tool will not be included in initial system prompt. Only loaded when returned via
+     * tool_reference from tool search.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
-    /**
-     * Maximum number of times the tool can be used in the API request.
-     */
+    /** Maximum number of times the tool can be used in the API request. */
     @JsonProperty("max_uses") val maxUses: Long? = null,
-    /**
-     * When true, guarantees schema validation on tool names and inputs
-     */
+    /** When true, guarantees schema validation on tool names and inputs */
     val strict: Boolean? = null,
-    /**
-     * Parameters for the user's location. Used to provide more relevant search results.
-     */
+    /** Parameters for the user's location. Used to provide more relevant search results. */
     @JsonProperty("user_location") val userLocation: BetaUserLocation? = null,
-    /** The fields to send as null, such as `BetaWebSearchTool20260209::allowedDomains`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaWebSearchTool20260209, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaWebSearchTool20260209::allowedDomains`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaWebSearchTool20260209, Any?>> = emptySet(),
 ) : SdkResource(), BetaCountMessageTokensParamsToolsItem, BetaCreateMessageParamsToolsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
- */
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
 enum class BetaWebSearchTool20260209NameEnum(@JsonValue val value: String) {
     WEB_SEARCH("web_search");
 
@@ -570,8 +526,9 @@ enum class BetaWebSearchTool20260209NameEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -583,12 +540,14 @@ enum class BetaWebSearchTool20260209TypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaWebSearchTool20260318(
     /**
      * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
@@ -597,52 +556,47 @@ data class BetaWebSearchTool20260318(
     val type: BetaWebSearchTool20260318TypeEnum,
     @JsonProperty("allowed_callers") val allowedCallers: List<BetaAllowedCaller>? = null,
     /**
-     * If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`.
+     * If provided, only these domains will be included in results. Cannot be used alongside
+     * `blocked_domains`.
      */
     @JsonProperty("allowed_domains") val allowedDomains: List<String>? = null,
     /**
-     * If provided, these domains will never appear in results. Cannot be used alongside `allowed_domains`.
+     * If provided, these domains will never appear in results. Cannot be used alongside
+     * `allowed_domains`.
      */
     @JsonProperty("blocked_domains") val blockedDomains: List<String>? = null,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
     /**
-     * If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from
-     * tool search.
+     * If true, tool will not be included in initial system prompt. Only loaded when returned via
+     * tool_reference from tool search.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
-    /**
-     * Maximum number of times the tool can be used in the API request.
-     */
+    /** Maximum number of times the tool can be used in the API request. */
     @JsonProperty("max_uses") val maxUses: Long? = null,
     /**
-     * How this tool's result blocks appear in the API response when the result was consumed by a completed
-     * code_execution call in the same turn. 'full' returns the complete content (default). 'excluded' drops the nested
-     * server_tool_use and result block pair entirely. Results from direct calls, or from code_execution calls that
-     * paused before completing, are always returned in full so they can be sent back on the next turn.
+     * How this tool's result blocks appear in the API response when the result was consumed by a
+     * completed code_execution call in the same turn. 'full' returns the complete content
+     * (default). 'excluded' drops the nested server_tool_use and result block pair entirely.
+     * Results from direct calls, or from code_execution calls that paused before completing, are
+     * always returned in full so they can be sent back on the next turn.
      */
-    @JsonProperty("response_inclusion") val responseInclusion: BetaWebSearchTool20260318ResponseInclusionEnum? = null,
-    /**
-     * When true, guarantees schema validation on tool names and inputs
-     */
+    @JsonProperty("response_inclusion")
+    val responseInclusion: BetaWebSearchTool20260318ResponseInclusionEnum? = null,
+    /** When true, guarantees schema validation on tool names and inputs */
     val strict: Boolean? = null,
-    /**
-     * Parameters for the user's location. Used to provide more relevant search results.
-     */
+    /** Parameters for the user's location. Used to provide more relevant search results. */
     @JsonProperty("user_location") val userLocation: BetaUserLocation? = null,
-    /** The fields to send as null, such as `BetaWebSearchTool20260318::allowedDomains`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaWebSearchTool20260318, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaWebSearchTool20260318::allowedDomains`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaWebSearchTool20260318, Any?>> = emptySet(),
 ) : SdkResource(), BetaCountMessageTokensParamsToolsItem, BetaCreateMessageParamsToolsItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
- */
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
 enum class BetaWebSearchTool20260318NameEnum(@JsonValue val value: String) {
     WEB_SEARCH("web_search");
 
@@ -651,7 +605,8 @@ enum class BetaWebSearchTool20260318NameEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

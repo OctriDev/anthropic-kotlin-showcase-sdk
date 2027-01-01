@@ -16,30 +16,26 @@ data class BetaUpdateUserProfileRequestBody(
      */
     @JsonProperty("external_id") val externalId: String? = null,
     /**
-     * Key-value pairs to merge into the stored metadata. Keys provided overwrite existing values. To remove a key, set
-     * its value to an empty string. Keys not provided are left unchanged. Maximum 16 keys, with keys up to 64
-     * characters and values up to 512 characters.
+     * Key-value pairs to merge into the stored metadata. Keys provided overwrite existing values.
+     * To remove a key, set its value to an empty string. Keys not provided are left unchanged.
+     * Maximum 16 keys, with keys up to 64 characters and values up to 512 characters.
      */
     val metadata: Map<String, String>? = null,
-    /**
-     * If present, replaces the stored name. Omit to leave unchanged. Maximum 255 characters.
-     */
+    /** If present, replaces the stored name. Omit to leave unchanged. Maximum 255 characters. */
     val name: String? = null,
-    /**
-     * If present, replaces the stored access type. Omit to leave unchanged.
-     */
+    /** If present, replaces the stored access type. Omit to leave unchanged. */
     @JsonProperty("access_type") val accessType: BetaUserProfileAccessType? = null,
     /**
-     * If present, replaces the stored account creation time. Omit to leave unchanged; once set, the value cannot be
-     * cleared and `null` is rejected. Must be a complete RFC 3339 timestamp no more than 1 minute in the future.
+     * If present, replaces the stored account creation time. Omit to leave unchanged; once set, the
+     * value cannot be cleared and `null` is rejected. Must be a complete RFC 3339 timestamp no more
+     * than 1 minute in the future.
      */
     @JsonProperty("external_user_onboarded_at") val externalUserOnboardedAt: BetaTimestamp? = null,
     /**
-     * The fields to send as null, such as `BetaUpdateUserProfileRequestBody::externalId`. Any other null is left out.
+     * The fields to send as null, such as `BetaUpdateUserProfileRequestBody::externalId`. Any other
+     * null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaUpdateUserProfileRequestBody, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaUpdateUserProfileRequestBody, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }

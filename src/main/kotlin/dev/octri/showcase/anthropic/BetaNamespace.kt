@@ -19,6 +19,7 @@ class BetaNamespace(clientConfig: ClientConfig) {
     val tunnels: BetaTunnelsNamespace
     val dreams: BetaDreamsNamespace
     val organizations: BetaOrganizationsNamespace
+
     init {
         messages = BetaMessagesNamespace(clientConfig)
         models = BetaModelsNamespace(clientConfig)

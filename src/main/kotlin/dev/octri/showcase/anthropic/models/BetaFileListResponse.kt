@@ -7,12 +7,11 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.anthropic.SdkResource
 
 data class BetaFileListResponse(
-    /**
-     * List of file metadata objects.
-     */
+    /** List of file metadata objects. */
     val data: List<BetaFileMetadataSchema>,
     /**
-     * Opaque cursor for the next page. Supply as `?page=` to fetch the next page; null when there are no more results.
+     * Opaque cursor for the next page. Supply as `?page=` to fetch the next page; null when there
+     * are no more results.
      */
-    @JsonProperty("next_page") val nextPage: String? = null
+    @JsonProperty("next_page") val nextPage: String? = null,
 ) : SdkResource()

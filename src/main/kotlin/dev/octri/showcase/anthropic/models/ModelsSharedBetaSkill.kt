@@ -10,43 +10,34 @@ import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
 data class BetaSkill(
-    /**
-     * ISO 8601 timestamp of when the skill was created.
-     */
+    /** ISO 8601 timestamp of when the skill was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     /**
-     * Human-readable, single-line label for the Skill. Maximum 255 characters. Always set: derived from the SKILL.md
-     * frontmatter `name` when omitted at creation. Not unique.
+     * Human-readable, single-line label for the Skill. Maximum 255 characters. Always set: derived
+     * from the SKILL.md frontmatter `name` when omitted at creation. Not unique.
      */
     @JsonProperty("display_name") val displayName: String,
-    /**
-     * Unique identifier for the skill. The format and length of IDs may change over time.
-     */
+    /** Unique identifier for the skill. The format and length of IDs may change over time. */
     val id: String,
     /**
-     * ID of the newest Skill Version — what `latest` references resolve to. Always set: a Skill holds at least one
-     * version.
+     * ID of the newest Skill Version — what `latest` references resolve to. Always set: a Skill
+     * holds at least one version.
      */
     @JsonProperty("latest_version_id") val latestVersionId: String,
     /**
-     * Where the Skill comes from. Possible values: * `"custom"`: authored by the platform user; private to their
-     * workspace * `"anthropic"`: published by Anthropic; shared and read-only * `"anthropic_example"`:
-     * Anthropic-published sample Skill * `"plugin"`: resolved from an installed plugin
+     * Where the Skill comes from. Possible values: * `"custom"`: authored by the platform user;
+     * private to their workspace * `"anthropic"`: published by Anthropic; shared and read-only *
+     * `"anthropic_example"`: Anthropic-published sample Skill * `"plugin"`: resolved from an
+     * installed plugin
      */
     val source: BetaSkillSource,
-    /**
-     * Object type. For Skills, this is always `"skill"`.
-     */
+    /** Object type. For Skills, this is always `"skill"`. */
     val type: BetaSkillTypeEnum,
-    /**
-     * ISO 8601 timestamp of when the skill was last updated.
-     */
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime
+    /** ISO 8601 timestamp of when the skill was last updated. */
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
 ) : SdkResource()
 
-/**
- * Object type. For Skills, this is always `"skill"`.
- */
+/** Object type. For Skills, this is always `"skill"`. */
 enum class BetaSkillTypeEnum(@JsonValue val value: String) {
     SKILL("skill");
 
@@ -55,37 +46,29 @@ enum class BetaSkillTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Specification for a skill to be loaded in a container (request model).
- */
+/** Specification for a skill to be loaded in a container (request model). */
 data class BetaSkillParams(
-    /**
-     * Skill ID
-     */
+    /** Skill ID */
     @JsonProperty("skill_id") val skillId: String,
-    /**
-     * Type of skill - either 'anthropic' (built-in) or 'custom' (user-defined)
-     */
+    /** Type of skill - either 'anthropic' (built-in) or 'custom' (user-defined) */
     val type: BetaSkillParamsTypeEnum,
-    /**
-     * Skill version or 'latest' for most recent version
-     */
-    val version: String? = null
+    /** Skill version or 'latest' for most recent version */
+    val version: String? = null,
 ) : SdkResource()
 
-/**
- * Type of skill - either 'anthropic' (built-in) or 'custom' (user-defined)
- */
-class BetaSkillParamsTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaSkillParamsTypeEnum && value == other.value
+/** Type of skill - either 'anthropic' (built-in) or 'custom' (user-defined) */
+class BetaSkillParamsTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaSkillParamsTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -94,29 +77,33 @@ class BetaSkillParamsTypeEnum private constructor(
         @JvmField val CUSTOM = BetaSkillParamsTypeEnum("custom")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaSkillParamsTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaSkillParamsTypeEnum(value)
     }
 }
 
 data class BetaSkillSource(
     /**
-     * Where the Skill comes from. Possible values: * `"custom"`: authored by the platform user; private to their
-     * workspace * `"anthropic"`: published by Anthropic; shared and read-only * `"anthropic_example"`:
-     * Anthropic-published sample Skill * `"plugin"`: resolved from an installed plugin
+     * Where the Skill comes from. Possible values: * `"custom"`: authored by the platform user;
+     * private to their workspace * `"anthropic"`: published by Anthropic; shared and read-only *
+     * `"anthropic_example"`: Anthropic-published sample Skill * `"plugin"`: resolved from an
+     * installed plugin
      */
     val type: BetaSkillSourceTypeEnum
 ) : SdkResource()
 
 /**
- * Where the Skill comes from. Possible values: * `"custom"`: authored by the platform user; private to their workspace *
- * `"anthropic"`: published by Anthropic; shared and read-only * `"anthropic_example"`: Anthropic-published sample Skill *
- * `"plugin"`: resolved from an installed plugin
+ * Where the Skill comes from. Possible values: * `"custom"`: authored by the platform user; private
+ * to their workspace * `"anthropic"`: published by Anthropic; shared and read-only *
+ * `"anthropic_example"`: Anthropic-published sample Skill * `"plugin"`: resolved from an installed
+ * plugin
  */
-class BetaSkillSourceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaSkillSourceTypeEnum && value == other.value
+class BetaSkillSourceTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaSkillSourceTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -127,42 +114,38 @@ class BetaSkillSourceTypeEnum private constructor(
         @JvmField val PLUGIN = BetaSkillSourceTypeEnum("plugin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaSkillSourceTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaSkillSourceTypeEnum(value)
     }
 }
 
 data class BetaSkillVersion(
-    /**
-     * ISO 8601 timestamp of when the skill was created.
-     */
+    /** ISO 8601 timestamp of when the skill was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     /**
-     * Description of the skill version. This is extracted from the SKILL.md file in the skill upload.
+     * Description of the skill version. This is extracted from the SKILL.md file in the skill
+     * upload.
      */
     val description: String,
     /**
-     * Unique identifier for this Skill Version. The id addresses the version in paths and pins it in references.
+     * Unique identifier for this Skill Version. The id addresses the version in paths and pins it
+     * in references.
      */
     val id: String,
     /**
-     * The Skill's immutable kebab-case slug, set at creation from the first upload's SKILL.md frontmatter `name` (or
-     * its enclosing directory). Every later upload must resolve to the same value. Also the top-level directory of the
-     * Skill's mounted files and the base name of a downloaded archive.
+     * The Skill's immutable kebab-case slug, set at creation from the first upload's SKILL.md
+     * frontmatter `name` (or its enclosing directory). Every later upload must resolve to the same
+     * value. Also the top-level directory of the Skill's mounted files and the base name of a
+     * downloaded archive.
      */
     val name: String,
-    /**
-     * Unique identifier for the skill. The format and length of IDs may change over time.
-     */
+    /** Unique identifier for the skill. The format and length of IDs may change over time. */
     @JsonProperty("skill_id") val skillId: String,
-    /**
-     * Object type. For Skill Versions, this is always `"skill_version"`.
-     */
-    val type: BetaSkillVersionTypeEnum
+    /** Object type. For Skill Versions, this is always `"skill_version"`. */
+    val type: BetaSkillVersionTypeEnum,
 ) : SdkResource()
 
-/**
- * Object type. For Skill Versions, this is always `"skill_version"`.
- */
+/** Object type. For Skill Versions, this is always `"skill_version"`. */
 enum class BetaSkillVersionTypeEnum(@JsonValue val value: String) {
     SKILL_VERSION("skill_version");
 
@@ -171,7 +154,8 @@ enum class BetaSkillVersionTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

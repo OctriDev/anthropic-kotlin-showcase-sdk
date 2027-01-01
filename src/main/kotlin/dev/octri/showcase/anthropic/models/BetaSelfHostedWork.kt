@@ -10,74 +10,51 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.anthropic.SdkResource
 
 /**
- * Work resource representing a unit of work in a self-hosted environment. Work items are queued when sessions are
- * created or when long-dormant sessions receive new messages. The environment worker polls for work to execute in a
- * self-hosted sandbox.
+ * Work resource representing a unit of work in a self-hosted environment. Work items are queued
+ * when sessions are created or when long-dormant sessions receive new messages. The environment
+ * worker polls for work to execute in a self-hosted sandbox.
  */
 data class BetaSelfHostedWork(
     /**
      * RFC 3339 timestamp when the work item was acknowledged and assigned to a self-hosted sandbox
      */
     @get:JsonInclude @JsonProperty("acknowledged_at") val acknowledgedAt: String?,
-    /**
-     * RFC 3339 timestamp when work was created
-     */
+    /** RFC 3339 timestamp when work was created */
     @JsonProperty("created_at") val createdAt: String,
-    /**
-     * The actual work to be performed
-     */
+    /** The actual work to be performed */
     val data: BetaSessionWorkData,
-    /**
-     * Environment identifier this work belongs to (e.g., `env_...`)
-     */
+    /** Environment identifier this work belongs to (e.g., `env_...`) */
     @JsonProperty("environment_id") val environmentId: String,
-    /**
-     * Work identifier (e.g., 'work_...')
-     */
+    /** Work identifier (e.g., 'work_...') */
     val id: String,
-    /**
-     * RFC 3339 timestamp of the most recent heartbeat
-     */
+    /** RFC 3339 timestamp of the most recent heartbeat */
     @get:JsonInclude @JsonProperty("latest_heartbeat_at") val latestHeartbeatAt: String?,
-    /**
-     * User-provided metadata key-value pairs associated with this work item
-     */
+    /** User-provided metadata key-value pairs associated with this work item */
     val metadata: Map<String, String>,
     /**
-     * Credential payload used by the environment worker to execute this work item. May be populated when polling for
-     * work; null on all other retrieval paths.
+     * Credential payload used by the environment worker to execute this work item. May be populated
+     * when polling for work; null on all other retrieval paths.
      */
     @get:JsonInclude val secret: String?,
-    /**
-     * RFC 3339 timestamp when work execution started
-     */
+    /** RFC 3339 timestamp when work execution started */
     @get:JsonInclude @JsonProperty("started_at") val startedAt: String?,
-    /**
-     * Current state of the work item
-     */
+    /** Current state of the work item */
     val state: BetaSelfHostedWorkStateEnum,
-    /**
-     * RFC 3339 timestamp when stop was requested
-     */
+    /** RFC 3339 timestamp when stop was requested */
     @get:JsonInclude @JsonProperty("stop_requested_at") val stopRequestedAt: String?,
-    /**
-     * RFC 3339 timestamp when work execution stopped
-     */
+    /** RFC 3339 timestamp when work execution stopped */
     @get:JsonInclude @JsonProperty("stopped_at") val stoppedAt: String?,
-    /**
-     * The type of object (always 'work')
-     */
-    val type: BetaSelfHostedWorkTypeEnum
+    /** The type of object (always 'work') */
+    val type: BetaSelfHostedWorkTypeEnum,
 ) : SdkResource()
 
-/**
- * Current state of the work item
- */
-class BetaSelfHostedWorkStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaSelfHostedWorkStateEnum && value == other.value
+/** Current state of the work item */
+class BetaSelfHostedWorkStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaSelfHostedWorkStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -89,13 +66,12 @@ class BetaSelfHostedWorkStateEnum private constructor(
         @JvmField val STOPPED = BetaSelfHostedWorkStateEnum("stopped")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaSelfHostedWorkStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaSelfHostedWorkStateEnum(value)
     }
 }
 
-/**
- * The type of object (always 'work')
- */
+/** The type of object (always 'work') */
 enum class BetaSelfHostedWorkTypeEnum(@JsonValue val value: String) {
     WORK("work");
 
@@ -104,7 +80,8 @@ enum class BetaSelfHostedWorkTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

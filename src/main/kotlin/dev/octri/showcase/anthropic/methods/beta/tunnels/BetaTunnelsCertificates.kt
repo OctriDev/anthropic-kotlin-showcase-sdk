@@ -19,25 +19,26 @@ import dev.octri.showcase.anthropic.sdkPages
 object BetaTunnelsCertificates {
 
     /**
-     * Creates a tunnel certificate by registering a public CA certificate that Anthropic uses to verify the gateway's
-     * server certificate during the inner TLS session. Supply one PEM-encoded X.509 CA certificate without private-key
-     * material; each tunnel can have at most two non-archived certificates. Send the `anthropic-beta` header with the
-     * research-preview value to use this operation.
+     * Creates a tunnel certificate by registering a public CA certificate that Anthropic uses to
+     * verify the gateway's server certificate during the inner TLS session. Supply one PEM-encoded
+     * X.509 CA certificate without private-key material; each tunnel can have at most two
+     * non-archived certificates. Send the `anthropic-beta` header with the research-preview value
+     * to use this operation.
      *
-     * The Tunnels API is in research preview. It requires the `anthropic-beta: mcp-tunnels-2026-06-22` header and may
-     * change without a deprecation period. It supersedes the Admin API endpoints at `/v1/organizations/tunnels`, which
-     * remain available during a migration window. Registers a public CA certificate on a tunnel. Anthropic verifies the
-     * gateway's server certificate against this CA when it terminates the inner TLS session. A tunnel holds at most two
-     * non-archived certificates.
+     * The Tunnels API is in research preview. It requires the `anthropic-beta:
+     * mcp-tunnels-2026-06-22` header and may change without a deprecation period. It supersedes the
+     * Admin API endpoints at `/v1/organizations/tunnels`, which remain available during a migration
+     * window. Registers a public CA certificate on a tunnel. Anthropic verifies the gateway's
+     * server certificate against this CA when it terminates the inner TLS session. A tunnel holds
+     * at most two non-archived certificates.
      *
      * @param tunnelId Path parameter tunnel_id
-     * @param caCertificatePem PEM-encoded X.509 CA certificate. Must contain exactly
-     *   one certificate and no private-key material. Maximum 8KB.
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param caCertificatePem PEM-encoded X.509 CA certificate. Must contain exactly one
+     *   certificate and no private-key material. Maximum 8KB.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun createBetaTunnelsCertificates(
         clientConfig: ClientConfig,
@@ -45,21 +46,22 @@ object BetaTunnelsCertificates {
         caCertificatePem: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaTunnelCertificate {
         return createBetaTunnelsCertificatesWithRawResponse(
-            clientConfig,
-            tunnelId,
-            caCertificatePem,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                tunnelId,
+                caCertificatePem,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createBetaTunnelsCertificates], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [createBetaTunnelsCertificates], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun createBetaTunnelsCertificatesWithRawResponse(
         clientConfig: ClientConfig,
@@ -67,9 +69,13 @@ object BetaTunnelsCertificates {
         caCertificatePem: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaTunnelCertificate> {
-        Validation.validateLength("ca_certificate_pem", caCertificatePem, Validation.LengthOpts(max = 8192))
+        Validation.validateLength(
+            "ca_certificate_pem",
+            caCertificatePem,
+            Validation.LengthOpts(max = 8192),
+        )
 
         return SdkClient.request<BetaTunnelCertificate>(
             SdkClient.RequestSpec(
@@ -79,54 +85,56 @@ object BetaTunnelsCertificates {
                 config = clientConfig,
                 body = SdkClient.bodyMap("ca_certificate_pem" to caCertificatePem),
                 operationId = "createBetaTunnelsCertificates",
-                extraHeaders = SdkClient.headers(
-                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-                ),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists certificates registered on a tunnel, ordered from newest to oldest by creation time. Use `limit` and `page`
-     * to paginate the results; archived certificates are excluded unless `include_archived` is true. Send the
-     * `anthropic-beta` header with the research-preview value to use the Tunnels API.
+     * Lists certificates registered on a tunnel, ordered from newest to oldest by creation time.
+     * Use `limit` and `page` to paginate the results; archived certificates are excluded unless
+     * `include_archived` is true. Send the `anthropic-beta` header with the research-preview value
+     * to use the Tunnels API.
      *
-     * The Tunnels API is in research preview. It requires the `anthropic-beta: mcp-tunnels-2026-06-22` header and may
-     * change without a deprecation period. It supersedes the Admin API endpoints at `/v1/organizations/tunnels`, which
-     * remain available during a migration window. Lists the certificates registered on a tunnel. Archived certificates
-     * are excluded unless include_archived is set.
+     * The Tunnels API is in research preview. It requires the `anthropic-beta:
+     * mcp-tunnels-2026-06-22` header and may change without a deprecation period. It supersedes the
+     * Admin API endpoints at `/v1/organizations/tunnels`, which remain available during a migration
+     * window. Lists the certificates registered on a tunnel. Archived certificates are excluded
+     * unless include_archived is set.
      *
      * @param tunnelId Path parameter tunnel_id
-     * @param limit Maximum number of certificates to return per page. Defaults to
-     *   20, maximum 1000.
-     * @param page Opaque pagination cursor from a previous
-     *   `list_tunnel_certificates` response.
-     * @param includeArchived Whether to include archived certificates in the
-     *   results. Defaults to false.
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param limit Maximum number of certificates to return per page. Defaults to 20, maximum 1000.
+     * @param page Opaque pagination cursor from a previous `list_tunnel_certificates` response.
+     * @param includeArchived Whether to include archived certificates in the results. Defaults to
+     *   false.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun listBetaTunnelsCertificates(
         clientConfig: ClientConfig,
@@ -136,23 +144,24 @@ object BetaTunnelsCertificates {
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaListTunnelCertificatesResponse {
         return listBetaTunnelsCertificatesWithRawResponse(
-            clientConfig,
-            tunnelId,
-            limit,
-            page,
-            includeArchived,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                tunnelId,
+                limit,
+                page,
+                includeArchived,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listBetaTunnelsCertificates], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listBetaTunnelsCertificates], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun listBetaTunnelsCertificatesWithRawResponse(
         clientConfig: ClientConfig,
@@ -162,7 +171,7 @@ object BetaTunnelsCertificates {
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaListTunnelCertificatesResponse> {
         return SdkClient.request<BetaListTunnelCertificatesResponse>(
             SdkClient.RequestSpec(
@@ -170,60 +179,63 @@ object BetaTunnelsCertificates {
                 "/v1/tunnels/${SdkClient.encodePathSegment(tunnelId, name = "tunnel_id")}" +
                     "/certificates?beta=true",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "page" to SdkClient.queryValue(page),
-                    "include_archived" to SdkClient.queryValue(includeArchived)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                        "include_archived" to SdkClient.queryValue(includeArchived),
+                    ),
                 operationId = "listBetaTunnelsCertificates",
-                extraHeaders = SdkClient.headers(
-                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-                ),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists certificates registered on a tunnel, ordered from newest to oldest by creation time. Use `limit` and `page`
-     * to paginate the results; archived certificates are excluded unless `include_archived` is true. Send the
-     * `anthropic-beta` header with the research-preview value to use the Tunnels API.
+     * Lists certificates registered on a tunnel, ordered from newest to oldest by creation time.
+     * Use `limit` and `page` to paginate the results; archived certificates are excluded unless
+     * `include_archived` is true. Send the `anthropic-beta` header with the research-preview value
+     * to use the Tunnels API.
      *
-     * The Tunnels API is in research preview. It requires the `anthropic-beta: mcp-tunnels-2026-06-22` header and may
-     * change without a deprecation period. It supersedes the Admin API endpoints at `/v1/organizations/tunnels`, which
-     * remain available during a migration window. Lists the certificates registered on a tunnel. Archived certificates
-     * are excluded unless include_archived is set.
+     * The Tunnels API is in research preview. It requires the `anthropic-beta:
+     * mcp-tunnels-2026-06-22` header and may change without a deprecation period. It supersedes the
+     * Admin API endpoints at `/v1/organizations/tunnels`, which remain available during a migration
+     * window. Lists the certificates registered on a tunnel. Archived certificates are excluded
+     * unless include_archived is set.
      *
      * @param tunnelId Path parameter tunnel_id
-     * @param limit Maximum number of certificates to return per page. Defaults to
-     *   20, maximum 1000.
-     * @param page Opaque pagination cursor from a previous
-     *   `list_tunnel_certificates` response.
-     * @param includeArchived Whether to include archived certificates in the
-     *   results. Defaults to false.
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param limit Maximum number of certificates to return per page. Defaults to 20, maximum 1000.
+     * @param page Opaque pagination cursor from a previous `list_tunnel_certificates` response.
+     * @param includeArchived Whether to include archived certificates in the results. Defaults to
+     *   false.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun listBetaTunnelsCertificatesPaginated(
         clientConfig: ClientConfig,
@@ -233,7 +245,7 @@ object BetaTunnelsCertificates {
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaTunnelCertificate> =
         sdkItems(
             listBetaTunnelsCertificatesPages(
@@ -244,7 +256,7 @@ object BetaTunnelsCertificates {
                 includeArchived,
                 anthropicBeta,
                 anthropicWorkspaceId,
-                options
+                options,
             )
         )
 
@@ -257,40 +269,43 @@ object BetaTunnelsCertificates {
         includeArchived: Boolean? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
-    ): Sequence<SdkPage<BetaListTunnelCertificatesResponse, BetaTunnelCertificate>> = sdkPages(page) { position ->
-        val answer = listBetaTunnelsCertificates(
-            clientConfig,
-            tunnelId,
-            limit,
-            position,
-            includeArchived,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPage?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Sequence<SdkPage<BetaListTunnelCertificatesResponse, BetaTunnelCertificate>> =
+        sdkPages(page) { position ->
+            val answer =
+                listBetaTunnelsCertificates(
+                    clientConfig,
+                    tunnelId,
+                    limit,
+                    position,
+                    includeArchived,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPage?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves a certificate registered on a tunnel. Use `tunnel_id` and `certificate_id` to identify the certificate
-     * and its tunnel, and send the `anthropic-beta` header with the research-preview value. The returned record
-     * includes the certificate fingerprint and its creation, expiration, and archive times.
+     * Retrieves a certificate registered on a tunnel. Use `tunnel_id` and `certificate_id` to
+     * identify the certificate and its tunnel, and send the `anthropic-beta` header with the
+     * research-preview value. The returned record includes the certificate fingerprint and its
+     * creation, expiration, and archive times.
      *
-     * The Tunnels API is in research preview. It requires the `anthropic-beta: mcp-tunnels-2026-06-22` header and may
-     * change without a deprecation period. It supersedes the Admin API endpoints at `/v1/organizations/tunnels`, which
-     * remain available during a migration window. Fetches a tunnel certificate by ID.
+     * The Tunnels API is in research preview. It requires the `anthropic-beta:
+     * mcp-tunnels-2026-06-22` header and may change without a deprecation period. It supersedes the
+     * Admin API endpoints at `/v1/organizations/tunnels`, which remain available during a migration
+     * window. Fetches a tunnel certificate by ID.
      *
      * @param tunnelId Path parameter tunnel_id
      * @param certificateId Path parameter certificate_id
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun retrieveBetaTunnelsCertificates(
         clientConfig: ClientConfig,
@@ -298,21 +313,22 @@ object BetaTunnelsCertificates {
         certificateId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaTunnelCertificate {
         return retrieveBetaTunnelsCertificatesWithRawResponse(
-            clientConfig,
-            tunnelId,
-            certificateId,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                tunnelId,
+                certificateId,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [retrieveBetaTunnelsCertificates], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [retrieveBetaTunnelsCertificates], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     fun retrieveBetaTunnelsCertificatesWithRawResponse(
         clientConfig: ClientConfig,
@@ -320,7 +336,7 @@ object BetaTunnelsCertificates {
         certificateId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaTunnelCertificate> {
         return SdkClient.request<BetaTunnelCertificate>(
             SdkClient.RequestSpec(
@@ -330,50 +346,54 @@ object BetaTunnelsCertificates {
                     "/${SdkClient.encodePathSegment(certificateId, name = "certificate_id")}?beta=true",
                 config = clientConfig,
                 operationId = "retrieveBetaTunnelsCertificates",
-                extraHeaders = SdkClient.headers(
-                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-                ),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Archives a tunnel certificate, removing it from the set of certificates trusted for the tunnel while retaining
-     * its record. You can archive the last active certificate, but the tunnel will reject MCP traffic until you add
-     * another certificate. Send the `anthropic-beta` header with the research-preview value to use this operation.
+     * Archives a tunnel certificate, removing it from the set of certificates trusted for the
+     * tunnel while retaining its record. You can archive the last active certificate, but the
+     * tunnel will reject MCP traffic until you add another certificate. Send the `anthropic-beta`
+     * header with the research-preview value to use this operation.
      *
-     * The Tunnels API is in research preview. It requires the `anthropic-beta: mcp-tunnels-2026-06-22` header and may
-     * change without a deprecation period. It supersedes the Admin API endpoints at `/v1/organizations/tunnels`, which
-     * remain available during a migration window. Archives a tunnel certificate, removing it from the set Anthropic
-     * trusts for the tunnel. The certificate record is retained. Archiving the last non-archived certificate is
+     * The Tunnels API is in research preview. It requires the `anthropic-beta:
+     * mcp-tunnels-2026-06-22` header and may change without a deprecation period. It supersedes the
+     * Admin API endpoints at `/v1/organizations/tunnels`, which remain available during a migration
+     * window. Archives a tunnel certificate, removing it from the set Anthropic trusts for the
+     * tunnel. The certificate record is retained. Archiving the last non-archived certificate is
      * permitted; the tunnel rejects MCP…
      *
      * @param tunnelId Path parameter tunnel_id
      * @param certificateId Path parameter certificate_id
-     * @param anthropicWorkspaceId Optional header to select the Workspace for this
-     *   request. The value is a Workspace ID (for example,
-     *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
-     *   on more than one Workspace. A credential that belongs to a specific Workspace
-     *   may omit it; if sent, it must match that Workspace.
+     * @param anthropicWorkspaceId Optional header to select the Workspace for this request. The
+     *   value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for
+     *   credentials that can act on more than one Workspace. A credential that belongs to a
+     *   specific Workspace may omit it; if sent, it must match that Workspace.
      */
     fun archiveBetaTunnelsCertificates(
         clientConfig: ClientConfig,
@@ -381,21 +401,22 @@ object BetaTunnelsCertificates {
         certificateId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaTunnelCertificate {
         return archiveBetaTunnelsCertificatesWithRawResponse(
-            clientConfig,
-            tunnelId,
-            certificateId,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        ).data
+                clientConfig,
+                tunnelId,
+                certificateId,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [archiveBetaTunnelsCertificates], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [archiveBetaTunnelsCertificates], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun archiveBetaTunnelsCertificatesWithRawResponse(
         clientConfig: ClientConfig,
@@ -403,7 +424,7 @@ object BetaTunnelsCertificates {
         certificateId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaTunnelCertificate> {
         return SdkClient.request<BetaTunnelCertificate>(
             SdkClient.RequestSpec(
@@ -414,30 +435,32 @@ object BetaTunnelsCertificates {
                     "/archive?beta=true",
                 config = clientConfig,
                 operationId = "archiveBetaTunnelsCertificates",
-                extraHeaders = SdkClient.headers(
-                    "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
-                    "anthropic-workspace-id" to SdkClient.headerValue(anthropicWorkspaceId, false)
-                ),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false),
+                        "anthropic-workspace-id" to
+                            SdkClient.headerValue(anthropicWorkspaceId, false),
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

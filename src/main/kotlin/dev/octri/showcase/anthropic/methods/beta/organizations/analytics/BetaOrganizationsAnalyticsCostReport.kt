@@ -25,42 +25,41 @@ import java.time.OffsetDateTime
 object BetaOrganizationsAnalyticsCostReport {
 
     /**
-     * Get cost in USD over time across a date range. Returns cost bucketed by minute, hour, or day, optionally broken
-     * down by product, model, context window, inference region, speed, cost type, or token type. Available to
-     * organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
+     * Get cost in USD over time across a date range. Returns cost bucketed by minute, hour, or day,
+     * optionally broken down by product, model, context window, inference region, speed, cost type,
+     * or token type. Available to organizations on a Claude Enterprise plan. Requires an API key
+     * with the `read:analytics` scope.
      *
-     * @param startingAt Start of range, inclusive. RFC 3339 tz-aware. Must be within
-     *   the last 365 days and no earlier than 2026-01-01T00:00:00Z.
-     * @param endingAt End of range, exclusive. When omitted, defaults to the earlier
-     *   of now and `starting_at` + 31 days. The range may span at most 31 days.
+     * @param startingAt Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365
+     *   days and no earlier than 2026-01-01T00:00:00Z.
+     * @param endingAt End of range, exclusive. When omitted, defaults to the earlier of now and
+     *   `starting_at` + 31 days. The range may span at most 31 days.
      * @param bucketWidth Time bucket granularity.
      * @param products Product surfaces to include. Defaults to all products. Use
      *   `group_by[]=product` to break out per-product values.
-     * @param models Models to include. Defaults to all models. Use
-     *   `group_by[]=model` to break out per-model values.
+     * @param models Models to include. Defaults to all models. Use `group_by[]=model` to break out
+     *   per-model values.
      * @param contextWindows Filter to specific context-window pricing tiers. Use
      *   `group_by[]=context_window` to break out per-tier values.
-     * @param inferenceGeos Filter to specific inference regions. `not_available`
-     *   matches rows where the region is unset. Use `group_by[]=inference_geo` to
-     *   break out per-region values.
-     * @param speeds Filter to fast or standard inference mode. Use
-     *   `group_by[]=speed` to break out per-mode values.
-     * @param slackChannelIds Filter to usage originating from specific Slack
-     *   channels. Use `group_by[]=slack_channel_id` to break out per-channel values.
-     * @param rbacGroupIds Filter to usage attributed to specific RBAC groups.
-     *   Accepts tagged RBAC group IDs (`rbac_group_...`) or bare group UUIDs. A row
-     *   matches when the user belonged to any of the listed groups on the (UTC) day
-     *   the usage occurred; usage with no group attribution never matches.
+     * @param inferenceGeos Filter to specific inference regions. `not_available` matches rows where
+     *   the region is unset. Use `group_by[]=inference_geo` to break out per-region values.
+     * @param speeds Filter to fast or standard inference mode. Use `group_by[]=speed` to break out
+     *   per-mode values.
+     * @param slackChannelIds Filter to usage originating from specific Slack channels. Use
+     *   `group_by[]=slack_channel_id` to break out per-channel values.
+     * @param rbacGroupIds Filter to usage attributed to specific RBAC groups. Accepts tagged RBAC
+     *   group IDs (`rbac_group_...`) or bare group UUIDs. A row matches when the user belonged to
+     *   any of the listed groups on the (UTC) day the usage occurred; usage with no group
+     *   attribution never matches.
      * @param userIds Filter to specific users by tagged user ID.
-     * @param limit Maximum number of time buckets per page. Defaults and caps vary
-     *   by `bucket_width` (`1d`: default 7, max 31; `1h`: default 24, max 168; `1m`:
-     *   default 60, max 256).
+     * @param limit Maximum number of time buckets per page. Defaults and caps vary by
+     *   `bucket_width` (`1d`: default 7, max 31; `1h`: default 24, max 168; `1m`: default 60, max
+     *   256).
      * @param page Opaque cursor from a previous response's `next_page` field.
-     * @param groupBy Dimensions to break each time bucket out by. Defaults to no
-     *   grouping (one total per bucket). Each bucket reports at most its top 100
-     *   groups; a group beyond that cap has no row in that bucket (there is no
-     *   remainder row), so grouped buckets are not exhaustive when a dimension has
-     *   more than 100 distinct values.
+     * @param groupBy Dimensions to break each time bucket out by. Defaults to no grouping (one
+     *   total per bucket). Each bucket reports at most its top 100 groups; a group beyond that cap
+     *   has no row in that bucket (there is no remainder row), so grouped buckets are not
+     *   exhaustive when a dimension has more than 100 distinct values.
      */
     fun retrieveBetaOrganizationsAnalyticsCostReport(
         clientConfig: ClientConfig,
@@ -78,31 +77,32 @@ object BetaOrganizationsAnalyticsCostReport {
         limit: Long? = null,
         page: String? = null,
         groupBy: List<RetrieveBetaOrganizationsAnalyticsCostReportGroupBy>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaAnalyticsCostBucketedResponse {
         return retrieveBetaOrganizationsAnalyticsCostReportWithRawResponse(
-            clientConfig,
-            startingAt,
-            endingAt,
-            bucketWidth,
-            products,
-            models,
-            contextWindows,
-            inferenceGeos,
-            speeds,
-            slackChannelIds,
-            rbacGroupIds,
-            userIds,
-            limit,
-            page,
-            groupBy,
-            options
-        ).data
+                clientConfig,
+                startingAt,
+                endingAt,
+                bucketWidth,
+                products,
+                models,
+                contextWindows,
+                inferenceGeos,
+                speeds,
+                slackChannelIds,
+                rbacGroupIds,
+                userIds,
+                limit,
+                page,
+                groupBy,
+                options,
+            )
+            .data
     }
 
     /**
-     * [retrieveBetaOrganizationsAnalyticsCostReport], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [retrieveBetaOrganizationsAnalyticsCostReport], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     fun retrieveBetaOrganizationsAnalyticsCostReportWithRawResponse(
         clientConfig: ClientConfig,
@@ -120,7 +120,7 @@ object BetaOrganizationsAnalyticsCostReport {
         limit: Long? = null,
         page: String? = null,
         groupBy: List<RetrieveBetaOrganizationsAnalyticsCostReportGroupBy>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaAnalyticsCostBucketedResponse> {
         Validation.validateDateTime("starting_at", startingAt)
 
@@ -133,11 +133,19 @@ object BetaOrganizationsAnalyticsCostReport {
         }
 
         if (contextWindows != null) {
-            Validation.validateItems("context_windows[]", contextWindows, Validation.LengthOpts(max = 100))
+            Validation.validateItems(
+                "context_windows[]",
+                contextWindows,
+                Validation.LengthOpts(max = 100),
+            )
         }
 
         if (inferenceGeos != null) {
-            Validation.validateItems("inference_geos[]", inferenceGeos, Validation.LengthOpts(max = 100))
+            Validation.validateItems(
+                "inference_geos[]",
+                inferenceGeos,
+                Validation.LengthOpts(max = 100),
+            )
         }
 
         if (speeds != null) {
@@ -145,11 +153,19 @@ object BetaOrganizationsAnalyticsCostReport {
         }
 
         if (slackChannelIds != null) {
-            Validation.validateItems("slack_channel_ids[]", slackChannelIds, Validation.LengthOpts(max = 100))
+            Validation.validateItems(
+                "slack_channel_ids[]",
+                slackChannelIds,
+                Validation.LengthOpts(max = 100),
+            )
         }
 
         if (rbacGroupIds != null) {
-            Validation.validateItems("rbac_group_ids[]", rbacGroupIds, Validation.LengthOpts(max = 100))
+            Validation.validateItems(
+                "rbac_group_ids[]",
+                rbacGroupIds,
+                Validation.LengthOpts(max = 100),
+            )
         }
 
         if (userIds != null) {
@@ -165,8 +181,9 @@ object BetaOrganizationsAnalyticsCostReport {
                 "GET",
                 "/v1/organizations/analytics/cost_report?beta=true",
                 config = clientConfig,
-                query = mapOf("starting_at" to
-                        SdkClient.queryValue(startingAt, format = "date-time"),
+                query =
+                    mapOf(
+                        "starting_at" to SdkClient.queryValue(startingAt, format = "date-time"),
                         "ending_at" to SdkClient.queryValue(endingAt),
                         "bucket_width" to SdkClient.queryValue(bucketWidth),
                         "products[]" to SdkClient.queryValue(products),
@@ -174,74 +191,74 @@ object BetaOrganizationsAnalyticsCostReport {
                         "context_windows[]" to SdkClient.queryValue(contextWindows),
                         "inference_geos[]" to SdkClient.queryValue(inferenceGeos),
                         "speeds[]" to SdkClient.queryValue(speeds),
-                        "slack_channel_ids[]" to
-                        SdkClient.queryValue(slackChannelIds),
+                        "slack_channel_ids[]" to SdkClient.queryValue(slackChannelIds),
                         "rbac_group_ids[]" to SdkClient.queryValue(rbacGroupIds),
                         "user_ids[]" to SdkClient.queryValue(userIds),
                         "limit" to SdkClient.queryValue(limit),
                         "page" to SdkClient.queryValue(page),
-                        "group_by[]" to SdkClient.queryValue(groupBy)),
+                        "group_by[]" to SdkClient.queryValue(groupBy),
+                    ),
                 operationId = "retrieveBetaOrganizationsAnalyticsCostReport",
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Get cost in USD over time across a date range. Returns cost bucketed by minute, hour, or day, optionally broken
-     * down by product, model, context window, inference region, speed, cost type, or token type. Available to
-     * organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
+     * Get cost in USD over time across a date range. Returns cost bucketed by minute, hour, or day,
+     * optionally broken down by product, model, context window, inference region, speed, cost type,
+     * or token type. Available to organizations on a Claude Enterprise plan. Requires an API key
+     * with the `read:analytics` scope.
      *
-     * @param startingAt Start of range, inclusive. RFC 3339 tz-aware. Must be within
-     *   the last 365 days and no earlier than 2026-01-01T00:00:00Z.
-     * @param endingAt End of range, exclusive. When omitted, defaults to the earlier
-     *   of now and `starting_at` + 31 days. The range may span at most 31 days.
+     * @param startingAt Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365
+     *   days and no earlier than 2026-01-01T00:00:00Z.
+     * @param endingAt End of range, exclusive. When omitted, defaults to the earlier of now and
+     *   `starting_at` + 31 days. The range may span at most 31 days.
      * @param bucketWidth Time bucket granularity.
      * @param products Product surfaces to include. Defaults to all products. Use
      *   `group_by[]=product` to break out per-product values.
-     * @param models Models to include. Defaults to all models. Use
-     *   `group_by[]=model` to break out per-model values.
+     * @param models Models to include. Defaults to all models. Use `group_by[]=model` to break out
+     *   per-model values.
      * @param contextWindows Filter to specific context-window pricing tiers. Use
      *   `group_by[]=context_window` to break out per-tier values.
-     * @param inferenceGeos Filter to specific inference regions. `not_available`
-     *   matches rows where the region is unset. Use `group_by[]=inference_geo` to
-     *   break out per-region values.
-     * @param speeds Filter to fast or standard inference mode. Use
-     *   `group_by[]=speed` to break out per-mode values.
-     * @param slackChannelIds Filter to usage originating from specific Slack
-     *   channels. Use `group_by[]=slack_channel_id` to break out per-channel values.
-     * @param rbacGroupIds Filter to usage attributed to specific RBAC groups.
-     *   Accepts tagged RBAC group IDs (`rbac_group_...`) or bare group UUIDs. A row
-     *   matches when the user belonged to any of the listed groups on the (UTC) day
-     *   the usage occurred; usage with no group attribution never matches.
+     * @param inferenceGeos Filter to specific inference regions. `not_available` matches rows where
+     *   the region is unset. Use `group_by[]=inference_geo` to break out per-region values.
+     * @param speeds Filter to fast or standard inference mode. Use `group_by[]=speed` to break out
+     *   per-mode values.
+     * @param slackChannelIds Filter to usage originating from specific Slack channels. Use
+     *   `group_by[]=slack_channel_id` to break out per-channel values.
+     * @param rbacGroupIds Filter to usage attributed to specific RBAC groups. Accepts tagged RBAC
+     *   group IDs (`rbac_group_...`) or bare group UUIDs. A row matches when the user belonged to
+     *   any of the listed groups on the (UTC) day the usage occurred; usage with no group
+     *   attribution never matches.
      * @param userIds Filter to specific users by tagged user ID.
-     * @param limit Maximum number of time buckets per page. Defaults and caps vary
-     *   by `bucket_width` (`1d`: default 7, max 31; `1h`: default 24, max 168; `1m`:
-     *   default 60, max 256).
+     * @param limit Maximum number of time buckets per page. Defaults and caps vary by
+     *   `bucket_width` (`1d`: default 7, max 31; `1h`: default 24, max 168; `1m`: default 60, max
+     *   256).
      * @param page Opaque cursor from a previous response's `next_page` field.
-     * @param groupBy Dimensions to break each time bucket out by. Defaults to no
-     *   grouping (one total per bucket). Each bucket reports at most its top 100
-     *   groups; a group beyond that cap has no row in that bucket (there is no
-     *   remainder row), so grouped buckets are not exhaustive when a dimension has
-     *   more than 100 distinct values.
+     * @param groupBy Dimensions to break each time bucket out by. Defaults to no grouping (one
+     *   total per bucket). Each bucket reports at most its top 100 groups; a group beyond that cap
+     *   has no row in that bucket (there is no remainder row), so grouped buckets are not
+     *   exhaustive when a dimension has more than 100 distinct values.
      */
     fun retrieveBetaOrganizationsAnalyticsCostReportPaginated(
         clientConfig: ClientConfig,
@@ -259,7 +276,7 @@ object BetaOrganizationsAnalyticsCostReport {
         limit: Long? = null,
         page: String? = null,
         groupBy: List<RetrieveBetaOrganizationsAnalyticsCostReportGroupBy>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaAnalyticsCostReportTimeBucket> =
         sdkItems(
             retrieveBetaOrganizationsAnalyticsCostReportPages(
@@ -278,11 +295,14 @@ object BetaOrganizationsAnalyticsCostReport {
                 limit,
                 page,
                 groupBy,
-                options
+                options,
             )
         )
 
-    /** The pages of [retrieveBetaOrganizationsAnalyticsCostReportPaginated], each with the answer it came in. */
+    /**
+     * The pages of [retrieveBetaOrganizationsAnalyticsCostReportPaginated], each with the answer it
+     * came in.
+     */
     fun retrieveBetaOrganizationsAnalyticsCostReportPages(
         clientConfig: ClientConfig,
         startingAt: OffsetDateTime,
@@ -299,31 +319,31 @@ object BetaOrganizationsAnalyticsCostReport {
         limit: Long? = null,
         page: String? = null,
         groupBy: List<RetrieveBetaOrganizationsAnalyticsCostReportGroupBy>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<BetaAnalyticsCostBucketedResponse, BetaAnalyticsCostReportTimeBucket>> =
         sdkPages(page) { position ->
-        val answer = retrieveBetaOrganizationsAnalyticsCostReport(
-            clientConfig,
-            startingAt,
-            endingAt,
-            bucketWidth,
-            products,
-            models,
-            contextWindows,
-            inferenceGeos,
-            speeds,
-            slackChannelIds,
-            rbacGroupIds,
-            userIds,
-            limit,
-            position,
-            groupBy,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.nextPage?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
-
+            val answer =
+                retrieveBetaOrganizationsAnalyticsCostReport(
+                    clientConfig,
+                    startingAt,
+                    endingAt,
+                    bucketWidth,
+                    products,
+                    models,
+                    contextWindows,
+                    inferenceGeos,
+                    speeds,
+                    slackChannelIds,
+                    rbacGroupIds,
+                    userIds,
+                    limit,
+                    position,
+                    groupBy,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.nextPage?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }

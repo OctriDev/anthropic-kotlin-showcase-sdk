@@ -17,115 +17,137 @@ import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Union type for event parameters that can be sent to a session.
- */
+/** Union type for event parameters that can be sent to a session. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaManagedAgentsEventParams.Unknown::class
+    defaultImpl = BetaManagedAgentsEventParams.Unknown::class,
 )
 @JsonSubTypes(
-    JsonSubTypes.Type(value = BetaManagedAgentsUserMessageEventParams::class, name = "user.message"),
-    JsonSubTypes.Type(value = BetaManagedAgentsUserInterruptEventParams::class, name = "user.interrupt"),
-    JsonSubTypes.Type(value = BetaManagedAgentsUserToolConfirmationEventParams::class, name = "user.tool_confirmation"),
+    JsonSubTypes.Type(
+        value = BetaManagedAgentsUserMessageEventParams::class,
+        name = "user.message",
+    ),
+    JsonSubTypes.Type(
+        value = BetaManagedAgentsUserInterruptEventParams::class,
+        name = "user.interrupt",
+    ),
+    JsonSubTypes.Type(
+        value = BetaManagedAgentsUserToolConfirmationEventParams::class,
+        name = "user.tool_confirmation",
+    ),
     JsonSubTypes.Type(
         value = BetaManagedAgentsUserCustomToolResultEventParams::class,
-        name = "user.custom_tool_result"
+        name = "user.custom_tool_result",
     ),
-    JsonSubTypes.Type(value = BetaManagedAgentsUserDefineOutcomeEventParams::class, name = "user.define_outcome"),
-    JsonSubTypes.Type(value = BetaManagedAgentsUserToolResultEventParams::class, name = "user.tool_result"),
-    JsonSubTypes.Type(value = BetaManagedAgentsSystemMessageEventParams::class, name = "system.message")
+    JsonSubTypes.Type(
+        value = BetaManagedAgentsUserDefineOutcomeEventParams::class,
+        name = "user.define_outcome",
+    ),
+    JsonSubTypes.Type(
+        value = BetaManagedAgentsUserToolResultEventParams::class,
+        name = "user.tool_result",
+    ),
+    JsonSubTypes.Type(
+        value = BetaManagedAgentsSystemMessageEventParams::class,
+        name = "system.message",
+    ),
 )
 sealed interface BetaManagedAgentsEventParams {
-    /** A [BetaManagedAgentsEventParams] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaManagedAgentsEventParams {
+    /**
+     * A [BetaManagedAgentsEventParams] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaManagedAgentsEventParams {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Union type for events that can be sent to a session.
- */
+/** Union type for events that can be sent to a session. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaManagedAgentsInputEvent.Unknown::class
+    defaultImpl = BetaManagedAgentsInputEvent.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaManagedAgentsUserMessageEvent::class, name = "user.message"),
     JsonSubTypes.Type(value = BetaManagedAgentsUserInterruptEvent::class, name = "user.interrupt"),
-    JsonSubTypes.Type(value = BetaManagedAgentsUserToolConfirmationEvent::class, name = "user.tool_confirmation"),
-    JsonSubTypes.Type(value = BetaManagedAgentsUserCustomToolResultEvent::class, name = "user.custom_tool_result"),
-    JsonSubTypes.Type(value = BetaManagedAgentsUserDefineOutcomeEvent::class, name = "user.define_outcome"),
-    JsonSubTypes.Type(value = BetaManagedAgentsUserToolResultEvent::class, name = "user.tool_result"),
-    JsonSubTypes.Type(value = BetaManagedAgentsSystemMessageEvent::class, name = "system.message")
+    JsonSubTypes.Type(
+        value = BetaManagedAgentsUserToolConfirmationEvent::class,
+        name = "user.tool_confirmation",
+    ),
+    JsonSubTypes.Type(
+        value = BetaManagedAgentsUserCustomToolResultEvent::class,
+        name = "user.custom_tool_result",
+    ),
+    JsonSubTypes.Type(
+        value = BetaManagedAgentsUserDefineOutcomeEvent::class,
+        name = "user.define_outcome",
+    ),
+    JsonSubTypes.Type(
+        value = BetaManagedAgentsUserToolResultEvent::class,
+        name = "user.tool_result",
+    ),
+    JsonSubTypes.Type(value = BetaManagedAgentsSystemMessageEvent::class, name = "system.message"),
 )
 sealed interface BetaManagedAgentsInputEvent {
-    /** A [BetaManagedAgentsInputEvent] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaManagedAgentsInputEvent {
+    /**
+     * A [BetaManagedAgentsInputEvent] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaManagedAgentsInputEvent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Events that were successfully sent to the session.
- */
+/** Events that were successfully sent to the session. */
 data class BetaManagedAgentsSendSessionEvents(
-    /**
-     * Sent events
-     */
+    /** Sent events */
     val data: List<BetaManagedAgentsInputEvent>? = null
 ) : SdkResource()
 
-/**
- * Request parameters for sending events to a `session`.
- */
+/** Request parameters for sending events to a `session`. */
 data class BetaManagedAgentsSendSessionEventsParams(
-    /**
-     * Events to send to the `session`.
-     */
+    /** Events to send to the `session`. */
     val events: List<BetaManagedAgentsEventParams>
 ) : SdkResource()
 
-/**
- * Parameters for providing the result of a custom tool execution.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Parameters for providing the result of a custom tool execution. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsUserCustomToolResultEventParams(
     val type: BetaManagedAgentsUserCustomToolResultEventParamsTypeEnum,
     /**
-     * The id of the `agent.custom_tool_use` event this result corresponds to, which can be found in the last
-     * `session.status_idle` event's `stop_reason.event_ids` field.
+     * The id of the `agent.custom_tool_use` event this result corresponds to, which can be found in
+     * the last `session.status_idle` event's `stop_reason.event_ids` field.
      */
     @JsonProperty("custom_tool_use_id") val customToolUseId: String,
-    /**
-     * The result content returned by the tool.
-     */
+    /** The result content returned by the tool. */
     val content: List<BetaManagedAgentsToolResultContentBlock>? = null,
-    /**
-     * Whether the tool execution resulted in an error.
-     */
+    /** Whether the tool execution resulted in an error. */
     @JsonProperty("is_error") val isError: Boolean? = null,
     /**
-     * The fields to send as null, such as `BetaManagedAgentsUserCustomToolResultEventParams::isError`. Any other null
-     * is left out.
+     * The fields to send as null, such as
+     * `BetaManagedAgentsUserCustomToolResultEventParams::isError`. Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaManagedAgentsUserCustomToolResultEventParams, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaManagedAgentsUserCustomToolResultEventParams, Any?>> = emptySet(),
 ) : SdkResource(), BetaManagedAgentsEventParams {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaManagedAgentsUserCustomToolResultEventParamsTypeEnum(@JsonValue val value: String) {
@@ -136,31 +158,30 @@ enum class BetaManagedAgentsUserCustomToolResultEventParamsTypeEnum(@JsonValue v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Parameters for sending an interrupt to pause the agent.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Parameters for sending an interrupt to pause the agent. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsUserInterruptEventParams(
     val type: BetaManagedAgentsUserInterruptEventParamsTypeEnum,
     /**
-     * If absent, interrupts every non-archived thread in a multiagent session (or the primary alone in a single-agent
-     * session). If present, interrupts only the named thread.
+     * If absent, interrupts every non-archived thread in a multiagent session (or the primary alone
+     * in a single-agent session). If present, interrupts only the named thread.
      */
     @JsonProperty("session_thread_id") val sessionThreadId: String? = null,
     /**
-     * The fields to send as null, such as `BetaManagedAgentsUserInterruptEventParams::sessionThreadId`. Any other null
-     * is left out.
+     * The fields to send as null, such as
+     * `BetaManagedAgentsUserInterruptEventParams::sessionThreadId`. Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaManagedAgentsUserInterruptEventParams, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaManagedAgentsUserInterruptEventParams, Any?>> = emptySet(),
 ) : SdkResource(), BetaManagedAgentsEventParams {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaManagedAgentsUserInterruptEventParamsTypeEnum(@JsonValue val value: String) {
@@ -171,39 +192,36 @@ enum class BetaManagedAgentsUserInterruptEventParamsTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Parameters for confirming or denying a tool execution request.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Parameters for confirming or denying a tool execution request. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsUserToolConfirmationEventParams(
     val type: BetaManagedAgentsUserToolConfirmationEventParamsTypeEnum,
     /**
-     * The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result corresponds to, which can be found in
-     * the last `session.status_idle` event's `stop_reason.event_ids` field.
+     * The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result corresponds to,
+     * which can be found in the last `session.status_idle` event's `stop_reason.event_ids` field.
      */
     @JsonProperty("tool_use_id") val toolUseId: String,
-    /**
-     * The confirmation result: 'allow' or 'deny'.
-     */
+    /** The confirmation result: 'allow' or 'deny'. */
     val result: BetaManagedAgentsUserToolConfirmationResult,
     /**
      * Optional message providing context for a 'deny' decision. Only allowed when result is 'deny'.
      */
     @JsonProperty("deny_message") val denyMessage: String? = null,
     /**
-     * The fields to send as null, such as `BetaManagedAgentsUserToolConfirmationEventParams::denyMessage`. Any other
-     * null is left out.
+     * The fields to send as null, such as
+     * `BetaManagedAgentsUserToolConfirmationEventParams::denyMessage`. Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaManagedAgentsUserToolConfirmationEventParams, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaManagedAgentsUserToolConfirmationEventParams, Any?>> = emptySet(),
 ) : SdkResource(), BetaManagedAgentsEventParams {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaManagedAgentsUserToolConfirmationEventParamsTypeEnum(@JsonValue val value: String) {
@@ -214,40 +232,38 @@ enum class BetaManagedAgentsUserToolConfirmationEventParamsTypeEnum(@JsonValue v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Parameters for providing the result of an agent-toolset tool execution. Only valid on `self_hosted` environments,
- * where sandbox-routed tools are executed by the client rather than the server.
+ * Parameters for providing the result of an agent-toolset tool execution. Only valid on
+ * `self_hosted` environments, where sandbox-routed tools are executed by the client rather than the
+ * server.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsUserToolResultEventParams(
     val type: BetaManagedAgentsUserToolResultEventParamsTypeEnum,
     /**
-     * The id of the `agent.tool_use` event this result corresponds to, which can be found in the last
-     * `session.status_idle` event's `stop_reason.event_ids` field.
+     * The id of the `agent.tool_use` event this result corresponds to, which can be found in the
+     * last `session.status_idle` event's `stop_reason.event_ids` field.
      */
     @JsonProperty("tool_use_id") val toolUseId: String,
-    /**
-     * The result content returned by the tool.
-     */
+    /** The result content returned by the tool. */
     val content: List<BetaManagedAgentsToolResultContentBlock>? = null,
-    /**
-     * Whether the tool execution resulted in an error.
-     */
+    /** Whether the tool execution resulted in an error. */
     @JsonProperty("is_error") val isError: Boolean? = null,
     /**
-     * The fields to send as null, such as `BetaManagedAgentsUserToolResultEventParams::isError`. Any other null is left
-     * out.
+     * The fields to send as null, such as `BetaManagedAgentsUserToolResultEventParams::isError`.
+     * Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaManagedAgentsUserToolResultEventParams, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaManagedAgentsUserToolResultEventParams, Any?>> = emptySet(),
 ) : SdkResource(), BetaManagedAgentsEventParams {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaManagedAgentsUserToolResultEventParamsTypeEnum(@JsonValue val value: String) {
@@ -258,7 +274,8 @@ enum class BetaManagedAgentsUserToolResultEventParamsTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

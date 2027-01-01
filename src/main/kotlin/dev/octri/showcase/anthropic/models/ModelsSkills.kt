@@ -15,19 +15,13 @@ import java.time.OffsetDateTime
 import kotlin.reflect.KProperty1
 
 data class BetaDeletedSkill(
-    /**
-     * Unique identifier for the skill. The format and length of IDs may change over time.
-     */
+    /** Unique identifier for the skill. The format and length of IDs may change over time. */
     val id: String,
-    /**
-     * Deleted object type. For Skills, this is always `"skill_deleted"`.
-     */
-    val type: BetaDeletedSkillTypeEnum
+    /** Deleted object type. For Skills, this is always `"skill_deleted"`. */
+    val type: BetaDeletedSkillTypeEnum,
 ) : SdkResource()
 
-/**
- * Deleted object type. For Skills, this is always `"skill_deleted"`.
- */
+/** Deleted object type. For Skills, this is always `"skill_deleted"`. */
 enum class BetaDeletedSkillTypeEnum(@JsonValue val value: String) {
     SKILL_DELETED("skill_deleted");
 
@@ -36,44 +30,40 @@ enum class BetaDeletedSkillTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class BodyCreateSkillV1SkillsPost(
     /**
-     * Files to upload for the skill. All files must be in the same top-level directory and must include a SKILL.md file
-     * at the root of that directory.
+     * Files to upload for the skill. All files must be in the same top-level directory and must
+     * include a SKILL.md file at the root of that directory.
      */
     val files: List<ByteArray>,
     /**
-     * Human-readable, single-line label for the Skill. Maximum 255 characters. Always set: derived from the SKILL.md
-     * frontmatter `name` when omitted at creation. Not unique.
+     * Human-readable, single-line label for the Skill. Maximum 255 characters. Always set: derived
+     * from the SKILL.md frontmatter `name` when omitted at creation. Not unique.
      */
     @JsonProperty("display_name") val displayName: String? = null,
-    /** The fields to send as null, such as `BodyCreateSkillV1SkillsPost::displayName`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BodyCreateSkillV1SkillsPost, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BodyCreateSkillV1SkillsPost::displayName`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BodyCreateSkillV1SkillsPost, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 data class DeletedSkill(
-    /**
-     * Unique identifier for the skill. The format and length of IDs may change over time.
-     */
+    /** Unique identifier for the skill. The format and length of IDs may change over time. */
     val id: String,
-    /**
-     * Deleted object type. For Skills, this is always `"skill_deleted"`.
-     */
-    val type: DeletedSkillTypeEnum
+    /** Deleted object type. For Skills, this is always `"skill_deleted"`. */
+    val type: DeletedSkillTypeEnum,
 ) : SdkResource()
 
-/**
- * Deleted object type. For Skills, this is always `"skill_deleted"`.
- */
+/** Deleted object type. For Skills, this is always `"skill_deleted"`. */
 enum class DeletedSkillTypeEnum(@JsonValue val value: String) {
     SKILL_DELETED("skill_deleted");
 
@@ -82,61 +72,51 @@ enum class DeletedSkillTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class ListSkillsResponse(
-    /**
-     * List of skills.
-     */
+    /** List of skills. */
     val data: List<Skill>,
     /**
-     * Token for fetching the next page of results. If `null`, there are no more results available. Pass this value to
-     * the `page` parameter in the next request to get the next page.
+     * Token for fetching the next page of results. If `null`, there are no more results available.
+     * Pass this value to the `page` parameter in the next request to get the next page.
      */
-    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
+    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
 ) : SdkResource()
 
 data class Skill(
-    /**
-     * ISO 8601 timestamp of when the skill was created.
-     */
+    /** ISO 8601 timestamp of when the skill was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     /**
-     * Human-readable, single-line label for the Skill. Maximum 255 characters. Always set: derived from the SKILL.md
-     * frontmatter `name` when omitted at creation. Not unique.
+     * Human-readable, single-line label for the Skill. Maximum 255 characters. Always set: derived
+     * from the SKILL.md frontmatter `name` when omitted at creation. Not unique.
      */
     @JsonProperty("display_name") val displayName: String,
-    /**
-     * Unique identifier for the skill. The format and length of IDs may change over time.
-     */
+    /** Unique identifier for the skill. The format and length of IDs may change over time. */
     val id: String,
     /**
-     * ID of the newest Skill Version — what `latest` references resolve to. Always set: a Skill holds at least one
-     * version.
+     * ID of the newest Skill Version — what `latest` references resolve to. Always set: a Skill
+     * holds at least one version.
      */
     @JsonProperty("latest_version_id") val latestVersionId: String,
     /**
-     * Where the Skill comes from. Possible values: * `"custom"`: authored by the platform user; private to their
-     * workspace * `"anthropic"`: published by Anthropic; shared and read-only * `"anthropic_example"`:
-     * Anthropic-published sample Skill * `"plugin"`: resolved from an installed plugin
+     * Where the Skill comes from. Possible values: * `"custom"`: authored by the platform user;
+     * private to their workspace * `"anthropic"`: published by Anthropic; shared and read-only *
+     * `"anthropic_example"`: Anthropic-published sample Skill * `"plugin"`: resolved from an
+     * installed plugin
      */
     val source: SkillSource,
-    /**
-     * Object type. For Skills, this is always `"skill"`.
-     */
+    /** Object type. For Skills, this is always `"skill"`. */
     val type: SkillTypeEnum,
-    /**
-     * ISO 8601 timestamp of when the skill was last updated.
-     */
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime
+    /** ISO 8601 timestamp of when the skill was last updated. */
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
 ) : SdkResource()
 
-/**
- * Object type. For Skills, this is always `"skill"`.
- */
+/** Object type. For Skills, this is always `"skill"`. */
 enum class SkillTypeEnum(@JsonValue val value: String) {
     SKILL("skill");
 
@@ -145,30 +125,33 @@ enum class SkillTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class SkillSource(
     /**
-     * Where the Skill comes from. Possible values: * `"custom"`: authored by the platform user; private to their
-     * workspace * `"anthropic"`: published by Anthropic; shared and read-only * `"anthropic_example"`:
-     * Anthropic-published sample Skill * `"plugin"`: resolved from an installed plugin
+     * Where the Skill comes from. Possible values: * `"custom"`: authored by the platform user;
+     * private to their workspace * `"anthropic"`: published by Anthropic; shared and read-only *
+     * `"anthropic_example"`: Anthropic-published sample Skill * `"plugin"`: resolved from an
+     * installed plugin
      */
     val type: SkillSourceTypeEnum
 ) : SdkResource()
 
 /**
- * Where the Skill comes from. Possible values: * `"custom"`: authored by the platform user; private to their workspace *
- * `"anthropic"`: published by Anthropic; shared and read-only * `"anthropic_example"`: Anthropic-published sample Skill *
- * `"plugin"`: resolved from an installed plugin
+ * Where the Skill comes from. Possible values: * `"custom"`: authored by the platform user; private
+ * to their workspace * `"anthropic"`: published by Anthropic; shared and read-only *
+ * `"anthropic_example"`: Anthropic-published sample Skill * `"plugin"`: resolved from an installed
+ * plugin
  */
-class SkillSourceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class SkillSourceTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is SkillSourceTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -179,6 +162,7 @@ class SkillSourceTypeEnum private constructor(
         @JvmField val PLUGIN = SkillSourceTypeEnum("plugin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SkillSourceTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SkillSourceTypeEnum(value)
     }
 }

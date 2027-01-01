@@ -22,23 +22,23 @@ import kotlin.Deprecated
 object BetaOrganizationsTunnels {
 
     /**
-     * **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed
-     * after a migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta:
-     * mcp-tunnels-2026-06-22` header and a WIF token carrying the `workspace:manage_tunnels` scope. Existing
-     * integrations continue to work with the `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the
-     * migration window. List the organization's tunnels. Results…
+     * **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and
+     * will be removed after a migration window. New integrations should use `/v1/tunnels` with the
+     * `anthropic-beta: mcp-tunnels-2026-06-22` header and a WIF token carrying the
+     * `workspace:manage_tunnels` scope. Existing integrations continue to work with the
+     * `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the migration window.
+     * List the organization's tunnels. Results…
      *
-     * @param anthropicBeta This endpoint is in beta: requests must send
-     *   `mcp-tunnels-2026-05-19` in this header.
-     * @param page Opaque pagination cursor from a previous response's `next_page`.
-     *   Omit to fetch the first page.
+     * @param anthropicBeta This endpoint is in beta: requests must send `mcp-tunnels-2026-05-19` in
+     *   this header.
+     * @param page Opaque pagination cursor from a previous response's `next_page`. Omit to fetch
+     *   the first page.
      * @param limit Maximum number of tunnels to return in a single page.
-     * @param workspaceId Return only tunnels in this Workspace. Accepts a
-     *   `wrkspc_`-prefixed Workspace ID; omit to list tunnels across all Workspaces.
-     * @param includeArchived Include archived tunnels in the results. Archived
-     *   tunnels are excluded by default.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param workspaceId Return only tunnels in this Workspace. Accepts a `wrkspc_`-prefixed
+     *   Workspace ID; omit to list tunnels across all Workspaces.
+     * @param includeArchived Include archived tunnels in the results. Archived tunnels are excluded
+     *   by default.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -49,22 +49,23 @@ object BetaOrganizationsTunnels {
         limit: Long? = null,
         workspaceId: String? = null,
         includeArchived: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaTunnelListResponse {
         return listBetaOrganizationsTunnelsWithRawResponse(
-            clientConfig,
-            anthropicBeta,
-            page,
-            limit,
-            workspaceId,
-            includeArchived,
-            options
-        ).data
+                clientConfig,
+                anthropicBeta,
+                page,
+                limit,
+                workspaceId,
+                includeArchived,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listBetaOrganizationsTunnels], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listBetaOrganizationsTunnels], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     fun listBetaOrganizationsTunnelsWithRawResponse(
@@ -74,7 +75,7 @@ object BetaOrganizationsTunnels {
         limit: Long? = null,
         workspaceId: String? = null,
         includeArchived: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaTunnelListResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
@@ -85,55 +86,60 @@ object BetaOrganizationsTunnels {
                 "GET",
                 "/v1/organizations/tunnels?beta=true",
                 config = clientConfig,
-                query = mapOf(
-                    "page" to SdkClient.queryValue(page),
-                    "limit" to SdkClient.queryValue(limit),
-                    "workspace_id" to SdkClient.queryValue(workspaceId),
-                    "include_archived" to SdkClient.queryValue(includeArchived)
-                ),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "limit" to SdkClient.queryValue(limit),
+                        "workspace_id" to SdkClient.queryValue(workspaceId),
+                        "include_archived" to SdkClient.queryValue(includeArchived),
+                    ),
                 operationId = "listBetaOrganizationsTunnels",
-                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed
-     * after a migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta:
-     * mcp-tunnels-2026-06-22` header and a WIF token carrying the `workspace:manage_tunnels` scope. Existing
-     * integrations continue to work with the `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the
-     * migration window. List the organization's tunnels. Results…
+     * **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and
+     * will be removed after a migration window. New integrations should use `/v1/tunnels` with the
+     * `anthropic-beta: mcp-tunnels-2026-06-22` header and a WIF token carrying the
+     * `workspace:manage_tunnels` scope. Existing integrations continue to work with the
+     * `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the migration window.
+     * List the organization's tunnels. Results…
      *
-     * @param anthropicBeta This endpoint is in beta: requests must send
-     *   `mcp-tunnels-2026-05-19` in this header.
-     * @param page Opaque pagination cursor from a previous response's `next_page`.
-     *   Omit to fetch the first page.
+     * @param anthropicBeta This endpoint is in beta: requests must send `mcp-tunnels-2026-05-19` in
+     *   this header.
+     * @param page Opaque pagination cursor from a previous response's `next_page`. Omit to fetch
+     *   the first page.
      * @param limit Maximum number of tunnels to return in a single page.
-     * @param workspaceId Return only tunnels in this Workspace. Accepts a
-     *   `wrkspc_`-prefixed Workspace ID; omit to list tunnels across all Workspaces.
-     * @param includeArchived Include archived tunnels in the results. Archived
-     *   tunnels are excluded by default.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param workspaceId Return only tunnels in this Workspace. Accepts a `wrkspc_`-prefixed
+     *   Workspace ID; omit to list tunnels across all Workspaces.
+     * @param includeArchived Include archived tunnels in the results. Archived tunnels are excluded
+     *   by default.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -144,7 +150,7 @@ object BetaOrganizationsTunnels {
         limit: Long? = null,
         workspaceId: String? = null,
         includeArchived: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaOrganizationTunnel> =
         sdkItems(
             listBetaOrganizationsTunnelsPages(
@@ -154,7 +160,7 @@ object BetaOrganizationsTunnels {
                 limit,
                 workspaceId,
                 includeArchived,
-                options
+                options,
             )
         )
 
@@ -168,35 +174,37 @@ object BetaOrganizationsTunnels {
         limit: Long? = null,
         workspaceId: String? = null,
         includeArchived: Boolean? = null,
-        options: RequestOptions? = null
-    ): Sequence<SdkPage<BetaTunnelListResponse, BetaOrganizationTunnel>> = sdkPages(page) { position ->
-        val answer = listBetaOrganizationsTunnels(
-            clientConfig,
-            anthropicBeta,
-            position,
-            limit,
-            workspaceId,
-            includeArchived,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPage?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Sequence<SdkPage<BetaTunnelListResponse, BetaOrganizationTunnel>> =
+        sdkPages(page) { position ->
+            val answer =
+                listBetaOrganizationsTunnels(
+                    clientConfig,
+                    anthropicBeta,
+                    position,
+                    limit,
+                    workspaceId,
+                    includeArchived,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPage?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 
     /**
-     * **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed
-     * after a migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta:
-     * mcp-tunnels-2026-06-22` header and a WIF token carrying the `workspace:manage_tunnels` scope. Existing
-     * integrations continue to work with the `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the
-     * migration window. Retrieve a single tunnel in the caller's…
+     * **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and
+     * will be removed after a migration window. New integrations should use `/v1/tunnels` with the
+     * `anthropic-beta: mcp-tunnels-2026-06-22` header and a WIF token carrying the
+     * `workspace:manage_tunnels` scope. Existing integrations continue to work with the
+     * `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the migration window.
+     * Retrieve a single tunnel in the caller's…
      *
      * @param tunnelId ID of the Tunnel.
-     * @param anthropicBeta This endpoint is in beta: requests must send
-     *   `mcp-tunnels-2026-05-19` in this header.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param anthropicBeta This endpoint is in beta: requests must send `mcp-tunnels-2026-05-19` in
+     *   this header.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -204,21 +212,27 @@ object BetaOrganizationsTunnels {
         clientConfig: ClientConfig,
         tunnelId: String,
         anthropicBeta: List<AnthropicBeta>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaOrganizationTunnel {
-        return retrieveBetaOrganizationsTunnelsWithRawResponse(clientConfig, tunnelId, anthropicBeta, options).data
+        return retrieveBetaOrganizationsTunnelsWithRawResponse(
+                clientConfig,
+                tunnelId,
+                anthropicBeta,
+                options,
+            )
+            .data
     }
 
     /**
-     * [retrieveBetaOrganizationsTunnels], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [retrieveBetaOrganizationsTunnels], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     fun retrieveBetaOrganizationsTunnelsWithRawResponse(
         clientConfig: ClientConfig,
         tunnelId: String,
         anthropicBeta: List<AnthropicBeta>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaOrganizationTunnel> {
         return SdkClient.request<BetaOrganizationTunnel>(
             SdkClient.RequestSpec(
@@ -227,42 +241,46 @@ object BetaOrganizationsTunnels {
                     "/${SdkClient.encodePathSegment(tunnelId, name = "tunnel_id")}?beta=true",
                 config = clientConfig,
                 operationId = "retrieveBetaOrganizationsTunnels",
-                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed
-     * after a migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta:
-     * mcp-tunnels-2026-06-22` header and a WIF token carrying the `workspace:manage_tunnels` scope. Existing
-     * integrations continue to work with the `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the
-     * migration window. Archive a tunnel. Archival is…
+     * **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and
+     * will be removed after a migration window. New integrations should use `/v1/tunnels` with the
+     * `anthropic-beta: mcp-tunnels-2026-06-22` header and a WIF token carrying the
+     * `workspace:manage_tunnels` scope. Existing integrations continue to work with the
+     * `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the migration window.
+     * Archive a tunnel. Archival is…
      *
      * @param tunnelId ID of the Tunnel.
-     * @param anthropicBeta This endpoint is in beta: requests must send
-     *   `mcp-tunnels-2026-05-19` in this header.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param anthropicBeta This endpoint is in beta: requests must send `mcp-tunnels-2026-05-19` in
+     *   this header.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -270,21 +288,27 @@ object BetaOrganizationsTunnels {
         clientConfig: ClientConfig,
         tunnelId: String,
         anthropicBeta: List<AnthropicBeta>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaOrganizationTunnel {
-        return archiveBetaOrganizationsTunnelsWithRawResponse(clientConfig, tunnelId, anthropicBeta, options).data
+        return archiveBetaOrganizationsTunnelsWithRawResponse(
+                clientConfig,
+                tunnelId,
+                anthropicBeta,
+                options,
+            )
+            .data
     }
 
     /**
-     * [archiveBetaOrganizationsTunnels], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [archiveBetaOrganizationsTunnels], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     fun archiveBetaOrganizationsTunnelsWithRawResponse(
         clientConfig: ClientConfig,
         tunnelId: String,
         anthropicBeta: List<AnthropicBeta>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaOrganizationTunnel> {
         return SdkClient.request<BetaOrganizationTunnel>(
             SdkClient.RequestSpec(
@@ -293,42 +317,46 @@ object BetaOrganizationsTunnels {
                     "/${SdkClient.encodePathSegment(tunnelId, name = "tunnel_id")}/archive?beta=true",
                 config = clientConfig,
                 operationId = "archiveBetaOrganizationsTunnels",
-                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed
-     * after a migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta:
-     * mcp-tunnels-2026-06-22` header and a WIF token carrying the `workspace:manage_tunnels` scope. Existing
-     * integrations continue to work with the `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the
-     * migration window. Return the tunnel's current connection…
+     * **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and
+     * will be removed after a migration window. New integrations should use `/v1/tunnels` with the
+     * `anthropic-beta: mcp-tunnels-2026-06-22` header and a WIF token carrying the
+     * `workspace:manage_tunnels` scope. Existing integrations continue to work with the
+     * `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the migration window.
+     * Return the tunnel's current connection…
      *
      * @param tunnelId ID of the Tunnel.
-     * @param anthropicBeta This endpoint is in beta: requests must send
-     *   `mcp-tunnels-2026-05-19` in this header.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param anthropicBeta This endpoint is in beta: requests must send `mcp-tunnels-2026-05-19` in
+     *   this header.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -336,21 +364,27 @@ object BetaOrganizationsTunnels {
         clientConfig: ClientConfig,
         tunnelId: String,
         anthropicBeta: List<AnthropicBeta>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaOrganizationTunnelToken {
-        return revealBetaOrganizationsTunnelsTokenWithRawResponse(clientConfig, tunnelId, anthropicBeta, options).data
+        return revealBetaOrganizationsTunnelsTokenWithRawResponse(
+                clientConfig,
+                tunnelId,
+                anthropicBeta,
+                options,
+            )
+            .data
     }
 
     /**
-     * [revealBetaOrganizationsTunnelsToken], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [revealBetaOrganizationsTunnelsToken], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     fun revealBetaOrganizationsTunnelsTokenWithRawResponse(
         clientConfig: ClientConfig,
         tunnelId: String,
         anthropicBeta: List<AnthropicBeta>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaOrganizationTunnelToken> {
         return SdkClient.request<BetaOrganizationTunnelToken>(
             SdkClient.RequestSpec(
@@ -360,48 +394,53 @@ object BetaOrganizationsTunnels {
                     "/reveal_token?beta=true",
                 config = clientConfig,
                 operationId = "revealBetaOrganizationsTunnelsToken",
-                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Rotates the token for an organization tunnel, invalidating its current value for new connections and returning a
-     * fresh token. Use `tunnel_id` to identify the tunnel and optionally provide `reason` for the audit record;
-     * established connections remain active, but restarted connectors must use the new token. This deprecated Admin API
-     * operation is superseded by `/v1/tunnels`; during migration, send `mcp-tunnels-2026-05-19` and use the
+     * Rotates the token for an organization tunnel, invalidating its current value for new
+     * connections and returning a fresh token. Use `tunnel_id` to identify the tunnel and
+     * optionally provide `reason` for the audit record; established connections remain active, but
+     * restarted connectors must use the new token. This deprecated Admin API operation is
+     * superseded by `/v1/tunnels`; during migration, send `mcp-tunnels-2026-05-19` and use the
      * `org:manage_tunnels` scope.
      *
-     * **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed
-     * after a migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta:
-     * mcp-tunnels-2026-06-22` header and a WIF token carrying the `workspace:manage_tunnels` scope. Existing
-     * integrations continue to work with the `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the
-     * migration window. Invalidate the tunnel's current token for…
+     * **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and
+     * will be removed after a migration window. New integrations should use `/v1/tunnels` with the
+     * `anthropic-beta: mcp-tunnels-2026-06-22` header and a WIF token carrying the
+     * `workspace:manage_tunnels` scope. Existing integrations continue to work with the
+     * `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the migration window.
+     * Invalidate the tunnel's current token for…
      *
      * @param tunnelId ID of the Tunnel.
-     * @param anthropicBeta This endpoint is in beta: requests must send
-     *   `mcp-tunnels-2026-05-19` in this header.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param anthropicBeta This endpoint is in beta: requests must send `mcp-tunnels-2026-05-19` in
+     *   this header.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -410,20 +449,21 @@ object BetaOrganizationsTunnels {
         tunnelId: String,
         anthropicBeta: List<AnthropicBeta>,
         body: BetaRotateTunnelTokenParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaOrganizationTunnelToken {
         return rotateBetaOrganizationsTunnelsTokenWithRawResponse(
-            clientConfig,
-            tunnelId,
-            anthropicBeta,
-            body,
-            options
-        ).data
+                clientConfig,
+                tunnelId,
+                anthropicBeta,
+                body,
+                options,
+            )
+            .data
     }
 
     /**
-     * [rotateBetaOrganizationsTunnelsToken], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [rotateBetaOrganizationsTunnelsToken], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     fun rotateBetaOrganizationsTunnelsTokenWithRawResponse(
@@ -431,7 +471,7 @@ object BetaOrganizationsTunnels {
         tunnelId: String,
         anthropicBeta: List<AnthropicBeta>,
         body: BetaRotateTunnelTokenParams? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaOrganizationTunnelToken> {
         return SdkClient.request<BetaOrganizationTunnelToken>(
             SdkClient.RequestSpec(
@@ -442,28 +482,31 @@ object BetaOrganizationsTunnels {
                 config = clientConfig,
                 body = body,
                 operationId = "rotateBetaOrganizationsTunnelsToken",
-                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

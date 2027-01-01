@@ -18,27 +18,33 @@ import dev.octri.showcase.anthropic.models.BetaWorkspace
 object BetaOrganizationsWorkspaces {
 
     /**
-     * Retrieves a workspace by its identifier. Use `workspace_id` to select the workspace whose configuration and
-     * metadata you need. The response includes the workspace's data residency settings, tags, and archive state.
+     * Retrieves a workspace by its identifier. Use `workspace_id` to select the workspace whose
+     * configuration and metadata you need. The response includes the workspace's data residency
+     * settings, tags, and archive state.
      *
      * @param workspaceId ID of the Workspace.
      */
     fun retrieveBetaOrganizationsWorkspaces(
         clientConfig: ClientConfig,
         workspaceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaWorkspace {
-        return retrieveBetaOrganizationsWorkspacesWithRawResponse(clientConfig, workspaceId, options).data
+        return retrieveBetaOrganizationsWorkspacesWithRawResponse(
+                clientConfig,
+                workspaceId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [retrieveBetaOrganizationsWorkspaces], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [retrieveBetaOrganizationsWorkspaces], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     fun retrieveBetaOrganizationsWorkspacesWithRawResponse(
         clientConfig: ClientConfig,
         workspaceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaWorkspace> {
         return SdkClient.request<BetaWorkspace>(
             SdkClient.RequestSpec(
@@ -48,45 +54,44 @@ object BetaOrganizationsWorkspaces {
                 config = clientConfig,
                 operationId = "retrieveBetaOrganizationsWorkspaces",
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Updates selected configuration fields for a workspace. Include only the fields you want to change; omitted fields
-     * remain unchanged. Use `name`, `display_color`, `tags`, `data_residency`, or `external_key_id` as needed.
+     * Updates selected configuration fields for a workspace. Include only the fields you want to
+     * change; omitted fields remain unchanged. Use `name`, `display_color`, `tags`,
+     * `data_residency`, or `external_key_id` as needed.
      *
      * @param dataResidency Data residency configuration for the workspace.
-     * @param displayColor Hex color code representing the Workspace in the Anthropic
-     *   Console.
-     * @param externalKeyId ID of the customer-managed encryption key (CMEK)
-     *   configuration to use for this Workspace. Setting this field requires CMEK to
-     *   be enabled for your organization. When set, data stored for this Workspace is
-     *   encrypted with the referenced key. Create key configurations with the External
-     *   Keys API. On Claude Platform on AWS the value is the AWS KMS key ARN, and the
-     *   key must be a single-Region key in the same AWS account and Region as the
-     *   Workspace. On that platform the key is…
+     * @param displayColor Hex color code representing the Workspace in the Anthropic Console.
+     * @param externalKeyId ID of the customer-managed encryption key (CMEK) configuration to use
+     *   for this Workspace. Setting this field requires CMEK to be enabled for your organization.
+     *   When set, data stored for this Workspace is encrypted with the referenced key. Create key
+     *   configurations with the External Keys API. On Claude Platform on AWS the value is the AWS
+     *   KMS key ARN, and the key must be a single-Region key in the same AWS account and Region as
+     *   the Workspace. On that platform the key is…
      * @param name Name of the Workspace.
-     * @param tags User-defined tags as string key-value pairs. Keys may not begin
-     *   with `anthropic`.
+     * @param tags User-defined tags as string key-value pairs. Keys may not begin with `anthropic`.
      */
     fun updateBetaOrganizationsWorkspaces(
         clientConfig: ClientConfig,
@@ -96,23 +101,24 @@ object BetaOrganizationsWorkspaces {
         externalKeyId: String? = null,
         name: String? = null,
         tags: Map<String, String?>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaWorkspace {
         return updateBetaOrganizationsWorkspacesWithRawResponse(
-            clientConfig,
-            workspaceId,
-            dataResidency,
-            displayColor,
-            externalKeyId,
-            name,
-            tags,
-            options
-        ).data
+                clientConfig,
+                workspaceId,
+                dataResidency,
+                displayColor,
+                externalKeyId,
+                name,
+                tags,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateBetaOrganizationsWorkspaces], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateBetaOrganizationsWorkspaces], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     fun updateBetaOrganizationsWorkspacesWithRawResponse(
         clientConfig: ClientConfig,
@@ -122,7 +128,7 @@ object BetaOrganizationsWorkspaces {
         externalKeyId: String? = null,
         name: String? = null,
         tags: Map<String, String?>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaWorkspace> {
         if (displayColor != null) {
             Validation.validateLength("display_color", displayColor, Validation.LengthOpts(max = 7))
@@ -139,50 +145,50 @@ object BetaOrganizationsWorkspaces {
                 "/v1/organizations/workspaces" +
                     "/${SdkClient.encodePathSegment(workspaceId, name = "workspace_id")}?beta=true",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "data_residency" to SdkClient.omitIfNull(dataResidency),
-                    "display_color" to SdkClient.omitIfNull(displayColor),
-                    "external_key_id" to SdkClient.omitIfNull(externalKeyId),
-                    "name" to SdkClient.omitIfNull(name),
-                    "tags" to SdkClient.omitIfNull(tags)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "data_residency" to SdkClient.omitIfNull(dataResidency),
+                        "display_color" to SdkClient.omitIfNull(displayColor),
+                        "external_key_id" to SdkClient.omitIfNull(externalKeyId),
+                        "name" to SdkClient.omitIfNull(name),
+                        "tags" to SdkClient.omitIfNull(tags),
+                    ),
                 operationId = "updateBetaOrganizationsWorkspaces",
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists workspaces in the organization, with cursor-based pagination. Set `include_archived` to include archived
-     * workspaces, and use `before_id` or `after_id` to navigate pages. The response includes cursors and a `has_more`
-     * flag.
+     * Lists workspaces in the organization, with cursor-based pagination. Set `include_archived` to
+     * include archived workspaces, and use `before_id` or `after_id` to navigate pages. The
+     * response includes cursors and a `has_more` flag.
      *
-     * @param includeArchived Whether to include Workspaces that have been archived
-     *   in the response
-     * @param beforeId ID of the object to use as a cursor for pagination. When
-     *   provided, returns the page of results immediately before this object.
-     * @param afterId ID of the object to use as a cursor for pagination. When
-     *   provided, returns the page of results immediately after this object.
-     * @param limit Number of items to return per page. Defaults to `20`. Ranges from
-     *   `1` to `1000`.
+     * @param includeArchived Whether to include Workspaces that have been archived in the response
+     * @param beforeId ID of the object to use as a cursor for pagination. When provided, returns
+     *   the page of results immediately before this object.
+     * @param afterId ID of the object to use as a cursor for pagination. When provided, returns the
+     *   page of results immediately after this object.
+     * @param limit Number of items to return per page. Defaults to `20`. Ranges from `1` to `1000`.
      */
     fun listBetaOrganizationsWorkspaces(
         clientConfig: ClientConfig,
@@ -190,21 +196,22 @@ object BetaOrganizationsWorkspaces {
         beforeId: String? = null,
         afterId: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaListResponseWorkspace {
         return listBetaOrganizationsWorkspacesWithRawResponse(
-            clientConfig,
-            includeArchived,
-            beforeId,
-            afterId,
-            limit,
-            options
-        ).data
+                clientConfig,
+                includeArchived,
+                beforeId,
+                afterId,
+                limit,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listBetaOrganizationsWorkspaces], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listBetaOrganizationsWorkspaces], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     fun listBetaOrganizationsWorkspacesWithRawResponse(
         clientConfig: ClientConfig,
@@ -212,7 +219,7 @@ object BetaOrganizationsWorkspaces {
         beforeId: String? = null,
         afterId: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaListResponseWorkspace> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
@@ -223,59 +230,59 @@ object BetaOrganizationsWorkspaces {
                 "GET",
                 "/v1/organizations/workspaces?beta=true",
                 config = clientConfig,
-                query = mapOf(
-                    "include_archived" to SdkClient.queryValue(includeArchived),
-                    "before_id" to SdkClient.queryValue(beforeId),
-                    "after_id" to SdkClient.queryValue(afterId),
-                    "limit" to SdkClient.queryValue(limit)
-                ),
+                query =
+                    mapOf(
+                        "include_archived" to SdkClient.queryValue(includeArchived),
+                        "before_id" to SdkClient.queryValue(beforeId),
+                        "after_id" to SdkClient.queryValue(afterId),
+                        "limit" to SdkClient.queryValue(limit),
+                    ),
                 operationId = "listBetaOrganizationsWorkspaces",
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Creates a workspace for the organization. Provide a `name` and optionally configure data residency, display
-     * color, tags, or a customer-managed encryption key. If `data_residency` is omitted, its settings default to a US
-     * workspace location, unrestricted inference geographies, and global default inference geography.
+     * Creates a workspace for the organization. Provide a `name` and optionally configure data
+     * residency, display color, tags, or a customer-managed encryption key. If `data_residency` is
+     * omitted, its settings default to a US workspace location, unrestricted inference geographies,
+     * and global default inference geography.
      *
      * @param name Name of the Workspace.
-     * @param anthropicBeta Optional header to specify the beta version(s) you want
-     *   to use. To use multiple betas, use a comma separated list like `beta1,beta2`
-     *   or specify the header multiple times for each beta.
-     * @param dataResidency Data residency configuration for the workspace. If
-     *   omitted, defaults to `workspace_geo: "us"`, `allowed_inference_geos:
-     *   "unrestricted"`, and `default_inference_geo: "global"`.
-     * @param displayColor Hex color code representing the Workspace in the Anthropic
-     *   Console.
-     * @param externalKeyId ID of the customer-managed encryption key (CMEK)
-     *   configuration to use for this Workspace. Setting this field requires CMEK to
-     *   be enabled for your organization. When set, data stored for this Workspace is
-     *   encrypted with the referenced key. Create key configurations with the External
-     *   Keys API. On Claude Platform on AWS the value is the AWS KMS key ARN, and the
-     *   key must be a single-Region key in the same AWS account and Region as the
-     *   Workspace. On that platform the key is…
-     * @param tags User-defined tags as string key-value pairs. Keys may not begin
-     *   with `anthropic`.
+     * @param anthropicBeta Optional header to specify the beta version(s) you want to use. To use
+     *   multiple betas, use a comma separated list like `beta1,beta2` or specify the header
+     *   multiple times for each beta.
+     * @param dataResidency Data residency configuration for the workspace. If omitted, defaults to
+     *   `workspace_geo: "us"`, `allowed_inference_geos: "unrestricted"`, and
+     *   `default_inference_geo: "global"`.
+     * @param displayColor Hex color code representing the Workspace in the Anthropic Console.
+     * @param externalKeyId ID of the customer-managed encryption key (CMEK) configuration to use
+     *   for this Workspace. Setting this field requires CMEK to be enabled for your organization.
+     *   When set, data stored for this Workspace is encrypted with the referenced key. Create key
+     *   configurations with the External Keys API. On Claude Platform on AWS the value is the AWS
+     *   KMS key ARN, and the key must be a single-Region key in the same AWS account and Region as
+     *   the Workspace. On that platform the key is…
+     * @param tags User-defined tags as string key-value pairs. Keys may not begin with `anthropic`.
      */
     fun createBetaOrganizationsWorkspaces(
         clientConfig: ClientConfig,
@@ -285,23 +292,24 @@ object BetaOrganizationsWorkspaces {
         displayColor: String? = null,
         externalKeyId: String? = null,
         tags: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaWorkspace {
         return createBetaOrganizationsWorkspacesWithRawResponse(
-            clientConfig,
-            name,
-            anthropicBeta,
-            dataResidency,
-            displayColor,
-            externalKeyId,
-            tags,
-            options
-        ).data
+                clientConfig,
+                name,
+                anthropicBeta,
+                dataResidency,
+                displayColor,
+                externalKeyId,
+                tags,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createBetaOrganizationsWorkspaces], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [createBetaOrganizationsWorkspaces], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     fun createBetaOrganizationsWorkspacesWithRawResponse(
         clientConfig: ClientConfig,
@@ -311,7 +319,7 @@ object BetaOrganizationsWorkspaces {
         displayColor: String? = null,
         externalKeyId: String? = null,
         tags: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaWorkspace> {
         Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 40))
 
@@ -320,58 +328,64 @@ object BetaOrganizationsWorkspaces {
                 "POST",
                 "/v1/organizations/workspaces?beta=true",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "data_residency" to SdkClient.omitIfNull(dataResidency),
-                    "display_color" to SdkClient.omitIfNull(displayColor),
-                    "external_key_id" to SdkClient.omitIfNull(externalKeyId),
-                    "tags" to SdkClient.omitIfNull(tags)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "data_residency" to SdkClient.omitIfNull(dataResidency),
+                        "display_color" to SdkClient.omitIfNull(displayColor),
+                        "external_key_id" to SdkClient.omitIfNull(externalKeyId),
+                        "tags" to SdkClient.omitIfNull(tags),
+                    ),
                 operationId = "createBetaOrganizationsWorkspaces",
-                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Archives a workspace in the organization. Use `workspace_id` to identify the workspace to archive. The response
-     * returns the workspace object with its archive state.
+     * Archives a workspace in the organization. Use `workspace_id` to identify the workspace to
+     * archive. The response returns the workspace object with its archive state.
      */
     fun archiveBetaOrganizationsWorkspaces(
         clientConfig: ClientConfig,
         workspaceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaWorkspace {
-        return archiveBetaOrganizationsWorkspacesWithRawResponse(clientConfig, workspaceId, options).data
+        return archiveBetaOrganizationsWorkspacesWithRawResponse(clientConfig, workspaceId, options)
+            .data
     }
 
     /**
-     * [archiveBetaOrganizationsWorkspaces], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [archiveBetaOrganizationsWorkspaces], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     fun archiveBetaOrganizationsWorkspacesWithRawResponse(
         clientConfig: ClientConfig,
         workspaceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaWorkspace> {
         return SdkClient.request<BetaWorkspace>(
             SdkClient.RequestSpec(
@@ -382,26 +396,26 @@ object BetaOrganizationsWorkspaces {
                 config = clientConfig,
                 operationId = "archiveBetaOrganizationsWorkspaces",
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

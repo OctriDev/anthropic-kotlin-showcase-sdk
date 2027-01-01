@@ -14,9 +14,9 @@ import dev.octri.showcase.anthropic.models.BetaUserProfileListOrderBy
 
 class BetaUserProfilesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a user profile representing an individual end user or a company the platform resells API access to. Set
-     * `access_type` to `application` or `passthrough` to identify how the platform uses the API; it defaults to
-     * `application`.
+     * Creates a user profile representing an individual end user or a company the platform resells
+     * API access to. Set `access_type` to `application` or `passthrough` to identify how the
+     * platform uses the API; it defaults to `application`.
      */
     fun create(
         anthropicBeta: List<AnthropicBeta>? = null,
@@ -25,7 +25,7 @@ class BetaUserProfilesNamespace(private val clientConfig: ClientConfig) {
         accessType: BetaUserProfileAccessType? = null,
         externalUserOnboardedAt: BetaTimestamp? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaUserProfile {
         return dev.octri.showcase.anthropic.methods.beta.BetaUserProfiles.createBetaUserProfiles(
             clientConfig,
@@ -35,13 +35,13 @@ class BetaUserProfilesNamespace(private val clientConfig: ClientConfig) {
             accessType,
             externalUserOnboardedAt,
             metadata,
-            options
+            options,
         )
     }
 
     /**
-     * Lists user profiles with cursor-based pagination. Use `order` and `order_by` to control result ordering, and pass
-     * the returned `next_page` value as `page` to retrieve the next page.
+     * Lists user profiles with cursor-based pagination. Use `order` and `order_by` to control
+     * result ordering, and pass the returned `next_page` value as `page` to retrieve the next page.
      */
     fun list(
         limit: Int? = null,
@@ -49,7 +49,7 @@ class BetaUserProfilesNamespace(private val clientConfig: ClientConfig) {
         order: BetaUserProfileListOrder? = null,
         orderBy: BetaUserProfileListOrderBy? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaListUserProfilesResponse {
         return dev.octri.showcase.anthropic.methods.beta.BetaUserProfiles.listBetaUserProfiles(
             clientConfig,
@@ -58,13 +58,13 @@ class BetaUserProfilesNamespace(private val clientConfig: ClientConfig) {
             order,
             orderBy,
             anthropicBeta,
-            options
+            options,
         )
     }
 
     /**
-     * Lists user profiles with cursor-based pagination. Use `order` and `order_by` to control result ordering, and pass
-     * the returned `next_page` value as `page` to retrieve the next page.
+     * Lists user profiles with cursor-based pagination. Use `order` and `order_by` to control
+     * result ordering, and pass the returned `next_page` value as `page` to retrieve the next page.
      */
     fun listPaginated(
         limit: Int? = null,
@@ -72,22 +72,23 @@ class BetaUserProfilesNamespace(private val clientConfig: ClientConfig) {
         order: BetaUserProfileListOrder? = null,
         orderBy: BetaUserProfileListOrderBy? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaUserProfile> {
-        return dev.octri.showcase.anthropic.methods.beta.BetaUserProfiles.listBetaUserProfilesPaginated(
-            clientConfig,
-            limit,
-            page,
-            order,
-            orderBy,
-            anthropicBeta,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.BetaUserProfiles
+            .listBetaUserProfilesPaginated(
+                clientConfig,
+                limit,
+                page,
+                order,
+                orderBy,
+                anthropicBeta,
+                options,
+            )
     }
 
     /**
-     * Lists user profiles with cursor-based pagination. Use `order` and `order_by` to control result ordering, and pass
-     * the returned `next_page` value as `page` to retrieve the next page.
+     * Lists user profiles with cursor-based pagination. Use `order` and `order_by` to control
+     * result ordering, and pass the returned `next_page` value as `page` to retrieve the next page.
      */
     fun listPages(
         limit: Int? = null,
@@ -95,7 +96,7 @@ class BetaUserProfilesNamespace(private val clientConfig: ClientConfig) {
         order: BetaUserProfileListOrder? = null,
         orderBy: BetaUserProfileListOrderBy? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<BetaListUserProfilesResponse, BetaUserProfile>> {
         return dev.octri.showcase.anthropic.methods.beta.BetaUserProfiles.listBetaUserProfilesPages(
             clientConfig,
@@ -104,31 +105,31 @@ class BetaUserProfilesNamespace(private val clientConfig: ClientConfig) {
             order,
             orderBy,
             anthropicBeta,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a user profile by its identifier. Use `user_profile_id` to select the profile and inspect its
-     * represented entity, metadata, trust grants, and timestamps.
+     * Retrieves a user profile by its identifier. Use `user_profile_id` to select the profile and
+     * inspect its represented entity, metadata, trust grants, and timestamps.
      */
     fun retrieve(
         userProfileId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaUserProfile {
         return dev.octri.showcase.anthropic.methods.beta.BetaUserProfiles.retrieveBetaUserProfiles(
             clientConfig,
             userProfileId,
             anthropicBeta,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the supplied attributes of a user profile while leaving omitted attributes unchanged. Use `metadata` to
-     * merge key-value updates, and provide a complete RFC 3339 timestamp when setting `external_user_onboarded_at`;
-     * once set, that timestamp cannot be cleared.
+     * Updates the supplied attributes of a user profile while leaving omitted attributes unchanged.
+     * Use `metadata` to merge key-value updates, and provide a complete RFC 3339 timestamp when
+     * setting `external_user_onboarded_at`; once set, that timestamp cannot be cleared.
      */
     fun update(
         userProfileId: String,
@@ -138,7 +139,7 @@ class BetaUserProfilesNamespace(private val clientConfig: ClientConfig) {
         name: String? = null,
         accessType: BetaUserProfileAccessType? = null,
         externalUserOnboardedAt: BetaTimestamp? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaUserProfile {
         return dev.octri.showcase.anthropic.methods.beta.BetaUserProfiles.updateBetaUserProfiles(
             clientConfig,
@@ -149,36 +150,44 @@ class BetaUserProfilesNamespace(private val clientConfig: ClientConfig) {
             name,
             accessType,
             externalUserOnboardedAt,
-            options
+            options,
         )
     }
 
     /**
-     * Creates an enrollment URL for a user profile so you can send it to the represented end user. Use
-     * `user_profile_id` to choose the profile, and provide the returned URL before its `expires_at` time.
+     * Creates an enrollment URL for a user profile so you can send it to the represented end user.
+     * Use `user_profile_id` to choose the profile, and provide the returned URL before its
+     * `expires_at` time.
      */
     fun createEnrollmentUrl(
         userProfileId: String,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaEnrollmentUrl {
-        return dev.octri.showcase.anthropic.methods.beta.BetaUserProfiles.createBetaUserProfilesEnrollmentUrl(
-            clientConfig,
-            userProfileId,
-            anthropicBeta,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.BetaUserProfiles
+            .createBetaUserProfilesEnrollmentUrl(
+                clientConfig,
+                userProfileId,
+                anthropicBeta,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [BetaUserProfilesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [BetaUserProfilesNamespace], returning the [SdkResponse] envelope around
+     * each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a user profile representing an individual end user or a company the platform resells API access to.
-         * Set `access_type` to `application` or `passthrough` to identify how the platform uses the API; it defaults to
-         * `application`.
+         * Creates a user profile representing an individual end user or a company the platform
+         * resells API access to. Set `access_type` to `application` or `passthrough` to identify
+         * how the platform uses the API; it defaults to `application`.
          */
         fun create(
             anthropicBeta: List<AnthropicBeta>? = null,
@@ -187,23 +196,25 @@ class BetaUserProfilesNamespace(private val clientConfig: ClientConfig) {
             accessType: BetaUserProfileAccessType? = null,
             externalUserOnboardedAt: BetaTimestamp? = null,
             metadata: Map<String, String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaUserProfile> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaUserProfiles.createBetaUserProfilesWithRawResponse(
-                clientConfig,
-                anthropicBeta,
-                externalId,
-                name,
-                accessType,
-                externalUserOnboardedAt,
-                metadata,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaUserProfiles
+                .createBetaUserProfilesWithRawResponse(
+                    clientConfig,
+                    anthropicBeta,
+                    externalId,
+                    name,
+                    accessType,
+                    externalUserOnboardedAt,
+                    metadata,
+                    options,
+                )
         }
 
         /**
-         * Lists user profiles with cursor-based pagination. Use `order` and `order_by` to control result ordering, and
-         * pass the returned `next_page` value as `page` to retrieve the next page.
+         * Lists user profiles with cursor-based pagination. Use `order` and `order_by` to control
+         * result ordering, and pass the returned `next_page` value as `page` to retrieve the next
+         * page.
          */
         fun list(
             limit: Int? = null,
@@ -211,40 +222,43 @@ class BetaUserProfilesNamespace(private val clientConfig: ClientConfig) {
             order: BetaUserProfileListOrder? = null,
             orderBy: BetaUserProfileListOrderBy? = null,
             anthropicBeta: List<AnthropicBeta>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaListUserProfilesResponse> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaUserProfiles.listBetaUserProfilesWithRawResponse(
-                clientConfig,
-                limit,
-                page,
-                order,
-                orderBy,
-                anthropicBeta,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaUserProfiles
+                .listBetaUserProfilesWithRawResponse(
+                    clientConfig,
+                    limit,
+                    page,
+                    order,
+                    orderBy,
+                    anthropicBeta,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a user profile by its identifier. Use `user_profile_id` to select the profile and inspect its
-         * represented entity, metadata, trust grants, and timestamps.
+         * Retrieves a user profile by its identifier. Use `user_profile_id` to select the profile
+         * and inspect its represented entity, metadata, trust grants, and timestamps.
          */
         fun retrieve(
             userProfileId: String,
             anthropicBeta: List<AnthropicBeta>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaUserProfile> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaUserProfiles.retrieveBetaUserProfilesWithRawResponse(
-                clientConfig,
-                userProfileId,
-                anthropicBeta,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaUserProfiles
+                .retrieveBetaUserProfilesWithRawResponse(
+                    clientConfig,
+                    userProfileId,
+                    anthropicBeta,
+                    options,
+                )
         }
 
         /**
-         * Updates the supplied attributes of a user profile while leaving omitted attributes unchanged. Use `metadata`
-         * to merge key-value updates, and provide a complete RFC 3339 timestamp when setting
-         * `external_user_onboarded_at`; once set, that timestamp cannot be cleared.
+         * Updates the supplied attributes of a user profile while leaving omitted attributes
+         * unchanged. Use `metadata` to merge key-value updates, and provide a complete RFC 3339
+         * timestamp when setting `external_user_onboarded_at`; once set, that timestamp cannot be
+         * cleared.
          */
         fun update(
             userProfileId: String,
@@ -254,37 +268,39 @@ class BetaUserProfilesNamespace(private val clientConfig: ClientConfig) {
             name: String? = null,
             accessType: BetaUserProfileAccessType? = null,
             externalUserOnboardedAt: BetaTimestamp? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaUserProfile> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaUserProfiles.updateBetaUserProfilesWithRawResponse(
-                clientConfig,
-                userProfileId,
-                anthropicBeta,
-                externalId,
-                metadata,
-                name,
-                accessType,
-                externalUserOnboardedAt,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaUserProfiles
+                .updateBetaUserProfilesWithRawResponse(
+                    clientConfig,
+                    userProfileId,
+                    anthropicBeta,
+                    externalId,
+                    metadata,
+                    name,
+                    accessType,
+                    externalUserOnboardedAt,
+                    options,
+                )
         }
 
         /**
-         * Creates an enrollment URL for a user profile so you can send it to the represented end user. Use
-         * `user_profile_id` to choose the profile, and provide the returned URL before its `expires_at` time.
+         * Creates an enrollment URL for a user profile so you can send it to the represented end
+         * user. Use `user_profile_id` to choose the profile, and provide the returned URL before
+         * its `expires_at` time.
          */
         fun createEnrollmentUrl(
             userProfileId: String,
             anthropicBeta: List<AnthropicBeta>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaEnrollmentUrl> {
-            return dev.octri.showcase.anthropic.methods.beta.BetaUserProfiles.createBetaUserProfilesEnrollmentUrlWithRawResponse(
-                clientConfig,
-                userProfileId,
-                anthropicBeta,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.BetaUserProfiles
+                .createBetaUserProfilesEnrollmentUrlWithRawResponse(
+                    clientConfig,
+                    userProfileId,
+                    anthropicBeta,
+                    options,
+                )
         }
-
     }
 }

@@ -14,16 +14,12 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.anthropic.SdkResource
 
 data class BetaResponseDocumentBlock(
-    /**
-     * Citation configuration for the document
-     */
+    /** Citation configuration for the document */
     @get:JsonInclude val citations: BetaResponseCitationsConfig?,
     val source: BetaResponseDocumentBlockSource,
-    /**
-     * The title of the document
-     */
+    /** The title of the document */
     @get:JsonInclude val title: String?,
-    val type: BetaResponseDocumentBlockTypeEnum
+    val type: BetaResponseDocumentBlockTypeEnum,
 ) : SdkResource()
 
 enum class BetaResponseDocumentBlockTypeEnum(@JsonValue val value: String) {
@@ -34,8 +30,9 @@ enum class BetaResponseDocumentBlockTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -43,19 +40,24 @@ enum class BetaResponseDocumentBlockTypeEnum(@JsonValue val value: String) {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaResponseDocumentBlockSource.Unknown::class
+    defaultImpl = BetaResponseDocumentBlockSource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaBase64PDFSource::class, name = "base64"),
-    JsonSubTypes.Type(value = BetaPlainTextSource::class, name = "text")
+    JsonSubTypes.Type(value = BetaPlainTextSource::class, name = "text"),
 )
 sealed interface BetaResponseDocumentBlockSource {
-    /** A [BetaResponseDocumentBlockSource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaResponseDocumentBlockSource {
+    /**
+     * A [BetaResponseDocumentBlockSource] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaResponseDocumentBlockSource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

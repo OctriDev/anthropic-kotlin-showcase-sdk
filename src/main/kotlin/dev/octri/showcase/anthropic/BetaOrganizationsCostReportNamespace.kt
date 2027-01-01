@@ -12,9 +12,10 @@ import java.time.OffsetDateTime
 
 class BetaOrganizationsCostReportNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves time-bucketed cost data for the organization. Use `starting_at` and optionally `ending_at` to set the
-     * RFC 3339 time range, and use `group_by[]` to group results by description or workspace. Follow the `next_page`
-     * cursor in each response to retrieve additional buckets.
+     * Retrieves time-bucketed cost data for the organization. Use `starting_at` and optionally
+     * `ending_at` to set the RFC 3339 time range, and use `group_by[]` to group results by
+     * description or workspace. Follow the `next_page` cursor in each response to retrieve
+     * additional buckets.
      */
     fun retrieve(
         startingAt: OffsetDateTime,
@@ -24,25 +25,27 @@ class BetaOrganizationsCostReportNamespace(private val clientConfig: ClientConfi
         groupBy: List<BetaCostReportGroupBy>? = null,
         bucketWidth: BetaCostReportTimeBucketWidth? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaGetCostReportResponse {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsCostReport.retrieveBetaOrganizationsCostReport(
-            clientConfig,
-            startingAt,
-            limit,
-            page,
-            endingAt,
-            groupBy,
-            bucketWidth,
-            anthropicBeta,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsCostReport
+            .retrieveBetaOrganizationsCostReport(
+                clientConfig,
+                startingAt,
+                limit,
+                page,
+                endingAt,
+                groupBy,
+                bucketWidth,
+                anthropicBeta,
+                options,
+            )
     }
 
     /**
-     * Retrieves time-bucketed cost data for the organization. Use `starting_at` and optionally `ending_at` to set the
-     * RFC 3339 time range, and use `group_by[]` to group results by description or workspace. Follow the `next_page`
-     * cursor in each response to retrieve additional buckets.
+     * Retrieves time-bucketed cost data for the organization. Use `starting_at` and optionally
+     * `ending_at` to set the RFC 3339 time range, and use `group_by[]` to group results by
+     * description or workspace. Follow the `next_page` cursor in each response to retrieve
+     * additional buckets.
      */
     fun retrievePaginated(
         startingAt: OffsetDateTime,
@@ -52,25 +55,27 @@ class BetaOrganizationsCostReportNamespace(private val clientConfig: ClientConfi
         groupBy: List<BetaCostReportGroupBy>? = null,
         bucketWidth: BetaCostReportTimeBucketWidth? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaCostReportTimeBucket> {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsCostReport.retrieveBetaOrganizationsCostReportPaginated(
-            clientConfig,
-            startingAt,
-            limit,
-            page,
-            endingAt,
-            groupBy,
-            bucketWidth,
-            anthropicBeta,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsCostReport
+            .retrieveBetaOrganizationsCostReportPaginated(
+                clientConfig,
+                startingAt,
+                limit,
+                page,
+                endingAt,
+                groupBy,
+                bucketWidth,
+                anthropicBeta,
+                options,
+            )
     }
 
     /**
-     * Retrieves time-bucketed cost data for the organization. Use `starting_at` and optionally `ending_at` to set the
-     * RFC 3339 time range, and use `group_by[]` to group results by description or workspace. Follow the `next_page`
-     * cursor in each response to retrieve additional buckets.
+     * Retrieves time-bucketed cost data for the organization. Use `starting_at` and optionally
+     * `ending_at` to set the RFC 3339 time range, and use `group_by[]` to group results by
+     * description or workspace. Follow the `next_page` cursor in each response to retrieve
+     * additional buckets.
      */
     fun retrievePages(
         startingAt: OffsetDateTime,
@@ -80,33 +85,38 @@ class BetaOrganizationsCostReportNamespace(private val clientConfig: ClientConfi
         groupBy: List<BetaCostReportGroupBy>? = null,
         bucketWidth: BetaCostReportTimeBucketWidth? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<BetaGetCostReportResponse, BetaCostReportTimeBucket>> {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsCostReport.retrieveBetaOrganizationsCostReportPages(
-            clientConfig,
-            startingAt,
-            limit,
-            page,
-            endingAt,
-            groupBy,
-            bucketWidth,
-            anthropicBeta,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsCostReport
+            .retrieveBetaOrganizationsCostReportPages(
+                clientConfig,
+                startingAt,
+                limit,
+                page,
+                endingAt,
+                groupBy,
+                bucketWidth,
+                anthropicBeta,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
     /**
-     * The operations of [BetaOrganizationsCostReportNamespace], returning the [SdkResponse] envelope around each
-     * result.
+     * The operations of [BetaOrganizationsCostReportNamespace], returning the [SdkResponse]
+     * envelope around each result.
      */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves time-bucketed cost data for the organization. Use `starting_at` and optionally `ending_at` to set
-         * the RFC 3339 time range, and use `group_by[]` to group results by description or workspace. Follow the
-         * `next_page` cursor in each response to retrieve additional buckets.
+         * Retrieves time-bucketed cost data for the organization. Use `starting_at` and optionally
+         * `ending_at` to set the RFC 3339 time range, and use `group_by[]` to group results by
+         * description or workspace. Follow the `next_page` cursor in each response to retrieve
+         * additional buckets.
          */
         fun retrieve(
             startingAt: OffsetDateTime,
@@ -116,20 +126,21 @@ class BetaOrganizationsCostReportNamespace(private val clientConfig: ClientConfi
             groupBy: List<BetaCostReportGroupBy>? = null,
             bucketWidth: BetaCostReportTimeBucketWidth? = null,
             anthropicBeta: List<AnthropicBeta>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaGetCostReportResponse> {
-            return dev.octri.showcase.anthropic.methods.beta.organizations.BetaOrganizationsCostReport.retrieveBetaOrganizationsCostReportWithRawResponse(
-                clientConfig,
-                startingAt,
-                limit,
-                page,
-                endingAt,
-                groupBy,
-                bucketWidth,
-                anthropicBeta,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.organizations
+                .BetaOrganizationsCostReport
+                .retrieveBetaOrganizationsCostReportWithRawResponse(
+                    clientConfig,
+                    startingAt,
+                    limit,
+                    page,
+                    endingAt,
+                    groupBy,
+                    bucketWidth,
+                    anthropicBeta,
+                    options,
+                )
         }
-
     }
 }

@@ -8,23 +8,15 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.anthropic.SdkResource
 
 data class BetaOrganizationSchema(
-    /**
-     * ID of the Organization.
-     */
+    /** ID of the Organization. */
     val id: String,
-    /**
-     * Name of the Organization.
-     */
+    /** Name of the Organization. */
     val name: String,
-    /**
-     * Object type. For Organizations, this is always `"organization"`.
-     */
-    val type: BetaOrganizationSchemaTypeEnum
+    /** Object type. For Organizations, this is always `"organization"`. */
+    val type: BetaOrganizationSchemaTypeEnum,
 ) : SdkResource()
 
-/**
- * Object type. For Organizations, this is always `"organization"`.
- */
+/** Object type. For Organizations, this is always `"organization"`. */
 enum class BetaOrganizationSchemaTypeEnum(@JsonValue val value: String) {
     ORGANIZATION("organization");
 
@@ -33,7 +25,8 @@ enum class BetaOrganizationSchemaTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

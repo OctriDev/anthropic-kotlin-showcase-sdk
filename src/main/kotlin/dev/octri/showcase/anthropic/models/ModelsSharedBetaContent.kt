@@ -26,7 +26,7 @@ import kotlin.reflect.KProperty1
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaContentBlock.Unknown::class
+    defaultImpl = BetaContentBlock.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaResponseTextBlock::class, name = "text"),
@@ -34,33 +34,50 @@ import kotlin.reflect.KProperty1
     JsonSubTypes.Type(value = BetaResponseRedactedThinkingBlock::class, name = "redacted_thinking"),
     JsonSubTypes.Type(value = BetaResponseToolUseBlock::class, name = "tool_use"),
     JsonSubTypes.Type(value = BetaResponseServerToolUseBlock::class, name = "server_tool_use"),
-    JsonSubTypes.Type(value = BetaResponseWebSearchToolResultBlock::class, name = "web_search_tool_result"),
-    JsonSubTypes.Type(value = BetaResponseWebFetchToolResultBlock::class, name = "web_fetch_tool_result"),
-    JsonSubTypes.Type(value = BetaResponseAdvisorToolResultBlock::class, name = "advisor_tool_result"),
-    JsonSubTypes.Type(value = BetaResponseCodeExecutionToolResultBlock::class, name = "code_execution_tool_result"),
+    JsonSubTypes.Type(
+        value = BetaResponseWebSearchToolResultBlock::class,
+        name = "web_search_tool_result",
+    ),
+    JsonSubTypes.Type(
+        value = BetaResponseWebFetchToolResultBlock::class,
+        name = "web_fetch_tool_result",
+    ),
+    JsonSubTypes.Type(
+        value = BetaResponseAdvisorToolResultBlock::class,
+        name = "advisor_tool_result",
+    ),
+    JsonSubTypes.Type(
+        value = BetaResponseCodeExecutionToolResultBlock::class,
+        name = "code_execution_tool_result",
+    ),
     JsonSubTypes.Type(
         value = BetaResponseBashCodeExecutionToolResultBlock::class,
-        name = "bash_code_execution_tool_result"
+        name = "bash_code_execution_tool_result",
     ),
     JsonSubTypes.Type(
         value = BetaResponseTextEditorCodeExecutionToolResultBlock::class,
-        name = "text_editor_code_execution_tool_result"
+        name = "text_editor_code_execution_tool_result",
     ),
-    JsonSubTypes.Type(value = BetaResponseToolSearchToolResultBlock::class, name = "tool_search_tool_result"),
+    JsonSubTypes.Type(
+        value = BetaResponseToolSearchToolResultBlock::class,
+        name = "tool_search_tool_result",
+    ),
     JsonSubTypes.Type(value = BetaResponseMCPToolUseBlock::class, name = "mcp_tool_use"),
     JsonSubTypes.Type(value = BetaResponseMCPToolResultBlock::class, name = "mcp_tool_result"),
     JsonSubTypes.Type(value = BetaResponseContainerUploadBlock::class, name = "container_upload"),
     JsonSubTypes.Type(value = BetaResponseCompactionBlock::class, name = "compaction"),
-    JsonSubTypes.Type(value = BetaResponseFallbackBlock::class, name = "fallback")
+    JsonSubTypes.Type(value = BetaResponseFallbackBlock::class, name = "fallback"),
 )
 sealed interface BetaContentBlock {
     /** A [BetaContentBlock] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaContentBlock {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaContentBlock {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
@@ -75,29 +92,39 @@ sealed interface BetaContentBlockSourceContent {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<BetaContentBlockSourceContentItem>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    BetaContentBlockSourceContent::class.java,
-                    "no BetaContentBlockSourceContent branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<BetaContentBlockSourceContentItem>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaContentBlockSourceContent::class.java,
+                        "no BetaContentBlockSourceContent branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : BetaContentBlockSourceContent
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(
-        @get:JsonValue val value: List<BetaContentBlockSourceContentItem>
-    ) : BetaContentBlockSourceContent
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<BetaContentBlockSourceContentItem>) :
+        BetaContentBlockSourceContent
 
     companion object {
         fun of(value: String): BetaContentBlockSourceContent = StringValue(value)
-        fun of(value: List<BetaContentBlockSourceContentItem>): BetaContentBlockSourceContent = ListValue(value)
+
+        fun of(value: List<BetaContentBlockSourceContentItem>): BetaContentBlockSourceContent =
+            ListValue(value)
     }
 }
 
@@ -105,43 +132,53 @@ sealed interface BetaContentBlockSourceContent {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaContentBlockSourceContentItem.Unknown::class
+    defaultImpl = BetaContentBlockSourceContentItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaRequestTextBlock::class, name = "text"),
-    JsonSubTypes.Type(value = BetaRequestImageBlock::class, name = "image")
+    JsonSubTypes.Type(value = BetaRequestImageBlock::class, name = "image"),
 )
 sealed interface BetaContentBlockSourceContentItem {
-    /** A [BetaContentBlockSourceContentItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaContentBlockSourceContentItem {
+    /**
+     * A [BetaContentBlockSourceContentItem] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaContentBlockSourceContentItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestImageBlock(
     val source: BetaRequestImageBlockSource,
     val type: BetaRequestImageBlockTypeEnum,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
     /**
-     * Configures the transformations the server applies to this image before the model observes it. Each key names a
-     * condition the server transforms images for; its value selects the transformation applied. Omitted keys keep their
-     * default behavior, and an empty object is equivalent to omitting the field.
+     * Configures the transformations the server applies to this image before the model observes it.
+     * Each key names a condition the server transforms images for; its value selects the
+     * transformation applied. Omitted keys keep their default behavior, and an empty object is
+     * equivalent to omitting the field.
      */
     val transformations: BetaRequestImageTransformations? = null,
-    /** The fields to send as null, such as `BetaRequestImageBlock::cacheControl`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaRequestImageBlock, Any?>> = emptySet()
-) : SdkResource(), BetaInputContentBlock, BetaContentBlockSourceContentItem, BetaRequestToolResultBlockContentItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `BetaRequestImageBlock::cacheControl`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaRequestImageBlock, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    BetaInputContentBlock,
+    BetaContentBlockSourceContentItem,
+    BetaRequestToolResultBlockContentItem {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaRequestImageBlockTypeEnum(@JsonValue val value: String) {
@@ -152,26 +189,31 @@ enum class BetaRequestImageBlockTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestTextBlock(
     val text: String,
     val type: BetaRequestTextBlockTypeEnum,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
     val citations: List<BetaRequestTextBlockCitationsItem>? = null,
-    /** The fields to send as null, such as `BetaRequestTextBlock::cacheControl`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaRequestTextBlock, Any?>> = emptySet()
-) : SdkResource(), BetaInputContentBlock, BetaContentBlockSourceContentItem, BetaRequestToolResultBlockContentItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    /**
+     * The fields to send as null, such as `BetaRequestTextBlock::cacheControl`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaRequestTextBlock, Any?>> = emptySet(),
+) :
+    SdkResource(),
+    BetaInputContentBlock,
+    BetaContentBlockSourceContentItem,
+    BetaRequestToolResultBlockContentItem {
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaRequestTextBlockTypeEnum(@JsonValue val value: String) {
@@ -182,7 +224,8 @@ enum class BetaRequestTextBlockTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

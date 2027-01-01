@@ -10,88 +10,59 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * Model capability information.
- */
+/** Model capability information. */
 data class BetaModelCapabilities(
-    /**
-     * Whether the model supports the Batch API.
-     */
+    /** Whether the model supports the Batch API. */
     val batch: BetaCapabilitySupport,
-    /**
-     * Whether the model supports citation generation.
-     */
+    /** Whether the model supports citation generation. */
     val citations: BetaCapabilitySupport,
-    /**
-     * Whether the model supports code execution tools.
-     */
+    /** Whether the model supports code execution tools. */
     @JsonProperty("code_execution") val codeExecution: BetaCapabilitySupport,
-    /**
-     * Context management support and available strategies.
-     */
+    /** Context management support and available strategies. */
     @JsonProperty("context_management") val contextManagement: BetaContextManagementCapability,
-    /**
-     * Effort (reasoning_effort) support and available levels.
-     */
+    /** Effort (reasoning_effort) support and available levels. */
     val effort: BetaEffortCapability,
-    /**
-     * Whether the model accepts image content blocks.
-     */
+    /** Whether the model accepts image content blocks. */
     @JsonProperty("image_input") val imageInput: BetaCapabilitySupport,
-    /**
-     * Whether the model accepts PDF content blocks.
-     */
+    /** Whether the model accepts PDF content blocks. */
     @JsonProperty("pdf_input") val pdfInput: BetaCapabilitySupport,
-    /**
-     * Whether the model supports structured output / JSON mode / strict tool schemas.
-     */
+    /** Whether the model supports structured output / JSON mode / strict tool schemas. */
     @JsonProperty("structured_outputs") val structuredOutputs: BetaCapabilitySupport,
-    /**
-     * Thinking capability and supported type configurations.
-     */
-    val thinking: BetaThinkingCapability
+    /** Thinking capability and supported type configurations. */
+    val thinking: BetaThinkingCapability,
 ) : SdkResource()
 
 data class BetaModelInfo(
     /**
-     * Model IDs this model accepts as `fallbacks[i].model` on the Messages API. An empty list means the `fallbacks`
-     * parameter is not supported for this model as primary.
+     * Model IDs this model accepts as `fallbacks[i].model` on the Messages API. An empty list means
+     * the `fallbacks` parameter is not supported for this model as primary.
      */
-    @get:JsonInclude @JsonProperty("allowed_fallback_models") val allowedFallbackModels: List<String>?,
+    @get:JsonInclude
+    @JsonProperty("allowed_fallback_models")
+    val allowedFallbackModels: List<String>?,
     /**
-     * Object mapping capability names to their support details. Keys are always present for all known capabilities.
+     * Object mapping capability names to their support details. Keys are always present for all
+     * known capabilities.
      */
     @get:JsonInclude val capabilities: BetaModelCapabilities?,
     /**
-     * RFC 3339 datetime string representing the time at which the model was released. May be set to an epoch value if
-     * the release date is unknown.
+     * RFC 3339 datetime string representing the time at which the model was released. May be set to
+     * an epoch value if the release date is unknown.
      */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * A human-readable name for the model.
-     */
+    /** A human-readable name for the model. */
     @JsonProperty("display_name") val displayName: String,
-    /**
-     * Unique model identifier.
-     */
+    /** Unique model identifier. */
     val id: String,
-    /**
-     * Maximum input context window size in tokens for this model.
-     */
+    /** Maximum input context window size in tokens for this model. */
     @get:JsonInclude @JsonProperty("max_input_tokens") val maxInputTokens: Long?,
-    /**
-     * Maximum value for the `max_tokens` parameter when using this model.
-     */
+    /** Maximum value for the `max_tokens` parameter when using this model. */
     @get:JsonInclude @JsonProperty("max_tokens") val maxTokens: Long?,
-    /**
-     * Object type. For Models, this is always `"model"`.
-     */
-    val type: BetaModelInfoTypeEnum
+    /** Object type. For Models, this is always `"model"`. */
+    val type: BetaModelInfoTypeEnum,
 ) : SdkResource()
 
-/**
- * Object type. For Models, this is always `"model"`.
- */
+/** Object type. For Models, this is always `"model"`. */
 enum class BetaModelInfoTypeEnum(@JsonValue val value: String) {
     MODEL("model");
 
@@ -100,7 +71,8 @@ enum class BetaModelInfoTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

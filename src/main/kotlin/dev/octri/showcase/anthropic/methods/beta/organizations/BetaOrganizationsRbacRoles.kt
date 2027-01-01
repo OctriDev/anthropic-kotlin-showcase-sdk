@@ -20,31 +20,31 @@ import dev.octri.showcase.anthropic.sdkPages
 object BetaOrganizationsRbacRoles {
 
     /**
-     * List RBAC Roles in the organization. The RBAC Roles API is available to Claude Enterprise organizations only.
+     * List RBAC Roles in the organization. The RBAC Roles API is available to Claude Enterprise
+     * organizations only.
      *
-     * @param limit Number of items to return per page. Defaults to `20`. Ranges from
-     *   `1` to `1000`.
-     * @param page Optionally set to the `next_page` token from the previous
-     *   response.
+     * @param limit Number of items to return per page. Defaults to `20`. Ranges from `1` to `1000`.
+     * @param page Optionally set to the `next_page` token from the previous response.
      */
     fun listBetaOrganizationsRbacRoles(
         clientConfig: ClientConfig,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaRbacRoleList {
-        return listBetaOrganizationsRbacRolesWithRawResponse(clientConfig, limit, page, options).data
+        return listBetaOrganizationsRbacRolesWithRawResponse(clientConfig, limit, page, options)
+            .data
     }
 
     /**
-     * [listBetaOrganizationsRbacRoles], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listBetaOrganizationsRbacRoles], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun listBetaOrganizationsRbacRolesWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaRbacRoleList> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
@@ -55,44 +55,48 @@ object BetaOrganizationsRbacRoles {
                 "GET",
                 "/v1/organizations/rbac_roles?beta=true",
                 config = clientConfig,
-                query = mapOf("limit" to SdkClient.queryValue(limit), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "listBetaOrganizationsRbacRoles",
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * List RBAC Roles in the organization. The RBAC Roles API is available to Claude Enterprise organizations only.
+     * List RBAC Roles in the organization. The RBAC Roles API is available to Claude Enterprise
+     * organizations only.
      *
-     * @param limit Number of items to return per page. Defaults to `20`. Ranges from
-     *   `1` to `1000`.
-     * @param page Optionally set to the `next_page` token from the previous
-     *   response.
+     * @param limit Number of items to return per page. Defaults to `20`. Ranges from `1` to `1000`.
+     * @param page Optionally set to the `next_page` token from the previous response.
      */
     fun listBetaOrganizationsRbacRolesPaginated(
         clientConfig: ClientConfig,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaRbacRole> =
         sdkItems(listBetaOrganizationsRbacRolesPages(clientConfig, limit, page, options))
 
@@ -101,36 +105,38 @@ object BetaOrganizationsRbacRoles {
         clientConfig: ClientConfig,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
-    ): Sequence<SdkPage<BetaRbacRoleList, BetaRbacRole>> = sdkPages(page) { position ->
-        val answer = listBetaOrganizationsRbacRoles(clientConfig, limit, position, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.nextPage?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Sequence<SdkPage<BetaRbacRoleList, BetaRbacRole>> =
+        sdkPages(page) { position ->
+            val answer = listBetaOrganizationsRbacRoles(clientConfig, limit, position, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.nextPage?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieve an RBAC Role by ID. The RBAC Roles API is available to Claude Enterprise organizations only.
+     * Retrieve an RBAC Role by ID. The RBAC Roles API is available to Claude Enterprise
+     * organizations only.
      *
      * @param roleId ID of the RBAC Role.
      */
     fun retrieveBetaOrganizationsRbacRoles(
         clientConfig: ClientConfig,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaRbacRole {
         return retrieveBetaOrganizationsRbacRolesWithRawResponse(clientConfig, roleId, options).data
     }
 
     /**
-     * [retrieveBetaOrganizationsRbacRoles], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [retrieveBetaOrganizationsRbacRoles], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     fun retrieveBetaOrganizationsRbacRolesWithRawResponse(
         clientConfig: ClientConfig,
         roleId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaRbacRole> {
         return SdkClient.request<BetaRbacRole>(
             SdkClient.RequestSpec(
@@ -140,58 +146,64 @@ object BetaOrganizationsRbacRoles {
                 config = clientConfig,
                 operationId = "retrieveBetaOrganizationsRbacRoles",
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * List the permissions an RBAC Role grants. The RBAC Roles API is available to Claude Enterprise organizations
-     * only.
+     * List the permissions an RBAC Role grants. The RBAC Roles API is available to Claude
+     * Enterprise organizations only.
      *
      * @param roleId ID of the RBAC Role.
-     * @param limit Number of items to return per page. Defaults to `20`. Ranges from
-     *   `1` to `1000`.
-     * @param page Optionally set to the `next_page` token from the previous
-     *   response.
+     * @param limit Number of items to return per page. Defaults to `20`. Ranges from `1` to `1000`.
+     * @param page Optionally set to the `next_page` token from the previous response.
      */
     fun permissionsBetaOrganizationsRbacRoles(
         clientConfig: ClientConfig,
         roleId: String,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaRbacRolePermissionList {
-        return permissionsBetaOrganizationsRbacRolesWithRawResponse(clientConfig, roleId, limit, page, options).data
+        return permissionsBetaOrganizationsRbacRolesWithRawResponse(
+                clientConfig,
+                roleId,
+                limit,
+                page,
+                options,
+            )
+            .data
     }
 
     /**
-     * [permissionsBetaOrganizationsRbacRoles], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [permissionsBetaOrganizationsRbacRoles], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     fun permissionsBetaOrganizationsRbacRolesWithRawResponse(
         clientConfig: ClientConfig,
         roleId: String,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaRbacRolePermissionList> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
@@ -203,63 +215,78 @@ object BetaOrganizationsRbacRoles {
                 "/v1/organizations/rbac_roles" +
                     "/${SdkClient.encodePathSegment(roleId, name = "role_id")}/permissions?beta=true",
                 config = clientConfig,
-                query = mapOf("limit" to SdkClient.queryValue(limit), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "permissionsBetaOrganizationsRbacRoles",
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * List the permissions an RBAC Role grants. The RBAC Roles API is available to Claude Enterprise organizations
-     * only.
+     * List the permissions an RBAC Role grants. The RBAC Roles API is available to Claude
+     * Enterprise organizations only.
      *
      * @param roleId ID of the RBAC Role.
-     * @param limit Number of items to return per page. Defaults to `20`. Ranges from
-     *   `1` to `1000`.
-     * @param page Optionally set to the `next_page` token from the previous
-     *   response.
+     * @param limit Number of items to return per page. Defaults to `20`. Ranges from `1` to `1000`.
+     * @param page Optionally set to the `next_page` token from the previous response.
      */
     fun permissionsBetaOrganizationsRbacRolesPaginated(
         clientConfig: ClientConfig,
         roleId: String,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaRbacRolePermission> =
-        sdkItems(permissionsBetaOrganizationsRbacRolesPages(clientConfig, roleId, limit, page, options))
+        sdkItems(
+            permissionsBetaOrganizationsRbacRolesPages(clientConfig, roleId, limit, page, options)
+        )
 
-    /** The pages of [permissionsBetaOrganizationsRbacRolesPaginated], each with the answer it came in. */
+    /**
+     * The pages of [permissionsBetaOrganizationsRbacRolesPaginated], each with the answer it came
+     * in.
+     */
     fun permissionsBetaOrganizationsRbacRolesPages(
         clientConfig: ClientConfig,
         roleId: String,
         limit: Long? = null,
         page: String? = null,
-        options: RequestOptions? = null
-    ): Sequence<SdkPage<BetaRbacRolePermissionList, BetaRbacRolePermission>> = sdkPages(page) { position ->
-        val answer = permissionsBetaOrganizationsRbacRoles(clientConfig, roleId, limit, position, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore) answer.nextPage?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
-
+        options: RequestOptions? = null,
+    ): Sequence<SdkPage<BetaRbacRolePermissionList, BetaRbacRolePermission>> =
+        sdkPages(page) { position ->
+            val answer =
+                permissionsBetaOrganizationsRbacRoles(
+                    clientConfig,
+                    roleId,
+                    limit,
+                    position,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = if (answer.hasMore) answer.nextPage?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }

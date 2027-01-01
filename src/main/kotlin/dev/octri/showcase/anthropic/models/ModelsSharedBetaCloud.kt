@@ -17,82 +17,80 @@ import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Network configuration policy.
- */
+/** Network configuration policy. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaCloudConfigNetworking.Unknown::class
+    defaultImpl = BetaCloudConfigNetworking.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaUnrestrictedNetwork::class, name = "unrestricted"),
-    JsonSubTypes.Type(value = BetaLimitedNetwork::class, name = "limited")
+    JsonSubTypes.Type(value = BetaLimitedNetwork::class, name = "limited"),
 )
 sealed interface BetaCloudConfigNetworking {
-    /** A [BetaCloudConfigNetworking] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaCloudConfigNetworking {
+    /**
+     * A [BetaCloudConfigNetworking] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaCloudConfigNetworking {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Network configuration policy. Omit on update to preserve the existing value.
- */
+/** Network configuration policy. Omit on update to preserve the existing value. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaCloudConfigParamsNetworking.Unknown::class
+    defaultImpl = BetaCloudConfigParamsNetworking.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaUnrestrictedNetwork::class, name = "unrestricted"),
-    JsonSubTypes.Type(value = BetaLimitedNetworkParams::class, name = "limited")
+    JsonSubTypes.Type(value = BetaLimitedNetworkParams::class, name = "limited"),
 )
 sealed interface BetaCloudConfigParamsNetworking {
-    /** A [BetaCloudConfigParamsNetworking] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaCloudConfigParamsNetworking {
+    /**
+     * A [BetaCloudConfigParamsNetworking] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaCloudConfigParamsNetworking {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Limited network access.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Limited network access. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaLimitedNetwork(
     /**
-     * Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the
-     * `allowed_hosts` array.
+     * Permits outbound access to MCP server endpoints configured on the agent, beyond those listed
+     * in the `allowed_hosts` array.
      */
     @JsonProperty("allow_mcp_servers") val allowMcpServers: Boolean,
     /**
-     * Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the `allowed_hosts`
-     * array.
+     * Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in
+     * the `allowed_hosts` array.
      */
     @JsonProperty("allow_package_managers") val allowPackageManagers: Boolean,
-    /**
-     * Specifies domains the container can reach.
-     */
+    /** Specifies domains the container can reach. */
     @JsonProperty("allowed_hosts") val allowedHosts: List<String>,
-    /**
-     * Network policy type
-     */
-    val type: BetaLimitedNetworkTypeEnum
+    /** Network policy type */
+    val type: BetaLimitedNetworkTypeEnum,
 ) : SdkResource(), BetaCloudConfigNetworking
 
-/**
- * Network policy type
- */
+/** Network policy type */
 enum class BetaLimitedNetworkTypeEnum(@JsonValue val value: String) {
     LIMITED("limited");
 
@@ -101,45 +99,44 @@ enum class BetaLimitedNetworkTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Limited network request params. Fields default to null; on update, omitted fields preserve the existing value.
+ * Limited network request params. Fields default to null; on update, omitted fields preserve the
+ * existing value.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaLimitedNetworkParams(
-    /**
-     * Network policy type
-     */
+    /** Network policy type */
     val type: BetaLimitedNetworkParamsTypeEnum,
     /**
-     * Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the
-     * `allowed_hosts` array. Defaults to `false`.
+     * Permits outbound access to MCP server endpoints configured on the agent, beyond those listed
+     * in the `allowed_hosts` array. Defaults to `false`.
      */
     @JsonProperty("allow_mcp_servers") val allowMcpServers: Boolean? = null,
     /**
-     * Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the `allowed_hosts`
-     * array. Defaults to `false` on creation. Must be `true` when `packages` are specified.
+     * Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in
+     * the `allowed_hosts` array. Defaults to `false` on creation. Must be `true` when `packages`
+     * are specified.
      */
     @JsonProperty("allow_package_managers") val allowPackageManagers: Boolean? = null,
-    /**
-     * Specifies domains the container can reach.
-     */
+    /** Specifies domains the container can reach. */
     @JsonProperty("allowed_hosts") val allowedHosts: List<String>? = null,
-    /** The fields to send as null, such as `BetaLimitedNetworkParams::allowMcpServers`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaLimitedNetworkParams, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaLimitedNetworkParams::allowMcpServers`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaLimitedNetworkParams, Any?>> = emptySet(),
 ) : SdkResource(), BetaCloudConfigParamsNetworking {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Network policy type
- */
+/** Network policy type */
 enum class BetaLimitedNetworkParamsTypeEnum(@JsonValue val value: String) {
     LIMITED("limited");
 
@@ -148,19 +145,17 @@ enum class BetaLimitedNetworkParamsTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Unrestricted network access.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Unrestricted network access. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaUnrestrictedNetwork(
-    /**
-     * Network policy type
-     */
+    /** Network policy type */
     val type: BetaUnrestrictedNetworkTypeEnum
 ) : SdkResource(), BetaCloudConfigNetworking, BetaCloudConfigParamsNetworking
 
@@ -172,14 +167,13 @@ enum class Unrestricted(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Network policy type
- */
+/** Network policy type */
 enum class BetaUnrestrictedNetworkTypeEnum(@JsonValue val value: String) {
     UNRESTRICTED("unrestricted");
 
@@ -188,7 +182,8 @@ enum class BetaUnrestrictedNetworkTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

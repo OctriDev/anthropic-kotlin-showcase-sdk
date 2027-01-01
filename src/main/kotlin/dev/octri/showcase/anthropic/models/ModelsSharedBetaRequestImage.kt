@@ -13,18 +13,20 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.anthropic.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaBase64ImageSource(
     val data: ByteArray,
     @JsonProperty("media_type") val mediaType: BetaBase64ImageSourceMediaTypeEnum,
-    val type: BetaBase64ImageSourceTypeEnum
+    val type: BetaBase64ImageSourceTypeEnum,
 ) : SdkResource(), BetaRequestImageBlockSource
 
-class BetaBase64ImageSourceMediaTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaBase64ImageSourceMediaTypeEnum && value == other.value
+class BetaBase64ImageSourceMediaTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaBase64ImageSourceMediaTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -35,7 +37,8 @@ class BetaBase64ImageSourceMediaTypeEnum private constructor(
         @JvmField val IMAGE_WEBP = BetaBase64ImageSourceMediaTypeEnum("image/webp")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaBase64ImageSourceMediaTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaBase64ImageSourceMediaTypeEnum(value)
     }
 }
 
@@ -47,15 +50,17 @@ enum class BetaBase64ImageSourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaFileImageSource(
     @JsonProperty("file_id") val fileId: String,
-    val type: BetaFileImageSourceTypeEnum
+    val type: BetaFileImageSourceTypeEnum,
 ) : SdkResource(), BetaRequestImageBlockSource
 
 enum class BetaFileImageSourceTypeEnum(@JsonValue val value: String) {
@@ -66,8 +71,9 @@ enum class BetaFileImageSourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -75,51 +81,61 @@ enum class BetaFileImageSourceTypeEnum(@JsonValue val value: String) {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaRequestImageBlockSource.Unknown::class
+    defaultImpl = BetaRequestImageBlockSource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaBase64ImageSource::class, name = "base64"),
     JsonSubTypes.Type(value = BetaURLImageSource::class, name = "url"),
-    JsonSubTypes.Type(value = BetaFileImageSource::class, name = "file")
+    JsonSubTypes.Type(value = BetaFileImageSource::class, name = "file"),
 )
 sealed interface BetaRequestImageBlockSource {
-    /** A [BetaRequestImageBlockSource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaRequestImageBlockSource {
+    /**
+     * A [BetaRequestImageBlockSource] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaRequestImageBlockSource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * Configures the transformations the server applies to this image before the model observes it. Each key names a
- * condition the server transforms images for; its value selects the transformation applied. Omitted keys keep their
- * default behavior, and an empty object is equivalent to omitting the field.
+ * Configures the transformations the server applies to this image before the model observes it.
+ * Each key names a condition the server transforms images for; its value selects the transformation
+ * applied. Omitted keys keep their default behavior, and an empty object is equivalent to omitting
+ * the field.
  */
 data class BetaRequestImageTransformations(
     /**
-     * What the server does when this image exceeds the model's maximum image size. `"downsize"` (the default) scales
-     * the image down to fit, which changes the dimensions the model observes without telling you. `"error"` instead
-     * rejects the request with a 400 error naming the image's dimensions and the largest dimensions that fit, so you
-     * can scale the image deliberately — your image is never silently scaled down.
+     * What the server does when this image exceeds the model's maximum image size. `"downsize"`
+     * (the default) scales the image down to fit, which changes the dimensions the model observes
+     * without telling you. `"error"` instead rejects the request with a 400 error naming the
+     * image's dimensions and the largest dimensions that fit, so you can scale the image
+     * deliberately — your image is never silently scaled down.
      */
-    @JsonProperty("oversized_image") val oversizedImage: BetaRequestImageTransformationsOversizedImageEnum? = null
+    @JsonProperty("oversized_image")
+    val oversizedImage: BetaRequestImageTransformationsOversizedImageEnum? = null
 ) : SdkResource()
 
 /**
- * What the server does when this image exceeds the model's maximum image size. `"downsize"` (the default) scales the
- * image down to fit, which changes the dimensions the model observes without telling you. `"error"` instead rejects the
- * request with a 400 error naming the image's dimensions and the largest dimensions that fit, so you can scale the
- * image deliberately — your image is never silently scaled down.
+ * What the server does when this image exceeds the model's maximum image size. `"downsize"` (the
+ * default) scales the image down to fit, which changes the dimensions the model observes without
+ * telling you. `"error"` instead rejects the request with a 400 error naming the image's dimensions
+ * and the largest dimensions that fit, so you can scale the image deliberately — your image is
+ * never silently scaled down.
  */
-class BetaRequestImageTransformationsOversizedImageEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class BetaRequestImageTransformationsOversizedImageEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is BetaRequestImageTransformationsOversizedImageEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -128,14 +144,16 @@ class BetaRequestImageTransformationsOversizedImageEnum private constructor(
         @JvmField val ERROR = BetaRequestImageTransformationsOversizedImageEnum("error")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaRequestImageTransformationsOversizedImageEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaRequestImageTransformationsOversizedImageEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaURLImageSource(
     val type: BetaURLImageSourceTypeEnum,
-    val url: String
+    val url: String,
 ) : SdkResource(), BetaRequestImageBlockSource
 
 enum class BetaURLImageSourceTypeEnum(@JsonValue val value: String) {
@@ -146,7 +164,8 @@ enum class BetaURLImageSourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

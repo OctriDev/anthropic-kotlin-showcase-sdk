@@ -18,27 +18,41 @@ import dev.octri.showcase.anthropic.SdkResource
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaCitationsDeltaCitation.Unknown::class
+    defaultImpl = BetaCitationsDeltaCitation.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaResponseCharLocationCitation::class, name = "char_location"),
     JsonSubTypes.Type(value = BetaResponsePageLocationCitation::class, name = "page_location"),
-    JsonSubTypes.Type(value = BetaResponseContentBlockLocationCitation::class, name = "content_block_location"),
-    JsonSubTypes.Type(value = BetaResponseWebSearchResultLocationCitation::class, name = "web_search_result_location"),
-    JsonSubTypes.Type(value = BetaResponseSearchResultLocationCitation::class, name = "search_result_location")
+    JsonSubTypes.Type(
+        value = BetaResponseContentBlockLocationCitation::class,
+        name = "content_block_location",
+    ),
+    JsonSubTypes.Type(
+        value = BetaResponseWebSearchResultLocationCitation::class,
+        name = "web_search_result_location",
+    ),
+    JsonSubTypes.Type(
+        value = BetaResponseSearchResultLocationCitation::class,
+        name = "search_result_location",
+    ),
 )
 sealed interface BetaCitationsDeltaCitation {
-    /** A [BetaCitationsDeltaCitation] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaCitationsDeltaCitation {
+    /**
+     * A [BetaCitationsDeltaCitation] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaCitationsDeltaCitation {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseCharLocationCitation(
     @JsonProperty("cited_text") val citedText: String,
     @JsonProperty("document_index") val documentIndex: Long,
@@ -46,7 +60,7 @@ data class BetaResponseCharLocationCitation(
     @JsonProperty("end_char_index") val endCharIndex: Long,
     @get:JsonInclude @JsonProperty("file_id") val fileId: String?,
     @JsonProperty("start_char_index") val startCharIndex: Long,
-    val type: BetaResponseCharLocationCitationTypeEnum
+    val type: BetaResponseCharLocationCitationTypeEnum,
 ) : SdkResource(), BetaCitationsDeltaCitation, BetaResponseTextBlockCitationsItem
 
 enum class BetaResponseCharLocationCitationTypeEnum(@JsonValue val value: String) {
@@ -57,33 +71,34 @@ enum class BetaResponseCharLocationCitationTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseContentBlockLocationCitation(
     /**
      * The full text of the cited block range, concatenated. Always equals the contents of
-     * `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this
-     * field is never a substring of a single block. Not counted toward output tokens, and not counted toward input
-     * tokens when sent back in subsequent turns.
+     * `content[start_block_index:end_block_index]` joined together. The text block is the minimal
+     * citable unit; this field is never a substring of a single block. Not counted toward output
+     * tokens, and not counted toward input tokens when sent back in subsequent turns.
      */
     @JsonProperty("cited_text") val citedText: String,
     @JsonProperty("document_index") val documentIndex: Long,
     @get:JsonInclude @JsonProperty("document_title") val documentTitle: String?,
     /**
-     * Exclusive 0-based end index of the cited block range in the source's `content` array. Always greater than
-     * `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+     * Exclusive 0-based end index of the cited block range in the source's `content` array. Always
+     * greater than `start_block_index`; a single-block citation has `end_block_index =
+     * start_block_index + 1`.
      */
     @JsonProperty("end_block_index") val endBlockIndex: Long,
     @get:JsonInclude @JsonProperty("file_id") val fileId: String?,
-    /**
-     * 0-based index of the first cited block in the source's `content` array.
-     */
+    /** 0-based index of the first cited block in the source's `content` array. */
     @JsonProperty("start_block_index") val startBlockIndex: Long,
-    val type: BetaResponseContentBlockLocationCitationTypeEnum
+    val type: BetaResponseContentBlockLocationCitationTypeEnum,
 ) : SdkResource(), BetaCitationsDeltaCitation, BetaResponseTextBlockCitationsItem
 
 enum class BetaResponseContentBlockLocationCitationTypeEnum(@JsonValue val value: String) {
@@ -94,12 +109,14 @@ enum class BetaResponseContentBlockLocationCitationTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponsePageLocationCitation(
     @JsonProperty("cited_text") val citedText: String,
     @JsonProperty("document_index") val documentIndex: Long,
@@ -107,7 +124,7 @@ data class BetaResponsePageLocationCitation(
     @JsonProperty("end_page_number") val endPageNumber: Long,
     @get:JsonInclude @JsonProperty("file_id") val fileId: String?,
     @JsonProperty("start_page_number") val startPageNumber: Long,
-    val type: BetaResponsePageLocationCitationTypeEnum
+    val type: BetaResponsePageLocationCitationTypeEnum,
 ) : SdkResource(), BetaCitationsDeltaCitation, BetaResponseTextBlockCitationsItem
 
 enum class BetaResponsePageLocationCitationTypeEnum(@JsonValue val value: String) {
@@ -118,38 +135,39 @@ enum class BetaResponsePageLocationCitationTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseSearchResultLocationCitation(
     /**
      * The full text of the cited block range, concatenated. Always equals the contents of
-     * `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this
-     * field is never a substring of a single block. Not counted toward output tokens, and not counted toward input
-     * tokens when sent back in subsequent turns.
+     * `content[start_block_index:end_block_index]` joined together. The text block is the minimal
+     * citable unit; this field is never a substring of a single block. Not counted toward output
+     * tokens, and not counted toward input tokens when sent back in subsequent turns.
      */
     @JsonProperty("cited_text") val citedText: String,
     /**
-     * Exclusive 0-based end index of the cited block range in the source's `content` array. Always greater than
-     * `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+     * Exclusive 0-based end index of the cited block range in the source's `content` array. Always
+     * greater than `start_block_index`; a single-block citation has `end_block_index =
+     * start_block_index + 1`.
      */
     @JsonProperty("end_block_index") val endBlockIndex: Long,
     /**
-     * 0-based index of the cited search result among all `search_result` content blocks in the request, in the order
-     * they appear across messages and tool results. Counted separately from `document_index`; server-side web search
-     * results are not included in this count.
+     * 0-based index of the cited search result among all `search_result` content blocks in the
+     * request, in the order they appear across messages and tool results. Counted separately from
+     * `document_index`; server-side web search results are not included in this count.
      */
     @JsonProperty("search_result_index") val searchResultIndex: Long,
     val source: String,
-    /**
-     * 0-based index of the first cited block in the source's `content` array.
-     */
+    /** 0-based index of the first cited block in the source's `content` array. */
     @JsonProperty("start_block_index") val startBlockIndex: Long,
     @get:JsonInclude val title: String?,
-    val type: BetaResponseSearchResultLocationCitationTypeEnum
+    val type: BetaResponseSearchResultLocationCitationTypeEnum,
 ) : SdkResource(), BetaCitationsDeltaCitation, BetaResponseTextBlockCitationsItem
 
 enum class BetaResponseSearchResultLocationCitationTypeEnum(@JsonValue val value: String) {
@@ -160,18 +178,20 @@ enum class BetaResponseSearchResultLocationCitationTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseWebSearchResultLocationCitation(
     @JsonProperty("cited_text") val citedText: String,
     @JsonProperty("encrypted_index") val encryptedIndex: String,
     @get:JsonInclude val title: String?,
     val type: BetaResponseWebSearchResultLocationCitationTypeEnum,
-    val url: String
+    val url: String,
 ) : SdkResource(), BetaCitationsDeltaCitation, BetaResponseTextBlockCitationsItem
 
 enum class BetaResponseWebSearchResultLocationCitationTypeEnum(@JsonValue val value: String) {
@@ -182,7 +202,8 @@ enum class BetaResponseWebSearchResultLocationCitationTypeEnum(@JsonValue val va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

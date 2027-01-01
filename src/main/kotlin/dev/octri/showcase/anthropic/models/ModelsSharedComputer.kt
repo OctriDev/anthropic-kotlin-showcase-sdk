@@ -10,284 +10,284 @@ import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * ``cursor_position``'s config overrides.
- */
+/** ``cursor_position``'s config overrides. */
 data class ComputerCursorPositionConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `ComputerCursorPositionConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ComputerCursorPositionConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ComputerCursorPositionConfig::deferLoading`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ComputerCursorPositionConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``double_click``'s config overrides.
- */
+/** ``double_click``'s config overrides. */
 data class ComputerDoubleClickConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `ComputerDoubleClickConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ComputerDoubleClickConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ComputerDoubleClickConfig::deferLoading`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ComputerDoubleClickConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``hold_key``'s config overrides.
- */
+/** ``hold_key``'s config overrides. */
 data class ComputerHoldKeyConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `ComputerHoldKeyConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ComputerHoldKeyConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ComputerHoldKeyConfig::deferLoading`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ComputerHoldKeyConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``key``'s config overrides.
- */
+/** ``key``'s config overrides. */
 data class ComputerKeyConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `ComputerKeyConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ComputerKeyConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ComputerKeyConfig::deferLoading`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ComputerKeyConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``left_click``'s config overrides.
- */
+/** ``left_click``'s config overrides. */
 data class ComputerLeftClickConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `ComputerLeftClickConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ComputerLeftClickConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ComputerLeftClickConfig::deferLoading`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ComputerLeftClickConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``left_click_drag``'s config overrides.
- */
+/** ``left_click_drag``'s config overrides. */
 data class ComputerLeftClickDragConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `ComputerLeftClickDragConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ComputerLeftClickDragConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ComputerLeftClickDragConfig::deferLoading`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ComputerLeftClickDragConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``left_mouse_down``'s config overrides.
- */
+/** ``left_mouse_down``'s config overrides. */
 data class ComputerLeftMouseDownConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `ComputerLeftMouseDownConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ComputerLeftMouseDownConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ComputerLeftMouseDownConfig::deferLoading`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ComputerLeftMouseDownConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``left_mouse_up``'s config overrides.
- */
+/** ``left_mouse_up``'s config overrides. */
 data class ComputerLeftMouseUpConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `ComputerLeftMouseUpConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ComputerLeftMouseUpConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ComputerLeftMouseUpConfig::deferLoading`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ComputerLeftMouseUpConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``middle_click``'s config overrides.
- */
+/** ``middle_click``'s config overrides. */
 data class ComputerMiddleClickConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `ComputerMiddleClickConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ComputerMiddleClickConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ComputerMiddleClickConfig::deferLoading`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ComputerMiddleClickConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``mouse_move``'s config overrides.
- */
+/** ``mouse_move``'s config overrides. */
 data class ComputerMouseMoveConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `ComputerMouseMoveConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ComputerMouseMoveConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ComputerMouseMoveConfig::deferLoading`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ComputerMouseMoveConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``right_click``'s config overrides.
- */
+/** ``right_click``'s config overrides. */
 data class ComputerRightClickConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `ComputerRightClickConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ComputerRightClickConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ComputerRightClickConfig::deferLoading`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ComputerRightClickConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``screenshot``'s config overrides.
- */
+/** ``screenshot``'s config overrides. */
 data class ComputerScreenshotConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `ComputerScreenshotConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ComputerScreenshotConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ComputerScreenshotConfig::deferLoading`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ComputerScreenshotConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``scroll``'s config overrides.
- */
+/** ``scroll``'s config overrides. */
 data class ComputerScrollConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `ComputerScrollConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ComputerScrollConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ComputerScrollConfig::deferLoading`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ComputerScrollConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * Per-member configuration for ``computer_toolset_20260801``: one optional field per member tool, keyed by the member
- * name — the same name the member's ``tool_use`` blocks carry. Every member is an accepted key, and a member's defaults
- * apply wherever its key is absent. Unknown keys are rejected: the field set is this toolset version's complete member
- * set.
+ * Per-member configuration for ``computer_toolset_20260801``: one optional field per member tool,
+ * keyed by the member name — the same name the member's ``tool_use`` blocks carry. Every member is
+ * an accepted key, and a member's defaults apply wherever its key is absent. Unknown keys are
+ * rejected: the field set is this toolset version's complete member set.
  */
 data class ComputerToolsetConfigs(
     @JsonProperty("cursor_position") val cursorPosition: ComputerCursorPositionConfig? = null,
@@ -307,94 +307,95 @@ data class ComputerToolsetConfigs(
     val type: ComputerTypeConfig? = null,
     val wait: ComputerWaitConfig? = null,
     val zoom: ComputerZoomConfig? = null,
-    /** The fields to send as null, such as `ComputerToolsetConfigs::cursorPosition`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ComputerToolsetConfigs, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ComputerToolsetConfigs::cursorPosition`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ComputerToolsetConfigs, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``triple_click``'s config overrides.
- */
+/** ``triple_click``'s config overrides. */
 data class ComputerTripleClickConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `ComputerTripleClickConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ComputerTripleClickConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ComputerTripleClickConfig::deferLoading`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ComputerTripleClickConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``type``'s config overrides.
- */
+/** ``type``'s config overrides. */
 data class ComputerTypeConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `ComputerTypeConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ComputerTypeConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ComputerTypeConfig::deferLoading`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ComputerTypeConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``wait``'s config overrides.
- */
+/** ``wait``'s config overrides. */
 data class ComputerWaitConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `ComputerWaitConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ComputerWaitConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ComputerWaitConfig::deferLoading`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ComputerWaitConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * ``zoom``'s config overrides.
- */
+/** ``zoom``'s config overrides. */
 data class ComputerZoomConfig(
     /**
-     * Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+     * Defer loading for this member. Must resolve to the same value on every enabled member of the
+     * toolset.
      */
     @JsonProperty("defer_loading") val deferLoading: Boolean? = null,
     /**
-     * Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member
-     * whose enabled resolves false is withheld from the served schema.
+     * Whether this member is offered to the model. Default is per member, per the toolset's
+     * documentation. A member whose enabled resolves false is withheld from the served schema.
      */
     val enabled: Boolean? = null,
-    /** The fields to send as null, such as `ComputerZoomConfig::deferLoading`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ComputerZoomConfig, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ComputerZoomConfig::deferLoading`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ComputerZoomConfig, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }

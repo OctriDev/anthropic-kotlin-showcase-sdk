@@ -18,36 +18,36 @@ import dev.octri.showcase.anthropic.sdkNulls
 import kotlin.reflect.KProperty1
 
 /**
- * A file download that finished during this call, reported with the same `download_id` as its `download_started` — or
- * without a prior `download_started`, when the download finished during the call that started it (at most one state
- * change per `download_id` per result).
+ * A file download that finished during this call, reported with the same `download_id` as its
+ * `download_started` — or without a prior `download_started`, when the download finished during the
+ * call that started it (at most one state change per `download_id` per result).
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BrowserStateChangeDownloadCompleted(
     /**
-     * The caller-assigned identifier for this download, stable across the state changes reporting it.
+     * The caller-assigned identifier for this download, stable across the state changes reporting
+     * it.
      */
     @JsonProperty("download_id") val downloadId: String,
     val type: BrowserStateChangeDownloadCompletedTypeEnum,
-    /**
-     * The final post-redirect URL the download was served from.
-     */
+    /** The final post-redirect URL the download was served from. */
     val url: String,
     /**
-     * Where the executor saved the file, on the executor's filesystem. Only included when another tool in the same
-     * environment can read the file at that path.
+     * Where the executor saved the file, on the executor's filesystem. Only included when another
+     * tool in the same environment can read the file at that path.
      */
     val path: String? = null,
-    /**
-     * The completed download's size.
-     */
+    /** The completed download's size. */
     @JsonProperty("size_bytes") val sizeBytes: Long? = null,
-    /** The fields to send as null, such as `BrowserStateChangeDownloadCompleted::path`. Any other null is left out. */
+    /**
+     * The fields to send as null, such as `BrowserStateChangeDownloadCompleted::path`. Any other
+     * null is left out.
+     */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BrowserStateChangeDownloadCompleted, Any?>> = emptySet()
+    val clear: Set<KProperty1<BrowserStateChangeDownloadCompleted, Any?>> = emptySet(),
 ) : SdkResource(), RequestBrowserStateBlockStateChangesItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BrowserStateChangeDownloadCompletedTypeEnum(@JsonValue val value: String) {
@@ -58,35 +58,33 @@ enum class BrowserStateChangeDownloadCompletedTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A file download that failed — or was cancelled — during this call.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A file download that failed — or was cancelled — during this call. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BrowserStateChangeDownloadFailed(
     /**
-     * The caller-assigned identifier for this download, stable across the state changes reporting it.
+     * The caller-assigned identifier for this download, stable across the state changes reporting
+     * it.
      */
     @JsonProperty("download_id") val downloadId: String,
     val type: BrowserStateChangeDownloadFailedTypeEnum,
-    /**
-     * The final post-redirect URL the download was served from.
-     */
+    /** The final post-redirect URL the download was served from. */
     val url: String,
-    /**
-     * The failure or cancellation detail, when known.
-     */
+    /** The failure or cancellation detail, when known. */
     val error: String? = null,
-    /** The fields to send as null, such as `BrowserStateChangeDownloadFailed::error`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BrowserStateChangeDownloadFailed, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BrowserStateChangeDownloadFailed::error`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BrowserStateChangeDownloadFailed, Any?>> = emptySet(),
 ) : SdkResource(), RequestBrowserStateBlockStateChangesItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BrowserStateChangeDownloadFailedTypeEnum(@JsonValue val value: String) {
@@ -97,25 +95,24 @@ enum class BrowserStateChangeDownloadFailedTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A file download that started during this call.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A file download that started during this call. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BrowserStateChangeDownloadStarted(
     /**
-     * The caller-assigned identifier for this download, stable across the state changes reporting it.
+     * The caller-assigned identifier for this download, stable across the state changes reporting
+     * it.
      */
     @JsonProperty("download_id") val downloadId: String,
     val type: BrowserStateChangeDownloadStartedTypeEnum,
-    /**
-     * The final post-redirect URL the download was served from.
-     */
-    val url: String
+    /** The final post-redirect URL the download was served from. */
+    val url: String,
 ) : SdkResource(), RequestBrowserStateBlockStateChangesItem
 
 enum class BrowserStateChangeDownloadStartedTypeEnum(@JsonValue val value: String) {
@@ -126,24 +123,24 @@ enum class BrowserStateChangeDownloadStartedTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * A tab this call's execution opened that remains open at its end — the creation delta of the `tabs` inventory, not an
- * event log. Carries only the `tab_id`; the tab's `title` and `url` live on its `tabs` entry, which must include the
- * same `tab_id`. A tab opened during a failed call gets no deferred `tab_opened`; it simply appears in the next
- * result's `tabs` inventory.
+ * A tab this call's execution opened that remains open at its end — the creation delta of the
+ * `tabs` inventory, not an event log. Carries only the `tab_id`; the tab's `title` and `url` live
+ * on its `tabs` entry, which must include the same `tab_id`. A tab opened during a failed call gets
+ * no deferred `tab_opened`; it simply appears in the next result's `tabs` inventory.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BrowserStateChangeTabOpened(
-    /**
-     * The `tab_id` of the opened tab, present in `tabs`.
-     */
+    /** The `tab_id` of the opened tab, present in `tabs`. */
     @JsonProperty("tab_id") val tabId: String,
-    val type: BrowserStateChangeTabOpenedTypeEnum
+    val type: BrowserStateChangeTabOpenedTypeEnum,
 ) : SdkResource(), RequestBrowserStateBlockStateChangesItem
 
 enum class BrowserStateChangeTabOpenedTypeEnum(@JsonValue val value: String) {
@@ -154,8 +151,9 @@ enum class BrowserStateChangeTabOpenedTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -163,21 +161,29 @@ enum class BrowserStateChangeTabOpenedTypeEnum(@JsonValue val value: String) {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = RequestBrowserStateBlockStateChangesItem.Unknown::class
+    defaultImpl = RequestBrowserStateBlockStateChangesItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BrowserStateChangeTabOpened::class, name = "tab_opened"),
     JsonSubTypes.Type(value = BrowserStateChangeDownloadStarted::class, name = "download_started"),
-    JsonSubTypes.Type(value = BrowserStateChangeDownloadCompleted::class, name = "download_completed"),
-    JsonSubTypes.Type(value = BrowserStateChangeDownloadFailed::class, name = "download_failed")
+    JsonSubTypes.Type(
+        value = BrowserStateChangeDownloadCompleted::class,
+        name = "download_completed",
+    ),
+    JsonSubTypes.Type(value = BrowserStateChangeDownloadFailed::class, name = "download_failed"),
 )
 sealed interface RequestBrowserStateBlockStateChangesItem {
-    /** A [RequestBrowserStateBlockStateChangesItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : RequestBrowserStateBlockStateChangesItem {
+    /**
+     * A [RequestBrowserStateBlockStateChangesItem] whose `type` names no branch this SDK knows,
+     * kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : RequestBrowserStateBlockStateChangesItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

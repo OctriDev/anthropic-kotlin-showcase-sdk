@@ -15,43 +15,42 @@ import java.time.OffsetDateTime
 import kotlin.reflect.KProperty1
 
 data class BetaAddFederationRuleWorkspaceParams(
-    /**
-     * Tagged ID of the workspace to enable this rule for.
-     */
+    /** Tagged ID of the workspace to enable this rule for. */
     @JsonProperty("workspace_id") val workspaceId: String
 ) : SdkResource()
 
 data class BetaDataResidencyCreateParams(
     /**
-     * Permitted inference geo values. Defaults to 'unrestricted' if omitted, which allows all geos. Use the string
-     * 'unrestricted' to allow all geos, or a list of specific geos.
+     * Permitted inference geo values. Defaults to 'unrestricted' if omitted, which allows all geos.
+     * Use the string 'unrestricted' to allow all geos, or a list of specific geos.
      */
-    @JsonProperty("allowed_inference_geos") val allowedInferenceGeos: List<BetaAllowedInferenceGeo>? = null,
+    @JsonProperty("allowed_inference_geos")
+    val allowedInferenceGeos: List<BetaAllowedInferenceGeo>? = null,
     /**
-     * Default inference geo applied when requests omit the parameter. Defaults to 'global' if omitted. Must be a member
-     * of `allowed_inference_geos` unless `allowed_inference_geos` is `"unrestricted"`.
+     * Default inference geo applied when requests omit the parameter. Defaults to 'global' if
+     * omitted. Must be a member of `allowed_inference_geos` unless `allowed_inference_geos` is
+     * `"unrestricted"`.
      */
     @JsonProperty("default_inference_geo") val defaultInferenceGeo: BetaInferenceGeo? = null,
     /**
-     * Geographic region for workspace data storage. Immutable after creation. Defaults to 'us' if omitted.
+     * Geographic region for workspace data storage. Immutable after creation. Defaults to 'us' if
+     * omitted.
      */
     @JsonProperty("workspace_geo") val workspaceGeo: BetaWorkspaceGeo? = null,
     /**
-     * The fields to send as null, such as `BetaDataResidencyCreateParams::allowedInferenceGeos`. Any other null is left
-     * out.
+     * The fields to send as null, such as `BetaDataResidencyCreateParams::allowedInferenceGeos`.
+     * Any other null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaDataResidencyCreateParams, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaDataResidencyCreateParams, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-class BetaWorkspaceGeo private constructor(
-    @get:JsonValue val value: String,
-) {
+class BetaWorkspaceGeo private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is BetaWorkspaceGeo && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -59,32 +58,26 @@ class BetaWorkspaceGeo private constructor(
         @JvmField val US = BetaWorkspaceGeo("us")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaWorkspaceGeo(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaWorkspaceGeo(value)
     }
 }
 
 data class BetaFederationRuleWorkspace(
-    /**
-     * When this workspace was enabled for the rule.
-     */
+    /** When this workspace was enabled for the rule. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     /**
-     * Tagged ID (`user_...` or `svac_...`) of the actor that enabled this workspace for the rule, if known.
+     * Tagged ID (`user_...` or `svac_...`) of the actor that enabled this workspace for the rule,
+     * if known.
      */
     @get:JsonInclude @JsonProperty("created_by_actor_id") val createdByActorId: String?,
-    /**
-     * Tagged ID of the federation rule.
-     */
+    /** Tagged ID of the federation rule. */
     @JsonProperty("federation_rule_id") val federationRuleId: String,
     val type: BetaFederationRuleWorkspaceTypeEnum,
-    /**
-     * Tagged ID of the workspace this rule is enabled for.
-     */
+    /** Tagged ID of the workspace this rule is enabled for. */
     @JsonProperty("workspace_id") val workspaceId: String,
-    /**
-     * Workspace display name. Populated when listing; null in the enable response.
-     */
-    @get:JsonInclude @JsonProperty("workspace_name") val workspaceName: String?
+    /** Workspace display name. Populated when listing; null in the enable response. */
+    @get:JsonInclude @JsonProperty("workspace_name") val workspaceName: String?,
 ) : SdkResource()
 
 enum class BetaFederationRuleWorkspaceTypeEnum(@JsonValue val value: String) {
@@ -95,76 +88,61 @@ enum class BetaFederationRuleWorkspaceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class BetaFederationRuleWorkspaceListResponse(
     val data: List<BetaFederationRuleWorkspace>,
-    /**
-     * Opaque cursor for the next page; null when there are no more results.
-     */
-    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
+    /** Opaque cursor for the next page; null when there are no more results. */
+    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
 ) : SdkResource()
 
 data class BetaListResponseWorkspace(
     val data: List<BetaWorkspace>,
-    /**
-     * First ID in the `data` list. Can be used as the `before_id` for the previous page.
-     */
+    /** First ID in the `data` list. Can be used as the `before_id` for the previous page. */
     @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
-    /**
-     * Indicates if there are more results in the requested page direction.
-     */
+    /** Indicates if there are more results in the requested page direction. */
     @JsonProperty("has_more") val hasMore: Boolean,
-    /**
-     * Last ID in the `data` list. Can be used as the `after_id` for the next page.
-     */
-    @get:JsonInclude @JsonProperty("last_id") val lastId: String?
+    /** Last ID in the `data` list. Can be used as the `after_id` for the next page. */
+    @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
 ) : SdkResource()
 
 data class BetaServiceAccountWorkspaceMemberCreateFromSAParams(
-    /**
-     * Tagged workspace ID to add the service account to.
-     */
+    /** Tagged workspace ID to add the service account to. */
     @JsonProperty("workspace_id") val workspaceId: String,
-    /**
-     * Role to assign to the service account in this workspace.
-     */
-    @JsonProperty("workspace_role") val workspaceRole: BetaNoBillingWorkspaceRoleSchema
+    /** Role to assign to the service account in this workspace. */
+    @JsonProperty("workspace_role") val workspaceRole: BetaNoBillingWorkspaceRoleSchema,
 ) : SdkResource()
 
 data class BetaWorkspaceCreateParams(
-    /**
-     * Name of the Workspace.
-     */
+    /** Name of the Workspace. */
     val name: String,
     /**
-     * Data residency configuration for the workspace. If omitted, defaults to `workspace_geo: "us"`,
-     * `allowed_inference_geos: "unrestricted"`, and `default_inference_geo: "global"`.
+     * Data residency configuration for the workspace. If omitted, defaults to `workspace_geo:
+     * "us"`, `allowed_inference_geos: "unrestricted"`, and `default_inference_geo: "global"`.
      */
     @JsonProperty("data_residency") val dataResidency: BetaDataResidencyCreateParams? = null,
-    /**
-     * Hex color code representing the Workspace in the Anthropic Console.
-     */
+    /** Hex color code representing the Workspace in the Anthropic Console. */
     @JsonProperty("display_color") val displayColor: String? = null,
     /**
-     * ID of the customer-managed encryption key (CMEK) configuration to use for this Workspace. Setting this field
-     * requires CMEK to be enabled for your organization. When set, data stored for this Workspace is encrypted with the
-     * referenced key. Create key configurations with the External Keys API. On Claude Platform on AWS the value is the
-     * AWS KMS key ARN, and the key must be a single-Region key in the same AWS account and Region as the Workspace. On
-     * that platform the key is…
+     * ID of the customer-managed encryption key (CMEK) configuration to use for this Workspace.
+     * Setting this field requires CMEK to be enabled for your organization. When set, data stored
+     * for this Workspace is encrypted with the referenced key. Create key configurations with the
+     * External Keys API. On Claude Platform on AWS the value is the AWS KMS key ARN, and the key
+     * must be a single-Region key in the same AWS account and Region as the Workspace. On that
+     * platform the key is…
      */
     @JsonProperty("external_key_id") val externalKeyId: String? = null,
-    /**
-     * User-defined tags as string key-value pairs. Keys may not begin with `anthropic`.
-     */
+    /** User-defined tags as string key-value pairs. Keys may not begin with `anthropic`. */
     val tags: Map<String, String>? = null,
-    /** The fields to send as null, such as `BetaWorkspaceCreateParams::dataResidency`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaWorkspaceCreateParams, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaWorkspaceCreateParams::dataResidency`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaWorkspaceCreateParams, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }

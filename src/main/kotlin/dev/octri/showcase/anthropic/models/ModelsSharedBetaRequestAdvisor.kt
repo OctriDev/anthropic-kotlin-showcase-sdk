@@ -17,23 +17,21 @@ import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
 import kotlin.reflect.KProperty1
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestAdvisorRedactedResultBlock(
-    /**
-     * Opaque blob produced by a prior response; must be round-tripped verbatim.
-     */
+    /** Opaque blob produced by a prior response; must be round-tripped verbatim. */
     @JsonProperty("encrypted_content") val encryptedContent: String,
     val type: BetaRequestAdvisorRedactedResultBlockTypeEnum,
     @JsonProperty("stop_reason") val stopReason: String? = null,
     /**
-     * The fields to send as null, such as `BetaRequestAdvisorRedactedResultBlock::stopReason`. Any other null is left
-     * out.
+     * The fields to send as null, such as `BetaRequestAdvisorRedactedResultBlock::stopReason`. Any
+     * other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaRequestAdvisorRedactedResultBlock, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaRequestAdvisorRedactedResultBlock, Any?>> = emptySet(),
 ) : SdkResource(), BetaRequestAdvisorToolResultBlockContent {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaRequestAdvisorRedactedResultBlockTypeEnum(@JsonValue val value: String) {
@@ -44,22 +42,25 @@ enum class BetaRequestAdvisorRedactedResultBlockTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestAdvisorResultBlock(
     val text: String,
     val type: BetaRequestAdvisorResultBlockTypeEnum,
     @JsonProperty("stop_reason") val stopReason: String? = null,
-    /** The fields to send as null, such as `BetaRequestAdvisorResultBlock::stopReason`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaRequestAdvisorResultBlock, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaRequestAdvisorResultBlock::stopReason`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaRequestAdvisorResultBlock, Any?>> = emptySet(),
 ) : SdkResource(), BetaRequestAdvisorToolResultBlockContent {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaRequestAdvisorResultBlockTypeEnum(@JsonValue val value: String) {
@@ -70,8 +71,9 @@ enum class BetaRequestAdvisorResultBlockTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -79,35 +81,48 @@ enum class BetaRequestAdvisorResultBlockTypeEnum(@JsonValue val value: String) {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaRequestAdvisorToolResultBlockContent.Unknown::class
+    defaultImpl = BetaRequestAdvisorToolResultBlockContent.Unknown::class,
 )
 @JsonSubTypes(
-    JsonSubTypes.Type(value = BetaRequestAdvisorToolResultError::class, name = "advisor_tool_result_error"),
+    JsonSubTypes.Type(
+        value = BetaRequestAdvisorToolResultError::class,
+        name = "advisor_tool_result_error",
+    ),
     JsonSubTypes.Type(value = BetaRequestAdvisorResultBlock::class, name = "advisor_result"),
-    JsonSubTypes.Type(value = BetaRequestAdvisorRedactedResultBlock::class, name = "advisor_redacted_result")
+    JsonSubTypes.Type(
+        value = BetaRequestAdvisorRedactedResultBlock::class,
+        name = "advisor_redacted_result",
+    ),
 )
 sealed interface BetaRequestAdvisorToolResultBlockContent {
-    /** A [BetaRequestAdvisorToolResultBlockContent] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaRequestAdvisorToolResultBlockContent {
+    /**
+     * A [BetaRequestAdvisorToolResultBlockContent] whose `type` names no branch this SDK knows,
+     * kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaRequestAdvisorToolResultBlockContent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestAdvisorToolResultError(
     @JsonProperty("error_code") val errorCode: BetaAdvisorToolResultErrorCode,
-    val type: BetaRequestAdvisorToolResultErrorTypeEnum
+    val type: BetaRequestAdvisorToolResultErrorTypeEnum,
 ) : SdkResource(), BetaRequestAdvisorToolResultBlockContent
 
-class BetaAdvisorToolResultErrorCode private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaAdvisorToolResultErrorCode && value == other.value
+class BetaAdvisorToolResultErrorCode private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaAdvisorToolResultErrorCode && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -117,11 +132,13 @@ class BetaAdvisorToolResultErrorCode private constructor(
         @JvmField val TOO_MANY_REQUESTS = BetaAdvisorToolResultErrorCode("too_many_requests")
         @JvmField val OVERLOADED = BetaAdvisorToolResultErrorCode("overloaded")
         @JvmField val UNAVAILABLE = BetaAdvisorToolResultErrorCode("unavailable")
-        @JvmField val EXECUTION_TIME_EXCEEDED = BetaAdvisorToolResultErrorCode("execution_time_exceeded")
+        @JvmField
+        val EXECUTION_TIME_EXCEEDED = BetaAdvisorToolResultErrorCode("execution_time_exceeded")
         @JvmField val MODEL_NOT_FOUND = BetaAdvisorToolResultErrorCode("model_not_found")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaAdvisorToolResultErrorCode(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaAdvisorToolResultErrorCode(value)
     }
 }
 
@@ -133,7 +150,8 @@ enum class BetaRequestAdvisorToolResultErrorTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

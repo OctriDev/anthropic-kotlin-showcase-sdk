@@ -9,68 +9,56 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Result of live-probing a credential against its configured MCP server.
- */
+/** Result of live-probing a credential against its configured MCP server. */
 data class BetaManagedAgentsCredentialValidation(
     val type: BetaManagedAgentsCredentialValidationTypeEnum,
-    /**
-     * Unique identifier of the credential that was validated.
-     */
+    /** Unique identifier of the credential that was validated. */
     @JsonProperty("credential_id") val credentialId: String,
-    /**
-     * Identifier of the vault containing the credential.
-     */
+    /** Identifier of the vault containing the credential. */
     @JsonProperty("vault_id") val vaultId: String,
-    /**
-     * Overall verdict of the validation probe.
-     */
+    /** Overall verdict of the validation probe. */
     val status: BetaManagedAgentsCredentialValidationStatus,
-    /**
-     * When the validation probe was performed.
-     */
+    /** When the validation probe was performed. */
     @JsonProperty("validated_at") val validatedAt: BetaTimestamp,
-    /**
-     * Whether the credential has a refresh token configured.
-     */
+    /** Whether the credential has a refresh token configured. */
     @JsonProperty("has_refresh_token") val hasRefreshToken: Boolean,
-    /**
-     * Details of the failing MCP probe step. Null when the probe succeeded.
-     */
+    /** Details of the failing MCP probe step. Null when the probe succeeded. */
     @get:JsonInclude @JsonProperty("mcp_probe") val mcpProbe: BetaManagedAgentsMcpProbe?,
     /**
      * Details of the refresh-token exchange attempted on a 401. Null when no refresh was attempted.
      */
-    @get:JsonInclude val refresh: BetaManagedAgentsRefreshObject?
+    @get:JsonInclude val refresh: BetaManagedAgentsRefreshObject?,
 ) : SdkResource()
 
-class BetaManagedAgentsCredentialValidationTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class BetaManagedAgentsCredentialValidationTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is BetaManagedAgentsCredentialValidationTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val VAULT_CREDENTIAL_VALIDATION = BetaManagedAgentsCredentialValidationTypeEnum("vault_credential_validation")
+        val VAULT_CREDENTIAL_VALIDATION =
+            BetaManagedAgentsCredentialValidationTypeEnum("vault_credential_validation")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaManagedAgentsCredentialValidationTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaManagedAgentsCredentialValidationTypeEnum(value)
     }
 }
 
-/**
- * Overall verdict of a credential validation probe.
- */
-class BetaManagedAgentsCredentialValidationStatus private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Overall verdict of a credential validation probe. */
+class BetaManagedAgentsCredentialValidationStatus
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is BetaManagedAgentsCredentialValidationStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -80,69 +68,57 @@ class BetaManagedAgentsCredentialValidationStatus private constructor(
         @JvmField val UNKNOWN = BetaManagedAgentsCredentialValidationStatus("unknown")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaManagedAgentsCredentialValidationStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaManagedAgentsCredentialValidationStatus(value)
     }
 }
 
-/**
- * The failing step of an MCP validation probe.
- */
+/** The failing step of an MCP validation probe. */
 data class BetaManagedAgentsMcpProbe(
-    /**
-     * The MCP method that failed (for example `initialize` or `tools/list`).
-     */
+    /** The MCP method that failed (for example `initialize` or `tools/list`). */
     val method: String,
     /**
-     * The captured HTTP error response. Null when no HTTP response was received (timeout, DNS, TLS).
+     * The captured HTTP error response. Null when no HTTP response was received (timeout, DNS,
+     * TLS).
      */
-    @get:JsonInclude @JsonProperty("http_response") val httpResponse: BetaManagedAgentsRefreshHttpResponse?
+    @get:JsonInclude
+    @JsonProperty("http_response")
+    val httpResponse: BetaManagedAgentsRefreshHttpResponse?,
 ) : SdkResource()
 
-/**
- * An HTTP response captured during a credential validation probe.
- */
+/** An HTTP response captured during a credential validation probe. */
 data class BetaManagedAgentsRefreshHttpResponse(
-    /**
-     * HTTP status code.
-     */
+    /** HTTP status code. */
     @JsonProperty("status_code") val statusCode: Int,
-    /**
-     * Value of the `Content-Type` response header.
-     */
+    /** Value of the `Content-Type` response header. */
     @JsonProperty("content_type") val contentType: String,
-    /**
-     * Response body. May be truncated and has sensitive values scrubbed.
-     */
+    /** Response body. May be truncated and has sensitive values scrubbed. */
     val body: String,
-    /**
-     * Whether `body` was truncated.
-     */
-    @JsonProperty("body_truncated") val bodyTruncated: Boolean
+    /** Whether `body` was truncated. */
+    @JsonProperty("body_truncated") val bodyTruncated: Boolean,
 ) : SdkResource()
 
-/**
- * Outcome of a refresh-token exchange attempted during credential validation.
- */
+/** Outcome of a refresh-token exchange attempted during credential validation. */
 data class BetaManagedAgentsRefreshObject(
-    /**
-     * Outcome of the refresh attempt.
-     */
+    /** Outcome of the refresh attempt. */
     val status: BetaManagedAgentsCredentialRefreshStatus,
     /**
-     * The captured HTTP error response from the token endpoint. Populated only when `status` is `failed`.
+     * The captured HTTP error response from the token endpoint. Populated only when `status` is
+     * `failed`.
      */
-    @get:JsonInclude @JsonProperty("http_response") val httpResponse: BetaManagedAgentsRefreshHttpResponse?
+    @get:JsonInclude
+    @JsonProperty("http_response")
+    val httpResponse: BetaManagedAgentsRefreshHttpResponse?,
 ) : SdkResource()
 
-/**
- * Outcome of a refresh-token exchange attempted during credential validation.
- */
-class BetaManagedAgentsCredentialRefreshStatus private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Outcome of a refresh-token exchange attempted during credential validation. */
+class BetaManagedAgentsCredentialRefreshStatus
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is BetaManagedAgentsCredentialRefreshStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -150,9 +126,11 @@ class BetaManagedAgentsCredentialRefreshStatus private constructor(
         @JvmField val SUCCEEDED = BetaManagedAgentsCredentialRefreshStatus("succeeded")
         @JvmField val FAILED = BetaManagedAgentsCredentialRefreshStatus("failed")
         @JvmField val CONNECT_ERROR = BetaManagedAgentsCredentialRefreshStatus("connect_error")
-        @JvmField val NO_REFRESH_TOKEN = BetaManagedAgentsCredentialRefreshStatus("no_refresh_token")
+        @JvmField
+        val NO_REFRESH_TOKEN = BetaManagedAgentsCredentialRefreshStatus("no_refresh_token")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaManagedAgentsCredentialRefreshStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaManagedAgentsCredentialRefreshStatus(value)
     }
 }

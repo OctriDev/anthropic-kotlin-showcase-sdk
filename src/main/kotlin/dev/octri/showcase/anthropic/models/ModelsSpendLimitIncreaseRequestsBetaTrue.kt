@@ -9,5 +9,5 @@ import dev.octri.showcase.anthropic.SdkResource
 
 data class BetaSpendLimitIncreaseRequestListResponse(
     val data: List<BetaSpendLimitIncreaseRequestSchema>,
-    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
+    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
 ) : SdkResource()

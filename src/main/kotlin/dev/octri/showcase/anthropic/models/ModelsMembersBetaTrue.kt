@@ -11,28 +11,23 @@ import dev.octri.showcase.anthropic.SdkResource
 import java.time.OffsetDateTime
 
 data class BetaAddRbacGroupMemberParams(
-    /**
-     * ID of the User.
-     */
+    /** ID of the User. */
     @JsonProperty("user_id") val userId: String
 ) : SdkResource()
 
 data class BetaCreateWorkspaceMemberParams(
-    /**
-     * ID of the User.
-     */
+    /** ID of the User. */
     @JsonProperty("user_id") val userId: String,
-    /**
-     * Role of the new Workspace Member. Cannot be `workspace_billing`.
-     */
-    @JsonProperty("workspace_role") val workspaceRole: BetaNoBillingWorkspaceRoleSchema
+    /** Role of the new Workspace Member. Cannot be `workspace_billing`. */
+    @JsonProperty("workspace_role") val workspaceRole: BetaNoBillingWorkspaceRoleSchema,
 ) : SdkResource()
 
-class BetaNoBillingWorkspaceRoleSchema private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaNoBillingWorkspaceRoleSchema && value == other.value
+class BetaNoBillingWorkspaceRoleSchema private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaNoBillingWorkspaceRoleSchema && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -40,56 +35,40 @@ class BetaNoBillingWorkspaceRoleSchema private constructor(
         @JvmField val WORKSPACE_ADMIN = BetaNoBillingWorkspaceRoleSchema("workspace_admin")
         @JvmField val WORKSPACE_DEVELOPER = BetaNoBillingWorkspaceRoleSchema("workspace_developer")
         @JvmField
-        val WORKSPACE_RESTRICTED_DEVELOPER = BetaNoBillingWorkspaceRoleSchema("workspace_restricted_developer")
+        val WORKSPACE_RESTRICTED_DEVELOPER =
+            BetaNoBillingWorkspaceRoleSchema("workspace_restricted_developer")
         @JvmField val WORKSPACE_USER = BetaNoBillingWorkspaceRoleSchema("workspace_user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaNoBillingWorkspaceRoleSchema(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaNoBillingWorkspaceRoleSchema(value)
     }
 }
 
 data class BetaListResponseWorkspaceMemberSchema(
     val data: List<BetaWorkspaceMemberSchema>,
-    /**
-     * First ID in the `data` list. Can be used as the `before_id` for the previous page.
-     */
+    /** First ID in the `data` list. Can be used as the `before_id` for the previous page. */
     @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
-    /**
-     * Indicates if there are more results in the requested page direction.
-     */
+    /** Indicates if there are more results in the requested page direction. */
     @JsonProperty("has_more") val hasMore: Boolean,
-    /**
-     * Last ID in the `data` list. Can be used as the `after_id` for the next page.
-     */
-    @get:JsonInclude @JsonProperty("last_id") val lastId: String?
+    /** Last ID in the `data` list. Can be used as the `after_id` for the next page. */
+    @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
 ) : SdkResource()
 
 data class BetaRbacGroupMember(
-    /**
-     * RFC 3339 timestamp of when the User was added to the RBAC Group.
-     */
+    /** RFC 3339 timestamp of when the User was added to the RBAC Group. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * Email of the User.
-     */
+    /** Email of the User. */
     val email: String,
-    /**
-     * ID of the RBAC Group.
-     */
+    /** ID of the RBAC Group. */
     @JsonProperty("group_id") val groupId: String,
-    /**
-     * Object type. For RBAC Group Members, this is always `"rbac_group_member"`.
-     */
+    /** Object type. For RBAC Group Members, this is always `"rbac_group_member"`. */
     val type: BetaRbacGroupMemberTypeEnum,
-    /**
-     * ID of the User.
-     */
-    @JsonProperty("user_id") val userId: String
+    /** ID of the User. */
+    @JsonProperty("user_id") val userId: String,
 ) : SdkResource()
 
-/**
- * Object type. For RBAC Group Members, this is always `"rbac_group_member"`.
- */
+/** Object type. For RBAC Group Members, this is always `"rbac_group_member"`. */
 enum class BetaRbacGroupMemberTypeEnum(@JsonValue val value: String) {
     RBAC_GROUP_MEMBER("rbac_group_member");
 
@@ -98,19 +77,18 @@ enum class BetaRbacGroupMemberTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class BetaRbacGroupMemberList(
     val data: List<BetaRbacGroupMember>,
-    /**
-     * Indicates if there are more results in the requested page direction.
-     */
+    /** Indicates if there are more results in the requested page direction. */
     @JsonProperty("has_more") val hasMore: Boolean,
     /**
      * Token to provide in as `page` in the subsequent request to retrieve the next page of data.
      */
-    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
+    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
 ) : SdkResource()

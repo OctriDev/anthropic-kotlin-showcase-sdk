@@ -26,33 +26,30 @@ data class BetaCreateDreamRequest(
     val model: BetaDreamModelParams,
     val instructions: String? = null,
     @JsonProperty("output_behavior") val outputBehavior: BetaOutputBehavior? = null,
-    /** The fields to send as null, such as `BetaCreateDreamRequest::instructions`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaCreateDreamRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaCreateDreamRequest::instructions`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaCreateDreamRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Model identifier and configuration applied to every pipeline stage.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Model identifier and configuration applied to every pipeline stage. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaDreamModelConfigParams(
-    /**
-     * Model identifier, e.g. "claude-opus-5". 1-256 characters.
-     */
+    /** Model identifier, e.g. "claude-opus-5". 1-256 characters. */
     val id: String,
-    /**
-     * Inference speed mode. Defaults to `standard`.
-     */
+    /** Inference speed mode. Defaults to `standard`. */
     val speed: BetaSpeed? = null,
-    /** The fields to send as null, such as `BetaDreamModelConfigParams::speed`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaDreamModelConfigParams, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaDreamModelConfigParams::speed`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaDreamModelConfigParams, Any?>> = emptySet(),
 ) : SdkResource(), BetaDreamModelParams {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 @JsonDeserialize(using = BetaDreamModelParams.Deserializer::class)
@@ -65,7 +62,8 @@ sealed interface BetaDreamModelParams {
         ): BetaDreamModelParams {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out BetaDreamModelParams>> = listOf(BetaDreamModelConfigParams::class.java)
+            val objectTypes: List<Class<out BetaDreamModelParams>> =
+                listOf(BetaDreamModelConfigParams::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -74,14 +72,20 @@ sealed interface BetaDreamModelParams {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, BetaDreamModelParams::class.java, "no BetaDreamModelParams branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaDreamModelParams::class.java,
+                        "no BetaDreamModelParams branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : BetaDreamModelParams
 
     companion object {
@@ -91,5 +95,5 @@ sealed interface BetaDreamModelParams {
 
 data class BetaListDreamsResponse(
     val data: List<BetaDream>,
-    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
+    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
 ) : SdkResource()

@@ -10,33 +10,34 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.anthropic.SdkResource
 
 data class BetaCreateInviteParams(
-    /**
-     * Email of the User.
-     */
+    /** Email of the User. */
     val email: String,
     /**
-     * Role for the invited User. The accepted values depend on the organization type. Console and API organizations
-     * accept `user`, `developer`, `billing`, and `claude_code_user`; `admin` cannot be assigned through the API. Claude
-     * Enterprise organizations accept `user` and `managed`.
+     * Role for the invited User. The accepted values depend on the organization type. Console and
+     * API organizations accept `user`, `developer`, `billing`, and `claude_code_user`; `admin`
+     * cannot be assigned through the API. Claude Enterprise organizations accept `user` and
+     * `managed`.
      */
     val role: BetaCreateInviteParamsRoleEnum,
     /**
-     * RBAC group IDs to assign to the User when the Invite is accepted. A non-empty array is accepted only for a Claude
-     * Enterprise organization with RBAC groups, and requires the key to carry the `write:rbac_groups` scope.
+     * RBAC group IDs to assign to the User when the Invite is accepted. A non-empty array is
+     * accepted only for a Claude Enterprise organization with RBAC groups, and requires the key to
+     * carry the `write:rbac_groups` scope.
      */
-    @JsonProperty("rbac_group_ids") val rbacGroupIds: List<String>? = null
+    @JsonProperty("rbac_group_ids") val rbacGroupIds: List<String>? = null,
 ) : SdkResource()
 
 /**
- * Role for the invited User. The accepted values depend on the organization type. Console and API organizations accept
- * `user`, `developer`, `billing`, and `claude_code_user`; `admin` cannot be assigned through the API. Claude Enterprise
- * organizations accept `user` and `managed`.
+ * Role for the invited User. The accepted values depend on the organization type. Console and API
+ * organizations accept `user`, `developer`, `billing`, and `claude_code_user`; `admin` cannot be
+ * assigned through the API. Claude Enterprise organizations accept `user` and `managed`.
  */
-class BetaCreateInviteParamsRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaCreateInviteParamsRoleEnum && value == other.value
+class BetaCreateInviteParamsRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaCreateInviteParamsRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -48,22 +49,17 @@ class BetaCreateInviteParamsRoleEnum private constructor(
         @JvmField val USER = BetaCreateInviteParamsRoleEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaCreateInviteParamsRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaCreateInviteParamsRoleEnum(value)
     }
 }
 
 data class BetaListResponseInviteSchema(
     val data: List<BetaInviteSchema>,
-    /**
-     * First ID in the `data` list. Can be used as the `before_id` for the previous page.
-     */
+    /** First ID in the `data` list. Can be used as the `before_id` for the previous page. */
     @get:JsonInclude @JsonProperty("first_id") val firstId: String?,
-    /**
-     * Indicates if there are more results in the requested page direction.
-     */
+    /** Indicates if there are more results in the requested page direction. */
     @JsonProperty("has_more") val hasMore: Boolean,
-    /**
-     * Last ID in the `data` list. Can be used as the `after_id` for the next page.
-     */
-    @get:JsonInclude @JsonProperty("last_id") val lastId: String?
+    /** Last ID in the `data` list. Can be used as the `after_id` for the next page. */
+    @get:JsonInclude @JsonProperty("last_id") val lastId: String?,
 ) : SdkResource()

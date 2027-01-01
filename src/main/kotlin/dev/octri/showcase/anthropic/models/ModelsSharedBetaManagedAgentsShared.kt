@@ -24,47 +24,51 @@ import dev.octri.showcase.anthropic.sdkNulls
 import kotlin.reflect.KProperty1
 
 /**
- * Identifies who performed a write or redact operation. Captured at write time on the `memory_version` row. The API key
- * that created a session is not recorded on agent writes; attribution answers who made the write, not who is ultimately
- * responsible. Look up session provenance separately via the Sessions API.
+ * Identifies who performed a write or redact operation. Captured at write time on the
+ * `memory_version` row. The API key that created a session is not recorded on agent writes;
+ * attribution answers who made the write, not who is ultimately responsible. Look up session
+ * provenance separately via the Sessions API.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaManagedAgentsActor.Unknown::class
+    defaultImpl = BetaManagedAgentsActor.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaManagedAgentsSessionActor::class, name = "session_actor"),
     JsonSubTypes.Type(value = BetaManagedAgentsApiActor::class, name = "api_actor"),
     JsonSubTypes.Type(value = BetaManagedAgentsUserActor::class, name = "user_actor"),
-    JsonSubTypes.Type(value = BetaManagedAgentsServiceAccountActor::class, name = "service_account_actor")
+    JsonSubTypes.Type(
+        value = BetaManagedAgentsServiceAccountActor::class,
+        name = "service_account_actor",
+    ),
 )
 sealed interface BetaManagedAgentsActor {
     /** A [BetaManagedAgentsActor] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaManagedAgentsActor {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaManagedAgentsActor {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Platform advisor roster entry: a model the session's primary thread may consult mid-turn.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Platform advisor roster entry: a model the session's primary thread may consult mid-turn. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAdvisor(
     val type: BetaManagedAgentsAdvisorTypeEnum,
-    /**
-     * The advisor model id.
-     */
-    val model: String
-) : SdkResource(),
-BetaManagedAgentsMultiagentRosterEntry,
-BetaManagedAgentsSessionRosterEntry,
-BetaManagedAgentsSessionThreadAgentEntry
+    /** The advisor model id. */
+    val model: String,
+) :
+    SdkResource(),
+    BetaManagedAgentsMultiagentRosterEntry,
+    BetaManagedAgentsSessionRosterEntry,
+    BetaManagedAgentsSessionThreadAgentEntry
 
 enum class BetaManagedAgentsAdvisorTypeEnum(@JsonValue val value: String) {
     ADVISOR("advisor");
@@ -74,23 +78,25 @@ enum class BetaManagedAgentsAdvisorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Platform advisor roster entry: a model the session's primary thread may consult mid-turn. At most one per roster; the
- * entry occupies the roster name `anthropic.advisor`.
+ * Platform advisor roster entry: a model the session's primary thread may consult mid-turn. At most
+ * one per roster; the entry occupies the roster name `anthropic.advisor`.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAdvisorParams(
     val type: BetaManagedAgentsAdvisorParamsTypeEnum,
     /**
      * A Claude model id. The model must be permitted as an advisor for this agent's model — see the
      * sessions/threads/advisor spec.
      */
-    val model: String
+    val model: String,
 ) : SdkResource(), BetaManagedAgentsMultiagentRosterEntryParamsChoice
 
 enum class BetaManagedAgentsAdvisorParamsTypeEnum(@JsonValue val value: String) {
@@ -101,55 +107,43 @@ enum class BetaManagedAgentsAdvisorParamsTypeEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A Managed Agents `agent`.
- */
+/** A Managed Agents `agent`. */
 data class BetaManagedAgentsAgent(
     val type: BetaManagedAgentsAgentTypeEnum,
     val id: String,
-    /**
-     * The agent's current version. Starts at 1 and increments when the agent is modified.
-     */
+    /** The agent's current version. Starts at 1 and increments when the agent is modified. */
     val version: Int,
     val name: String,
     @get:JsonInclude val description: String?,
-    /**
-     * Model identifier and configuration.
-     */
+    /** Model identifier and configuration. */
     val model: BetaManagedAgentsModelConfig,
     @get:JsonInclude val system: String?,
     val tools: List<BetaManagedAgentsAgentTool>,
     @JsonProperty("mcp_servers") val mcpServers: List<BetaManagedAgentsMCPServer>,
     val skills: List<BetaManagedAgentsSkill>,
     val metadata: Map<String, String>,
-    /**
-     * A timestamp in RFC 3339 format
-     */
+    /** A timestamp in RFC 3339 format */
     @JsonProperty("created_at") val createdAt: BetaTimestamp,
-    /**
-     * A timestamp in RFC 3339 format
-     */
+    /** A timestamp in RFC 3339 format */
     @JsonProperty("updated_at") val updatedAt: BetaTimestamp,
-    /**
-     * When the agent was archived. Null if not archived.
-     */
+    /** When the agent was archived. Null if not archived. */
     @get:JsonInclude @JsonProperty("archived_at") val archivedAt: BetaTimestamp?,
-    /**
-     * Multiagent orchestration configuration. Null when the agent is single-threaded.
-     */
-    @get:JsonInclude val multiagent: BetaManagedAgentsMultiagent?
+    /** Multiagent orchestration configuration. Null when the agent is single-threaded. */
+    @get:JsonInclude val multiagent: BetaManagedAgentsMultiagent?,
 ) : SdkResource()
 
-class BetaManagedAgentsAgentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaManagedAgentsAgentTypeEnum && value == other.value
+class BetaManagedAgentsAgentTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaManagedAgentsAgentTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -157,19 +151,21 @@ class BetaManagedAgentsAgentTypeEnum private constructor(
         @JvmField val AGENT = BetaManagedAgentsAgentTypeEnum("agent")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaManagedAgentsAgentTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaManagedAgentsAgentTypeEnum(value)
     }
 }
 
-/**
- * The deployment's agent was archived.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The deployment's agent was archived. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAgentArchivedDeploymentPausedReasonError(
     val type: BetaManagedAgentsAgentArchivedDeploymentPausedReasonErrorTypeEnum
 ) : SdkResource(), BetaManagedAgentsDeploymentPausedReasonError
 
-enum class BetaManagedAgentsAgentArchivedDeploymentPausedReasonErrorTypeEnum(@JsonValue val value: String) {
+enum class BetaManagedAgentsAgentArchivedDeploymentPausedReasonErrorTypeEnum(
+    @JsonValue val value: String
+) {
     AGENT_ARCHIVED_ERROR("agent_archived_error");
 
     override fun toString() = value
@@ -177,21 +173,19 @@ enum class BetaManagedAgentsAgentArchivedDeploymentPausedReasonErrorTypeEnum(@Js
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The deployment's agent was archived.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The deployment's agent was archived. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAgentArchivedRunError(
     val type: BetaManagedAgentsAgentArchivedRunErrorTypeEnum,
-    /**
-     * Human-readable error description.
-     */
-    val message: String
+    /** Human-readable error description. */
+    val message: String,
 ) : SdkResource(), BetaManagedAgentsRunError
 
 enum class BetaManagedAgentsAgentArchivedRunErrorTypeEnum(@JsonValue val value: String) {
@@ -202,43 +196,46 @@ enum class BetaManagedAgentsAgentArchivedRunErrorTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Content block in an agent message.
- */
+/** Content block in an agent message. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaManagedAgentsAgentMessageContentBlock.Unknown::class
+    defaultImpl = BetaManagedAgentsAgentMessageContentBlock.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaManagedAgentsTextBlock::class, name = "text"),
-    JsonSubTypes.Type(value = BetaManagedAgentsRedactedBlock::class, name = "redacted")
+    JsonSubTypes.Type(value = BetaManagedAgentsRedactedBlock::class, name = "redacted"),
 )
 sealed interface BetaManagedAgentsAgentMessageContentBlock {
-    /** A [BetaManagedAgentsAgentMessageContentBlock] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaManagedAgentsAgentMessageContentBlock {
+    /**
+     * A [BetaManagedAgentsAgentMessageContentBlock] whose `type` names no branch this SDK knows,
+     * kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaManagedAgentsAgentMessageContentBlock {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * A resolved agent reference with a concrete version.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A resolved agent reference with a concrete version. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAgentReference(
     val type: BetaManagedAgentsAgentReferenceTypeEnum,
     val id: String,
-    val version: Int
+    val version: Int,
 ) : SdkResource(), BetaManagedAgentsMultiagentRosterEntry
 
 enum class BetaManagedAgentsAgentReferenceTypeEnum(@JsonValue val value: String) {
@@ -249,44 +246,48 @@ enum class BetaManagedAgentsAgentReferenceTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Union type for tool configurations returned in API responses.
- */
+/** Union type for tool configurations returned in API responses. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaManagedAgentsAgentTool.Unknown::class
+    defaultImpl = BetaManagedAgentsAgentTool.Unknown::class,
 )
 @JsonSubTypes(
-    JsonSubTypes.Type(value = BetaManagedAgentsAgentToolset20260401::class, name = "agent_toolset_20260401"),
+    JsonSubTypes.Type(
+        value = BetaManagedAgentsAgentToolset20260401::class,
+        name = "agent_toolset_20260401",
+    ),
     JsonSubTypes.Type(value = BetaManagedAgentsMCPToolset::class, name = "mcp_toolset"),
-    JsonSubTypes.Type(value = BetaManagedAgentsCustomTool::class, name = "custom")
+    JsonSubTypes.Type(value = BetaManagedAgentsCustomTool::class, name = "custom"),
 )
 sealed interface BetaManagedAgentsAgentTool {
-    /** A [BetaManagedAgentsAgentTool] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaManagedAgentsAgentTool {
+    /**
+     * A [BetaManagedAgentsAgentTool] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaManagedAgentsAgentTool {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Configuration for a specific agent tool.
- */
+/** Configuration for a specific agent tool. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaManagedAgentsAgentToolConfigUnion.Unknown::class
+    defaultImpl = BetaManagedAgentsAgentToolConfigUnion.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaManagedAgentsBashToolConfig::class, name = "bash"),
@@ -296,27 +297,30 @@ sealed interface BetaManagedAgentsAgentTool {
     JsonSubTypes.Type(value = BetaManagedAgentsGlobToolConfig::class, name = "glob"),
     JsonSubTypes.Type(value = BetaManagedAgentsGrepToolConfig::class, name = "grep"),
     JsonSubTypes.Type(value = BetaManagedAgentsWebFetchToolConfig::class, name = "web_fetch"),
-    JsonSubTypes.Type(value = BetaManagedAgentsWebSearchToolConfig::class, name = "web_search")
+    JsonSubTypes.Type(value = BetaManagedAgentsWebSearchToolConfig::class, name = "web_search"),
 )
 sealed interface BetaManagedAgentsAgentToolConfigUnion {
-    /** A [BetaManagedAgentsAgentToolConfigUnion] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaManagedAgentsAgentToolConfigUnion {
+    /**
+     * A [BetaManagedAgentsAgentToolConfigUnion] whose `type` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaManagedAgentsAgentToolConfigUnion {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Configuration override for a specific tool within a toolset.
- */
+/** Configuration override for a specific tool within a toolset. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaManagedAgentsAgentToolConfigUnionParams.Unknown::class
+    defaultImpl = BetaManagedAgentsAgentToolConfigUnionParams.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaManagedAgentsBashToolConfigParams::class, name = "bash"),
@@ -326,54 +330,65 @@ sealed interface BetaManagedAgentsAgentToolConfigUnion {
     JsonSubTypes.Type(value = BetaManagedAgentsGlobToolConfigParams::class, name = "glob"),
     JsonSubTypes.Type(value = BetaManagedAgentsGrepToolConfigParams::class, name = "grep"),
     JsonSubTypes.Type(value = BetaManagedAgentsWebFetchToolConfigParams::class, name = "web_fetch"),
-    JsonSubTypes.Type(value = BetaManagedAgentsWebSearchToolConfigParams::class, name = "web_search")
+    JsonSubTypes.Type(
+        value = BetaManagedAgentsWebSearchToolConfigParams::class,
+        name = "web_search",
+    ),
 )
 sealed interface BetaManagedAgentsAgentToolConfigUnionParams {
     /**
-     * A [BetaManagedAgentsAgentToolConfigUnionParams] whose `type` names no branch this SDK knows, kept as received.
+     * A [BetaManagedAgentsAgentToolConfigUnionParams] whose `type` names no branch this SDK knows,
+     * kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaManagedAgentsAgentToolConfigUnionParams {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaManagedAgentsAgentToolConfigUnionParams {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Union type for tool configurations in the tools array.
- */
+/** Union type for tool configurations in the tools array. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaManagedAgentsAgentToolParams.Unknown::class
+    defaultImpl = BetaManagedAgentsAgentToolParams.Unknown::class,
 )
 @JsonSubTypes(
-    JsonSubTypes.Type(value = BetaManagedAgentsAgentToolset20260401Params::class, name = "agent_toolset_20260401"),
+    JsonSubTypes.Type(
+        value = BetaManagedAgentsAgentToolset20260401Params::class,
+        name = "agent_toolset_20260401",
+    ),
     JsonSubTypes.Type(value = BetaManagedAgentsMCPToolsetParams::class, name = "mcp_toolset"),
-    JsonSubTypes.Type(value = BetaManagedAgentsCustomToolParams::class, name = "custom")
+    JsonSubTypes.Type(value = BetaManagedAgentsCustomToolParams::class, name = "custom"),
 )
 sealed interface BetaManagedAgentsAgentToolParams {
-    /** A [BetaManagedAgentsAgentToolParams] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaManagedAgentsAgentToolParams {
+    /**
+     * A [BetaManagedAgentsAgentToolParams] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaManagedAgentsAgentToolParams {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAgentToolset20260401(
     val type: BetaManagedAgentsAgentToolset20260401TypeEnum,
-    /**
-     * Resolved default configuration for agent tools.
-     */
+    /** Resolved default configuration for agent tools. */
     @JsonProperty("default_config") val defaultConfig: BetaManagedAgentsAgentToolsetDefaultConfig,
-    val configs: List<BetaManagedAgentsAgentToolConfigUnion>
+    val configs: List<BetaManagedAgentsAgentToolConfigUnion>,
 ) : SdkResource(), BetaManagedAgentsAgentTool
 
 enum class BetaManagedAgentsAgentToolset20260401TypeEnum(@JsonValue val value: String) {
@@ -384,34 +399,33 @@ enum class BetaManagedAgentsAgentToolset20260401TypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Configuration for built-in agent tools. Use this to enable or disable groups of tools available to the agent.
+ * Configuration for built-in agent tools. Use this to enable or disable groups of tools available
+ * to the agent.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAgentToolset20260401Params(
     val type: BetaManagedAgentsAgentToolset20260401ParamsTypeEnum,
-    /**
-     * Default configuration applied to all tools in this set.
-     */
-    @JsonProperty("default_config") val defaultConfig: BetaManagedAgentsAgentToolsetDefaultConfigParams? = null,
-    /**
-     * Per-tool configuration overrides.
-     */
+    /** Default configuration applied to all tools in this set. */
+    @JsonProperty("default_config")
+    val defaultConfig: BetaManagedAgentsAgentToolsetDefaultConfigParams? = null,
+    /** Per-tool configuration overrides. */
     val configs: List<BetaManagedAgentsAgentToolConfigUnionParams>? = null,
     /**
-     * The fields to send as null, such as `BetaManagedAgentsAgentToolset20260401Params::defaultConfig`. Any other null
-     * is left out.
+     * The fields to send as null, such as
+     * `BetaManagedAgentsAgentToolset20260401Params::defaultConfig`. Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaManagedAgentsAgentToolset20260401Params, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaManagedAgentsAgentToolset20260401Params, Any?>> = emptySet(),
 ) : SdkResource(), BetaManagedAgentsAgentToolParams {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaManagedAgentsAgentToolset20260401ParamsTypeEnum(@JsonValue val value: String) {
@@ -422,43 +436,40 @@ enum class BetaManagedAgentsAgentToolset20260401ParamsTypeEnum(@JsonValue val va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Resolved default configuration for agent tools.
- */
+/** Resolved default configuration for agent tools. */
 data class BetaManagedAgentsAgentToolsetDefaultConfig(
     val enabled: Boolean,
-    /**
-     * Permission policy for tool execution.
-     */
-    @JsonProperty("permission_policy") val permissionPolicy: BetaManagedAgentsPermissionPolicy
+    /** Permission policy for tool execution. */
+    @JsonProperty("permission_policy") val permissionPolicy: BetaManagedAgentsPermissionPolicy,
 ) : SdkResource()
 
-/**
- * Default configuration for all tools in a toolset.
- */
+/** Default configuration for all tools in a toolset. */
 data class BetaManagedAgentsAgentToolsetDefaultConfigParams(
     /**
-     * Whether tools are enabled and available to Claude by default. Defaults to true if not specified.
+     * Whether tools are enabled and available to Claude by default. Defaults to true if not
+     * specified.
      */
     val enabled: Boolean? = null,
     /**
-     * Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
+     * Default permission policy for tools. Controls whether tool calls are auto-approved or require
+     * confirmation.
      */
-    @JsonProperty("permission_policy") val permissionPolicy: BetaManagedAgentsPermissionPolicy? = null,
+    @JsonProperty("permission_policy")
+    val permissionPolicy: BetaManagedAgentsPermissionPolicy? = null,
     /**
-     * The fields to send as null, such as `BetaManagedAgentsAgentToolsetDefaultConfigParams::enabled`. Any other null
-     * is left out.
+     * The fields to send as null, such as
+     * `BetaManagedAgentsAgentToolsetDefaultConfigParams::enabled`. Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaManagedAgentsAgentToolsetDefaultConfigParams, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaManagedAgentsAgentToolsetDefaultConfigParams, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 @JsonDeserialize(using = BetaManagedAgentsAgentUnionParams.Deserializer::class)
@@ -471,9 +482,8 @@ sealed interface BetaManagedAgentsAgentUnionParams {
         ): BetaManagedAgentsAgentUnionParams {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out BetaManagedAgentsAgentUnionParams>> = listOf(
-                BetaManagedAgentsAgentParams::class.java
-            )
+            val objectTypes: List<Class<out BetaManagedAgentsAgentUnionParams>> =
+                listOf(BetaManagedAgentsAgentParams::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -482,16 +492,20 @@ sealed interface BetaManagedAgentsAgentUnionParams {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    BetaManagedAgentsAgentUnionParams::class.java,
-                    "no BetaManagedAgentsAgentUnionParams branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaManagedAgentsAgentUnionParams::class.java,
+                        "no BetaManagedAgentsAgentUnionParams branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : BetaManagedAgentsAgentUnionParams
 
     companion object {
@@ -499,10 +513,9 @@ sealed interface BetaManagedAgentsAgentUnionParams {
     }
 }
 
-/**
- * Tool calls are automatically approved without user confirmation.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Tool calls are automatically approved without user confirmation. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAlwaysAllowPolicy(
     val type: BetaManagedAgentsAlwaysAllowPolicyTypeEnum
 ) : SdkResource(), BetaManagedAgentsPermissionPolicy
@@ -515,18 +528,17 @@ enum class BetaManagedAgentsAlwaysAllowPolicyTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Tool calls require user confirmation before execution.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class BetaManagedAgentsAlwaysAskPolicy(
-    val type: BetaManagedAgentsAlwaysAskPolicyTypeEnum
-) : SdkResource(), BetaManagedAgentsPermissionPolicy
+/** Tool calls require user confirmation before execution. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class BetaManagedAgentsAlwaysAskPolicy(val type: BetaManagedAgentsAlwaysAskPolicyTypeEnum) :
+    SdkResource(), BetaManagedAgentsPermissionPolicy
 
 enum class BetaManagedAgentsAlwaysAskPolicyTypeEnum(@JsonValue val value: String) {
     ALWAYS_ASK("always_ask");
@@ -536,19 +548,19 @@ enum class BetaManagedAgentsAlwaysAskPolicyTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A resolved Anthropic-managed skill.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A resolved Anthropic-managed skill. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAnthropicSkill(
     val type: BetaManagedAgentsAnthropicSkillTypeEnum,
     @JsonProperty("skill_id") val skillId: String,
-    val version: String
+    val version: String,
 ) : SdkResource(), BetaManagedAgentsSkill
 
 enum class BetaManagedAgentsAnthropicSkillTypeEnum(@JsonValue val value: String) {
@@ -559,33 +571,29 @@ enum class BetaManagedAgentsAnthropicSkillTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * An Anthropic-managed skill.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** An Anthropic-managed skill. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsAnthropicSkillParams(
     val type: BetaManagedAgentsAnthropicSkillParamsTypeEnum,
-    /**
-     * Identifier of the Anthropic skill (e.g., "xlsx").
-     */
+    /** Identifier of the Anthropic skill (e.g., "xlsx"). */
     @JsonProperty("skill_id") val skillId: String,
-    /**
-     * Version to pin. Defaults to latest if omitted.
-     */
+    /** Version to pin. Defaults to latest if omitted. */
     val version: String? = null,
     /**
-     * The fields to send as null, such as `BetaManagedAgentsAnthropicSkillParams::version`. Any other null is left out.
+     * The fields to send as null, such as `BetaManagedAgentsAnthropicSkillParams::version`. Any
+     * other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaManagedAgentsAnthropicSkillParams, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaManagedAgentsAnthropicSkillParams, Any?>> = emptySet(),
 ) : SdkResource(), BetaManagedAgentsSkillParams {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaManagedAgentsAnthropicSkillParamsTypeEnum(@JsonValue val value: String) {
@@ -596,21 +604,19 @@ enum class BetaManagedAgentsAnthropicSkillParamsTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Attribution for a write made directly via the public API (outside of any session).
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Attribution for a write made directly via the public API (outside of any session). */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsApiActor(
     val type: BetaManagedAgentsApiActorTypeEnum,
-    /**
-     * ID of the API key that performed the write. This identifies the key, not the secret.
-     */
-    @JsonProperty("api_key_id") val apiKeyId: String
+    /** ID of the API key that performed the write. This identifies the key, not the secret. */
+    @JsonProperty("api_key_id") val apiKeyId: String,
 ) : SdkResource(), BetaManagedAgentsActor
 
 enum class BetaManagedAgentsApiActorTypeEnum(@JsonValue val value: String) {
@@ -621,25 +627,21 @@ enum class BetaManagedAgentsApiActorTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Base64-encoded document data.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Base64-encoded document data. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsBase64DocumentSource(
     val type: BetaManagedAgentsBase64DocumentSourceTypeEnum,
-    /**
-     * MIME type of the document (e.g., "application/pdf").
-     */
+    /** MIME type of the document (e.g., "application/pdf"). */
     @JsonProperty("media_type") val mediaType: String,
-    /**
-     * Base64-encoded document data.
-     */
-    val data: String
+    /** Base64-encoded document data. */
+    val data: String,
 ) : SdkResource(), BetaManagedAgentsDocumentSource
 
 enum class BetaManagedAgentsBase64DocumentSourceTypeEnum(@JsonValue val value: String) {
@@ -650,25 +652,21 @@ enum class BetaManagedAgentsBase64DocumentSourceTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Base64-encoded image data.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Base64-encoded image data. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsBase64ImageSource(
     val type: BetaManagedAgentsBase64ImageSourceTypeEnum,
-    /**
-     * MIME type of the image (e.g., "image/png", "image/jpeg", "image/gif", "image/webp").
-     */
+    /** MIME type of the image (e.g., "image/png", "image/jpeg", "image/gif", "image/webp"). */
     @JsonProperty("media_type") val mediaType: String,
-    /**
-     * Base64-encoded image data.
-     */
-    val data: String
+    /** Base64-encoded image data. */
+    val data: String,
 ) : SdkResource(), BetaManagedAgentsImageSource
 
 enum class BetaManagedAgentsBase64ImageSourceTypeEnum(@JsonValue val value: String) {
@@ -679,7 +677,8 @@ enum class BetaManagedAgentsBase64ImageSourceTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

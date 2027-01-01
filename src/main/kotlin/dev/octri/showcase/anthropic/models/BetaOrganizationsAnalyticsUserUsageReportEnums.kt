@@ -6,22 +6,28 @@ package dev.octri.showcase.anthropic.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPresetEnum && value == other.value
+        other is RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPresetEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val V1D = RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPresetEnum("1d")
-        @JvmField val V1H = RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPresetEnum("1h")
-        @JvmField val V1M = RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPresetEnum("1m")
+        @JvmField
+        val V1D = RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPresetEnum("1d")
+        @JvmField
+        val V1H = RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPresetEnum("1h")
+        @JvmField
+        val V1M = RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPresetEnum("1m")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPresetEnum(value)
+        fun fromValue(value: String) =
+            RetrieveBetaOrganizationsAnalyticsUserUsageReportBucketWidthPresetEnum(value)
     }
 }

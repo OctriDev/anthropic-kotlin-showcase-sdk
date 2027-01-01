@@ -9,12 +9,8 @@ import dev.octri.showcase.anthropic.SdkResource
 
 data class BetaRbacRoleList(
     val data: List<BetaRbacRole>,
-    /**
-     * Indicates whether there are more results beyond this page.
-     */
+    /** Indicates whether there are more results beyond this page. */
     @JsonProperty("has_more") val hasMore: Boolean,
-    /**
-     * Opaque cursor for the next page. Pass as the `page` parameter on the next request.
-     */
-    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
+    /** Opaque cursor for the next page. Pass as the `page` parameter on the next request. */
+    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
 ) : SdkResource()

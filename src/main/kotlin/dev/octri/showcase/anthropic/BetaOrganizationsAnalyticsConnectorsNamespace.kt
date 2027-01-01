@@ -10,11 +10,12 @@ import dev.octri.showcase.anthropic.models.ListBetaOrganizationsAnalyticsConnect
 
 class BetaOrganizationsAnalyticsConnectorsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Get per-connector usage for a given day, with cursor-based pagination. Returns connector usage metrics for the
-     * organization, sorted by connector name. Connector names are normalized from their various sources — for example,
-     * "Atlassian MCP server" and "mcp-atlassian" both appear as "atlassian". Use `group_by[]` to break usage out per
-     * member, per RBAC group, or per product surface, and `filter[]` to scope results; the parameter descriptions list
-     * the supported dimensions.…
+     * Get per-connector usage for a given day, with cursor-based pagination. Returns connector
+     * usage metrics for the organization, sorted by connector name. Connector names are normalized
+     * from their various sources — for example, "Atlassian MCP server" and "mcp-atlassian" both
+     * appear as "atlassian". Use `group_by[]` to break usage out per member, per RBAC group, or per
+     * product surface, and `filter[]` to scope results; the parameter descriptions list the
+     * supported dimensions.…
      */
     fun list(
         date: String? = null,
@@ -26,29 +27,32 @@ class BetaOrganizationsAnalyticsConnectorsNamespace(private val clientConfig: Cl
         filter: List<String>? = null,
         orderBy: String? = null,
         order: ListBetaOrganizationsAnalyticsConnectorsOrderPresetEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaAnalyticsConnectorsResponse {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.BetaOrganizationsAnalyticsConnectors.listBetaOrganizationsAnalyticsConnectors(
-            clientConfig,
-            date,
-            startingDate,
-            endingDate,
-            limit,
-            page,
-            groupBy,
-            filter,
-            orderBy,
-            order,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics
+            .BetaOrganizationsAnalyticsConnectors
+            .listBetaOrganizationsAnalyticsConnectors(
+                clientConfig,
+                date,
+                startingDate,
+                endingDate,
+                limit,
+                page,
+                groupBy,
+                filter,
+                orderBy,
+                order,
+                options,
+            )
     }
 
     /**
-     * Get per-connector usage for a given day, with cursor-based pagination. Returns connector usage metrics for the
-     * organization, sorted by connector name. Connector names are normalized from their various sources — for example,
-     * "Atlassian MCP server" and "mcp-atlassian" both appear as "atlassian". Use `group_by[]` to break usage out per
-     * member, per RBAC group, or per product surface, and `filter[]` to scope results; the parameter descriptions list
-     * the supported dimensions.…
+     * Get per-connector usage for a given day, with cursor-based pagination. Returns connector
+     * usage metrics for the organization, sorted by connector name. Connector names are normalized
+     * from their various sources — for example, "Atlassian MCP server" and "mcp-atlassian" both
+     * appear as "atlassian". Use `group_by[]` to break usage out per member, per RBAC group, or per
+     * product surface, and `filter[]` to scope results; the parameter descriptions list the
+     * supported dimensions.…
      */
     fun listPaginated(
         date: String? = null,
@@ -60,29 +64,32 @@ class BetaOrganizationsAnalyticsConnectorsNamespace(private val clientConfig: Cl
         filter: List<String>? = null,
         orderBy: String? = null,
         order: ListBetaOrganizationsAnalyticsConnectorsOrderPresetEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaAnalyticsConnectorActivity> {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.BetaOrganizationsAnalyticsConnectors.listBetaOrganizationsAnalyticsConnectorsPaginated(
-            clientConfig,
-            date,
-            startingDate,
-            endingDate,
-            limit,
-            page,
-            groupBy,
-            filter,
-            orderBy,
-            order,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics
+            .BetaOrganizationsAnalyticsConnectors
+            .listBetaOrganizationsAnalyticsConnectorsPaginated(
+                clientConfig,
+                date,
+                startingDate,
+                endingDate,
+                limit,
+                page,
+                groupBy,
+                filter,
+                orderBy,
+                order,
+                options,
+            )
     }
 
     /**
-     * Get per-connector usage for a given day, with cursor-based pagination. Returns connector usage metrics for the
-     * organization, sorted by connector name. Connector names are normalized from their various sources — for example,
-     * "Atlassian MCP server" and "mcp-atlassian" both appear as "atlassian". Use `group_by[]` to break usage out per
-     * member, per RBAC group, or per product surface, and `filter[]` to scope results; the parameter descriptions list
-     * the supported dimensions.…
+     * Get per-connector usage for a given day, with cursor-based pagination. Returns connector
+     * usage metrics for the organization, sorted by connector name. Connector names are normalized
+     * from their various sources — for example, "Atlassian MCP server" and "mcp-atlassian" both
+     * appear as "atlassian". Use `group_by[]` to break usage out per member, per RBAC group, or per
+     * product surface, and `filter[]` to scope results; the parameter descriptions list the
+     * supported dimensions.…
      */
     fun listPages(
         date: String? = null,
@@ -94,37 +101,43 @@ class BetaOrganizationsAnalyticsConnectorsNamespace(private val clientConfig: Cl
         filter: List<String>? = null,
         orderBy: String? = null,
         order: ListBetaOrganizationsAnalyticsConnectorsOrderPresetEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<BetaAnalyticsConnectorsResponse, BetaAnalyticsConnectorActivity>> {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.BetaOrganizationsAnalyticsConnectors.listBetaOrganizationsAnalyticsConnectorsPages(
-            clientConfig,
-            date,
-            startingDate,
-            endingDate,
-            limit,
-            page,
-            groupBy,
-            filter,
-            orderBy,
-            order,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.analytics
+            .BetaOrganizationsAnalyticsConnectors
+            .listBetaOrganizationsAnalyticsConnectorsPages(
+                clientConfig,
+                date,
+                startingDate,
+                endingDate,
+                limit,
+                page,
+                groupBy,
+                filter,
+                orderBy,
+                order,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
     /**
-     * The operations of [BetaOrganizationsAnalyticsConnectorsNamespace], returning the [SdkResponse] envelope around
-     * each result.
+     * The operations of [BetaOrganizationsAnalyticsConnectorsNamespace], returning the
+     * [SdkResponse] envelope around each result.
      */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Get per-connector usage for a given day, with cursor-based pagination. Returns connector usage metrics for
-         * the organization, sorted by connector name. Connector names are normalized from their various sources — for
-         * example, "Atlassian MCP server" and "mcp-atlassian" both appear as "atlassian". Use `group_by[]` to break
-         * usage out per member, per RBAC group, or per product surface, and `filter[]` to scope results; the parameter
-         * descriptions list the supported dimensions.…
+         * Get per-connector usage for a given day, with cursor-based pagination. Returns connector
+         * usage metrics for the organization, sorted by connector name. Connector names are
+         * normalized from their various sources — for example, "Atlassian MCP server" and
+         * "mcp-atlassian" both appear as "atlassian". Use `group_by[]` to break usage out per
+         * member, per RBAC group, or per product surface, and `filter[]` to scope results; the
+         * parameter descriptions list the supported dimensions.…
          */
         fun list(
             date: String? = null,
@@ -136,22 +149,23 @@ class BetaOrganizationsAnalyticsConnectorsNamespace(private val clientConfig: Cl
             filter: List<String>? = null,
             orderBy: String? = null,
             order: ListBetaOrganizationsAnalyticsConnectorsOrderPresetEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaAnalyticsConnectorsResponse> {
-            return dev.octri.showcase.anthropic.methods.beta.organizations.analytics.BetaOrganizationsAnalyticsConnectors.listBetaOrganizationsAnalyticsConnectorsWithRawResponse(
-                clientConfig,
-                date,
-                startingDate,
-                endingDate,
-                limit,
-                page,
-                groupBy,
-                filter,
-                orderBy,
-                order,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.organizations.analytics
+                .BetaOrganizationsAnalyticsConnectors
+                .listBetaOrganizationsAnalyticsConnectorsWithRawResponse(
+                    clientConfig,
+                    date,
+                    startingDate,
+                    endingDate,
+                    limit,
+                    page,
+                    groupBy,
+                    filter,
+                    orderBy,
+                    order,
+                    options,
+                )
         }
-
     }
 }

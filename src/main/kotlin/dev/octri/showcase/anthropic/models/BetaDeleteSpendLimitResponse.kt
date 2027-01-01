@@ -9,7 +9,7 @@ import dev.octri.showcase.anthropic.SdkResource
 
 data class BetaDeleteSpendLimitResponse(
     val id: String,
-    val type: BetaDeleteSpendLimitResponseTypeEnum
+    val type: BetaDeleteSpendLimitResponseTypeEnum,
 ) : SdkResource()
 
 enum class BetaDeleteSpendLimitResponseTypeEnum(@JsonValue val value: String) {
@@ -20,7 +20,8 @@ enum class BetaDeleteSpendLimitResponseTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

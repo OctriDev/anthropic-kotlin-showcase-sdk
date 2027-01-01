@@ -14,23 +14,26 @@ enum class BetaWebSearchTool20260318TypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * How this tool's result blocks appear in the API response when the result was consumed by a completed code_execution
- * call in the same turn. 'full' returns the complete content (default). 'excluded' drops the nested server_tool_use and
- * result block pair entirely. Results from direct calls, or from code_execution calls that paused before completing,
- * are always returned in full so they can be sent back on the next turn.
+ * How this tool's result blocks appear in the API response when the result was consumed by a
+ * completed code_execution call in the same turn. 'full' returns the complete content (default).
+ * 'excluded' drops the nested server_tool_use and result block pair entirely. Results from direct
+ * calls, or from code_execution calls that paused before completing, are always returned in full so
+ * they can be sent back on the next turn.
  */
-class BetaWebSearchTool20260318ResponseInclusionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class BetaWebSearchTool20260318ResponseInclusionEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is BetaWebSearchTool20260318ResponseInclusionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -39,6 +42,7 @@ class BetaWebSearchTool20260318ResponseInclusionEnum private constructor(
         @JvmField val EXCLUDED = BetaWebSearchTool20260318ResponseInclusionEnum("excluded")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaWebSearchTool20260318ResponseInclusionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaWebSearchTool20260318ResponseInclusionEnum(value)
     }
 }

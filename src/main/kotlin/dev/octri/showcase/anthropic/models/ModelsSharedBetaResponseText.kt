@@ -18,33 +18,50 @@ import dev.octri.showcase.anthropic.SdkResource
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaResponseTextBlockCitationsItem.Unknown::class
+    defaultImpl = BetaResponseTextBlockCitationsItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaResponseCharLocationCitation::class, name = "char_location"),
     JsonSubTypes.Type(value = BetaResponsePageLocationCitation::class, name = "page_location"),
-    JsonSubTypes.Type(value = BetaResponseContentBlockLocationCitation::class, name = "content_block_location"),
-    JsonSubTypes.Type(value = BetaResponseWebSearchResultLocationCitation::class, name = "web_search_result_location"),
-    JsonSubTypes.Type(value = BetaResponseSearchResultLocationCitation::class, name = "search_result_location")
+    JsonSubTypes.Type(
+        value = BetaResponseContentBlockLocationCitation::class,
+        name = "content_block_location",
+    ),
+    JsonSubTypes.Type(
+        value = BetaResponseWebSearchResultLocationCitation::class,
+        name = "web_search_result_location",
+    ),
+    JsonSubTypes.Type(
+        value = BetaResponseSearchResultLocationCitation::class,
+        name = "search_result_location",
+    ),
 )
 sealed interface BetaResponseTextBlockCitationsItem {
-    /** A [BetaResponseTextBlockCitationsItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaResponseTextBlockCitationsItem {
+    /**
+     * A [BetaResponseTextBlockCitationsItem] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaResponseTextBlockCitationsItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseTextEditorCodeExecutionCreateResultBlock(
     @JsonProperty("is_file_update") val isFileUpdate: Boolean,
-    val type: BetaResponseTextEditorCodeExecutionCreateResultBlockTypeEnum
+    val type: BetaResponseTextEditorCodeExecutionCreateResultBlockTypeEnum,
 ) : SdkResource(), BetaResponseTextEditorCodeExecutionToolResultBlockContent
 
-enum class BetaResponseTextEditorCodeExecutionCreateResultBlockTypeEnum(@JsonValue val value: String) {
+enum class BetaResponseTextEditorCodeExecutionCreateResultBlockTypeEnum(
+    @JsonValue val value: String
+) {
     TEXT_EDITOR_CODE_EXECUTION_CREATE_RESULT("text_editor_code_execution_create_result");
 
     override fun toString() = value
@@ -52,22 +69,26 @@ enum class BetaResponseTextEditorCodeExecutionCreateResultBlockTypeEnum(@JsonVal
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseTextEditorCodeExecutionStrReplaceResultBlock(
     @get:JsonInclude val lines: List<String>?,
     @get:JsonInclude @JsonProperty("new_lines") val newLines: Long?,
     @get:JsonInclude @JsonProperty("new_start") val newStart: Long?,
     @get:JsonInclude @JsonProperty("old_lines") val oldLines: Long?,
     @get:JsonInclude @JsonProperty("old_start") val oldStart: Long?,
-    val type: BetaResponseTextEditorCodeExecutionStrReplaceResultBlockTypeEnum
+    val type: BetaResponseTextEditorCodeExecutionStrReplaceResultBlockTypeEnum,
 ) : SdkResource(), BetaResponseTextEditorCodeExecutionToolResultBlockContent
 
-enum class BetaResponseTextEditorCodeExecutionStrReplaceResultBlockTypeEnum(@JsonValue val value: String) {
+enum class BetaResponseTextEditorCodeExecutionStrReplaceResultBlockTypeEnum(
+    @JsonValue val value: String
+) {
     TEXT_EDITOR_CODE_EXECUTION_STR_REPLACE_RESULT("text_editor_code_execution_str_replace_result");
 
     override fun toString() = value
@@ -75,8 +96,9 @@ enum class BetaResponseTextEditorCodeExecutionStrReplaceResultBlockTypeEnum(@Jso
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -84,48 +106,54 @@ enum class BetaResponseTextEditorCodeExecutionStrReplaceResultBlockTypeEnum(@Jso
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaResponseTextEditorCodeExecutionToolResultBlockContent.Unknown::class
+    defaultImpl = BetaResponseTextEditorCodeExecutionToolResultBlockContent.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = BetaResponseTextEditorCodeExecutionToolResultError::class,
-        name = "text_editor_code_execution_tool_result_error"
+        name = "text_editor_code_execution_tool_result_error",
     ),
     JsonSubTypes.Type(
         value = BetaResponseTextEditorCodeExecutionViewResultBlock::class,
-        name = "text_editor_code_execution_view_result"
+        name = "text_editor_code_execution_view_result",
     ),
     JsonSubTypes.Type(
         value = BetaResponseTextEditorCodeExecutionCreateResultBlock::class,
-        name = "text_editor_code_execution_create_result"
+        name = "text_editor_code_execution_create_result",
     ),
     JsonSubTypes.Type(
         value = BetaResponseTextEditorCodeExecutionStrReplaceResultBlock::class,
-        name = "text_editor_code_execution_str_replace_result"
-    )
+        name = "text_editor_code_execution_str_replace_result",
+    ),
 )
 sealed interface BetaResponseTextEditorCodeExecutionToolResultBlockContent {
     /**
-     * A [BetaResponseTextEditorCodeExecutionToolResultBlockContent] whose `type` names no branch this SDK knows, kept
-     * as received.
+     * A [BetaResponseTextEditorCodeExecutionToolResultBlockContent] whose `type` names no branch
+     * this SDK knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaResponseTextEditorCodeExecutionToolResultBlockContent {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) :
+        BetaResponseTextEditorCodeExecutionToolResultBlockContent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseTextEditorCodeExecutionToolResultError(
     @JsonProperty("error_code") val errorCode: BetaTextEditorCodeExecutionToolResultErrorCode,
     @get:JsonInclude @JsonProperty("error_message") val errorMessage: String?,
-    val type: BetaResponseTextEditorCodeExecutionToolResultErrorTypeEnum
+    val type: BetaResponseTextEditorCodeExecutionToolResultErrorTypeEnum,
 ) : SdkResource(), BetaResponseTextEditorCodeExecutionToolResultBlockContent
 
-enum class BetaResponseTextEditorCodeExecutionToolResultErrorTypeEnum(@JsonValue val value: String) {
+enum class BetaResponseTextEditorCodeExecutionToolResultErrorTypeEnum(
+    @JsonValue val value: String
+) {
     TEXT_EDITOR_CODE_EXECUTION_TOOL_RESULT_ERROR("text_editor_code_execution_tool_result_error");
 
     override fun toString() = value
@@ -133,41 +161,51 @@ enum class BetaResponseTextEditorCodeExecutionToolResultErrorTypeEnum(@JsonValue
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseTextEditorCodeExecutionViewResultBlock(
     val content: String,
-    @JsonProperty("file_type") val fileType: BetaResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum,
+    @JsonProperty("file_type")
+    val fileType: BetaResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum,
     @get:JsonInclude @JsonProperty("num_lines") val numLines: Long?,
     @get:JsonInclude @JsonProperty("start_line") val startLine: Long?,
     @get:JsonInclude @JsonProperty("total_lines") val totalLines: Long?,
-    val type: BetaResponseTextEditorCodeExecutionViewResultBlockTypeEnum
+    val type: BetaResponseTextEditorCodeExecutionViewResultBlockTypeEnum,
 ) : SdkResource(), BetaResponseTextEditorCodeExecutionToolResultBlockContent
 
-class BetaResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class BetaResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is BetaResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum && value == other.value
+        other is BetaResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val TEXT = BetaResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum("text")
-        @JvmField val IMAGE = BetaResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum("image")
+        @JvmField
+        val IMAGE = BetaResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum("image")
         @JvmField val PDF = BetaResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum("pdf")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            BetaResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum(value)
     }
 }
 
-enum class BetaResponseTextEditorCodeExecutionViewResultBlockTypeEnum(@JsonValue val value: String) {
+enum class BetaResponseTextEditorCodeExecutionViewResultBlockTypeEnum(
+    @JsonValue val value: String
+) {
     TEXT_EDITOR_CODE_EXECUTION_VIEW_RESULT("text_editor_code_execution_view_result");
 
     override fun toString() = value
@@ -175,7 +213,8 @@ enum class BetaResponseTextEditorCodeExecutionViewResultBlockTypeEnum(@JsonValue
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

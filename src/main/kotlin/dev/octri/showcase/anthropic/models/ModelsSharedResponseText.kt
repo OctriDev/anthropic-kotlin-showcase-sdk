@@ -18,30 +18,45 @@ import dev.octri.showcase.anthropic.SdkResource
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ResponseTextBlockCitationsItem.Unknown::class
+    defaultImpl = ResponseTextBlockCitationsItem.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = ResponseCharLocationCitation::class, name = "char_location"),
     JsonSubTypes.Type(value = ResponsePageLocationCitation::class, name = "page_location"),
-    JsonSubTypes.Type(value = ResponseContentBlockLocationCitation::class, name = "content_block_location"),
-    JsonSubTypes.Type(value = ResponseWebSearchResultLocationCitation::class, name = "web_search_result_location"),
-    JsonSubTypes.Type(value = ResponseSearchResultLocationCitation::class, name = "search_result_location")
+    JsonSubTypes.Type(
+        value = ResponseContentBlockLocationCitation::class,
+        name = "content_block_location",
+    ),
+    JsonSubTypes.Type(
+        value = ResponseWebSearchResultLocationCitation::class,
+        name = "web_search_result_location",
+    ),
+    JsonSubTypes.Type(
+        value = ResponseSearchResultLocationCitation::class,
+        name = "search_result_location",
+    ),
 )
 sealed interface ResponseTextBlockCitationsItem {
-    /** A [ResponseTextBlockCitationsItem] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ResponseTextBlockCitationsItem {
+    /**
+     * A [ResponseTextBlockCitationsItem] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ResponseTextBlockCitationsItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseTextEditorCodeExecutionCreateResultBlock(
     @JsonProperty("is_file_update") val isFileUpdate: Boolean,
-    val type: ResponseTextEditorCodeExecutionCreateResultBlockTypeEnum
+    val type: ResponseTextEditorCodeExecutionCreateResultBlockTypeEnum,
 ) : SdkResource(), ResponseTextEditorCodeExecutionToolResultBlockContent
 
 enum class ResponseTextEditorCodeExecutionCreateResultBlockTypeEnum(@JsonValue val value: String) {
@@ -52,22 +67,26 @@ enum class ResponseTextEditorCodeExecutionCreateResultBlockTypeEnum(@JsonValue v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseTextEditorCodeExecutionStrReplaceResultBlock(
     @get:JsonInclude val lines: List<String>?,
     @get:JsonInclude @JsonProperty("new_lines") val newLines: Long?,
     @get:JsonInclude @JsonProperty("new_start") val newStart: Long?,
     @get:JsonInclude @JsonProperty("old_lines") val oldLines: Long?,
     @get:JsonInclude @JsonProperty("old_start") val oldStart: Long?,
-    val type: ResponseTextEditorCodeExecutionStrReplaceResultBlockTypeEnum
+    val type: ResponseTextEditorCodeExecutionStrReplaceResultBlockTypeEnum,
 ) : SdkResource(), ResponseTextEditorCodeExecutionToolResultBlockContent
 
-enum class ResponseTextEditorCodeExecutionStrReplaceResultBlockTypeEnum(@JsonValue val value: String) {
+enum class ResponseTextEditorCodeExecutionStrReplaceResultBlockTypeEnum(
+    @JsonValue val value: String
+) {
     TEXT_EDITOR_CODE_EXECUTION_STR_REPLACE_RESULT("text_editor_code_execution_str_replace_result");
 
     override fun toString() = value
@@ -75,8 +94,9 @@ enum class ResponseTextEditorCodeExecutionStrReplaceResultBlockTypeEnum(@JsonVal
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -84,45 +104,49 @@ enum class ResponseTextEditorCodeExecutionStrReplaceResultBlockTypeEnum(@JsonVal
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ResponseTextEditorCodeExecutionToolResultBlockContent.Unknown::class
+    defaultImpl = ResponseTextEditorCodeExecutionToolResultBlockContent.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = ResponseTextEditorCodeExecutionToolResultError::class,
-        name = "text_editor_code_execution_tool_result_error"
+        name = "text_editor_code_execution_tool_result_error",
     ),
     JsonSubTypes.Type(
         value = ResponseTextEditorCodeExecutionViewResultBlock::class,
-        name = "text_editor_code_execution_view_result"
+        name = "text_editor_code_execution_view_result",
     ),
     JsonSubTypes.Type(
         value = ResponseTextEditorCodeExecutionCreateResultBlock::class,
-        name = "text_editor_code_execution_create_result"
+        name = "text_editor_code_execution_create_result",
     ),
     JsonSubTypes.Type(
         value = ResponseTextEditorCodeExecutionStrReplaceResultBlock::class,
-        name = "text_editor_code_execution_str_replace_result"
-    )
+        name = "text_editor_code_execution_str_replace_result",
+    ),
 )
 sealed interface ResponseTextEditorCodeExecutionToolResultBlockContent {
     /**
-     * A [ResponseTextEditorCodeExecutionToolResultBlockContent] whose `type` names no branch this SDK knows, kept as
-     * received.
+     * A [ResponseTextEditorCodeExecutionToolResultBlockContent] whose `type` names no branch this
+     * SDK knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ResponseTextEditorCodeExecutionToolResultBlockContent {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) :
+        ResponseTextEditorCodeExecutionToolResultBlockContent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseTextEditorCodeExecutionToolResultError(
     @JsonProperty("error_code") val errorCode: TextEditorCodeExecutionToolResultErrorCode,
     @get:JsonInclude @JsonProperty("error_message") val errorMessage: String?,
-    val type: ResponseTextEditorCodeExecutionToolResultErrorTypeEnum
+    val type: ResponseTextEditorCodeExecutionToolResultErrorTypeEnum,
 ) : SdkResource(), ResponseTextEditorCodeExecutionToolResultBlockContent
 
 enum class ResponseTextEditorCodeExecutionToolResultErrorTypeEnum(@JsonValue val value: String) {
@@ -133,27 +157,31 @@ enum class ResponseTextEditorCodeExecutionToolResultErrorTypeEnum(@JsonValue val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ResponseTextEditorCodeExecutionViewResultBlock(
     val content: String,
-    @JsonProperty("file_type") val fileType: ResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum,
+    @JsonProperty("file_type")
+    val fileType: ResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum,
     @get:JsonInclude @JsonProperty("num_lines") val numLines: Long?,
     @get:JsonInclude @JsonProperty("start_line") val startLine: Long?,
     @get:JsonInclude @JsonProperty("total_lines") val totalLines: Long?,
-    val type: ResponseTextEditorCodeExecutionViewResultBlockTypeEnum
+    val type: ResponseTextEditorCodeExecutionViewResultBlockTypeEnum,
 ) : SdkResource(), ResponseTextEditorCodeExecutionToolResultBlockContent
 
-class ResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -163,7 +191,9 @@ class ResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum private constru
         @JvmField val PDF = ResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum("pdf")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            ResponseTextEditorCodeExecutionViewResultBlockFileTypeEnum(value)
     }
 }
 
@@ -175,7 +205,8 @@ enum class ResponseTextEditorCodeExecutionViewResultBlockTypeEnum(@JsonValue val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

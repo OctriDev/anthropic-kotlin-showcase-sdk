@@ -9,8 +9,9 @@ import dev.octri.showcase.anthropic.models.BetaManagedAgentsSessionEvent
 
 class BetaSessionsThreadsEventsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists events for a specific execution thread, ordered by `processed_at`. Use `page` to continue from a previous
-     * response's cursor and `limit` to control the number of events requested per page.
+     * Lists events for a specific execution thread, ordered by `processed_at`. Use `page` to
+     * continue from a previous response's cursor and `limit` to control the number of events
+     * requested per page.
      */
     fun list(
         sessionId: String,
@@ -19,23 +20,25 @@ class BetaSessionsThreadsEventsNamespace(private val clientConfig: ClientConfig)
         page: String? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsListSessionThreadEvents {
-        return dev.octri.showcase.anthropic.methods.beta.sessions.threads.BetaSessionsThreadsEvents.listBetaSessionsThreadsEvents(
-            clientConfig,
-            sessionId,
-            threadId,
-            limit,
-            page,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.sessions.threads.BetaSessionsThreadsEvents
+            .listBetaSessionsThreadsEvents(
+                clientConfig,
+                sessionId,
+                threadId,
+                limit,
+                page,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
     }
 
     /**
-     * Lists events for a specific execution thread, ordered by `processed_at`. Use `page` to continue from a previous
-     * response's cursor and `limit` to control the number of events requested per page.
+     * Lists events for a specific execution thread, ordered by `processed_at`. Use `page` to
+     * continue from a previous response's cursor and `limit` to control the number of events
+     * requested per page.
      */
     fun listPaginated(
         sessionId: String,
@@ -44,23 +47,25 @@ class BetaSessionsThreadsEventsNamespace(private val clientConfig: ClientConfig)
         page: String? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaManagedAgentsSessionEvent> {
-        return dev.octri.showcase.anthropic.methods.beta.sessions.threads.BetaSessionsThreadsEvents.listBetaSessionsThreadsEventsPaginated(
-            clientConfig,
-            sessionId,
-            threadId,
-            limit,
-            page,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.sessions.threads.BetaSessionsThreadsEvents
+            .listBetaSessionsThreadsEventsPaginated(
+                clientConfig,
+                sessionId,
+                threadId,
+                limit,
+                page,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
     }
 
     /**
-     * Lists events for a specific execution thread, ordered by `processed_at`. Use `page` to continue from a previous
-     * response's cursor and `limit` to control the number of events requested per page.
+     * Lists events for a specific execution thread, ordered by `processed_at`. Use `page` to
+     * continue from a previous response's cursor and `limit` to control the number of events
+     * requested per page.
      */
     fun listPages(
         sessionId: String,
@@ -69,30 +74,36 @@ class BetaSessionsThreadsEventsNamespace(private val clientConfig: ClientConfig)
         page: String? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<BetaManagedAgentsListSessionThreadEvents, BetaManagedAgentsSessionEvent>> {
-        return dev.octri.showcase.anthropic.methods.beta.sessions.threads.BetaSessionsThreadsEvents.listBetaSessionsThreadsEventsPages(
-            clientConfig,
-            sessionId,
-            threadId,
-            limit,
-            page,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.sessions.threads.BetaSessionsThreadsEvents
+            .listBetaSessionsThreadsEventsPages(
+                clientConfig,
+                sessionId,
+                threadId,
+                limit,
+                page,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
     /**
-     * The operations of [BetaSessionsThreadsEventsNamespace], returning the [SdkResponse] envelope around each result.
+     * The operations of [BetaSessionsThreadsEventsNamespace], returning the [SdkResponse] envelope
+     * around each result.
      */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists events for a specific execution thread, ordered by `processed_at`. Use `page` to continue from a
-         * previous response's cursor and `limit` to control the number of events requested per page.
+         * Lists events for a specific execution thread, ordered by `processed_at`. Use `page` to
+         * continue from a previous response's cursor and `limit` to control the number of events
+         * requested per page.
          */
         fun list(
             sessionId: String,
@@ -101,19 +112,20 @@ class BetaSessionsThreadsEventsNamespace(private val clientConfig: ClientConfig)
             page: String? = null,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaManagedAgentsListSessionThreadEvents> {
-            return dev.octri.showcase.anthropic.methods.beta.sessions.threads.BetaSessionsThreadsEvents.listBetaSessionsThreadsEventsWithRawResponse(
-                clientConfig,
-                sessionId,
-                threadId,
-                limit,
-                page,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.sessions.threads
+                .BetaSessionsThreadsEvents
+                .listBetaSessionsThreadsEventsWithRawResponse(
+                    clientConfig,
+                    sessionId,
+                    threadId,
+                    limit,
+                    page,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
         }
-
     }
 }

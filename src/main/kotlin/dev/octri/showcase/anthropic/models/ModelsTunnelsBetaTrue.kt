@@ -11,40 +11,29 @@ import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Request parameters for creating a tunnel.
- */
+/** Request parameters for creating a tunnel. */
 data class BetaCreateTunnelRequest(
-    /**
-     * Optional human-readable name for the tunnel (1-255 characters).
-     */
+    /** Optional human-readable name for the tunnel (1-255 characters). */
     @JsonProperty("display_name") val displayName: String? = null,
-    /** The fields to send as null, such as `BetaCreateTunnelRequest::displayName`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaCreateTunnelRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaCreateTunnelRequest::displayName`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaCreateTunnelRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * A paginated list of tunnels.
- */
+/** A paginated list of tunnels. */
 data class BetaListTunnelsResponse(
-    /**
-     * List of tunnels, ordered by created_at descending.
-     */
+    /** List of tunnels, ordered by created_at descending. */
     val data: List<BetaTunnel>,
-    /**
-     * Pagination cursor for the next page, or null if no more results.
-     */
-    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
+    /** Pagination cursor for the next page, or null if no more results. */
+    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
 ) : SdkResource()
 
 data class BetaTunnelListResponse(
     val data: List<BetaOrganizationTunnel>,
-    /**
-     * Opaque cursor for the next page, or `null` if there are no more results.
-     */
-    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?
+    /** Opaque cursor for the next page, or `null` if there are no more results. */
+    @get:JsonInclude @JsonProperty("next_page") val nextPage: String?,
 ) : SdkResource()

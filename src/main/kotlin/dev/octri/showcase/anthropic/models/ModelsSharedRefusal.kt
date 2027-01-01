@@ -8,30 +8,27 @@ import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Structured information about a refusal.
- */
+/** Structured information about a refusal. */
 data class RefusalStopDetails(
     /**
-     * The policy category that triggered the refusal. `null` when the refusal doesn't map to a named category.
+     * The policy category that triggered the refusal. `null` when the refusal doesn't map to a
+     * named category.
      */
     @get:JsonInclude val category: RefusalCategory?,
     /**
-     * Human-readable explanation of the refusal. This text is not guaranteed to be stable. `null` when no explanation
-     * is available for the category.
+     * Human-readable explanation of the refusal. This text is not guaranteed to be stable. `null`
+     * when no explanation is available for the category.
      */
     @get:JsonInclude val explanation: String?,
-    val type: RefusalStopDetailsTypeEnum
+    val type: RefusalStopDetailsTypeEnum,
 ) : SdkResource()
 
-/**
- * The policy category that triggered a refusal.
- */
-class RefusalCategory private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The policy category that triggered a refusal. */
+class RefusalCategory private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is RefusalCategory && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -43,7 +40,8 @@ class RefusalCategory private constructor(
         @JvmField val GENERAL_HARMS = RefusalCategory("general_harms")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RefusalCategory(value)
+        @JvmStatic
+        fun fromValue(value: String) = RefusalCategory(value)
     }
 }
 
@@ -55,7 +53,8 @@ enum class RefusalStopDetailsTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

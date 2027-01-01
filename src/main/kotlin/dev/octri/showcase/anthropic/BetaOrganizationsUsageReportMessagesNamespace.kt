@@ -16,9 +16,10 @@ import java.time.OffsetDateTime
 
 class BetaOrganizationsUsageReportMessagesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves time-bucketed Messages usage data for the organization. Use `starting_at` and optionally `ending_at` to
-     * set the RFC 3339 time range, and use `group_by[]` or the filter parameters to narrow or group results. Follow the
-     * `next_page` cursor in each response to retrieve additional buckets.
+     * Retrieves time-bucketed Messages usage data for the organization. Use `starting_at` and
+     * optionally `ending_at` to set the RFC 3339 time range, and use `group_by[]` or the filter
+     * parameters to narrow or group results. Follow the `next_page` cursor in each response to
+     * retrieve additional buckets.
      */
     fun list(
         startingAt: OffsetDateTime,
@@ -37,34 +38,37 @@ class BetaOrganizationsUsageReportMessagesNamespace(private val clientConfig: Cl
         groupBy: List<BetaMessagesUsageReportGroupBy>? = null,
         bucketWidth: BetaMessagesUsageReportTimeBucketWidth? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaGetMessagesUsageReportResponse {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.usageReport.BetaOrganizationsUsageReportMessages.listBetaOrganizationsUsageReportMessages(
-            clientConfig,
-            startingAt,
-            limit,
-            page,
-            endingAt,
-            apiKeyIds,
-            workspaceIds,
-            accountIds,
-            serviceAccountIds,
-            models,
-            serviceTiers,
-            contextWindow,
-            inferenceGeos,
-            speeds,
-            groupBy,
-            bucketWidth,
-            anthropicBeta,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.usageReport
+            .BetaOrganizationsUsageReportMessages
+            .listBetaOrganizationsUsageReportMessages(
+                clientConfig,
+                startingAt,
+                limit,
+                page,
+                endingAt,
+                apiKeyIds,
+                workspaceIds,
+                accountIds,
+                serviceAccountIds,
+                models,
+                serviceTiers,
+                contextWindow,
+                inferenceGeos,
+                speeds,
+                groupBy,
+                bucketWidth,
+                anthropicBeta,
+                options,
+            )
     }
 
     /**
-     * Retrieves time-bucketed Messages usage data for the organization. Use `starting_at` and optionally `ending_at` to
-     * set the RFC 3339 time range, and use `group_by[]` or the filter parameters to narrow or group results. Follow the
-     * `next_page` cursor in each response to retrieve additional buckets.
+     * Retrieves time-bucketed Messages usage data for the organization. Use `starting_at` and
+     * optionally `ending_at` to set the RFC 3339 time range, and use `group_by[]` or the filter
+     * parameters to narrow or group results. Follow the `next_page` cursor in each response to
+     * retrieve additional buckets.
      */
     fun listPaginated(
         startingAt: OffsetDateTime,
@@ -83,34 +87,37 @@ class BetaOrganizationsUsageReportMessagesNamespace(private val clientConfig: Cl
         groupBy: List<BetaMessagesUsageReportGroupBy>? = null,
         bucketWidth: BetaMessagesUsageReportTimeBucketWidth? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaMessagesUsageReportTimeBucket> {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.usageReport.BetaOrganizationsUsageReportMessages.listBetaOrganizationsUsageReportMessagesPaginated(
-            clientConfig,
-            startingAt,
-            limit,
-            page,
-            endingAt,
-            apiKeyIds,
-            workspaceIds,
-            accountIds,
-            serviceAccountIds,
-            models,
-            serviceTiers,
-            contextWindow,
-            inferenceGeos,
-            speeds,
-            groupBy,
-            bucketWidth,
-            anthropicBeta,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.usageReport
+            .BetaOrganizationsUsageReportMessages
+            .listBetaOrganizationsUsageReportMessagesPaginated(
+                clientConfig,
+                startingAt,
+                limit,
+                page,
+                endingAt,
+                apiKeyIds,
+                workspaceIds,
+                accountIds,
+                serviceAccountIds,
+                models,
+                serviceTiers,
+                contextWindow,
+                inferenceGeos,
+                speeds,
+                groupBy,
+                bucketWidth,
+                anthropicBeta,
+                options,
+            )
     }
 
     /**
-     * Retrieves time-bucketed Messages usage data for the organization. Use `starting_at` and optionally `ending_at` to
-     * set the RFC 3339 time range, and use `group_by[]` or the filter parameters to narrow or group results. Follow the
-     * `next_page` cursor in each response to retrieve additional buckets.
+     * Retrieves time-bucketed Messages usage data for the organization. Use `starting_at` and
+     * optionally `ending_at` to set the RFC 3339 time range, and use `group_by[]` or the filter
+     * parameters to narrow or group results. Follow the `next_page` cursor in each response to
+     * retrieve additional buckets.
      */
     fun listPages(
         startingAt: OffsetDateTime,
@@ -129,42 +136,48 @@ class BetaOrganizationsUsageReportMessagesNamespace(private val clientConfig: Cl
         groupBy: List<BetaMessagesUsageReportGroupBy>? = null,
         bucketWidth: BetaMessagesUsageReportTimeBucketWidth? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<BetaGetMessagesUsageReportResponse, BetaMessagesUsageReportTimeBucket>> {
-        return dev.octri.showcase.anthropic.methods.beta.organizations.usageReport.BetaOrganizationsUsageReportMessages.listBetaOrganizationsUsageReportMessagesPages(
-            clientConfig,
-            startingAt,
-            limit,
-            page,
-            endingAt,
-            apiKeyIds,
-            workspaceIds,
-            accountIds,
-            serviceAccountIds,
-            models,
-            serviceTiers,
-            contextWindow,
-            inferenceGeos,
-            speeds,
-            groupBy,
-            bucketWidth,
-            anthropicBeta,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.organizations.usageReport
+            .BetaOrganizationsUsageReportMessages
+            .listBetaOrganizationsUsageReportMessagesPages(
+                clientConfig,
+                startingAt,
+                limit,
+                page,
+                endingAt,
+                apiKeyIds,
+                workspaceIds,
+                accountIds,
+                serviceAccountIds,
+                models,
+                serviceTiers,
+                contextWindow,
+                inferenceGeos,
+                speeds,
+                groupBy,
+                bucketWidth,
+                anthropicBeta,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
     /**
-     * The operations of [BetaOrganizationsUsageReportMessagesNamespace], returning the [SdkResponse] envelope around
-     * each result.
+     * The operations of [BetaOrganizationsUsageReportMessagesNamespace], returning the
+     * [SdkResponse] envelope around each result.
      */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves time-bucketed Messages usage data for the organization. Use `starting_at` and optionally
-         * `ending_at` to set the RFC 3339 time range, and use `group_by[]` or the filter parameters to narrow or group
-         * results. Follow the `next_page` cursor in each response to retrieve additional buckets.
+         * Retrieves time-bucketed Messages usage data for the organization. Use `starting_at` and
+         * optionally `ending_at` to set the RFC 3339 time range, and use `group_by[]` or the filter
+         * parameters to narrow or group results. Follow the `next_page` cursor in each response to
+         * retrieve additional buckets.
          */
         fun list(
             startingAt: OffsetDateTime,
@@ -183,29 +196,30 @@ class BetaOrganizationsUsageReportMessagesNamespace(private val clientConfig: Cl
             groupBy: List<BetaMessagesUsageReportGroupBy>? = null,
             bucketWidth: BetaMessagesUsageReportTimeBucketWidth? = null,
             anthropicBeta: List<AnthropicBeta>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaGetMessagesUsageReportResponse> {
-            return dev.octri.showcase.anthropic.methods.beta.organizations.usageReport.BetaOrganizationsUsageReportMessages.listBetaOrganizationsUsageReportMessagesWithRawResponse(
-                clientConfig,
-                startingAt,
-                limit,
-                page,
-                endingAt,
-                apiKeyIds,
-                workspaceIds,
-                accountIds,
-                serviceAccountIds,
-                models,
-                serviceTiers,
-                contextWindow,
-                inferenceGeos,
-                speeds,
-                groupBy,
-                bucketWidth,
-                anthropicBeta,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.organizations.usageReport
+                .BetaOrganizationsUsageReportMessages
+                .listBetaOrganizationsUsageReportMessagesWithRawResponse(
+                    clientConfig,
+                    startingAt,
+                    limit,
+                    page,
+                    endingAt,
+                    apiKeyIds,
+                    workspaceIds,
+                    accountIds,
+                    serviceAccountIds,
+                    models,
+                    serviceTiers,
+                    contextWindow,
+                    inferenceGeos,
+                    speeds,
+                    groupBy,
+                    bucketWidth,
+                    anthropicBeta,
+                    options,
+                )
         }
-
     }
 }

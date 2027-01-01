@@ -20,19 +20,19 @@ import kotlin.Deprecated
 object BetaOrganizationsTunnelsCertificates {
 
     /**
-     * **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed
-     * after a migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta:
-     * mcp-tunnels-2026-06-22` header and a WIF token carrying the `workspace:manage_tunnels` scope. Existing
-     * integrations continue to work with the `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the
-     * migration window. Register a public CA certificate for the…
+     * **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and
+     * will be removed after a migration window. New integrations should use `/v1/tunnels` with the
+     * `anthropic-beta: mcp-tunnels-2026-06-22` header and a WIF token carrying the
+     * `workspace:manage_tunnels` scope. Existing integrations continue to work with the
+     * `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the migration window.
+     * Register a public CA certificate for the…
      *
      * @param tunnelId ID of the Tunnel.
-     * @param anthropicBeta This endpoint is in beta: requests must send
-     *   `mcp-tunnels-2026-05-19` in this header.
-     * @param caCertificatePem PEM-encoded X.509 CA certificate. Must contain exactly
-     *   one certificate and no private-key material.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param anthropicBeta This endpoint is in beta: requests must send `mcp-tunnels-2026-05-19` in
+     *   this header.
+     * @param caCertificatePem PEM-encoded X.509 CA certificate. Must contain exactly one
+     *   certificate and no private-key material.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -41,20 +41,21 @@ object BetaOrganizationsTunnelsCertificates {
         tunnelId: String,
         anthropicBeta: List<AnthropicBeta>,
         caCertificatePem: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaOrganizationTunnelCertificate {
         return createBetaOrganizationsTunnelsCertificatesWithRawResponse(
-            clientConfig,
-            tunnelId,
-            anthropicBeta,
-            caCertificatePem,
-            options
-        ).data
+                clientConfig,
+                tunnelId,
+                anthropicBeta,
+                caCertificatePem,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createBetaOrganizationsTunnelsCertificates], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [createBetaOrganizationsTunnelsCertificates], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     fun createBetaOrganizationsTunnelsCertificatesWithRawResponse(
@@ -62,9 +63,13 @@ object BetaOrganizationsTunnelsCertificates {
         tunnelId: String,
         anthropicBeta: List<AnthropicBeta>,
         caCertificatePem: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaOrganizationTunnelCertificate> {
-        Validation.validateLength("ca_certificate_pem", caCertificatePem, Validation.LengthOpts(max = 8192))
+        Validation.validateLength(
+            "ca_certificate_pem",
+            caCertificatePem,
+            Validation.LengthOpts(max = 8192),
+        )
 
         return SdkClient.request<BetaOrganizationTunnelCertificate>(
             SdkClient.RequestSpec(
@@ -75,47 +80,50 @@ object BetaOrganizationsTunnelsCertificates {
                 config = clientConfig,
                 body = SdkClient.bodyMap("ca_certificate_pem" to caCertificatePem),
                 operationId = "createBetaOrganizationsTunnelsCertificates",
-                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed
-     * after a migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta:
-     * mcp-tunnels-2026-06-22` header and a WIF token carrying the `workspace:manage_tunnels` scope. Existing
-     * integrations continue to work with the `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the
-     * migration window. List the certificates registered on a…
+     * **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and
+     * will be removed after a migration window. New integrations should use `/v1/tunnels` with the
+     * `anthropic-beta: mcp-tunnels-2026-06-22` header and a WIF token carrying the
+     * `workspace:manage_tunnels` scope. Existing integrations continue to work with the
+     * `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the migration window.
+     * List the certificates registered on a…
      *
      * @param tunnelId ID of the Tunnel.
-     * @param anthropicBeta This endpoint is in beta: requests must send
-     *   `mcp-tunnels-2026-05-19` in this header.
-     * @param page A tunnel has at most two active certificates, so this list is not
-     *   paginated.
+     * @param anthropicBeta This endpoint is in beta: requests must send `mcp-tunnels-2026-05-19` in
+     *   this header.
+     * @param page A tunnel has at most two active certificates, so this list is not paginated.
      * @param limit Maximum number of certificates to return.
-     * @param includeArchived Include archived certificates in the results. Archived
-     *   certificates are excluded by default.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param includeArchived Include archived certificates in the results. Archived certificates
+     *   are excluded by default.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -126,22 +134,23 @@ object BetaOrganizationsTunnelsCertificates {
         page: String? = null,
         limit: Long? = null,
         includeArchived: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaTunnelCertificateListResponse {
         return listBetaOrganizationsTunnelsCertificatesWithRawResponse(
-            clientConfig,
-            tunnelId,
-            anthropicBeta,
-            page,
-            limit,
-            includeArchived,
-            options
-        ).data
+                clientConfig,
+                tunnelId,
+                anthropicBeta,
+                page,
+                limit,
+                includeArchived,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listBetaOrganizationsTunnelsCertificates], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [listBetaOrganizationsTunnelsCertificates], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     fun listBetaOrganizationsTunnelsCertificatesWithRawResponse(
@@ -151,7 +160,7 @@ object BetaOrganizationsTunnelsCertificates {
         page: String? = null,
         limit: Long? = null,
         includeArchived: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaTunnelCertificateListResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
@@ -164,53 +173,57 @@ object BetaOrganizationsTunnelsCertificates {
                     "/${SdkClient.encodePathSegment(tunnelId, name = "tunnel_id")}" +
                     "/certificates?beta=true",
                 config = clientConfig,
-                query = mapOf(
-                    "page" to SdkClient.queryValue(page),
-                    "limit" to SdkClient.queryValue(limit),
-                    "include_archived" to SdkClient.queryValue(includeArchived)
-                ),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "limit" to SdkClient.queryValue(limit),
+                        "include_archived" to SdkClient.queryValue(includeArchived),
+                    ),
                 operationId = "listBetaOrganizationsTunnelsCertificates",
-                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed
-     * after a migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta:
-     * mcp-tunnels-2026-06-22` header and a WIF token carrying the `workspace:manage_tunnels` scope. Existing
-     * integrations continue to work with the `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the
-     * migration window. List the certificates registered on a…
+     * **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and
+     * will be removed after a migration window. New integrations should use `/v1/tunnels` with the
+     * `anthropic-beta: mcp-tunnels-2026-06-22` header and a WIF token carrying the
+     * `workspace:manage_tunnels` scope. Existing integrations continue to work with the
+     * `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the migration window.
+     * List the certificates registered on a…
      *
      * @param tunnelId ID of the Tunnel.
-     * @param anthropicBeta This endpoint is in beta: requests must send
-     *   `mcp-tunnels-2026-05-19` in this header.
-     * @param page A tunnel has at most two active certificates, so this list is not
-     *   paginated.
+     * @param anthropicBeta This endpoint is in beta: requests must send `mcp-tunnels-2026-05-19` in
+     *   this header.
+     * @param page A tunnel has at most two active certificates, so this list is not paginated.
      * @param limit Maximum number of certificates to return.
-     * @param includeArchived Include archived certificates in the results. Archived
-     *   certificates are excluded by default.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param includeArchived Include archived certificates in the results. Archived certificates
+     *   are excluded by default.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -221,7 +234,7 @@ object BetaOrganizationsTunnelsCertificates {
         page: String? = null,
         limit: Long? = null,
         includeArchived: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaOrganizationTunnelCertificate> =
         sdkItems(
             listBetaOrganizationsTunnelsCertificatesPages(
@@ -231,11 +244,14 @@ object BetaOrganizationsTunnelsCertificates {
                 page,
                 limit,
                 includeArchived,
-                options
+                options,
             )
         )
 
-    /** The pages of [listBetaOrganizationsTunnelsCertificatesPaginated], each with the answer it came in. */
+    /**
+     * The pages of [listBetaOrganizationsTunnelsCertificatesPaginated], each with the answer it
+     * came in.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     fun listBetaOrganizationsTunnelsCertificatesPages(
@@ -245,37 +261,38 @@ object BetaOrganizationsTunnelsCertificates {
         page: String? = null,
         limit: Long? = null,
         includeArchived: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<BetaTunnelCertificateListResponse, BetaOrganizationTunnelCertificate>> =
         sdkPages(page) { position ->
-        val answer = listBetaOrganizationsTunnelsCertificates(
-            clientConfig,
-            tunnelId,
-            anthropicBeta,
-            position,
-            limit,
-            includeArchived,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.nextPage?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+            val answer =
+                listBetaOrganizationsTunnelsCertificates(
+                    clientConfig,
+                    tunnelId,
+                    anthropicBeta,
+                    position,
+                    limit,
+                    includeArchived,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.nextPage?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 
     /**
-     * **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed
-     * after a migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta:
-     * mcp-tunnels-2026-06-22` header and a WIF token carrying the `workspace:manage_tunnels` scope. Existing
-     * integrations continue to work with the `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the
-     * migration window. Retrieve a single certificate registered…
+     * **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and
+     * will be removed after a migration window. New integrations should use `/v1/tunnels` with the
+     * `anthropic-beta: mcp-tunnels-2026-06-22` header and a WIF token carrying the
+     * `workspace:manage_tunnels` scope. Existing integrations continue to work with the
+     * `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the migration window.
+     * Retrieve a single certificate registered…
      *
      * @param tunnelId ID of the Tunnel.
      * @param certificateId ID of the Tunnel Certificate.
-     * @param anthropicBeta This endpoint is in beta: requests must send
-     *   `mcp-tunnels-2026-05-19` in this header.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param anthropicBeta This endpoint is in beta: requests must send `mcp-tunnels-2026-05-19` in
+     *   this header.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -284,20 +301,21 @@ object BetaOrganizationsTunnelsCertificates {
         tunnelId: String,
         certificateId: String,
         anthropicBeta: List<AnthropicBeta>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaOrganizationTunnelCertificate {
         return retrieveBetaOrganizationsTunnelsCertificatesWithRawResponse(
-            clientConfig,
-            tunnelId,
-            certificateId,
-            anthropicBeta,
-            options
-        ).data
+                clientConfig,
+                tunnelId,
+                certificateId,
+                anthropicBeta,
+                options,
+            )
+            .data
     }
 
     /**
-     * [retrieveBetaOrganizationsTunnelsCertificates], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [retrieveBetaOrganizationsTunnelsCertificates], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     fun retrieveBetaOrganizationsTunnelsCertificatesWithRawResponse(
@@ -305,7 +323,7 @@ object BetaOrganizationsTunnelsCertificates {
         tunnelId: String,
         certificateId: String,
         anthropicBeta: List<AnthropicBeta>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaOrganizationTunnelCertificate> {
         return SdkClient.request<BetaOrganizationTunnelCertificate>(
             SdkClient.RequestSpec(
@@ -315,43 +333,47 @@ object BetaOrganizationsTunnelsCertificates {
                     "/${SdkClient.encodePathSegment(certificateId, name = "certificate_id")}?beta=true",
                 config = clientConfig,
                 operationId = "retrieveBetaOrganizationsTunnelsCertificates",
-                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed
-     * after a migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta:
-     * mcp-tunnels-2026-06-22` header and a WIF token carrying the `workspace:manage_tunnels` scope. Existing
-     * integrations continue to work with the `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the
-     * migration window. Archive a certificate, removing it from…
+     * **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and
+     * will be removed after a migration window. New integrations should use `/v1/tunnels` with the
+     * `anthropic-beta: mcp-tunnels-2026-06-22` header and a WIF token carrying the
+     * `workspace:manage_tunnels` scope. Existing integrations continue to work with the
+     * `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the migration window.
+     * Archive a certificate, removing it from…
      *
      * @param tunnelId ID of the Tunnel.
      * @param certificateId ID of the Tunnel Certificate.
-     * @param anthropicBeta This endpoint is in beta: requests must send
-     *   `mcp-tunnels-2026-05-19` in this header.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param anthropicBeta This endpoint is in beta: requests must send `mcp-tunnels-2026-05-19` in
+     *   this header.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -360,20 +382,21 @@ object BetaOrganizationsTunnelsCertificates {
         tunnelId: String,
         certificateId: String,
         anthropicBeta: List<AnthropicBeta>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaOrganizationTunnelCertificate {
         return archiveBetaOrganizationsTunnelsCertificatesWithRawResponse(
-            clientConfig,
-            tunnelId,
-            certificateId,
-            anthropicBeta,
-            options
-        ).data
+                clientConfig,
+                tunnelId,
+                certificateId,
+                anthropicBeta,
+                options,
+            )
+            .data
     }
 
     /**
-     * [archiveBetaOrganizationsTunnelsCertificates], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [archiveBetaOrganizationsTunnelsCertificates], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     fun archiveBetaOrganizationsTunnelsCertificatesWithRawResponse(
@@ -381,7 +404,7 @@ object BetaOrganizationsTunnelsCertificates {
         tunnelId: String,
         certificateId: String,
         anthropicBeta: List<AnthropicBeta>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BetaOrganizationTunnelCertificate> {
         return SdkClient.request<BetaOrganizationTunnelCertificate>(
             SdkClient.RequestSpec(
@@ -392,28 +415,31 @@ object BetaOrganizationsTunnelsCertificates {
                     "/archive?beta=true",
                 config = clientConfig,
                 operationId = "archiveBetaOrganizationsTunnelsCertificates",
-                extraHeaders = SdkClient.headers("anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "anthropic-beta" to SdkClient.headerValue(anthropicBeta, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to BetaErrorResponse::class.java,
-                    "401" to BetaErrorResponse::class.java,
-                    "403" to BetaErrorResponse::class.java,
-                    "404" to BetaErrorResponse::class.java,
-                    "408" to BetaErrorResponse::class.java,
-                    "409" to BetaErrorResponse::class.java,
-                    "412" to BetaErrorResponse::class.java,
-                    "413" to BetaErrorResponse::class.java,
-                    "429" to BetaErrorResponse::class.java,
-                    "431" to BetaErrorResponse::class.java,
-                    "499" to BetaErrorResponse::class.java,
-                    "500" to BetaErrorResponse::class.java,
-                    "501" to BetaErrorResponse::class.java,
-                    "503" to BetaErrorResponse::class.java,
-                    "504" to BetaErrorResponse::class.java,
-                    "529" to BetaErrorResponse::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to BetaErrorResponse::class.java,
+                        "401" to BetaErrorResponse::class.java,
+                        "403" to BetaErrorResponse::class.java,
+                        "404" to BetaErrorResponse::class.java,
+                        "408" to BetaErrorResponse::class.java,
+                        "409" to BetaErrorResponse::class.java,
+                        "412" to BetaErrorResponse::class.java,
+                        "413" to BetaErrorResponse::class.java,
+                        "429" to BetaErrorResponse::class.java,
+                        "431" to BetaErrorResponse::class.java,
+                        "499" to BetaErrorResponse::class.java,
+                        "500" to BetaErrorResponse::class.java,
+                        "501" to BetaErrorResponse::class.java,
+                        "503" to BetaErrorResponse::class.java,
+                        "504" to BetaErrorResponse::class.java,
+                        "529" to BetaErrorResponse::class.java,
+                    ),
             )
         )
     }
-
 }

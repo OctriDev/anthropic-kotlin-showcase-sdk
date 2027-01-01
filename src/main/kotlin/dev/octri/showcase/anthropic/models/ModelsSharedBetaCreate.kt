@@ -21,77 +21,74 @@ import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Container parameters with skills to be loaded.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Container parameters with skills to be loaded. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaContainerParams(
-    /**
-     * Container id
-     */
+    /** Container id */
     val id: String? = null,
-    /**
-     * List of skills to load in the container
-     */
+    /** List of skills to load in the container */
     val skills: List<BetaSkillParams>? = null,
-    /** The fields to send as null, such as `BetaContainerParams::id`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaContainerParams, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaContainerParams::id`. Any other null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaContainerParams, Any?>> = emptySet(),
 ) : SdkResource(), BetaCreateMessageParamsContainer {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 data class BetaCreateMessageParams(
-    /**
-     * The model that will complete your prompt. See models for additional details and options.
-     */
+    /** The model that will complete your prompt. See models for additional details and options. */
     val model: Model,
     /**
-     * Input messages. Our models are trained to operate on alternating `user` and `assistant` conversational turns.
-     * When creating a new `Message`, you specify the prior conversational turns with the `messages` parameter, and the
-     * model then generates the next `Message` in the conversation. Consecutive `user` or `assistant` turns in your
-     * request will be combined into a single turn. Each input message must be an object with a `role` and `content`.
-     * You can specify a single `user`-role…
+     * Input messages. Our models are trained to operate on alternating `user` and `assistant`
+     * conversational turns. When creating a new `Message`, you specify the prior conversational
+     * turns with the `messages` parameter, and the model then generates the next `Message` in the
+     * conversation. Consecutive `user` or `assistant` turns in your request will be combined into a
+     * single turn. Each input message must be an object with a `role` and `content`. You can
+     * specify a single `user`-role…
      */
     val messages: List<BetaInputMessage>,
     /**
-     * The maximum number of tokens to generate before stopping. Note that our models may stop _before_ reaching this
-     * maximum. This parameter only specifies the absolute maximum number of tokens to generate. Set to `0` to populate
-     * the prompt cache without generating a response. Different models have different maximum values for this
-     * parameter. See models for details.
+     * The maximum number of tokens to generate before stopping. Note that our models may stop
+     * _before_ reaching this maximum. This parameter only specifies the absolute maximum number of
+     * tokens to generate. Set to `0` to populate the prompt cache without generating a response.
+     * Different models have different maximum values for this parameter. See models for details.
      */
     @JsonProperty("max_tokens") val maxTokens: Long,
     /**
-     * Top-level cache control automatically applies a cache_control marker to the last cacheable block in the request.
+     * Top-level cache control automatically applies a cache_control marker to the last cacheable
+     * block in the request.
      */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
-    /**
-     * Container identifier for reuse across requests.
-     */
+    /** Container identifier for reuse across requests. */
     val container: BetaCreateMessageParamsContainer? = null,
     /**
-     * Context management configuration. This allows you to control how Claude manages context across multiple requests,
-     * such as whether to clear function results or not.
+     * Context management configuration. This allows you to control how Claude manages context
+     * across multiple requests, such as whether to clear function results or not.
      */
     @JsonProperty("context_management") val contextManagement: BetaContextManagementConfig? = null,
     /**
      * Request-level diagnostics. Supply `previous_message_id` to have the response include
-     * `diagnostics.cache_miss_reason` explaining any prompt-cache divergence from that prior request.
+     * `diagnostics.cache_miss_reason` explaining any prompt-cache divergence from that prior
+     * request.
      */
     val diagnostics: BetaDiagnosticsParam? = null,
     /**
-     * The `fallback_credit_token` from a prior refusal's `stop_details`. When a preceding request was refused and
-     * returned a `fallback_credit_token`, pass that code here on the retry to have the retry's cache-creation tokens
-     * for the prefix that was warm on the refused model billed at the cache-read rate. Must be redeemed by the same
-     * organization and workspace, with the same request body (optionally extended by one appended `assistant` message
-     * whose content is the partial text —…
+     * The `fallback_credit_token` from a prior refusal's `stop_details`. When a preceding request
+     * was refused and returned a `fallback_credit_token`, pass that code here on the retry to have
+     * the retry's cache-creation tokens for the prefix that was warm on the refused model billed at
+     * the cache-read rate. Must be redeemed by the same organization and workspace, with the same
+     * request body (optionally extended by one appended `assistant` message whose content is the
+     * partial text —…
      */
-    @JsonProperty("fallback_credit_token") val fallbackCreditToken: BetaCreateMessageParamsFallbackCreditToken? = null,
+    @JsonProperty("fallback_credit_token")
+    val fallbackCreditToken: BetaCreateMessageParamsFallbackCreditToken? = null,
     /**
-     * Opt-in server-side retry on one or more substitute models when the requested model declines for policy reasons.
-     * Tried in order: if the first entry also declines, the second is tried, and so on. The string "default" requests
-     * the requested model's server-defined default fallback configuration.
+     * Opt-in server-side retry on one or more substitute models when the requested model declines
+     * for policy reasons. Tried in order: if the first entry also declines, the second is tried,
+     * and so on. The string "default" requests the requested model's server-defined default
+     * fallback configuration.
      */
     val fallbacks: BetaCreateMessageParamsFallbacks? = null,
     /**
@@ -99,102 +96,108 @@ data class BetaCreateMessageParams(
      * `default_inference_geo` is used.
      */
     @JsonProperty("inference_geo") val inferenceGeo: String? = null,
-    /**
-     * MCP servers to be utilized in this request
-     */
+    /** MCP servers to be utilized in this request */
     @JsonProperty("mcp_servers") val mcpServers: List<BetaRequestMCPServerURLDefinition>? = null,
-    /**
-     * An object describing metadata about the request.
-     */
+    /** An object describing metadata about the request. */
     val metadata: BetaMetadata? = null,
-    /**
-     * Configuration options for the model's output, such as the output format.
-     */
+    /** Configuration options for the model's output, such as the output format. */
     @JsonProperty("output_config") val outputConfig: BetaOutputConfig? = null,
     /**
-     * Deprecated: Use `output_config.format` instead. See structured outputs A schema to specify Claude's output format
-     * in responses. This parameter will be removed in a future release.
+     * Deprecated: Use `output_config.format` instead. See structured outputs A schema to specify
+     * Claude's output format in responses. This parameter will be removed in a future release.
      */
     @JsonProperty("output_format") val outputFormat: BetaJsonOutputFormat? = null,
     /**
-     * Determines whether to use priority capacity (if available) or standard capacity for this request. Anthropic
-     * offers different levels of service for your API requests. See service-tiers for details.
+     * Determines whether to use priority capacity (if available) or standard capacity for this
+     * request. Anthropic offers different levels of service for your API requests. See
+     * service-tiers for details.
      */
     @JsonProperty("service_tier") val serviceTier: BetaCreateMessageParamsServiceTierEnum? = null,
     /**
-     * The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
+     * The inference speed mode for this request. `"fast"` enables high output-tokens-per-second
+     * inference.
      */
     val speed: BetaSpeed? = null,
     /**
-     * Custom text sequences that will cause the model to stop generating. Our models will normally stop when they have
-     * naturally completed their turn, which will result in a response `stop_reason` of `"end_turn"`. If you want the
-     * model to stop generating when it encounters custom strings of text, you can use the `stop_sequences` parameter.
-     * If the model encounters one of the custom sequences, the response `stop_reason` value will be `"stop_sequence"`
-     * and the response…
+     * Custom text sequences that will cause the model to stop generating. Our models will normally
+     * stop when they have naturally completed their turn, which will result in a response
+     * `stop_reason` of `"end_turn"`. If you want the model to stop generating when it encounters
+     * custom strings of text, you can use the `stop_sequences` parameter. If the model encounters
+     * one of the custom sequences, the response `stop_reason` value will be `"stop_sequence"` and
+     * the response…
      */
     @JsonProperty("stop_sequences") val stopSequences: List<String>? = null,
     /**
-     * Whether to incrementally stream the response using server-sent events. See streaming for details.
+     * Whether to incrementally stream the response using server-sent events. See streaming for
+     * details.
      */
     val stream: Boolean? = null,
     /**
-     * System prompt. A system prompt is a way of providing context and instructions to Claude, such as specifying a
-     * particular goal or role. See our guide to system prompts.
+     * System prompt. A system prompt is a way of providing context and instructions to Claude, such
+     * as specifying a particular goal or role. See our guide to system prompts.
      */
     val system: BetaCreateMessageParamsSystem? = null,
     /**
-     * Amount of randomness injected into the response. Defaults to `1.0`. Ranges from `0.0` to `1.0`. Use `temperature`
-     * closer to `0.0` for analytical / multiple choice, and closer to `1.0` for creative and generative tasks. Note
-     * that even with `temperature` of `0.0`, the results will not be fully deterministic.
+     * Amount of randomness injected into the response. Defaults to `1.0`. Ranges from `0.0` to
+     * `1.0`. Use `temperature` closer to `0.0` for analytical / multiple choice, and closer to
+     * `1.0` for creative and generative tasks. Note that even with `temperature` of `0.0`, the
+     * results will not be fully deterministic.
      */
     val temperature: Double? = null,
     /**
-     * Configuration for enabling Claude's extended thinking. When enabled, responses include `thinking` content blocks
-     * showing Claude's thinking process before the final answer. Requires a minimum budget of 1,024 tokens and counts
-     * towards your `max_tokens` limit. See extended thinking for details.
+     * Configuration for enabling Claude's extended thinking. When enabled, responses include
+     * `thinking` content blocks showing Claude's thinking process before the final answer. Requires
+     * a minimum budget of 1,024 tokens and counts towards your `max_tokens` limit. See extended
+     * thinking for details.
      */
     val thinking: BetaThinkingConfigParam? = null,
     /**
-     * How the model should use the provided tools. The model can use a specific tool, any available tool, decide by
-     * itself, or not use tools at all.
+     * How the model should use the provided tools. The model can use a specific tool, any available
+     * tool, decide by itself, or not use tools at all.
      */
     @JsonProperty("tool_choice") val toolChoice: BetaToolChoice? = null,
     /**
-     * Definitions of tools that the model may use. If you include `tools` in your API request, the model may return
-     * `tool_use` content blocks that represent the model's use of those tools. You can then run those tools using the
-     * tool input generated by the model and then optionally return results back to the model using `tool_result`
-     * content blocks. There are two types of tools: **client tools** and **server tools**. The behavior described below
-     * applies to client tools. For server…
+     * Definitions of tools that the model may use. If you include `tools` in your API request, the
+     * model may return `tool_use` content blocks that represent the model's use of those tools. You
+     * can then run those tools using the tool input generated by the model and then optionally
+     * return results back to the model using `tool_result` content blocks. There are two types of
+     * tools: **client tools** and **server tools**. The behavior described below applies to client
+     * tools. For server…
      */
     val tools: List<BetaCreateMessageParamsToolsItem>? = null,
     /**
-     * Only sample from the top K options for each subsequent token. Used to remove "long tail" low probability
-     * responses. Learn more technical details here. Recommended for advanced use cases only.
+     * Only sample from the top K options for each subsequent token. Used to remove "long tail" low
+     * probability responses. Learn more technical details here. Recommended for advanced use cases
+     * only.
      */
     @JsonProperty("top_k") val topK: Long? = null,
     /**
-     * Use nucleus sampling. In nucleus sampling, we compute the cumulative distribution over all the options for each
-     * subsequent token in decreasing probability order and cut it off once it reaches a particular probability
-     * specified by `top_p`. Recommended for advanced use cases only.
+     * Use nucleus sampling. In nucleus sampling, we compute the cumulative distribution over all
+     * the options for each subsequent token in decreasing probability order and cut it off once it
+     * reaches a particular probability specified by `top_p`. Recommended for advanced use cases
+     * only.
      */
     @JsonProperty("top_p") val topP: Double? = null,
-    /** The fields to send as null, such as `BetaCreateMessageParams::cacheControl`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaCreateMessageParams, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaCreateMessageParams::cacheControl`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaCreateMessageParams, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * Determines whether to use priority capacity (if available) or standard capacity for this request. Anthropic offers
- * different levels of service for your API requests. See service-tiers for details.
+ * Determines whether to use priority capacity (if available) or standard capacity for this request.
+ * Anthropic offers different levels of service for your API requests. See service-tiers for
+ * details.
  */
-class BetaCreateMessageParamsServiceTierEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaCreateMessageParamsServiceTierEnum && value == other.value
+class BetaCreateMessageParamsServiceTierEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaCreateMessageParamsServiceTierEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -203,13 +206,12 @@ class BetaCreateMessageParamsServiceTierEnum private constructor(
         @JvmField val STANDARD_ONLY = BetaCreateMessageParamsServiceTierEnum("standard_only")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaCreateMessageParamsServiceTierEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaCreateMessageParamsServiceTierEnum(value)
     }
 }
 
-/**
- * Container identifier for reuse across requests.
- */
+/** Container identifier for reuse across requests. */
 @JsonDeserialize(using = BetaCreateMessageParamsContainer.Deserializer::class)
 sealed interface BetaCreateMessageParamsContainer {
     /** Chooses the branch this payload is shaped like. */
@@ -220,7 +222,8 @@ sealed interface BetaCreateMessageParamsContainer {
         ): BetaCreateMessageParamsContainer {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out BetaCreateMessageParamsContainer>> = listOf(BetaContainerParams::class.java)
+            val objectTypes: List<Class<out BetaCreateMessageParamsContainer>> =
+                listOf(BetaContainerParams::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -229,16 +232,20 @@ sealed interface BetaCreateMessageParamsContainer {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    BetaCreateMessageParamsContainer::class.java,
-                    "no BetaCreateMessageParamsContainer branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaCreateMessageParamsContainer::class.java,
+                        "no BetaCreateMessageParamsContainer branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : BetaCreateMessageParamsContainer
 
     companion object {
@@ -247,11 +254,12 @@ sealed interface BetaCreateMessageParamsContainer {
 }
 
 /**
- * The `fallback_credit_token` from a prior refusal's `stop_details`. When a preceding request was refused and returned
- * a `fallback_credit_token`, pass that code here on the retry to have the retry's cache-creation tokens for the prefix
- * that was warm on the refused model billed at the cache-read rate. Must be redeemed by the same organization and
- * workspace, with the same request body (optionally extended by one appended `assistant` message whose content is the
- * partial text —…
+ * The `fallback_credit_token` from a prior refusal's `stop_details`. When a preceding request was
+ * refused and returned a `fallback_credit_token`, pass that code here on the retry to have the
+ * retry's cache-creation tokens for the prefix that was warm on the refused model billed at the
+ * cache-read rate. Must be redeemed by the same organization and workspace, with the same request
+ * body (optionally extended by one appended `assistant` message whose content is the partial text
+ * —…
  */
 @JsonDeserialize(using = BetaCreateMessageParamsFallbackCreditToken.Deserializer::class)
 sealed interface BetaCreateMessageParamsFallbackCreditToken {
@@ -263,9 +271,8 @@ sealed interface BetaCreateMessageParamsFallbackCreditToken {
         ): BetaCreateMessageParamsFallbackCreditToken {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out BetaCreateMessageParamsFallbackCreditToken>> = listOf(
-                BetaFallbackCreditTokenParam::class.java
-            )
+            val objectTypes: List<Class<out BetaCreateMessageParamsFallbackCreditToken>> =
+                listOf(BetaFallbackCreditTokenParam::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -274,17 +281,22 @@ sealed interface BetaCreateMessageParamsFallbackCreditToken {
                 }
             }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    BetaCreateMessageParamsFallbackCreditToken::class.java,
-                    "no BetaCreateMessageParamsFallbackCreditToken branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaCreateMessageParamsFallbackCreditToken::class.java,
+                        "no BetaCreateMessageParamsFallbackCreditToken branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class StringValue(@get:JsonValue val value: String) : BetaCreateMessageParamsFallbackCreditToken
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class StringValue(@get:JsonValue val value: String) :
+        BetaCreateMessageParamsFallbackCreditToken
 
     companion object {
         fun of(value: String): BetaCreateMessageParamsFallbackCreditToken = StringValue(value)
@@ -292,9 +304,10 @@ sealed interface BetaCreateMessageParamsFallbackCreditToken {
 }
 
 /**
- * Opt-in server-side retry on one or more substitute models when the requested model declines for policy reasons. Tried
- * in order: if the first entry also declines, the second is tried, and so on. The string "default" requests the
- * requested model's server-defined default fallback configuration.
+ * Opt-in server-side retry on one or more substitute models when the requested model declines for
+ * policy reasons. Tried in order: if the first entry also declines, the second is tried, and so on.
+ * The string "default" requests the requested model's server-defined default fallback
+ * configuration.
  */
 @JsonDeserialize(using = BetaCreateMessageParamsFallbacks.Deserializer::class)
 sealed interface BetaCreateMessageParamsFallbacks {
@@ -307,33 +320,45 @@ sealed interface BetaCreateMessageParamsFallbacks {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<BetaFallbackConfigV2>>() {})
-                )
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    BetaCreateMessageParamsFallbacks::class.java,
-                    "no BetaCreateMessageParamsFallbacks branch accepts this payload")
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<BetaFallbackConfigV2>>() {},
+                        )
+                    )
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaCreateMessageParamsFallbacks::class.java,
+                        "no BetaCreateMessageParamsFallbacks branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<BetaFallbackConfigV2>) : BetaCreateMessageParamsFallbacks
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<BetaFallbackConfigV2>) :
+        BetaCreateMessageParamsFallbacks
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : BetaCreateMessageParamsFallbacks
 
     companion object {
-        fun of(value: List<BetaFallbackConfigV2>): BetaCreateMessageParamsFallbacks = ListValue(value)
+        fun of(value: List<BetaFallbackConfigV2>): BetaCreateMessageParamsFallbacks =
+            ListValue(value)
+
         fun of(value: String): BetaCreateMessageParamsFallbacks = StringValue(value)
     }
 }
 
 /**
- * System prompt. A system prompt is a way of providing context and instructions to Claude, such as specifying a
- * particular goal or role. See our guide to system prompts.
+ * System prompt. A system prompt is a way of providing context and instructions to Claude, such as
+ * specifying a particular goal or role. See our guide to system prompts.
  */
 @JsonDeserialize(using = BetaCreateMessageParamsSystem.Deserializer::class)
 sealed interface BetaCreateMessageParamsSystem {
@@ -346,26 +371,37 @@ sealed interface BetaCreateMessageParamsSystem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<BetaRequestTextBlock>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    BetaCreateMessageParamsSystem::class.java,
-                    "no BetaCreateMessageParamsSystem branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<BetaRequestTextBlock>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaCreateMessageParamsSystem::class.java,
+                        "no BetaCreateMessageParamsSystem branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : BetaCreateMessageParamsSystem
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<BetaRequestTextBlock>) : BetaCreateMessageParamsSystem
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<BetaRequestTextBlock>) :
+        BetaCreateMessageParamsSystem
 
     companion object {
         fun of(value: String): BetaCreateMessageParamsSystem = StringValue(value)
+
         fun of(value: List<BetaRequestTextBlock>): BetaCreateMessageParamsSystem = ListValue(value)
     }
 }
@@ -380,97 +416,111 @@ sealed interface BetaCreateMessageParamsToolsItem {
         ): BetaCreateMessageParamsToolsItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = BetaCreateMessageParamsToolsItemOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out BetaCreateMessageParamsToolsItem>> = listOf(
-                BetaTool::class.java,
-                BetaBashTool20241022::class.java,
-                BetaBashTool20250124::class.java,
-                BetaCodeExecutionTool20250522::class.java,
-                BetaCodeExecutionTool20250825::class.java,
-                BetaCodeExecutionTool20260120::class.java,
-                BetaCodeExecutionTool20260521::class.java,
-                BetaBrowserToolset20260801::class.java,
-                BetaComputerUseTool20241022::class.java,
-                BetaMemoryTool20250818::class.java,
-                BetaComputerUseTool20250124::class.java,
-                BetaTextEditor20241022::class.java,
-                BetaComputerUseTool20251124::class.java,
-                BetaComputerToolset20260801::class.java,
-                BetaTextEditor20250124::class.java,
-                BetaTextEditor20250429::class.java,
-                BetaTextEditor20250728::class.java,
-                BetaWebSearchTool20250305::class.java,
-                BetaWebFetchTool20250910::class.java,
-                BetaWebSearchTool20260209::class.java,
-                BetaWebFetchTool20260209::class.java,
-                BetaWebFetchTool20260309::class.java,
-                BetaWebSearchTool20260318::class.java,
-                BetaWebFetchTool20260318::class.java,
-                BetaAdvisorTool20260301::class.java,
-                BetaToolSearchToolBM2520251119::class.java,
-                BetaToolSearchToolRegex20251119::class.java,
-                BetaMCPToolset::class.java
-            )
-            dev.octri.showcase.anthropic.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                BetaCreateMessageParamsToolsItemOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out BetaCreateMessageParamsToolsItem>> =
+                listOf(
+                    BetaTool::class.java,
+                    BetaBashTool20241022::class.java,
+                    BetaBashTool20250124::class.java,
+                    BetaCodeExecutionTool20250522::class.java,
+                    BetaCodeExecutionTool20250825::class.java,
+                    BetaCodeExecutionTool20260120::class.java,
+                    BetaCodeExecutionTool20260521::class.java,
+                    BetaBrowserToolset20260801::class.java,
+                    BetaComputerUseTool20241022::class.java,
+                    BetaMemoryTool20250818::class.java,
+                    BetaComputerUseTool20250124::class.java,
+                    BetaTextEditor20241022::class.java,
+                    BetaComputerUseTool20251124::class.java,
+                    BetaComputerToolset20260801::class.java,
+                    BetaTextEditor20250124::class.java,
+                    BetaTextEditor20250429::class.java,
+                    BetaTextEditor20250728::class.java,
+                    BetaWebSearchTool20250305::class.java,
+                    BetaWebFetchTool20250910::class.java,
+                    BetaWebSearchTool20260209::class.java,
+                    BetaWebFetchTool20260209::class.java,
+                    BetaWebFetchTool20260309::class.java,
+                    BetaWebSearchTool20260318::class.java,
+                    BetaWebFetchTool20260318::class.java,
+                    BetaAdvisorTool20260301::class.java,
+                    BetaToolSearchToolBM2520251119::class.java,
+                    BetaToolSearchToolRegex20251119::class.java,
+                    BetaMCPToolset::class.java,
+                )
+            dev.octri.showcase.anthropic
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    BetaCreateMessageParamsToolsItem::class.java,
-                    "no BetaCreateMessageParamsToolsItem branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaCreateMessageParamsToolsItem::class.java,
+                        "no BetaCreateMessageParamsToolsItem branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val BetaCreateMessageParamsToolsItemOwnedTypes: List<Pair<List<String>, Class<out BetaCreateMessageParamsToolsItem>>> =
+internal val BetaCreateMessageParamsToolsItemOwnedTypes:
+    List<Pair<List<String>, Class<out BetaCreateMessageParamsToolsItem>>> =
     listOf(
-    listOf("description", "input_schema", "eager_input_streaming") to BetaTool::class.java,
-    listOf("enable_zoom") to BetaComputerUseTool20251124::class.java,
-    listOf("max_characters") to BetaTextEditor20250728::class.java,
-    listOf("caching", "max_tokens", "model") to BetaAdvisorTool20260301::class.java,
-    listOf("default_config", "mcp_server_name") to BetaMCPToolset::class.java,
-)
+        listOf("description", "input_schema", "eager_input_streaming") to BetaTool::class.java,
+        listOf("enable_zoom") to BetaComputerUseTool20251124::class.java,
+        listOf("max_characters") to BetaTextEditor20250728::class.java,
+        listOf("caching", "max_tokens", "model") to BetaAdvisorTool20260301::class.java,
+        listOf("default_config", "mcp_server_name") to BetaMCPToolset::class.java,
+    )
 
 /**
- * Object form of ``fallback_credit_token``: the token plus a redemption mode. Requires ``anthropic-beta:
- * fallback-credit-2026-07-01``; without that header the field accepts the bare string only. The bare string and the
- * mode-less object are equivalent (both select ``strict``), so wrapping an existing token changes nothing by itself.
+ * Object form of ``fallback_credit_token``: the token plus a redemption mode. Requires
+ * ``anthropic-beta: fallback-credit-2026-07-01``; without that header the field accepts the bare
+ * string only. The bare string and the mode-less object are equivalent (both select ``strict``), so
+ * wrapping an existing token changes nothing by itself.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaFallbackCreditTokenParam(
     /**
-     * The opaque `fallback_credit_token` from a prior refusal's `stop_details` — the same string the bare-string form
-     * carries.
+     * The opaque `fallback_credit_token` from a prior refusal's `stop_details` — the same string
+     * the bare-string form carries.
      */
     val token: String,
     /**
-     * How a failing token affects the retry. `strict` (the default, and the bare-string behavior): a failing redemption
-     * is a 400 and the retry is not served. `best_effort`: the retry is served either way — a token-layer failure no
-     * longer rejects the request; the retry proceeds at normal price and the outcome is reported on the response's
-     * `usage.fallback_credit`. Two failures stay hard in both modes: a malformed token, and combining
-     * `fallback_credit_token` with `fallbacks`.
+     * How a failing token affects the retry. `strict` (the default, and the bare-string behavior):
+     * a failing redemption is a 400 and the retry is not served. `best_effort`: the retry is served
+     * either way — a token-layer failure no longer rejects the request; the retry proceeds at
+     * normal price and the outcome is reported on the response's `usage.fallback_credit`. Two
+     * failures stay hard in both modes: a malformed token, and combining `fallback_credit_token`
+     * with `fallbacks`.
      */
-    val mode: BetaFallbackCreditTokenParamModeEnum? = null
+    val mode: BetaFallbackCreditTokenParamModeEnum? = null,
 ) : SdkResource(), BetaCreateMessageParamsFallbackCreditToken
 
 /**
- * How a failing token affects the retry. `strict` (the default, and the bare-string behavior): a failing redemption is
- * a 400 and the retry is not served. `best_effort`: the retry is served either way — a token-layer failure no longer
- * rejects the request; the retry proceeds at normal price and the outcome is reported on the response's
- * `usage.fallback_credit`. Two failures stay hard in both modes: a malformed token, and combining
- * `fallback_credit_token` with `fallbacks`.
+ * How a failing token affects the retry. `strict` (the default, and the bare-string behavior): a
+ * failing redemption is a 400 and the retry is not served. `best_effort`: the retry is served
+ * either way — a token-layer failure no longer rejects the request; the retry proceeds at normal
+ * price and the outcome is reported on the response's `usage.fallback_credit`. Two failures stay
+ * hard in both modes: a malformed token, and combining `fallback_credit_token` with `fallbacks`.
  */
-class BetaFallbackCreditTokenParamModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaFallbackCreditTokenParamModeEnum && value == other.value
+class BetaFallbackCreditTokenParamModeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaFallbackCreditTokenParamModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -479,6 +529,7 @@ class BetaFallbackCreditTokenParamModeEnum private constructor(
         @JvmField val BEST_EFFORT = BetaFallbackCreditTokenParamModeEnum("best_effort")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaFallbackCreditTokenParamModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaFallbackCreditTokenParamModeEnum(value)
     }
 }

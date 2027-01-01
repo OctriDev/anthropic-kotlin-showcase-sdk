@@ -12,50 +12,48 @@ import dev.octri.showcase.anthropic.SdkResource
 import dev.octri.showcase.anthropic.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Partial update. `name` is immutable.
- */
+/** Partial update. `name` is immutable. */
 data class BetaServiceAccountUpdateParams(
     /**
-     * Replaces the description. Omit to leave unchanged; send `null` to clear (the field is stored as an empty string).
+     * Replaces the description. Omit to leave unchanged; send `null` to clear (the field is stored
+     * as an empty string).
      */
     val description: String? = null,
-    /**
-     * Replaces the org-level role. Omit or send `null` to leave unchanged.
-     */
+    /** Replaces the org-level role. Omit or send `null` to leave unchanged. */
     @JsonProperty("organization_role")
     val organizationRole: BetaServiceAccountUpdateParamsOrganizationRolePresetEnum? = null,
     /**
-     * The fields to send as null, such as `BetaServiceAccountUpdateParams::description`. Any other null is left out.
+     * The fields to send as null, such as `BetaServiceAccountUpdateParams::description`. Any other
+     * null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaServiceAccountUpdateParams, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaServiceAccountUpdateParams, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-class BetaServiceAccountUpdateParamsOrganizationRolePresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class BetaServiceAccountUpdateParamsOrganizationRolePresetEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is BetaServiceAccountUpdateParamsOrganizationRolePresetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ADMIN = BetaServiceAccountUpdateParamsOrganizationRolePresetEnum("admin")
-        @JvmField val DEVELOPER = BetaServiceAccountUpdateParamsOrganizationRolePresetEnum("developer")
+        @JvmField
+        val DEVELOPER = BetaServiceAccountUpdateParamsOrganizationRolePresetEnum("developer")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaServiceAccountUpdateParamsOrganizationRolePresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            BetaServiceAccountUpdateParamsOrganizationRolePresetEnum(value)
     }
 }
 
 data class BetaServiceAccountWorkspaceMemberUpdateParams(
-    /**
-     * New role for the service account in this workspace.
-     */
+    /** New role for the service account in this workspace. */
     @JsonProperty("workspace_role") val workspaceRole: BetaNoBillingWorkspaceRoleSchema
 ) : SdkResource()

@@ -9,8 +9,9 @@ import dev.octri.showcase.anthropic.models.BetaManagedAgentsListAgentVersions
 
 class BetaAgentsVersionsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists the versions recorded for a specific agent. Use `page` to continue from a previous response and `limit` to
-     * control the page size; the response provides a `next_page` cursor when more versions are available.
+     * Lists the versions recorded for a specific agent. Use `page` to continue from a previous
+     * response and `limit` to control the page size; the response provides a `next_page` cursor
+     * when more versions are available.
      */
     fun list(
         agentId: String,
@@ -18,22 +19,24 @@ class BetaAgentsVersionsNamespace(private val clientConfig: ClientConfig) {
         page: String? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BetaManagedAgentsListAgentVersions {
-        return dev.octri.showcase.anthropic.methods.beta.agents.BetaAgentsVersions.listBetaAgentsVersions(
-            clientConfig,
-            agentId,
-            limit,
-            page,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.agents.BetaAgentsVersions
+            .listBetaAgentsVersions(
+                clientConfig,
+                agentId,
+                limit,
+                page,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
     }
 
     /**
-     * Lists the versions recorded for a specific agent. Use `page` to continue from a previous response and `limit` to
-     * control the page size; the response provides a `next_page` cursor when more versions are available.
+     * Lists the versions recorded for a specific agent. Use `page` to continue from a previous
+     * response and `limit` to control the page size; the response provides a `next_page` cursor
+     * when more versions are available.
      */
     fun listPaginated(
         agentId: String,
@@ -41,22 +44,24 @@ class BetaAgentsVersionsNamespace(private val clientConfig: ClientConfig) {
         page: String? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BetaManagedAgentsAgent> {
-        return dev.octri.showcase.anthropic.methods.beta.agents.BetaAgentsVersions.listBetaAgentsVersionsPaginated(
-            clientConfig,
-            agentId,
-            limit,
-            page,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.agents.BetaAgentsVersions
+            .listBetaAgentsVersionsPaginated(
+                clientConfig,
+                agentId,
+                limit,
+                page,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
     }
 
     /**
-     * Lists the versions recorded for a specific agent. Use `page` to continue from a previous response and `limit` to
-     * control the page size; the response provides a `next_page` cursor when more versions are available.
+     * Lists the versions recorded for a specific agent. Use `page` to continue from a previous
+     * response and `limit` to control the page size; the response provides a `next_page` cursor
+     * when more versions are available.
      */
     fun listPages(
         agentId: String,
@@ -64,27 +69,35 @@ class BetaAgentsVersionsNamespace(private val clientConfig: ClientConfig) {
         page: String? = null,
         anthropicBeta: List<AnthropicBeta>? = null,
         anthropicWorkspaceId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<BetaManagedAgentsListAgentVersions, BetaManagedAgentsAgent>> {
-        return dev.octri.showcase.anthropic.methods.beta.agents.BetaAgentsVersions.listBetaAgentsVersionsPages(
-            clientConfig,
-            agentId,
-            limit,
-            page,
-            anthropicBeta,
-            anthropicWorkspaceId,
-            options
-        )
+        return dev.octri.showcase.anthropic.methods.beta.agents.BetaAgentsVersions
+            .listBetaAgentsVersionsPages(
+                clientConfig,
+                agentId,
+                limit,
+                page,
+                anthropicBeta,
+                anthropicWorkspaceId,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [BetaAgentsVersionsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [BetaAgentsVersionsNamespace], returning the [SdkResponse] envelope around
+     * each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists the versions recorded for a specific agent. Use `page` to continue from a previous response and `limit`
-         * to control the page size; the response provides a `next_page` cursor when more versions are available.
+         * Lists the versions recorded for a specific agent. Use `page` to continue from a previous
+         * response and `limit` to control the page size; the response provides a `next_page` cursor
+         * when more versions are available.
          */
         fun list(
             agentId: String,
@@ -92,18 +105,18 @@ class BetaAgentsVersionsNamespace(private val clientConfig: ClientConfig) {
             page: String? = null,
             anthropicBeta: List<AnthropicBeta>? = null,
             anthropicWorkspaceId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BetaManagedAgentsListAgentVersions> {
-            return dev.octri.showcase.anthropic.methods.beta.agents.BetaAgentsVersions.listBetaAgentsVersionsWithRawResponse(
-                clientConfig,
-                agentId,
-                limit,
-                page,
-                anthropicBeta,
-                anthropicWorkspaceId,
-                options
-            )
+            return dev.octri.showcase.anthropic.methods.beta.agents.BetaAgentsVersions
+                .listBetaAgentsVersionsWithRawResponse(
+                    clientConfig,
+                    agentId,
+                    limit,
+                    page,
+                    anthropicBeta,
+                    anthropicWorkspaceId,
+                    options,
+                )
         }
-
     }
 }

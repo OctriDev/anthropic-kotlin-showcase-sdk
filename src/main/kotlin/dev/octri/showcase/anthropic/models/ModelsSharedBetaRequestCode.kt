@@ -15,7 +15,7 @@ import dev.octri.showcase.anthropic.SdkResource
 
 data class BetaRequestCodeExecutionOutputBlock(
     @JsonProperty("file_id") val fileId: String,
-    val type: BetaRequestCodeExecutionOutputBlockTypeEnum
+    val type: BetaRequestCodeExecutionOutputBlockTypeEnum,
 ) : SdkResource()
 
 enum class BetaRequestCodeExecutionOutputBlockTypeEnum(@JsonValue val value: String) {
@@ -26,18 +26,20 @@ enum class BetaRequestCodeExecutionOutputBlockTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestCodeExecutionResultBlock(
     val content: List<BetaRequestCodeExecutionOutputBlock>,
     @JsonProperty("return_code") val returnCode: Long,
     val stderr: String,
     val stdout: String,
-    val type: BetaRequestCodeExecutionResultBlockTypeEnum
+    val type: BetaRequestCodeExecutionResultBlockTypeEnum,
 ) : SdkResource(), BetaRequestCodeExecutionToolResultBlockContent
 
 enum class BetaRequestCodeExecutionResultBlockTypeEnum(@JsonValue val value: String) {
@@ -48,8 +50,9 @@ enum class BetaRequestCodeExecutionResultBlockTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -57,54 +60,66 @@ enum class BetaRequestCodeExecutionResultBlockTypeEnum(@JsonValue val value: Str
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaRequestCodeExecutionToolResultBlockContent.Unknown::class
+    defaultImpl = BetaRequestCodeExecutionToolResultBlockContent.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = BetaRequestCodeExecutionToolResultError::class,
-        name = "code_execution_tool_result_error"
+        name = "code_execution_tool_result_error",
     ),
-    JsonSubTypes.Type(value = BetaRequestCodeExecutionResultBlock::class, name = "code_execution_result"),
+    JsonSubTypes.Type(
+        value = BetaRequestCodeExecutionResultBlock::class,
+        name = "code_execution_result",
+    ),
     JsonSubTypes.Type(
         value = BetaRequestEncryptedCodeExecutionResultBlock::class,
-        name = "encrypted_code_execution_result"
-    )
+        name = "encrypted_code_execution_result",
+    ),
 )
 sealed interface BetaRequestCodeExecutionToolResultBlockContent {
     /**
-     * A [BetaRequestCodeExecutionToolResultBlockContent] whose `type` names no branch this SDK knows, kept as received.
+     * A [BetaRequestCodeExecutionToolResultBlockContent] whose `type` names no branch this SDK
+     * knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaRequestCodeExecutionToolResultBlockContent {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaRequestCodeExecutionToolResultBlockContent {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestCodeExecutionToolResultError(
     @JsonProperty("error_code") val errorCode: BetaCodeExecutionToolResultErrorCode,
-    val type: BetaRequestCodeExecutionToolResultErrorTypeEnum
+    val type: BetaRequestCodeExecutionToolResultErrorTypeEnum,
 ) : SdkResource(), BetaRequestCodeExecutionToolResultBlockContent
 
-class BetaCodeExecutionToolResultErrorCode private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaCodeExecutionToolResultErrorCode && value == other.value
+class BetaCodeExecutionToolResultErrorCode private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaCodeExecutionToolResultErrorCode && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val INVALID_TOOL_INPUT = BetaCodeExecutionToolResultErrorCode("invalid_tool_input")
+        @JvmField
+        val INVALID_TOOL_INPUT = BetaCodeExecutionToolResultErrorCode("invalid_tool_input")
         @JvmField val UNAVAILABLE = BetaCodeExecutionToolResultErrorCode("unavailable")
         @JvmField val TOO_MANY_REQUESTS = BetaCodeExecutionToolResultErrorCode("too_many_requests")
-        @JvmField val EXECUTION_TIME_EXCEEDED = BetaCodeExecutionToolResultErrorCode("execution_time_exceeded")
+        @JvmField
+        val EXECUTION_TIME_EXCEEDED =
+            BetaCodeExecutionToolResultErrorCode("execution_time_exceeded")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaCodeExecutionToolResultErrorCode(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaCodeExecutionToolResultErrorCode(value)
     }
 }
 
@@ -116,21 +131,21 @@ enum class BetaRequestCodeExecutionToolResultErrorTypeEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Code execution result with encrypted stdout for PFC + web_search results.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Code execution result with encrypted stdout for PFC + web_search results. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestEncryptedCodeExecutionResultBlock(
     val content: List<BetaRequestCodeExecutionOutputBlock>,
     @JsonProperty("encrypted_stdout") val encryptedStdout: String,
     @JsonProperty("return_code") val returnCode: Long,
     val stderr: String,
-    val type: BetaRequestEncryptedCodeExecutionResultBlockTypeEnum
+    val type: BetaRequestEncryptedCodeExecutionResultBlockTypeEnum,
 ) : SdkResource(), BetaRequestCodeExecutionToolResultBlockContent
 
 enum class BetaRequestEncryptedCodeExecutionResultBlockTypeEnum(@JsonValue val value: String) {
@@ -141,7 +156,8 @@ enum class BetaRequestEncryptedCodeExecutionResultBlockTypeEnum(@JsonValue val v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

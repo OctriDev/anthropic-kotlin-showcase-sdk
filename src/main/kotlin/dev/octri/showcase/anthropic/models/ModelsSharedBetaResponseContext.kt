@@ -13,25 +13,18 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.anthropic.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseClearThinking20251015Edit(
-    /**
-     * Number of input tokens cleared by this edit.
-     */
+    /** Number of input tokens cleared by this edit. */
     @JsonProperty("cleared_input_tokens") val clearedInputTokens: Long,
-    /**
-     * Number of thinking turns that were cleared.
-     */
+    /** Number of thinking turns that were cleared. */
     @JsonProperty("cleared_thinking_turns") val clearedThinkingTurns: Long,
-    /**
-     * The type of context management edit applied.
-     */
-    val type: BetaResponseClearThinking20251015EditTypeEnum
+    /** The type of context management edit applied. */
+    val type: BetaResponseClearThinking20251015EditTypeEnum,
 ) : SdkResource(), BetaResponseContextManagementAppliedEditsItem
 
-/**
- * The type of context management edit applied.
- */
+/** The type of context management edit applied. */
 enum class BetaResponseClearThinking20251015EditTypeEnum(@JsonValue val value: String) {
     CLEAR_THINKING_20251015("clear_thinking_20251015");
 
@@ -40,30 +33,24 @@ enum class BetaResponseClearThinking20251015EditTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaResponseClearToolUses20250919Edit(
-    /**
-     * Number of input tokens cleared by this edit.
-     */
+    /** Number of input tokens cleared by this edit. */
     @JsonProperty("cleared_input_tokens") val clearedInputTokens: Long,
-    /**
-     * Number of tool uses that were cleared.
-     */
+    /** Number of tool uses that were cleared. */
     @JsonProperty("cleared_tool_uses") val clearedToolUses: Long,
-    /**
-     * The type of context management edit applied.
-     */
-    val type: BetaResponseClearToolUses20250919EditTypeEnum
+    /** The type of context management edit applied. */
+    val type: BetaResponseClearToolUses20250919EditTypeEnum,
 ) : SdkResource(), BetaResponseContextManagementAppliedEditsItem
 
-/**
- * The type of context management edit applied.
- */
+/** The type of context management edit applied. */
 enum class BetaResponseClearToolUses20250919EditTypeEnum(@JsonValue val value: String) {
     CLEAR_TOOL_USES_20250919("clear_tool_uses_20250919");
 
@@ -72,37 +59,46 @@ enum class BetaResponseClearToolUses20250919EditTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class BetaResponseContextManagement(
-    /**
-     * List of context management edits that were applied.
-     */
-    @JsonProperty("applied_edits") val appliedEdits: List<BetaResponseContextManagementAppliedEditsItem>
+    /** List of context management edits that were applied. */
+    @JsonProperty("applied_edits")
+    val appliedEdits: List<BetaResponseContextManagementAppliedEditsItem>
 ) : SdkResource()
 
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaResponseContextManagementAppliedEditsItem.Unknown::class
+    defaultImpl = BetaResponseContextManagementAppliedEditsItem.Unknown::class,
 )
 @JsonSubTypes(
-    JsonSubTypes.Type(value = BetaResponseClearToolUses20250919Edit::class, name = "clear_tool_uses_20250919"),
-    JsonSubTypes.Type(value = BetaResponseClearThinking20251015Edit::class, name = "clear_thinking_20251015")
+    JsonSubTypes.Type(
+        value = BetaResponseClearToolUses20250919Edit::class,
+        name = "clear_tool_uses_20250919",
+    ),
+    JsonSubTypes.Type(
+        value = BetaResponseClearThinking20251015Edit::class,
+        name = "clear_thinking_20251015",
+    ),
 )
 sealed interface BetaResponseContextManagementAppliedEditsItem {
     /**
-     * A [BetaResponseContextManagementAppliedEditsItem] whose `type` names no branch this SDK knows, kept as received.
+     * A [BetaResponseContextManagementAppliedEditsItem] whose `type` names no branch this SDK
+     * knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaResponseContextManagementAppliedEditsItem {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaResponseContextManagementAppliedEditsItem {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

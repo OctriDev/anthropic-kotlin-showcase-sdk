@@ -18,77 +18,73 @@ import dev.octri.showcase.anthropic.sdkNulls
 import kotlin.reflect.KProperty1
 
 data class BetaManagedAgentsCreateCredentialRequestBody(
-    /**
-     * Authentication configuration for the credential.
-     */
+    /** Authentication configuration for the credential. */
     val auth: BetaManagedAgentsCredentialCreateAuth,
-    /**
-     * Human-readable name for the credential. Up to 255 characters.
-     */
+    /** Human-readable name for the credential. Up to 255 characters. */
     @JsonProperty("display_name") val displayName: String? = null,
     /**
-     * Arbitrary key-value metadata to attach to the credential. Maximum 16 pairs, keys up to 64 chars, values up to 512
-     * chars.
+     * Arbitrary key-value metadata to attach to the credential. Maximum 16 pairs, keys up to 64
+     * chars, values up to 512 chars.
      */
     val metadata: Map<String, String>? = null,
     /**
-     * The fields to send as null, such as `BetaManagedAgentsCreateCredentialRequestBody::displayName`. Any other null
-     * is left out.
+     * The fields to send as null, such as
+     * `BetaManagedAgentsCreateCredentialRequestBody::displayName`. Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaManagedAgentsCreateCredentialRequestBody, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaManagedAgentsCreateCredentialRequestBody, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Authentication details for creating a credential.
- */
+/** Authentication details for creating a credential. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaManagedAgentsCredentialCreateAuth.Unknown::class
+    defaultImpl = BetaManagedAgentsCredentialCreateAuth.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaManagedAgentsMcpOauthCreateParams::class, name = "mcp_oauth"),
-    JsonSubTypes.Type(value = BetaManagedAgentsStaticBearerCreateParams::class, name = "static_bearer"),
-    JsonSubTypes.Type(value = BetaManagedAgentsEnvironmentVariableCreateParams::class, name = "environment_variable")
+    JsonSubTypes.Type(
+        value = BetaManagedAgentsStaticBearerCreateParams::class,
+        name = "static_bearer",
+    ),
+    JsonSubTypes.Type(
+        value = BetaManagedAgentsEnvironmentVariableCreateParams::class,
+        name = "environment_variable",
+    ),
 )
 sealed interface BetaManagedAgentsCredentialCreateAuth {
-    /** A [BetaManagedAgentsCredentialCreateAuth] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaManagedAgentsCredentialCreateAuth {
+    /**
+     * A [BetaManagedAgentsCredentialCreateAuth] whose `type` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaManagedAgentsCredentialCreateAuth {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Parameters for creating an environment variable credential.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Parameters for creating an environment variable credential. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsEnvironmentVariableCreateParams(
     val type: BetaManagedAgentsEnvironmentVariableCreateParamsTypeEnum,
-    /**
-     * Name of the environment variable. Immutable after create.
-     */
+    /** Name of the environment variable. Immutable after create. */
     @JsonProperty("secret_name") val secretName: String,
-    /**
-     * Secret value. Write-only; never returned in responses.
-     */
+    /** Secret value. Write-only; never returned in responses. */
     @JsonProperty("secret_value") val secretValue: String,
-    /**
-     * Outbound hosts the secret value is substituted on.
-     */
+    /** Outbound hosts the secret value is substituted on. */
     val networking: BetaManagedAgentsCredentialNetworkingParams,
-    /**
-     * Where in the outbound request the secret value may be substituted.
-     */
-    @JsonProperty("injection_location") val injectionLocation: BetaManagedAgentsInjectionLocationParams? = null
+    /** Where in the outbound request the secret value may be substituted. */
+    @JsonProperty("injection_location")
+    val injectionLocation: BetaManagedAgentsInjectionLocationParams? = null,
 ) : SdkResource(), BetaManagedAgentsCredentialCreateAuth
 
 enum class BetaManagedAgentsEnvironmentVariableCreateParamsTypeEnum(@JsonValue val value: String) {
@@ -99,67 +95,48 @@ enum class BetaManagedAgentsEnvironmentVariableCreateParamsTypeEnum(@JsonValue v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Where in the outbound request the secret value may be substituted.
- */
+/** Where in the outbound request the secret value may be substituted. */
 data class BetaManagedAgentsInjectionLocationParams(
-    /**
-     * Substitute when the placeholder appears in a request header value.
-     */
+    /** Substitute when the placeholder appears in a request header value. */
     val header: Boolean? = null,
-    /**
-     * Substitute when the placeholder appears in the request body.
-     */
-    val body: Boolean? = null
+    /** Substitute when the placeholder appears in the request body. */
+    val body: Boolean? = null,
 ) : SdkResource()
 
-/**
- * Response containing a paginated list of credentials.
- */
+/** Response containing a paginated list of credentials. */
 data class BetaManagedAgentsListCredentialsResponse(
-    /**
-     * List of credentials.
-     */
+    /** List of credentials. */
     val data: List<BetaManagedAgentsCredential>? = null,
-    /**
-     * Pagination token for the next page, or null if no more results.
-     */
-    @JsonProperty("next_page") val nextPage: String? = null
+    /** Pagination token for the next page, or null if no more results. */
+    @JsonProperty("next_page") val nextPage: String? = null,
 ) : SdkResource()
 
-/**
- * Parameters for creating an MCP OAuth credential.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Parameters for creating an MCP OAuth credential. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsMcpOauthCreateParams(
     val type: BetaManagedAgentsMcpOauthCreateParamsTypeEnum,
-    /**
-     * URL of the MCP server this credential authenticates against.
-     */
+    /** URL of the MCP server this credential authenticates against. */
     @JsonProperty("mcp_server_url") val mcpServerUrl: String,
-    /**
-     * OAuth access token.
-     */
+    /** OAuth access token. */
     @JsonProperty("access_token") val accessToken: String,
     @JsonProperty("expires_at") val expiresAt: BetaTimestamp? = null,
-    /**
-     * Refresh token configuration, if the credential supports token refresh.
-     */
+    /** Refresh token configuration, if the credential supports token refresh. */
     val refresh: BetaManagedAgentsMcpOauthRefreshParams? = null,
     /**
-     * The fields to send as null, such as `BetaManagedAgentsMcpOauthCreateParams::expiresAt`. Any other null is left
-     * out.
+     * The fields to send as null, such as `BetaManagedAgentsMcpOauthCreateParams::expiresAt`. Any
+     * other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaManagedAgentsMcpOauthCreateParams, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaManagedAgentsMcpOauthCreateParams, Any?>> = emptySet(),
 ) : SdkResource(), BetaManagedAgentsCredentialCreateAuth {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaManagedAgentsMcpOauthCreateParamsTypeEnum(@JsonValue val value: String) {
@@ -170,85 +147,79 @@ enum class BetaManagedAgentsMcpOauthCreateParamsTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * OAuth refresh token parameters for creating a credential with refresh support.
- */
+/** OAuth refresh token parameters for creating a credential with refresh support. */
 data class BetaManagedAgentsMcpOauthRefreshParams(
-    /**
-     * OAuth refresh token.
-     */
+    /** OAuth refresh token. */
     @JsonProperty("refresh_token") val refreshToken: String,
-    /**
-     * Token endpoint URL used to refresh the access token.
-     */
+    /** Token endpoint URL used to refresh the access token. */
     @JsonProperty("token_endpoint") val tokenEndpoint: String,
-    /**
-     * OAuth client ID.
-     */
+    /** OAuth client ID. */
     @JsonProperty("client_id") val clientId: String,
-    @JsonProperty("token_endpoint_auth") val tokenEndpointAuth: BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth,
-    /**
-     * OAuth scope for the refresh request.
-     */
+    @JsonProperty("token_endpoint_auth")
+    val tokenEndpointAuth: BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth,
+    /** OAuth scope for the refresh request. */
     val scope: String? = null,
-    /**
-     * OAuth resource indicator.
-     */
+    /** OAuth resource indicator. */
     val resource: String? = null,
     /**
-     * The fields to send as null, such as `BetaManagedAgentsMcpOauthRefreshParams::scope`. Any other null is left out.
+     * The fields to send as null, such as `BetaManagedAgentsMcpOauthRefreshParams::scope`. Any
+     * other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaManagedAgentsMcpOauthRefreshParams, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaManagedAgentsMcpOauthRefreshParams, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth.Unknown::class
+    defaultImpl = BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaManagedAgentsTokenEndpointAuthNoneParam::class, name = "none"),
-    JsonSubTypes.Type(value = BetaManagedAgentsTokenEndpointAuthBasicParam::class, name = "client_secret_basic"),
-    JsonSubTypes.Type(value = BetaManagedAgentsTokenEndpointAuthPostParam::class, name = "client_secret_post")
+    JsonSubTypes.Type(
+        value = BetaManagedAgentsTokenEndpointAuthBasicParam::class,
+        name = "client_secret_basic",
+    ),
+    JsonSubTypes.Type(
+        value = BetaManagedAgentsTokenEndpointAuthPostParam::class,
+        name = "client_secret_post",
+    ),
 )
 sealed interface BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth {
     /**
-     * A [BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth] whose `type` names no branch this SDK knows, kept as
-     * received.
+     * A [BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth] whose `type` names no branch this
+     * SDK knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) :
+        BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Parameters for creating a static bearer token credential.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Parameters for creating a static bearer token credential. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsStaticBearerCreateParams(
     val type: BetaManagedAgentsStaticBearerCreateParamsTypeEnum,
-    /**
-     * Static bearer token value.
-     */
+    /** Static bearer token value. */
     val token: String,
-    /**
-     * URL of the MCP server this credential authenticates against.
-     */
-    @JsonProperty("mcp_server_url") val mcpServerUrl: String
+    /** URL of the MCP server this credential authenticates against. */
+    @JsonProperty("mcp_server_url") val mcpServerUrl: String,
 ) : SdkResource(), BetaManagedAgentsCredentialCreateAuth
 
 enum class BetaManagedAgentsStaticBearerCreateParamsTypeEnum(@JsonValue val value: String) {
@@ -259,21 +230,19 @@ enum class BetaManagedAgentsStaticBearerCreateParamsTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Token endpoint uses HTTP Basic authentication with client credentials.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Token endpoint uses HTTP Basic authentication with client credentials. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsTokenEndpointAuthBasicParam(
     val type: BetaManagedAgentsTokenEndpointAuthBasicParamTypeEnum,
-    /**
-     * OAuth client secret.
-     */
-    @JsonProperty("client_secret") val clientSecret: String
+    /** OAuth client secret. */
+    @JsonProperty("client_secret") val clientSecret: String,
 ) : SdkResource(), BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth
 
 enum class BetaManagedAgentsTokenEndpointAuthBasicParamTypeEnum(@JsonValue val value: String) {
@@ -284,15 +253,15 @@ enum class BetaManagedAgentsTokenEndpointAuthBasicParamTypeEnum(@JsonValue val v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Token endpoint requires no client authentication.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Token endpoint requires no client authentication. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsTokenEndpointAuthNoneParam(
     val type: BetaManagedAgentsTokenEndpointAuthNoneParamTypeEnum
 ) : SdkResource(), BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth
@@ -305,21 +274,19 @@ enum class BetaManagedAgentsTokenEndpointAuthNoneParamTypeEnum(@JsonValue val va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Token endpoint uses POST body authentication with client credentials.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Token endpoint uses POST body authentication with client credentials. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsTokenEndpointAuthPostParam(
     val type: BetaManagedAgentsTokenEndpointAuthPostParamTypeEnum,
-    /**
-     * OAuth client secret.
-     */
-    @JsonProperty("client_secret") val clientSecret: String
+    /** OAuth client secret. */
+    @JsonProperty("client_secret") val clientSecret: String,
 ) : SdkResource(), BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth
 
 enum class BetaManagedAgentsTokenEndpointAuthPostParamTypeEnum(@JsonValue val value: String) {
@@ -330,7 +297,8 @@ enum class BetaManagedAgentsTokenEndpointAuthPostParamTypeEnum(@JsonValue val va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

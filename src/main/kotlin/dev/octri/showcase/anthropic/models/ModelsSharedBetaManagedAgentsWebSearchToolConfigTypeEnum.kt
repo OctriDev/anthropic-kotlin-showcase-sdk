@@ -23,8 +23,9 @@ enum class BetaManagedAgentsWebSearchToolConfigTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -36,19 +37,17 @@ enum class BetaManagedAgentsWebSearchToolConfigNameEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Configuration override for the web_search tool.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Configuration override for the web_search tool. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsWebSearchToolConfigParams(
-    /**
-     * Must be "web_search".
-     */
+    /** Must be "web_search". */
     val name: BetaManagedAgentsWebSearchToolConfigParamsNameEnum,
     val type: BetaManagedAgentsWebSearchToolConfigParamsTypeEnum? = null,
     /**
@@ -56,39 +55,38 @@ data class BetaManagedAgentsWebSearchToolConfigParams(
      */
     val enabled: Boolean? = null,
     /**
-     * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
+     * Permission policy for this tool. Controls whether tool calls are auto-approved or require
+     * confirmation.
      */
-    @JsonProperty("permission_policy") val permissionPolicy: BetaManagedAgentsPermissionPolicy? = null,
+    @JsonProperty("permission_policy")
+    val permissionPolicy: BetaManagedAgentsPermissionPolicy? = null,
     /**
-     * Only return search results whose host is one of these domains or a subdomain of one. Each entry is a plain
-     * hostname like "docs.example.com" (no scheme or port; an optional path suffix is accepted). At most 64 entries; an
-     * empty list is rejected (omit the field instead). Cannot be combined with blocked_domains.
+     * Only return search results whose host is one of these domains or a subdomain of one. Each
+     * entry is a plain hostname like "docs.example.com" (no scheme or port; an optional path suffix
+     * is accepted). At most 64 entries; an empty list is rejected (omit the field instead). Cannot
+     * be combined with blocked_domains.
      */
     @JsonProperty("allowed_domains") val allowedDomains: List<String>? = null,
     /**
-     * Never return search results whose host is one of these domains or a subdomain of one. Each entry is a plain
-     * hostname like "ads.example.com" (no scheme or port; an optional path suffix is accepted). At most 64 entries; an
-     * empty list is rejected (omit the field instead). Cannot be combined with allowed_domains.
+     * Never return search results whose host is one of these domains or a subdomain of one. Each
+     * entry is a plain hostname like "ads.example.com" (no scheme or port; an optional path suffix
+     * is accepted). At most 64 entries; an empty list is rejected (omit the field instead). Cannot
+     * be combined with allowed_domains.
      */
     @JsonProperty("blocked_domains") val blockedDomains: List<String>? = null,
-    /**
-     * Approximate user location for search result localization.
-     */
+    /** Approximate user location for search result localization. */
     @JsonProperty("user_location") val userLocation: BetaManagedAgentsUserLocation? = null,
     /**
-     * The fields to send as null, such as `BetaManagedAgentsWebSearchToolConfigParams::enabled`. Any other null is left
-     * out.
+     * The fields to send as null, such as `BetaManagedAgentsWebSearchToolConfigParams::enabled`.
+     * Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaManagedAgentsWebSearchToolConfigParams, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaManagedAgentsWebSearchToolConfigParams, Any?>> = emptySet(),
 ) : SdkResource(), BetaManagedAgentsAgentToolConfigUnionParams {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Must be "web_search".
- */
+/** Must be "web_search". */
 enum class BetaManagedAgentsWebSearchToolConfigParamsNameEnum(@JsonValue val value: String) {
     WEB_SEARCH("web_search");
 
@@ -97,8 +95,9 @@ enum class BetaManagedAgentsWebSearchToolConfigParamsNameEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -110,20 +109,22 @@ enum class BetaManagedAgentsWebSearchToolConfigParamsTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The deployment's workspace was archived.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The deployment's workspace was archived. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonError(
     val type: BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonErrorTypeEnum
 ) : SdkResource(), BetaManagedAgentsDeploymentPausedReasonError
 
-enum class BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonErrorTypeEnum(@JsonValue val value: String) {
+enum class BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonErrorTypeEnum(
+    @JsonValue val value: String
+) {
     WORKSPACE_ARCHIVED_ERROR("workspace_archived_error");
 
     override fun toString() = value
@@ -131,21 +132,19 @@ enum class BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonErrorTypeEnum
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The deployment's workspace was archived.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** The deployment's workspace was archived. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsWorkspaceArchivedRunError(
     val type: BetaManagedAgentsWorkspaceArchivedRunErrorTypeEnum,
-    /**
-     * Human-readable error description.
-     */
-    val message: String
+    /** Human-readable error description. */
+    val message: String,
 ) : SdkResource(), BetaManagedAgentsRunError
 
 enum class BetaManagedAgentsWorkspaceArchivedRunErrorTypeEnum(@JsonValue val value: String) {
@@ -156,23 +155,21 @@ enum class BetaManagedAgentsWorkspaceArchivedRunErrorTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Configuration for the write tool.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Configuration for the write tool. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsWriteToolConfig(
     val type: BetaManagedAgentsWriteToolConfigTypeEnum,
     val name: BetaManagedAgentsWriteToolConfigNameEnum,
     val enabled: Boolean,
-    /**
-     * Permission policy for tool execution.
-     */
-    @JsonProperty("permission_policy") val permissionPolicy: BetaManagedAgentsPermissionPolicy
+    /** Permission policy for tool execution. */
+    @JsonProperty("permission_policy") val permissionPolicy: BetaManagedAgentsPermissionPolicy,
 ) : SdkResource(), BetaManagedAgentsAgentToolConfigUnion
 
 enum class BetaManagedAgentsWriteToolConfigTypeEnum(@JsonValue val value: String) {
@@ -183,8 +180,9 @@ enum class BetaManagedAgentsWriteToolConfigTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -196,19 +194,17 @@ enum class BetaManagedAgentsWriteToolConfigNameEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Configuration override for the write tool.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Configuration override for the write tool. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsWriteToolConfigParams(
-    /**
-     * Must be "write".
-     */
+    /** Must be "write". */
     val name: BetaManagedAgentsWriteToolConfigParamsNameEnum,
     val type: BetaManagedAgentsWriteToolConfigParamsTypeEnum? = null,
     /**
@@ -216,23 +212,22 @@ data class BetaManagedAgentsWriteToolConfigParams(
      */
     val enabled: Boolean? = null,
     /**
-     * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
+     * Permission policy for this tool. Controls whether tool calls are auto-approved or require
+     * confirmation.
      */
-    @JsonProperty("permission_policy") val permissionPolicy: BetaManagedAgentsPermissionPolicy? = null,
+    @JsonProperty("permission_policy")
+    val permissionPolicy: BetaManagedAgentsPermissionPolicy? = null,
     /**
-     * The fields to send as null, such as `BetaManagedAgentsWriteToolConfigParams::enabled`. Any other null is left
-     * out.
+     * The fields to send as null, such as `BetaManagedAgentsWriteToolConfigParams::enabled`. Any
+     * other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaManagedAgentsWriteToolConfigParams, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaManagedAgentsWriteToolConfigParams, Any?>> = emptySet(),
 ) : SdkResource(), BetaManagedAgentsAgentToolConfigUnionParams {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Must be "write".
- */
+/** Must be "write". */
 enum class BetaManagedAgentsWriteToolConfigParamsNameEnum(@JsonValue val value: String) {
     WRITE("write");
 
@@ -241,8 +236,9 @@ enum class BetaManagedAgentsWriteToolConfigParamsNameEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -254,7 +250,8 @@ enum class BetaManagedAgentsWriteToolConfigParamsTypeEnum(@JsonValue val value: 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

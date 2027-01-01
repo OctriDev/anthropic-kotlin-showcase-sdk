@@ -7,12 +7,8 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.anthropic.SdkResource
 
 data class ServerToolUsage(
-    /**
-     * The number of web fetch tool requests.
-     */
+    /** The number of web fetch tool requests. */
     @JsonProperty("web_fetch_requests") val webFetchRequests: Long,
-    /**
-     * The number of web search tool requests.
-     */
-    @JsonProperty("web_search_requests") val webSearchRequests: Long
+    /** The number of web search tool requests. */
+    @JsonProperty("web_search_requests") val webSearchRequests: Long,
 ) : SdkResource()

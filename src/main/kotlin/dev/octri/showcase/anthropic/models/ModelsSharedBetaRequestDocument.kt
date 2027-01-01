@@ -13,11 +13,12 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.anthropic.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaBase64PDFSource(
     val data: ByteArray,
     @JsonProperty("media_type") val mediaType: BetaBase64PDFSourceMediaTypeEnum,
-    val type: BetaBase64PDFSourceTypeEnum
+    val type: BetaBase64PDFSourceTypeEnum,
 ) : SdkResource(), BetaResponseDocumentBlockSource, BetaRequestDocumentBlockSource
 
 enum class BetaBase64PDFSourceMediaTypeEnum(@JsonValue val value: String) {
@@ -28,8 +29,9 @@ enum class BetaBase64PDFSourceMediaTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -41,15 +43,17 @@ enum class BetaBase64PDFSourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaContentBlockSource(
     val content: BetaContentBlockSourceContent,
-    val type: BetaContentBlockSourceTypeEnum
+    val type: BetaContentBlockSourceTypeEnum,
 ) : SdkResource(), BetaRequestDocumentBlockSource
 
 enum class BetaContentBlockSourceTypeEnum(@JsonValue val value: String) {
@@ -60,15 +64,17 @@ enum class BetaContentBlockSourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaFileDocumentSource(
     @JsonProperty("file_id") val fileId: String,
-    val type: BetaFileDocumentSourceTypeEnum
+    val type: BetaFileDocumentSourceTypeEnum,
 ) : SdkResource(), BetaRequestDocumentBlockSource
 
 enum class BetaFileDocumentSourceTypeEnum(@JsonValue val value: String) {
@@ -79,16 +85,18 @@ enum class BetaFileDocumentSourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaPlainTextSource(
     val data: String,
     @JsonProperty("media_type") val mediaType: BetaPlainTextSourceMediaTypeEnum,
-    val type: BetaPlainTextSourceTypeEnum
+    val type: BetaPlainTextSourceTypeEnum,
 ) : SdkResource(), BetaResponseDocumentBlockSource, BetaRequestDocumentBlockSource
 
 enum class BetaPlainTextSourceMediaTypeEnum(@JsonValue val value: String) {
@@ -99,8 +107,9 @@ enum class BetaPlainTextSourceMediaTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -112,8 +121,9 @@ enum class BetaPlainTextSourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -121,30 +131,36 @@ enum class BetaPlainTextSourceTypeEnum(@JsonValue val value: String) {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaRequestDocumentBlockSource.Unknown::class
+    defaultImpl = BetaRequestDocumentBlockSource.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaBase64PDFSource::class, name = "base64"),
     JsonSubTypes.Type(value = BetaPlainTextSource::class, name = "text"),
     JsonSubTypes.Type(value = BetaContentBlockSource::class, name = "content"),
     JsonSubTypes.Type(value = BetaURLPDFSource::class, name = "url"),
-    JsonSubTypes.Type(value = BetaFileDocumentSource::class, name = "file")
+    JsonSubTypes.Type(value = BetaFileDocumentSource::class, name = "file"),
 )
 sealed interface BetaRequestDocumentBlockSource {
-    /** A [BetaRequestDocumentBlockSource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaRequestDocumentBlockSource {
+    /**
+     * A [BetaRequestDocumentBlockSource] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaRequestDocumentBlockSource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaURLPDFSource(
     val type: BetaURLPDFSourceTypeEnum,
-    val url: String
+    val url: String,
 ) : SdkResource(), BetaRequestDocumentBlockSource
 
 enum class BetaURLPDFSourceTypeEnum(@JsonValue val value: String) {
@@ -155,7 +171,8 @@ enum class BetaURLPDFSourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

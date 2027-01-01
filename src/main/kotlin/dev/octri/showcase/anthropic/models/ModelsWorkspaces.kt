@@ -14,30 +14,31 @@ import kotlin.reflect.KProperty1
 
 data class BetaDataResidencyUpdateParams(
     /**
-     * Permitted inference geo values. Use 'unrestricted' to allow all geos, or a list of specific geos.
+     * Permitted inference geo values. Use 'unrestricted' to allow all geos, or a list of specific
+     * geos.
      */
-    @JsonProperty("allowed_inference_geos") val allowedInferenceGeos: List<BetaAllowedInferenceGeo>? = null,
+    @JsonProperty("allowed_inference_geos")
+    val allowedInferenceGeos: List<BetaAllowedInferenceGeo>? = null,
     /**
-     * Default inference geo applied when requests omit the parameter. Must be a member of `allowed_inference_geos`
-     * unless `allowed_inference_geos` is `"unrestricted"`.
+     * Default inference geo applied when requests omit the parameter. Must be a member of
+     * `allowed_inference_geos` unless `allowed_inference_geos` is `"unrestricted"`.
      */
     @JsonProperty("default_inference_geo") val defaultInferenceGeo: BetaInferenceGeo? = null,
     /**
-     * The fields to send as null, such as `BetaDataResidencyUpdateParams::allowedInferenceGeos`. Any other null is left
-     * out.
+     * The fields to send as null, such as `BetaDataResidencyUpdateParams::allowedInferenceGeos`.
+     * Any other null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaDataResidencyUpdateParams, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaDataResidencyUpdateParams, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-class BetaAllowedInferenceGeo private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaAllowedInferenceGeo && value == other.value
+class BetaAllowedInferenceGeo private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaAllowedInferenceGeo && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -46,20 +47,17 @@ class BetaAllowedInferenceGeo private constructor(
         @JvmField val US = BetaAllowedInferenceGeo("us")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaAllowedInferenceGeo(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaAllowedInferenceGeo(value)
     }
 }
 
 data class BetaRemoveFederationRuleWorkspaceResponse(
-    /**
-     * Tagged ID of the federation rule.
-     */
+    /** Tagged ID of the federation rule. */
     @JsonProperty("federation_rule_id") val federationRuleId: String,
     val type: BetaRemoveFederationRuleWorkspaceResponseTypeEnum,
-    /**
-     * Tagged ID of the workspace named in the delete request. Removal is idempotent.
-     */
-    @JsonProperty("workspace_id") val workspaceId: String
+    /** Tagged ID of the workspace named in the delete request. Removal is idempotent. */
+    @JsonProperty("workspace_id") val workspaceId: String,
 ) : SdkResource()
 
 enum class BetaRemoveFederationRuleWorkspaceResponseTypeEnum(@JsonValue val value: String) {
@@ -70,43 +68,36 @@ enum class BetaRemoveFederationRuleWorkspaceResponseTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Partial update — omitted fields are unchanged.
- */
+/** Partial update — omitted fields are unchanged. */
 data class BetaWorkspaceUpdateParams(
-    /**
-     * Data residency configuration for the workspace.
-     */
+    /** Data residency configuration for the workspace. */
     @JsonProperty("data_residency") val dataResidency: BetaDataResidencyUpdateParams? = null,
-    /**
-     * Hex color code representing the Workspace in the Anthropic Console.
-     */
+    /** Hex color code representing the Workspace in the Anthropic Console. */
     @JsonProperty("display_color") val displayColor: String? = null,
     /**
-     * ID of the customer-managed encryption key (CMEK) configuration to use for this Workspace. Setting this field
-     * requires CMEK to be enabled for your organization. When set, data stored for this Workspace is encrypted with the
-     * referenced key. Create key configurations with the External Keys API. On Claude Platform on AWS the value is the
-     * AWS KMS key ARN, and the key must be a single-Region key in the same AWS account and Region as the Workspace. On
-     * that platform the key is…
+     * ID of the customer-managed encryption key (CMEK) configuration to use for this Workspace.
+     * Setting this field requires CMEK to be enabled for your organization. When set, data stored
+     * for this Workspace is encrypted with the referenced key. Create key configurations with the
+     * External Keys API. On Claude Platform on AWS the value is the AWS KMS key ARN, and the key
+     * must be a single-Region key in the same AWS account and Region as the Workspace. On that
+     * platform the key is…
      */
     @JsonProperty("external_key_id") val externalKeyId: String? = null,
-    /**
-     * Name of the Workspace.
-     */
+    /** Name of the Workspace. */
     val name: String? = null,
-    /**
-     * User-defined tags as string key-value pairs. Keys may not begin with `anthropic`.
-     */
+    /** User-defined tags as string key-value pairs. Keys may not begin with `anthropic`. */
     val tags: Map<String, String?>? = null,
-    /** The fields to send as null, such as `BetaWorkspaceUpdateParams::dataResidency`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaWorkspaceUpdateParams, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaWorkspaceUpdateParams::dataResidency`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaWorkspaceUpdateParams, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }

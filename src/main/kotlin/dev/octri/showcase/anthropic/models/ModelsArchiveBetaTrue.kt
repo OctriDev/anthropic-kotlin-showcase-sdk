@@ -13,77 +13,78 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Response from archiving a `memory_store`. Returns the store with `archived_at` set.
- */
+/** Response from archiving a `memory_store`. Returns the store with `archived_at` set. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaManagedAgentsArchiveMemoryStoreResponse.Unknown::class
+    defaultImpl = BetaManagedAgentsArchiveMemoryStoreResponse.Unknown::class,
 )
-@JsonSubTypes(
-    JsonSubTypes.Type(value = BetaManagedAgentsMemoryStore::class, name = "memory_store")
-)
+@JsonSubTypes(JsonSubTypes.Type(value = BetaManagedAgentsMemoryStore::class, name = "memory_store"))
 sealed interface BetaManagedAgentsArchiveMemoryStoreResponse {
     /**
-     * A [BetaManagedAgentsArchiveMemoryStoreResponse] whose `type` names no branch this SDK knows, kept as received.
+     * A [BetaManagedAgentsArchiveMemoryStoreResponse] whose `type` names no branch this SDK knows,
+     * kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaManagedAgentsArchiveMemoryStoreResponse {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaManagedAgentsArchiveMemoryStoreResponse {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 /**
- * A `memory_store`: a named container for agent memories, scoped to a workspace. Attach a store to a session via
- * `resources[]` to mount it as a directory the agent can read and write.
+ * A `memory_store`: a named container for agent memories, scoped to a workspace. Attach a store to
+ * a session via `resources[]` to mount it as a directory the agent can read and write.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsMemoryStore(
     val type: BetaManagedAgentsMemoryStoreTypeEnum,
     /**
-     * Unique identifier for the memory store (a `memstore_...` tagged ID). Use this when attaching the store to a
-     * session, or in the `{memory_store_id}` path parameter of subsequent calls.
+     * Unique identifier for the memory store (a `memstore_...` tagged ID). Use this when attaching
+     * the store to a session, or in the `{memory_store_id}` path parameter of subsequent calls.
      */
     val id: String,
     /**
-     * Human-readable name for the store. 1–255 characters. The store's mount-path slug under `/mnt/memory/` is derived
-     * from this name.
+     * Human-readable name for the store. 1–255 characters. The store's mount-path slug under
+     * `/mnt/memory/` is derived from this name.
      */
     val name: String,
-    /**
-     * Timestamp when the store was created.
-     */
+    /** Timestamp when the store was created. */
     @JsonProperty("created_at") val createdAt: BetaTimestamp,
     /**
-     * Timestamp when the store's `name`, `description`, or `metadata` was last modified. Memory writes inside the store
-     * do not advance this.
+     * Timestamp when the store's `name`, `description`, or `metadata` was last modified. Memory
+     * writes inside the store do not advance this.
      */
     @JsonProperty("updated_at") val updatedAt: BetaTimestamp,
     /**
-     * Free-text description of what the store contains, up to 1024 characters. Included in the agent's system prompt
-     * when the store is attached, so word it to be useful to the agent. Empty string when unset.
+     * Free-text description of what the store contains, up to 1024 characters. Included in the
+     * agent's system prompt when the store is attached, so word it to be useful to the agent. Empty
+     * string when unset.
      */
     val description: String? = null,
     /**
-     * Arbitrary key-value tags for your own bookkeeping (such as the end user a store belongs to). Up to 16 pairs; keys
-     * 1–64 characters; values up to 512 characters. Returned on retrieve/list but not filterable.
+     * Arbitrary key-value tags for your own bookkeeping (such as the end user a store belongs to).
+     * Up to 16 pairs; keys 1–64 characters; values up to 512 characters. Returned on retrieve/list
+     * but not filterable.
      */
     val metadata: Map<String, String>? = null,
     /**
-     * Timestamp when the store was archived, or `null` if active. Set once and never cleared; archiving is one-way.
-     * Archived stores are read-only and cannot be attached to new sessions.
+     * Timestamp when the store was archived, or `null` if active. Set once and never cleared;
+     * archiving is one-way. Archived stores are read-only and cannot be attached to new sessions.
      */
-    @JsonProperty("archived_at") val archivedAt: BetaTimestamp? = null
-) : SdkResource(),
-BetaManagedAgentsArchiveMemoryStoreResponse,
-BetaManagedAgentsCreateMemoryStoreResponse,
-BetaManagedAgentsGetMemoryStoreResponse,
-BetaManagedAgentsUpdateMemoryStoreResponse
+    @JsonProperty("archived_at") val archivedAt: BetaTimestamp? = null,
+) :
+    SdkResource(),
+    BetaManagedAgentsArchiveMemoryStoreResponse,
+    BetaManagedAgentsCreateMemoryStoreResponse,
+    BetaManagedAgentsGetMemoryStoreResponse,
+    BetaManagedAgentsUpdateMemoryStoreResponse
 
 enum class BetaManagedAgentsMemoryStoreTypeEnum(@JsonValue val value: String) {
     MEMORY_STORE("memory_store");
@@ -93,7 +94,8 @@ enum class BetaManagedAgentsMemoryStoreTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

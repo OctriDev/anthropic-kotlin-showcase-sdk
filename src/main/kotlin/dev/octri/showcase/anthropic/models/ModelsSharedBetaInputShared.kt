@@ -27,7 +27,7 @@ import kotlin.reflect.KProperty1
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaInputContentBlock.Unknown::class
+    defaultImpl = BetaInputContentBlock.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaRequestTextBlock::class, name = "text"),
@@ -39,35 +39,52 @@ import kotlin.reflect.KProperty1
     JsonSubTypes.Type(value = BetaRequestToolUseBlock::class, name = "tool_use"),
     JsonSubTypes.Type(value = BetaRequestToolResultBlock::class, name = "tool_result"),
     JsonSubTypes.Type(value = BetaRequestServerToolUseBlock::class, name = "server_tool_use"),
-    JsonSubTypes.Type(value = BetaRequestWebSearchToolResultBlock::class, name = "web_search_tool_result"),
-    JsonSubTypes.Type(value = BetaRequestWebFetchToolResultBlock::class, name = "web_fetch_tool_result"),
-    JsonSubTypes.Type(value = BetaRequestAdvisorToolResultBlock::class, name = "advisor_tool_result"),
-    JsonSubTypes.Type(value = BetaRequestCodeExecutionToolResultBlock::class, name = "code_execution_tool_result"),
+    JsonSubTypes.Type(
+        value = BetaRequestWebSearchToolResultBlock::class,
+        name = "web_search_tool_result",
+    ),
+    JsonSubTypes.Type(
+        value = BetaRequestWebFetchToolResultBlock::class,
+        name = "web_fetch_tool_result",
+    ),
+    JsonSubTypes.Type(
+        value = BetaRequestAdvisorToolResultBlock::class,
+        name = "advisor_tool_result",
+    ),
+    JsonSubTypes.Type(
+        value = BetaRequestCodeExecutionToolResultBlock::class,
+        name = "code_execution_tool_result",
+    ),
     JsonSubTypes.Type(
         value = BetaRequestBashCodeExecutionToolResultBlock::class,
-        name = "bash_code_execution_tool_result"
+        name = "bash_code_execution_tool_result",
     ),
     JsonSubTypes.Type(
         value = BetaRequestTextEditorCodeExecutionToolResultBlock::class,
-        name = "text_editor_code_execution_tool_result"
+        name = "text_editor_code_execution_tool_result",
     ),
-    JsonSubTypes.Type(value = BetaRequestToolSearchToolResultBlock::class, name = "tool_search_tool_result"),
+    JsonSubTypes.Type(
+        value = BetaRequestToolSearchToolResultBlock::class,
+        name = "tool_search_tool_result",
+    ),
     JsonSubTypes.Type(value = BetaRequestMCPToolUseBlock::class, name = "mcp_tool_use"),
     JsonSubTypes.Type(value = BetaRequestMCPToolResultBlock::class, name = "mcp_tool_result"),
     JsonSubTypes.Type(value = BetaRequestContainerUploadBlock::class, name = "container_upload"),
     JsonSubTypes.Type(value = BetaRequestCompactionBlock::class, name = "compaction"),
     JsonSubTypes.Type(value = BetaRequestToolAdditionBlock::class, name = "tool_addition"),
     JsonSubTypes.Type(value = BetaRequestToolRemovalBlock::class, name = "tool_removal"),
-    JsonSubTypes.Type(value = BetaRequestFallbackBlock::class, name = "fallback")
+    JsonSubTypes.Type(value = BetaRequestFallbackBlock::class, name = "fallback"),
 )
 sealed interface BetaInputContentBlock {
     /** A [BetaInputContentBlock] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaInputContentBlock {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaInputContentBlock {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
@@ -75,26 +92,28 @@ data class BetaInputMessage(
     val content: BetaInputMessageContent,
     val role: BetaInputMessageRoleEnum,
     /**
-     * How long this system message's text stays in front of the model. `"never"` (the default) renders it on every
-     * request that includes it. `"next_user_message"` renders it only for the user turn it follows: once a later `role:
-     * "user"` message exists in `messages` the message stays in the array (send it unchanged) but is no longer shown to
-     * the model. Only permitted on `role: "system"` messages.
+     * How long this system message's text stays in front of the model. `"never"` (the default)
+     * renders it on every request that includes it. `"next_user_message"` renders it only for the
+     * user turn it follows: once a later `role: "user"` message exists in `messages` the message
+     * stays in the array (send it unchanged) but is no longer shown to the model. Only permitted on
+     * `role: "system"` messages.
      */
     @JsonProperty("clear_at") val clearAt: BetaInputMessageClearAtPresetEnum? = null,
     @JsonProperty("output_config") val outputConfig: BetaSystemMessageOutputConfig? = null,
-    /** The fields to send as null, such as `BetaInputMessage::clearAt`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaInputMessage, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaInputMessage::clearAt`. Any other null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaInputMessage, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-class BetaInputMessageRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaInputMessageRoleEnum && value == other.value
+class BetaInputMessageRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaInputMessageRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -104,15 +123,17 @@ class BetaInputMessageRoleEnum private constructor(
         @JvmField val SYSTEM = BetaInputMessageRoleEnum("system")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaInputMessageRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaInputMessageRoleEnum(value)
     }
 }
 
-class BetaInputMessageClearAtPresetEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaInputMessageClearAtPresetEnum && value == other.value
+class BetaInputMessageClearAtPresetEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaInputMessageClearAtPresetEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -121,7 +142,8 @@ class BetaInputMessageClearAtPresetEnum private constructor(
         @JvmField val NEVER = BetaInputMessageClearAtPresetEnum("never")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaInputMessageClearAtPresetEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaInputMessageClearAtPresetEnum(value)
     }
 }
 
@@ -136,26 +158,37 @@ sealed interface BetaInputMessageContent {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<BetaInputContentBlock>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    BetaInputMessageContent::class.java,
-                    "no BetaInputMessageContent branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<BetaInputContentBlock>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        BetaInputMessageContent::class.java,
+                        "no BetaInputMessageContent branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : BetaInputMessageContent
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<BetaInputContentBlock>) : BetaInputMessageContent
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<BetaInputContentBlock>) :
+        BetaInputMessageContent
 
     companion object {
         fun of(value: String): BetaInputMessageContent = StringValue(value)
+
         fun of(value: List<BetaInputContentBlock>): BetaInputMessageContent = ListValue(value)
     }
 }
@@ -164,9 +197,11 @@ data class BetaInputSchema(
     val type: BetaInputSchemaTypeEnum,
     val properties: Map<String, Any>? = null,
     val required: List<String>? = null,
-    /** The fields to send as null, such as `BetaInputSchema::properties`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaInputSchema, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaInputSchema::properties`. Any other null is left
+     * out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaInputSchema, Any?>> = emptySet(),
 ) : SdkResource() {
     @field:JsonAnySetter
     @get:JsonIgnore
@@ -184,14 +219,15 @@ enum class BetaInputSchemaTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class BetaInputTokensClearAtLeast(
     val type: BetaInputTokensClearAtLeastTypeEnum,
-    val value: Long
+    val value: Long,
 ) : SdkResource()
 
 enum class BetaInputTokensClearAtLeastTypeEnum(@JsonValue val value: String) {
@@ -202,29 +238,28 @@ enum class BetaInputTokensClearAtLeastTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestAdvisorToolResultBlock(
     val content: BetaRequestAdvisorToolResultBlockContent,
     @JsonProperty("tool_use_id") val toolUseId: String,
     val type: BetaRequestAdvisorToolResultBlockTypeEnum,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
     /**
-     * The fields to send as null, such as `BetaRequestAdvisorToolResultBlock::cacheControl`. Any other null is left
-     * out.
+     * The fields to send as null, such as `BetaRequestAdvisorToolResultBlock::cacheControl`. Any
+     * other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaRequestAdvisorToolResultBlock, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaRequestAdvisorToolResultBlock, Any?>> = emptySet(),
 ) : SdkResource(), BetaInputContentBlock {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaRequestAdvisorToolResultBlockTypeEnum(@JsonValue val value: String) {
@@ -235,29 +270,28 @@ enum class BetaRequestAdvisorToolResultBlockTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestBashCodeExecutionToolResultBlock(
     val content: BetaRequestBashCodeExecutionToolResultBlockContent,
     @JsonProperty("tool_use_id") val toolUseId: String,
     val type: BetaRequestBashCodeExecutionToolResultBlockTypeEnum,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
     /**
-     * The fields to send as null, such as `BetaRequestBashCodeExecutionToolResultBlock::cacheControl`. Any other null
-     * is left out.
+     * The fields to send as null, such as
+     * `BetaRequestBashCodeExecutionToolResultBlock::cacheControl`. Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaRequestBashCodeExecutionToolResultBlock, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaRequestBashCodeExecutionToolResultBlock, Any?>> = emptySet(),
 ) : SdkResource(), BetaInputContentBlock {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaRequestBashCodeExecutionToolResultBlockTypeEnum(@JsonValue val value: String) {
@@ -268,29 +302,28 @@ enum class BetaRequestBashCodeExecutionToolResultBlockTypeEnum(@JsonValue val va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestCodeExecutionToolResultBlock(
     val content: BetaRequestCodeExecutionToolResultBlockContent,
     @JsonProperty("tool_use_id") val toolUseId: String,
     val type: BetaRequestCodeExecutionToolResultBlockTypeEnum,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
     /**
-     * The fields to send as null, such as `BetaRequestCodeExecutionToolResultBlock::cacheControl`. Any other null is
-     * left out.
+     * The fields to send as null, such as `BetaRequestCodeExecutionToolResultBlock::cacheControl`.
+     * Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaRequestCodeExecutionToolResultBlock, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaRequestCodeExecutionToolResultBlock, Any?>> = emptySet(),
 ) : SdkResource(), BetaInputContentBlock {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaRequestCodeExecutionToolResultBlockTypeEnum(@JsonValue val value: String) {
@@ -301,37 +334,35 @@ enum class BetaRequestCodeExecutionToolResultBlockTypeEnum(@JsonValue val value:
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * A compaction block containing summary of previous context. Users should round-trip these blocks from responses to
- * subsequent requests to maintain context across compaction boundaries. When content is None, the block represents a
- * failed compaction. The server treats these as no-ops. Empty string content is not allowed.
+ * A compaction block containing summary of previous context. Users should round-trip these blocks
+ * from responses to subsequent requests to maintain context across compaction boundaries. When
+ * content is None, the block represents a failed compaction. The server treats these as no-ops.
+ * Empty string content is not allowed.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestCompactionBlock(
     val type: BetaRequestCompactionBlockTypeEnum,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
-    /**
-     * Summary of previously compacted content, or null if compaction failed
-     */
+    /** Summary of previously compacted content, or null if compaction failed */
     val content: String? = null,
-    /**
-     * Opaque metadata from prior compaction, to be round-tripped verbatim
-     */
+    /** Opaque metadata from prior compaction, to be round-tripped verbatim */
     @JsonProperty("encrypted_content") val encryptedContent: String? = null,
-    /** The fields to send as null, such as `BetaRequestCompactionBlock::cacheControl`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaRequestCompactionBlock, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaRequestCompactionBlock::cacheControl`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaRequestCompactionBlock, Any?>> = emptySet(),
 ) : SdkResource(), BetaInputContentBlock {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaRequestCompactionBlockTypeEnum(@JsonValue val value: String) {
@@ -342,31 +373,30 @@ enum class BetaRequestCompactionBlockTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * A content block that represents a file to be uploaded to the container Files uploaded via this block will be
- * available in the container's input directory.
+ * A content block that represents a file to be uploaded to the container Files uploaded via this
+ * block will be available in the container's input directory.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestContainerUploadBlock(
     @JsonProperty("file_id") val fileId: String,
     val type: BetaRequestContainerUploadBlockTypeEnum,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
     /**
-     * The fields to send as null, such as `BetaRequestContainerUploadBlock::cacheControl`. Any other null is left out.
+     * The fields to send as null, such as `BetaRequestContainerUploadBlock::cacheControl`. Any
+     * other null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaRequestContainerUploadBlock, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaRequestContainerUploadBlock, Any?>> = emptySet(),
 ) : SdkResource(), BetaInputContentBlock {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaRequestContainerUploadBlockTypeEnum(@JsonValue val value: String) {
@@ -377,28 +407,29 @@ enum class BetaRequestContainerUploadBlockTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestDocumentBlock(
     val source: BetaRequestDocumentBlockSource,
     val type: BetaRequestDocumentBlockTypeEnum,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
     val citations: BetaRequestCitationsConfig? = null,
     val context: String? = null,
     val title: String? = null,
-    /** The fields to send as null, such as `BetaRequestDocumentBlock::cacheControl`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaRequestDocumentBlock, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaRequestDocumentBlock::cacheControl`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaRequestDocumentBlock, Any?>> = emptySet(),
 ) : SdkResource(), BetaInputContentBlock, BetaRequestToolResultBlockContentItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaRequestDocumentBlockTypeEnum(@JsonValue val value: String) {
@@ -409,40 +440,40 @@ enum class BetaRequestDocumentBlockTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * A `fallback` block echoed back from a prior response. Accepted in `messages[].content` and not rendered into the
- * prompt; not validated against the request's `fallbacks` chain or top-level `model`. Echo the assistant turn back
- * verbatim, including this block in its original position. The block marks the boundary between content produced before
- * and after a fallback hop, and the server relies on that boundary to validate the turn: when thinking runs flank the
- * boundary, omitting…
+ * A `fallback` block echoed back from a prior response. Accepted in `messages[].content` and not
+ * rendered into the prompt; not validated against the request's `fallbacks` chain or top-level
+ * `model`. Echo the assistant turn back verbatim, including this block in its original position.
+ * The block marks the boundary between content produced before and after a fallback hop, and the
+ * server relies on that boundary to validate the turn: when thinking runs flank the boundary,
+ * omitting…
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestFallbackBlock(
-    /**
-     * Identifies one hop of a fallback transition.
-     */
+    /** Identifies one hop of a fallback transition. */
     val from: BetaRequestFallbackHopInfo,
-    /**
-     * Identifies one hop of a fallback transition.
-     */
+    /** Identifies one hop of a fallback transition. */
     val to: BetaRequestFallbackHopInfo,
     val type: BetaRequestFallbackBlockTypeEnum,
     /**
-     * The response block's `trigger`, echoed verbatim. Accepted and ignored by the server; any object or `null` is
-     * allowed.
+     * The response block's `trigger`, echoed verbatim. Accepted and ignored by the server; any
+     * object or `null` is allowed.
      */
     val trigger: Any? = null,
-    /** The fields to send as null, such as `BetaRequestFallbackBlock::trigger`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaRequestFallbackBlock, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaRequestFallbackBlock::trigger`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaRequestFallbackBlock, Any?>> = emptySet(),
 ) : SdkResource(), BetaInputContentBlock {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaRequestFallbackBlockTypeEnum(@JsonValue val value: String) {
@@ -453,29 +484,28 @@ enum class BetaRequestFallbackBlockTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestMCPToolResultBlock(
     @JsonProperty("tool_use_id") val toolUseId: String,
     val type: BetaRequestMCPToolResultBlockTypeEnum,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
     val content: BetaRequestMCPToolResultBlockContent? = null,
     @JsonProperty("is_error") val isError: Boolean? = null,
     /**
-     * The fields to send as null, such as `BetaRequestMCPToolResultBlock::cacheControl`. Any other null is left out.
+     * The fields to send as null, such as `BetaRequestMCPToolResultBlock::cacheControl`. Any other
+     * null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaRequestMCPToolResultBlock, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaRequestMCPToolResultBlock, Any?>> = emptySet(),
 ) : SdkResource(), BetaInputContentBlock {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaRequestMCPToolResultBlockTypeEnum(@JsonValue val value: String) {
@@ -486,31 +516,30 @@ enum class BetaRequestMCPToolResultBlockTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestMCPToolUseBlock(
     val id: String,
     val input: Map<String, Any>,
     val name: String,
-    /**
-     * The name of the MCP server
-     */
+    /** The name of the MCP server */
     @JsonProperty("server_name") val serverName: String,
     val type: BetaRequestMCPToolUseBlockTypeEnum,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
-    /** The fields to send as null, such as `BetaRequestMCPToolUseBlock::cacheControl`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaRequestMCPToolUseBlock, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaRequestMCPToolUseBlock::cacheControl`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaRequestMCPToolUseBlock, Any?>> = emptySet(),
 ) : SdkResource(), BetaInputContentBlock {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaRequestMCPToolUseBlockTypeEnum(@JsonValue val value: String) {
@@ -521,19 +550,21 @@ enum class BetaRequestMCPToolUseBlockTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestRedactedThinkingBlock(
     /**
-     * The `data` value of this redacted thinking block, exactly as returned by the API in a previous response. Opaque
-     * and encrypted; pass it back unchanged.
+     * The `data` value of this redacted thinking block, exactly as returned by the API in a
+     * previous response. Opaque and encrypted; pass it back unchanged.
      */
     val data: String,
-    val type: BetaRequestRedactedThinkingBlockTypeEnum
+    val type: BetaRequestRedactedThinkingBlockTypeEnum,
 ) : SdkResource(), BetaInputContentBlock
 
 enum class BetaRequestRedactedThinkingBlockTypeEnum(@JsonValue val value: String) {
@@ -544,28 +575,29 @@ enum class BetaRequestRedactedThinkingBlockTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestSearchResultBlock(
     val content: List<BetaRequestTextBlock>,
     val source: String,
     val title: String,
     val type: BetaRequestSearchResultBlockTypeEnum,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
     val citations: BetaRequestCitationsConfig? = null,
-    /** The fields to send as null, such as `BetaRequestSearchResultBlock::cacheControl`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaRequestSearchResultBlock, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `BetaRequestSearchResultBlock::cacheControl`. Any other
+     * null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<BetaRequestSearchResultBlock, Any?>> = emptySet(),
 ) : SdkResource(), BetaInputContentBlock, BetaRequestToolResultBlockContentItem {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaRequestSearchResultBlockTypeEnum(@JsonValue val value: String) {
@@ -576,37 +608,37 @@ enum class BetaRequestSearchResultBlockTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestServerToolUseBlock(
     val id: String,
     val input: Map<String, Any>,
     val name: BetaRequestServerToolUseBlockNameEnum,
     val type: BetaRequestServerToolUseBlockTypeEnum,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
     val caller: BetaRequestServerToolUseBlockCaller? = null,
     /**
-     * The fields to send as null, such as `BetaRequestServerToolUseBlock::cacheControl`. Any other null is left out.
+     * The fields to send as null, such as `BetaRequestServerToolUseBlock::cacheControl`. Any other
+     * null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<BetaRequestServerToolUseBlock, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<BetaRequestServerToolUseBlock, Any?>> = emptySet(),
 ) : SdkResource(), BetaInputContentBlock {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-class BetaRequestServerToolUseBlockNameEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaRequestServerToolUseBlockNameEnum && value == other.value
+class BetaRequestServerToolUseBlockNameEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaRequestServerToolUseBlockNameEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -615,13 +647,19 @@ class BetaRequestServerToolUseBlockNameEnum private constructor(
         @JvmField val WEB_SEARCH = BetaRequestServerToolUseBlockNameEnum("web_search")
         @JvmField val WEB_FETCH = BetaRequestServerToolUseBlockNameEnum("web_fetch")
         @JvmField val CODE_EXECUTION = BetaRequestServerToolUseBlockNameEnum("code_execution")
-        @JvmField val BASH_CODE_EXECUTION = BetaRequestServerToolUseBlockNameEnum("bash_code_execution")
-        @JvmField val TEXT_EDITOR_CODE_EXECUTION = BetaRequestServerToolUseBlockNameEnum("text_editor_code_execution")
-        @JvmField val TOOL_SEARCH_TOOL_REGEX = BetaRequestServerToolUseBlockNameEnum("tool_search_tool_regex")
-        @JvmField val TOOL_SEARCH_TOOL_BM25 = BetaRequestServerToolUseBlockNameEnum("tool_search_tool_bm25")
+        @JvmField
+        val BASH_CODE_EXECUTION = BetaRequestServerToolUseBlockNameEnum("bash_code_execution")
+        @JvmField
+        val TEXT_EDITOR_CODE_EXECUTION =
+            BetaRequestServerToolUseBlockNameEnum("text_editor_code_execution")
+        @JvmField
+        val TOOL_SEARCH_TOOL_REGEX = BetaRequestServerToolUseBlockNameEnum("tool_search_tool_regex")
+        @JvmField
+        val TOOL_SEARCH_TOOL_BM25 = BetaRequestServerToolUseBlockNameEnum("tool_search_tool_bm25")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaRequestServerToolUseBlockNameEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaRequestServerToolUseBlockNameEnum(value)
     }
 }
 
@@ -633,29 +671,30 @@ enum class BetaRequestServerToolUseBlockTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaRequestTextEditorCodeExecutionToolResultBlock(
     val content: BetaRequestTextEditorCodeExecutionToolResultBlockContent,
     @JsonProperty("tool_use_id") val toolUseId: String,
     val type: BetaRequestTextEditorCodeExecutionToolResultBlockTypeEnum,
-    /**
-     * Create a cache control breakpoint at this content block.
-     */
+    /** Create a cache control breakpoint at this content block. */
     @JsonProperty("cache_control") val cacheControl: BetaCacheControlEphemeral? = null,
     /**
-     * The fields to send as null, such as `BetaRequestTextEditorCodeExecutionToolResultBlock::cacheControl`. Any other
-     * null is left out.
+     * The fields to send as null, such as
+     * `BetaRequestTextEditorCodeExecutionToolResultBlock::cacheControl`. Any other null is left
+     * out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<BetaRequestTextEditorCodeExecutionToolResultBlock, Any?>> = emptySet()
+    val clear: Set<KProperty1<BetaRequestTextEditorCodeExecutionToolResultBlock, Any?>> =
+        emptySet(),
 ) : SdkResource(), BetaInputContentBlock {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 enum class BetaRequestTextEditorCodeExecutionToolResultBlockTypeEnum(@JsonValue val value: String) {
@@ -666,7 +705,8 @@ enum class BetaRequestTextEditorCodeExecutionToolResultBlockTypeEnum(@JsonValue 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

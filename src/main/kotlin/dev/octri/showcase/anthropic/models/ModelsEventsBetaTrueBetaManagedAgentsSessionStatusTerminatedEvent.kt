@@ -12,24 +12,20 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Indicates the session has terminated, either due to an error or completion.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Indicates the session has terminated, either due to an error or completion. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsSessionStatusTerminatedEvent(
     val type: BetaManagedAgentsSessionStatusTerminatedEventTypeEnum,
-    /**
-     * Unique identifier for this event.
-     */
+    /** Unique identifier for this event. */
     val id: String,
-    /**
-     * Timestamp of status change.
-     */
-    @JsonProperty("processed_at") val processedAt: BetaTimestamp
-) : SdkResource(),
-BetaManagedAgentsSessionEvent,
-BetaManagedAgentsStreamSessionEvents,
-BetaManagedAgentsStreamSessionThreadEvents
+    /** Timestamp of status change. */
+    @JsonProperty("processed_at") val processedAt: BetaTimestamp,
+) :
+    SdkResource(),
+    BetaManagedAgentsSessionEvent,
+    BetaManagedAgentsStreamSessionEvents,
+    BetaManagedAgentsStreamSessionThreadEvents
 
 enum class BetaManagedAgentsSessionStatusTerminatedEventTypeEnum(@JsonValue val value: String) {
     SESSION_STATUS_TERMINATED("session.status_terminated");
@@ -39,38 +35,33 @@ enum class BetaManagedAgentsSessionStatusTerminatedEventTypeEnum(@JsonValue val 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Emitted when a subagent is spawned as a new thread. Written to the parent thread's output stream so clients observing
- * the session see child creation.
+ * Emitted when a subagent is spawned as a new thread. Written to the parent thread's output stream
+ * so clients observing the session see child creation.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsSessionThreadCreatedEvent(
     val type: BetaManagedAgentsSessionThreadCreatedEventTypeEnum,
-    /**
-     * Unique identifier for this event.
-     */
+    /** Unique identifier for this event. */
     val id: String,
-    /**
-     * Timestamp when the thread was created.
-     */
+    /** Timestamp when the thread was created. */
     @JsonProperty("processed_at") val processedAt: BetaTimestamp,
-    /**
-     * Name of the callable agent the thread runs.
-     */
+    /** Name of the callable agent the thread runs. */
     @JsonProperty("agent_name") val agentName: String,
-    /**
-     * Public `sthr_` ID of the newly created thread.
-     */
-    @JsonProperty("session_thread_id") val sessionThreadId: String
-) : SdkResource(),
-BetaManagedAgentsSessionEvent,
-BetaManagedAgentsStreamSessionEvents,
-BetaManagedAgentsStreamSessionThreadEvents
+    /** Public `sthr_` ID of the newly created thread. */
+    @JsonProperty("session_thread_id") val sessionThreadId: String,
+) :
+    SdkResource(),
+    BetaManagedAgentsSessionEvent,
+    BetaManagedAgentsStreamSessionEvents,
+    BetaManagedAgentsStreamSessionThreadEvents
 
 enum class BetaManagedAgentsSessionThreadCreatedEventTypeEnum(@JsonValue val value: String) {
     SESSION_THREAD_CREATED("session.thread_created");
@@ -80,39 +71,35 @@ enum class BetaManagedAgentsSessionThreadCreatedEventTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * A session thread has yielded and is awaiting input. Emitted on the thread's own stream and cross-posted to the
- * primary stream for child threads.
+ * A session thread has yielded and is awaiting input. Emitted on the thread's own stream and
+ * cross-posted to the primary stream for child threads.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsSessionThreadStatusIdleEvent(
     val type: BetaManagedAgentsSessionThreadStatusIdleEventTypeEnum,
-    /**
-     * Unique identifier for this event.
-     */
+    /** Unique identifier for this event. */
     val id: String,
-    /**
-     * Public sthr_ ID of the thread that went idle.
-     */
+    /** Public sthr_ ID of the thread that went idle. */
     @JsonProperty("session_thread_id") val sessionThreadId: String,
-    /**
-     * Timestamp of the status transition.
-     */
+    /** Timestamp of the status transition. */
     @JsonProperty("processed_at") val processedAt: BetaTimestamp,
-    /**
-     * Name of the agent the thread runs.
-     */
+    /** Name of the agent the thread runs. */
     @JsonProperty("agent_name") val agentName: String,
-    @JsonProperty("stop_reason") val stopReason: BetaManagedAgentsSessionThreadStatusIdleEventStopReason
-) : SdkResource(),
-BetaManagedAgentsSessionEvent,
-BetaManagedAgentsStreamSessionEvents,
-BetaManagedAgentsStreamSessionThreadEvents
+    @JsonProperty("stop_reason")
+    val stopReason: BetaManagedAgentsSessionThreadStatusIdleEventStopReason,
+) :
+    SdkResource(),
+    BetaManagedAgentsSessionEvent,
+    BetaManagedAgentsStreamSessionEvents,
+    BetaManagedAgentsStreamSessionThreadEvents
 
 enum class BetaManagedAgentsSessionThreadStatusIdleEventTypeEnum(@JsonValue val value: String) {
     SESSION_THREAD_STATUS_IDLE("session.thread_status_idle");
@@ -122,40 +109,37 @@ enum class BetaManagedAgentsSessionThreadStatusIdleEventTypeEnum(@JsonValue val 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * A session thread hit a transient error and is retrying automatically. Emitted on the thread's own stream and
- * cross-posted to the primary stream for child threads.
+ * A session thread hit a transient error and is retrying automatically. Emitted on the thread's own
+ * stream and cross-posted to the primary stream for child threads.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsSessionThreadStatusRescheduledEvent(
     val type: BetaManagedAgentsSessionThreadStatusRescheduledEventTypeEnum,
-    /**
-     * Unique identifier for this event.
-     */
+    /** Unique identifier for this event. */
     val id: String,
-    /**
-     * Public sthr_ ID of the thread that is retrying.
-     */
+    /** Public sthr_ ID of the thread that is retrying. */
     @JsonProperty("session_thread_id") val sessionThreadId: String,
-    /**
-     * Timestamp of the status transition.
-     */
+    /** Timestamp of the status transition. */
     @JsonProperty("processed_at") val processedAt: BetaTimestamp,
-    /**
-     * Name of the agent the thread runs.
-     */
-    @JsonProperty("agent_name") val agentName: String
-) : SdkResource(),
-BetaManagedAgentsSessionEvent,
-BetaManagedAgentsStreamSessionEvents,
-BetaManagedAgentsStreamSessionThreadEvents
+    /** Name of the agent the thread runs. */
+    @JsonProperty("agent_name") val agentName: String,
+) :
+    SdkResource(),
+    BetaManagedAgentsSessionEvent,
+    BetaManagedAgentsStreamSessionEvents,
+    BetaManagedAgentsStreamSessionThreadEvents
 
-enum class BetaManagedAgentsSessionThreadStatusRescheduledEventTypeEnum(@JsonValue val value: String) {
+enum class BetaManagedAgentsSessionThreadStatusRescheduledEventTypeEnum(
+    @JsonValue val value: String
+) {
     SESSION_THREAD_STATUS_RESCHEDULED("session.thread_status_rescheduled");
 
     override fun toString() = value
@@ -163,38 +147,33 @@ enum class BetaManagedAgentsSessionThreadStatusRescheduledEventTypeEnum(@JsonVal
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * A session thread has begun executing. Emitted on the thread's own stream and cross-posted to the primary stream for
- * child threads.
+ * A session thread has begun executing. Emitted on the thread's own stream and cross-posted to the
+ * primary stream for child threads.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsSessionThreadStatusRunningEvent(
     val type: BetaManagedAgentsSessionThreadStatusRunningEventTypeEnum,
-    /**
-     * Unique identifier for this event.
-     */
+    /** Unique identifier for this event. */
     val id: String,
-    /**
-     * Public sthr_ ID of the thread that started running.
-     */
+    /** Public sthr_ ID of the thread that started running. */
     @JsonProperty("session_thread_id") val sessionThreadId: String,
-    /**
-     * Timestamp of the status transition.
-     */
+    /** Timestamp of the status transition. */
     @JsonProperty("processed_at") val processedAt: BetaTimestamp,
-    /**
-     * Name of the agent the thread runs.
-     */
-    @JsonProperty("agent_name") val agentName: String
-) : SdkResource(),
-BetaManagedAgentsSessionEvent,
-BetaManagedAgentsStreamSessionEvents,
-BetaManagedAgentsStreamSessionThreadEvents
+    /** Name of the agent the thread runs. */
+    @JsonProperty("agent_name") val agentName: String,
+) :
+    SdkResource(),
+    BetaManagedAgentsSessionEvent,
+    BetaManagedAgentsStreamSessionEvents,
+    BetaManagedAgentsStreamSessionThreadEvents
 
 enum class BetaManagedAgentsSessionThreadStatusRunningEventTypeEnum(@JsonValue val value: String) {
     SESSION_THREAD_STATUS_RUNNING("session.thread_status_running");
@@ -204,40 +183,37 @@ enum class BetaManagedAgentsSessionThreadStatusRunningEventTypeEnum(@JsonValue v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * A session thread has terminated and will accept no further input. Emitted on the thread's own stream and cross-posted
- * to the primary stream for child threads.
+ * A session thread has terminated and will accept no further input. Emitted on the thread's own
+ * stream and cross-posted to the primary stream for child threads.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsSessionThreadStatusTerminatedEvent(
     val type: BetaManagedAgentsSessionThreadStatusTerminatedEventTypeEnum,
-    /**
-     * Unique identifier for this event.
-     */
+    /** Unique identifier for this event. */
     val id: String,
-    /**
-     * Public sthr_ ID of the thread that terminated.
-     */
+    /** Public sthr_ ID of the thread that terminated. */
     @JsonProperty("session_thread_id") val sessionThreadId: String,
-    /**
-     * Timestamp of the status transition.
-     */
+    /** Timestamp of the status transition. */
     @JsonProperty("processed_at") val processedAt: BetaTimestamp,
-    /**
-     * Name of the agent the thread runs.
-     */
-    @JsonProperty("agent_name") val agentName: String
-) : SdkResource(),
-BetaManagedAgentsSessionEvent,
-BetaManagedAgentsStreamSessionEvents,
-BetaManagedAgentsStreamSessionThreadEvents
+    /** Name of the agent the thread runs. */
+    @JsonProperty("agent_name") val agentName: String,
+) :
+    SdkResource(),
+    BetaManagedAgentsSessionEvent,
+    BetaManagedAgentsStreamSessionEvents,
+    BetaManagedAgentsStreamSessionThreadEvents
 
-enum class BetaManagedAgentsSessionThreadStatusTerminatedEventTypeEnum(@JsonValue val value: String) {
+enum class BetaManagedAgentsSessionThreadStatusTerminatedEventTypeEnum(
+    @JsonValue val value: String
+) {
     SESSION_THREAD_STATUS_TERMINATED("session.thread_status_terminated");
 
     override fun toString() = value
@@ -245,49 +221,48 @@ enum class BetaManagedAgentsSessionThreadStatusTerminatedEventTypeEnum(@JsonValu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Emitted when an UpdateSession request changed at least one field. Carries only the fields that changed; absent fields
- * were not part of the update. The new configuration applies from the next turn.
+ * Emitted when an UpdateSession request changed at least one field. Carries only the fields that
+ * changed; absent fields were not part of the update. The new configuration applies from the next
+ * turn.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsSessionUpdatedEvent(
     val type: BetaManagedAgentsSessionUpdatedEventTypeEnum,
-    /**
-     * Unique identifier for this event.
-     */
+    /** Unique identifier for this event. */
     val id: String,
-    /**
-     * Timestamp when the update was applied.
-     */
+    /** Timestamp when the update was applied. */
     @JsonProperty("processed_at") val processedAt: BetaTimestamp,
-    /**
-     * The session's new title. Present only when the update changed it.
-     */
+    /** The session's new title. Present only when the update changed it. */
     val title: String? = null,
     /**
-     * The session's full metadata bag after the update. Present when the update set non-empty metadata; absent when
-     * metadata was unchanged or cleared to empty.
+     * The session's full metadata bag after the update. Present when the update set non-empty
+     * metadata; absent when metadata was unchanged or cleared to empty.
      */
     val metadata: Map<String, String>? = null,
     /**
-     * The session's effective agent configuration after the update. Present only when the update changed `agent` (tools
-     * or mcp_servers); when present it is the full materialised snapshot, not a diff.
+     * The session's effective agent configuration after the update. Present only when the update
+     * changed `agent` (tools or mcp_servers); when present it is the full materialised snapshot,
+     * not a diff.
      */
     val agent: BetaManagedAgentsSessionAgent? = null,
     /**
-     * The session's budget after the update: the new budget when set or replaced, or null when the update removed it.
-     * Present only when the update changed the budget.
+     * The session's budget after the update: the new budget when set or replaced, or null when the
+     * update removed it. Present only when the update changed the budget.
      */
-    val budget: BetaManagedAgentsBudget? = null
-) : SdkResource(),
-BetaManagedAgentsSessionEvent,
-BetaManagedAgentsStreamSessionEvents,
-BetaManagedAgentsStreamSessionThreadEvents
+    val budget: BetaManagedAgentsBudget? = null,
+) :
+    SdkResource(),
+    BetaManagedAgentsSessionEvent,
+    BetaManagedAgentsStreamSessionEvents,
+    BetaManagedAgentsStreamSessionThreadEvents
 
 enum class BetaManagedAgentsSessionUpdatedEventTypeEnum(@JsonValue val value: String) {
     SESSION_UPDATED("session.updated");
@@ -297,37 +272,32 @@ enum class BetaManagedAgentsSessionUpdatedEventTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Periodic snapshot of the session's cumulative usage and tracked list cost.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Periodic snapshot of the session's cumulative usage and tracked list cost. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsSessionUsageEvent(
     val type: BetaManagedAgentsSessionUsageEventTypeEnum,
-    /**
-     * Unique identifier for this event.
-     */
+    /** Unique identifier for this event. */
     val id: String,
-    /**
-     * Timestamp when the snapshot was taken.
-     */
+    /** Timestamp when the snapshot was taken. */
     @JsonProperty("processed_at") val processedAt: BetaTimestamp,
-    /**
-     * The session's cumulative usage at the snapshot time.
-     */
+    /** The session's cumulative usage at the snapshot time. */
     val usage: BetaManagedAgentsSessionUsageSnapshot,
     /**
      * The session's configured budget at the snapshot time, or null when the session has no budget.
      */
-    val budget: BetaManagedAgentsBudget? = null
-) : SdkResource(),
-BetaManagedAgentsSessionEvent,
-BetaManagedAgentsStreamSessionEvents,
-BetaManagedAgentsStreamSessionThreadEvents
+    val budget: BetaManagedAgentsBudget? = null,
+) :
+    SdkResource(),
+    BetaManagedAgentsSessionEvent,
+    BetaManagedAgentsStreamSessionEvents,
+    BetaManagedAgentsStreamSessionThreadEvents
 
 enum class BetaManagedAgentsSessionUsageEventTypeEnum(@JsonValue val value: String) {
     SESSION_USAGE("session.usage");
@@ -337,41 +307,32 @@ enum class BetaManagedAgentsSessionUsageEventTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when a model request completes.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a model request completes. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsSpanModelRequestEndEvent(
     val type: BetaManagedAgentsSpanModelRequestEndEventTypeEnum,
-    /**
-     * Unique identifier for this event.
-     */
+    /** Unique identifier for this event. */
     val id: String,
-    /**
-     * Timestamp when the model request completed.
-     */
+    /** Timestamp when the model request completed. */
     @JsonProperty("processed_at") val processedAt: BetaTimestamp,
-    /**
-     * Whether the model request resulted in an error.
-     */
+    /** Whether the model request resulted in an error. */
     @get:JsonInclude @JsonProperty("is_error") val isError: Boolean?,
-    /**
-     * Token usage for this model request.
-     */
+    /** Token usage for this model request. */
     @JsonProperty("model_usage") val modelUsage: BetaManagedAgentsSpanModelUsage,
-    /**
-     * The id of the corresponding `span.model_request_start` event.
-     */
-    @JsonProperty("model_request_start_id") val modelRequestStartId: String
-) : SdkResource(),
-BetaManagedAgentsSessionEvent,
-BetaManagedAgentsStreamSessionEvents,
-BetaManagedAgentsStreamSessionThreadEvents
+    /** The id of the corresponding `span.model_request_start` event. */
+    @JsonProperty("model_request_start_id") val modelRequestStartId: String,
+) :
+    SdkResource(),
+    BetaManagedAgentsSessionEvent,
+    BetaManagedAgentsStreamSessionEvents,
+    BetaManagedAgentsStreamSessionThreadEvents
 
 enum class BetaManagedAgentsSpanModelRequestEndEventTypeEnum(@JsonValue val value: String) {
     SPAN_MODEL_REQUEST_END("span.model_request_end");
@@ -381,29 +342,26 @@ enum class BetaManagedAgentsSpanModelRequestEndEventTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when a model request is initiated by the agent.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when a model request is initiated by the agent. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsSpanModelRequestStartEvent(
     val type: BetaManagedAgentsSpanModelRequestStartEventTypeEnum,
-    /**
-     * Unique identifier for this event.
-     */
+    /** Unique identifier for this event. */
     val id: String,
-    /**
-     * Timestamp when the model request started.
-     */
-    @JsonProperty("processed_at") val processedAt: BetaTimestamp
-) : SdkResource(),
-BetaManagedAgentsSessionEvent,
-BetaManagedAgentsStreamSessionEvents,
-BetaManagedAgentsStreamSessionThreadEvents
+    /** Timestamp when the model request started. */
+    @JsonProperty("processed_at") val processedAt: BetaTimestamp,
+) :
+    SdkResource(),
+    BetaManagedAgentsSessionEvent,
+    BetaManagedAgentsStreamSessionEvents,
+    BetaManagedAgentsStreamSessionThreadEvents
 
 enum class BetaManagedAgentsSpanModelRequestStartEventTypeEnum(@JsonValue val value: String) {
     SPAN_MODEL_REQUEST_START("span.model_request_start");
@@ -413,59 +371,56 @@ enum class BetaManagedAgentsSpanModelRequestStartEventTypeEnum(@JsonValue val va
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Emitted when an outcome evaluation cycle completes. Carries the verdict and aggregate token usage. A verdict of
- * `needs_revision` means another evaluation cycle follows; `satisfied`, `max_iterations_reached`, `failed`, or
- * `interrupted` are terminal — no further evaluation cycles follow.
+ * Emitted when an outcome evaluation cycle completes. Carries the verdict and aggregate token
+ * usage. A verdict of `needs_revision` means another evaluation cycle follows; `satisfied`,
+ * `max_iterations_reached`, `failed`, or `interrupted` are terminal — no further evaluation cycles
+ * follow.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsSpanOutcomeEvaluationEndEvent(
     val type: BetaManagedAgentsSpanOutcomeEvaluationEndEventTypeEnum,
-    /**
-     * Unique identifier for this event.
-     */
+    /** Unique identifier for this event. */
     val id: String,
-    /**
-     * Timestamp when outcome evaluation ended.
-     */
+    /** Timestamp when outcome evaluation ended. */
     @JsonProperty("processed_at") val processedAt: BetaTimestamp,
-    /**
-     * The id of the corresponding `span.outcome_evaluation_start` event.
-     */
+    /** The id of the corresponding `span.outcome_evaluation_start` event. */
     @JsonProperty("outcome_evaluation_start_id") val outcomeEvaluationStartId: String,
-    /**
-     * 0-indexed revision cycle, matching the corresponding `span.outcome_evaluation_start`.
-     */
+    /** 0-indexed revision cycle, matching the corresponding `span.outcome_evaluation_start`. */
     val iteration: Int,
     /**
-     * Evaluation verdict. 'satisfied': criteria met, session goes idle. 'needs_revision': criteria not met, another
-     * revision cycle follows. 'max_iterations_reached': evaluation budget exhausted with criteria still unmet — one
-     * final acknowledgment turn follows before the session goes idle, but no further evaluation runs. 'failed': grader
-     * determined the rubric does not apply to the deliverables. 'interrupted': user sent an interrupt while evaluation
+     * Evaluation verdict. 'satisfied': criteria met, session goes idle. 'needs_revision': criteria
+     * not met, another revision cycle follows. 'max_iterations_reached': evaluation budget
+     * exhausted with criteria still unmet — one final acknowledgment turn follows before the
+     * session goes idle, but no further evaluation runs. 'failed': grader determined the rubric
+     * does not apply to the deliverables. 'interrupted': user sent an interrupt while evaluation
      * was in progress.
      */
     val result: String,
     /**
-     * Human-readable explanation of the verdict. For `needs_revision`, describes which criteria failed and why.
+     * Human-readable explanation of the verdict. For `needs_revision`, describes which criteria
+     * failed and why.
      */
     val explanation: String,
     /**
-     * Aggregate token usage for this evaluation cycle. Sums across all grader model requests within the cycle.
+     * Aggregate token usage for this evaluation cycle. Sums across all grader model requests within
+     * the cycle.
      */
     val usage: BetaManagedAgentsSpanModelUsage,
-    /**
-     * The `outc_` ID of the outcome being evaluated.
-     */
-    @JsonProperty("outcome_id") val outcomeId: String
-) : SdkResource(),
-BetaManagedAgentsSessionEvent,
-BetaManagedAgentsStreamSessionEvents,
-BetaManagedAgentsStreamSessionThreadEvents
+    /** The `outc_` ID of the outcome being evaluated. */
+    @JsonProperty("outcome_id") val outcomeId: String,
+) :
+    SdkResource(),
+    BetaManagedAgentsSessionEvent,
+    BetaManagedAgentsStreamSessionEvents,
+    BetaManagedAgentsStreamSessionThreadEvents
 
 enum class BetaManagedAgentsSpanOutcomeEvaluationEndEventTypeEnum(@JsonValue val value: String) {
     SPAN_OUTCOME_EVALUATION_END("span.outcome_evaluation_end");
@@ -475,41 +430,38 @@ enum class BetaManagedAgentsSpanOutcomeEvaluationEndEventTypeEnum(@JsonValue val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Periodic heartbeat emitted while an outcome evaluation cycle is in progress. Distinguishes 'evaluation is actively
- * running' from 'evaluation is stuck' between the corresponding `span.outcome_evaluation_start` and
- * `span.outcome_evaluation_end` events.
+ * Periodic heartbeat emitted while an outcome evaluation cycle is in progress. Distinguishes
+ * 'evaluation is actively running' from 'evaluation is stuck' between the corresponding
+ * `span.outcome_evaluation_start` and `span.outcome_evaluation_end` events.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent(
     val type: BetaManagedAgentsSpanOutcomeEvaluationOngoingEventTypeEnum,
-    /**
-     * Unique identifier for this event.
-     */
+    /** Unique identifier for this event. */
     val id: String,
-    /**
-     * Timestamp when this heartbeat was emitted.
-     */
+    /** Timestamp when this heartbeat was emitted. */
     @JsonProperty("processed_at") val processedAt: BetaTimestamp,
-    /**
-     * 0-indexed revision cycle, matching the corresponding `span.outcome_evaluation_start`.
-     */
+    /** 0-indexed revision cycle, matching the corresponding `span.outcome_evaluation_start`. */
     val iteration: Int,
-    /**
-     * The `outc_` ID of the outcome being evaluated.
-     */
-    @JsonProperty("outcome_id") val outcomeId: String
-) : SdkResource(),
-BetaManagedAgentsSessionEvent,
-BetaManagedAgentsStreamSessionEvents,
-BetaManagedAgentsStreamSessionThreadEvents
+    /** The `outc_` ID of the outcome being evaluated. */
+    @JsonProperty("outcome_id") val outcomeId: String,
+) :
+    SdkResource(),
+    BetaManagedAgentsSessionEvent,
+    BetaManagedAgentsStreamSessionEvents,
+    BetaManagedAgentsStreamSessionThreadEvents
 
-enum class BetaManagedAgentsSpanOutcomeEvaluationOngoingEventTypeEnum(@JsonValue val value: String) {
+enum class BetaManagedAgentsSpanOutcomeEvaluationOngoingEventTypeEnum(
+    @JsonValue val value: String
+) {
     SPAN_OUTCOME_EVALUATION_ONGOING("span.outcome_evaluation_ongoing");
 
     override fun toString() = value
@@ -517,37 +469,33 @@ enum class BetaManagedAgentsSpanOutcomeEvaluationOngoingEventTypeEnum(@JsonValue
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Emitted when an outcome evaluation cycle begins.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Emitted when an outcome evaluation cycle begins. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsSpanOutcomeEvaluationStartEvent(
     val type: BetaManagedAgentsSpanOutcomeEvaluationStartEventTypeEnum,
-    /**
-     * Unique identifier for this event.
-     */
+    /** Unique identifier for this event. */
     val id: String,
-    /**
-     * Timestamp when outcome evaluation started.
-     */
+    /** Timestamp when outcome evaluation started. */
     @JsonProperty("processed_at") val processedAt: BetaTimestamp,
     /**
-     * 0-indexed revision cycle. 0 is the first evaluation; 1 is the re-evaluation after the first revision; etc.
+     * 0-indexed revision cycle. 0 is the first evaluation; 1 is the re-evaluation after the first
+     * revision; etc.
      */
     val iteration: Int,
-    /**
-     * The `outc_` ID of the outcome being evaluated.
-     */
-    @JsonProperty("outcome_id") val outcomeId: String
-) : SdkResource(),
-BetaManagedAgentsSessionEvent,
-BetaManagedAgentsStreamSessionEvents,
-BetaManagedAgentsStreamSessionThreadEvents
+    /** The `outc_` ID of the outcome being evaluated. */
+    @JsonProperty("outcome_id") val outcomeId: String,
+) :
+    SdkResource(),
+    BetaManagedAgentsSessionEvent,
+    BetaManagedAgentsStreamSessionEvents,
+    BetaManagedAgentsStreamSessionThreadEvents
 
 enum class BetaManagedAgentsSpanOutcomeEvaluationStartEventTypeEnum(@JsonValue val value: String) {
     SPAN_OUTCOME_EVALUATION_START("span.outcome_evaluation_start");
@@ -557,35 +505,32 @@ enum class BetaManagedAgentsSpanOutcomeEvaluationStartEventTypeEnum(@JsonValue v
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * A mid-conversation system message event. Carries system-role content that is appended to the session as a `role:
- * "system"` turn.
+ * A mid-conversation system message event. Carries system-role content that is appended to the
+ * session as a `role: "system"` turn.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsSystemMessageEvent(
     val type: BetaManagedAgentsSystemMessageEventTypeEnum,
-    /**
-     * Unique identifier for this event.
-     */
+    /** Unique identifier for this event. */
     val id: String,
-    /**
-     * System content blocks. Text-only.
-     */
+    /** System content blocks. Text-only. */
     val content: List<BetaManagedAgentsSystemContentBlock>,
-    /**
-     * Timestamp when this system message was processed.
-     */
-    @JsonProperty("processed_at") val processedAt: BetaTimestamp? = null
-) : SdkResource(),
-BetaManagedAgentsInputEvent,
-BetaManagedAgentsSessionEvent,
-BetaManagedAgentsStreamSessionEvents,
-BetaManagedAgentsStreamSessionThreadEvents
+    /** Timestamp when this system message was processed. */
+    @JsonProperty("processed_at") val processedAt: BetaTimestamp? = null,
+) :
+    SdkResource(),
+    BetaManagedAgentsInputEvent,
+    BetaManagedAgentsSessionEvent,
+    BetaManagedAgentsStreamSessionEvents,
+    BetaManagedAgentsStreamSessionThreadEvents
 
 enum class BetaManagedAgentsSystemMessageEventTypeEnum(@JsonValue val value: String) {
     SYSTEM_MESSAGE("system.message");
@@ -595,24 +540,25 @@ enum class BetaManagedAgentsSystemMessageEventTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * Privileged context for the accompanying turn and all subsequent turns, appended to the session's system context as a
- * `role: "system"` turn rather than replacing the top-level system prompt. At most one per request: it must be the
- * final event and immediately follow the `user.message`, `user.tool_result`, or `user.custom_tool_result` it
- * accompanies. Only supported on models that accept mid-conversation system messages.
+ * Privileged context for the accompanying turn and all subsequent turns, appended to the session's
+ * system context as a `role: "system"` turn rather than replacing the top-level system prompt. At
+ * most one per request: it must be the final event and immediately follow the `user.message`,
+ * `user.tool_result`, or `user.custom_tool_result` it accompanies. Only supported on models that
+ * accept mid-conversation system messages.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsSystemMessageEventParams(
     val type: BetaManagedAgentsSystemMessageEventParamsTypeEnum,
-    /**
-     * System content blocks to append. Text-only.
-     */
-    val content: List<BetaManagedAgentsSystemContentBlock>
+    /** System content blocks to append. Text-only. */
+    val content: List<BetaManagedAgentsSystemContentBlock>,
 ) : SdkResource(), BetaManagedAgentsDeploymentInitialEventParams, BetaManagedAgentsEventParams
 
 enum class BetaManagedAgentsSystemMessageEventParamsTypeEnum(@JsonValue val value: String) {
@@ -623,47 +569,41 @@ enum class BetaManagedAgentsSystemMessageEventParamsTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Event sent by the client providing the result of a custom tool execution.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Event sent by the client providing the result of a custom tool execution. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsUserCustomToolResultEvent(
     val type: BetaManagedAgentsUserCustomToolResultEventTypeEnum,
-    /**
-     * Unique identifier for this event.
-     */
+    /** Unique identifier for this event. */
     val id: String,
     /**
-     * The id of the `agent.custom_tool_use` event this result corresponds to, which can be found in the last
-     * `session.status_idle` event's `stop_reason.event_ids` field.
+     * The id of the `agent.custom_tool_use` event this result corresponds to, which can be found in
+     * the last `session.status_idle` event's `stop_reason.event_ids` field.
      */
     @JsonProperty("custom_tool_use_id") val customToolUseId: String,
-    /**
-     * The result content returned by the tool.
-     */
+    /** The result content returned by the tool. */
     val content: List<BetaManagedAgentsToolResultContentBlock>? = null,
-    /**
-     * Whether the tool execution resulted in an error.
-     */
+    /** Whether the tool execution resulted in an error. */
     @JsonProperty("is_error") val isError: Boolean? = null,
-    /**
-     * Timestamp when this result was processed.
-     */
+    /** Timestamp when this result was processed. */
     @JsonProperty("processed_at") val processedAt: BetaTimestamp? = null,
     /**
-     * Routes this result to a subagent thread. Copy from the `agent.custom_tool_use` event's `session_thread_id`.
+     * Routes this result to a subagent thread. Copy from the `agent.custom_tool_use` event's
+     * `session_thread_id`.
      */
-    @JsonProperty("session_thread_id") val sessionThreadId: String? = null
-) : SdkResource(),
-BetaManagedAgentsInputEvent,
-BetaManagedAgentsSessionEvent,
-BetaManagedAgentsStreamSessionEvents,
-BetaManagedAgentsStreamSessionThreadEvents
+    @JsonProperty("session_thread_id") val sessionThreadId: String? = null,
+) :
+    SdkResource(),
+    BetaManagedAgentsInputEvent,
+    BetaManagedAgentsSessionEvent,
+    BetaManagedAgentsStreamSessionEvents,
+    BetaManagedAgentsStreamSessionThreadEvents
 
 enum class BetaManagedAgentsUserCustomToolResultEventTypeEnum(@JsonValue val value: String) {
     USER_CUSTOM_TOOL_RESULT("user.custom_tool_result");
@@ -673,7 +613,8 @@ enum class BetaManagedAgentsUserCustomToolResultEventTypeEnum(@JsonValue val val
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

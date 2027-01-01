@@ -13,51 +13,50 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.anthropic.SdkResource
 
-/**
- * Confirmation of resource deletion.
- */
+/** Confirmation of resource deletion. */
 data class BetaManagedAgentsDeleteSessionResource(
     val type: BetaManagedAgentsDeleteSessionResourceTypeEnum,
-    val id: String
+    val id: String,
 ) : SdkResource()
 
-class BetaManagedAgentsDeleteSessionResourceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class BetaManagedAgentsDeleteSessionResourceTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is BetaManagedAgentsDeleteSessionResourceTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val SESSION_RESOURCE_DELETED = BetaManagedAgentsDeleteSessionResourceTypeEnum("session_resource_deleted")
+        val SESSION_RESOURCE_DELETED =
+            BetaManagedAgentsDeleteSessionResourceTypeEnum("session_resource_deleted")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaManagedAgentsDeleteSessionResourceTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaManagedAgentsDeleteSessionResourceTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsFileResource(
     val type: BetaManagedAgentsFileResourceTypeEnum,
     val id: String,
     @JsonProperty("file_id") val fileId: String,
     @JsonProperty("mount_path") val mountPath: String,
-    /**
-     * A timestamp in RFC 3339 format
-     */
+    /** A timestamp in RFC 3339 format */
     @JsonProperty("created_at") val createdAt: BetaTimestamp,
-    /**
-     * A timestamp in RFC 3339 format
-     */
-    @JsonProperty("updated_at") val updatedAt: BetaTimestamp
-) : SdkResource(),
-BetaManagedAgentsAddSessionResource,
-BetaManagedAgentsGetSessionResource,
-BetaManagedAgentsSessionResource,
-BetaManagedAgentsUpdateSessionResource
+    /** A timestamp in RFC 3339 format */
+    @JsonProperty("updated_at") val updatedAt: BetaTimestamp,
+) :
+    SdkResource(),
+    BetaManagedAgentsAddSessionResource,
+    BetaManagedAgentsGetSessionResource,
+    BetaManagedAgentsSessionResource,
+    BetaManagedAgentsUpdateSessionResource
 
 enum class BetaManagedAgentsFileResourceTypeEnum(@JsonValue val value: String) {
     FILE("file");
@@ -67,55 +66,60 @@ enum class BetaManagedAgentsFileResourceTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * The requested session resource.
- */
+/** The requested session resource. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaManagedAgentsGetSessionResource.Unknown::class
+    defaultImpl = BetaManagedAgentsGetSessionResource.Unknown::class,
 )
 @JsonSubTypes(
-    JsonSubTypes.Type(value = BetaManagedAgentsGitHubRepositoryResource::class, name = "github_repository"),
+    JsonSubTypes.Type(
+        value = BetaManagedAgentsGitHubRepositoryResource::class,
+        name = "github_repository",
+    ),
     JsonSubTypes.Type(value = BetaManagedAgentsFileResource::class, name = "file"),
-    JsonSubTypes.Type(value = BetaManagedAgentsMemoryStoreResource::class, name = "memory_store")
+    JsonSubTypes.Type(value = BetaManagedAgentsMemoryStoreResource::class, name = "memory_store"),
 )
 sealed interface BetaManagedAgentsGetSessionResource {
-    /** A [BetaManagedAgentsGetSessionResource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaManagedAgentsGetSessionResource {
+    /**
+     * A [BetaManagedAgentsGetSessionResource] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaManagedAgentsGetSessionResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsGitHubRepositoryResource(
     val type: BetaManagedAgentsGitHubRepositoryResourceTypeEnum,
     val id: String,
     val url: String,
     @JsonProperty("mount_path") val mountPath: String,
-    /**
-     * A timestamp in RFC 3339 format
-     */
+    /** A timestamp in RFC 3339 format */
     @JsonProperty("created_at") val createdAt: BetaTimestamp,
-    /**
-     * A timestamp in RFC 3339 format
-     */
+    /** A timestamp in RFC 3339 format */
     @JsonProperty("updated_at") val updatedAt: BetaTimestamp,
-    val checkout: BetaManagedAgentsRepositoryCheckout? = null
-) : SdkResource(),
-BetaManagedAgentsGetSessionResource,
-BetaManagedAgentsSessionResource,
-BetaManagedAgentsUpdateSessionResource
+    val checkout: BetaManagedAgentsRepositoryCheckout? = null,
+) :
+    SdkResource(),
+    BetaManagedAgentsGetSessionResource,
+    BetaManagedAgentsSessionResource,
+    BetaManagedAgentsUpdateSessionResource
 
 enum class BetaManagedAgentsGitHubRepositoryResourceTypeEnum(@JsonValue val value: String) {
     GITHUB_REPOSITORY("github_repository");
@@ -125,15 +129,15 @@ enum class BetaManagedAgentsGitHubRepositoryResourceTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * A memory store attached to an agent session.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A memory store attached to an agent session. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaManagedAgentsMemoryStoreResource(
     val type: BetaManagedAgentsMemoryStoreResourceTypeEnum,
     /**
@@ -141,34 +145,35 @@ data class BetaManagedAgentsMemoryStoreResource(
      */
     @JsonProperty("memory_store_id") val memoryStoreId: String,
     /**
-     * Access mode for the mounted store. Defaults to `read_write`. `read_only` mounts the store as a read-only
-     * filesystem.
+     * Access mode for the mounted store. Defaults to `read_write`. `read_only` mounts the store as
+     * a read-only filesystem.
      */
     val access: BetaManagedAgentsMountMode? = null,
     /**
-     * Display name of the memory store, snapshotted at attach time. Later edits to the store's name do not propagate to
-     * this resource.
+     * Display name of the memory store, snapshotted at attach time. Later edits to the store's name
+     * do not propagate to this resource.
      */
     val name: String? = null,
     /**
-     * Description of the memory store, snapshotted at attach time. Rendered into the agent's system prompt. Empty
-     * string when the store has no description.
+     * Description of the memory store, snapshotted at attach time. Rendered into the agent's system
+     * prompt. Empty string when the store has no description.
      */
     val description: String? = null,
     /**
-     * Per-attachment guidance for the agent on how to use this store. Rendered into the memory section of the system
-     * prompt. Max 4096 chars.
+     * Per-attachment guidance for the agent on how to use this store. Rendered into the memory
+     * section of the system prompt. Max 4096 chars.
      */
     val instructions: String? = null,
     /**
-     * Filesystem path where the store is mounted in the session container, e.g. /mnt/memory/user-preferences. Derived
-     * from the store's name. Output-only.
+     * Filesystem path where the store is mounted in the session container, e.g.
+     * /mnt/memory/user-preferences. Derived from the store's name. Output-only.
      */
-    @JsonProperty("mount_path") val mountPath: String? = null
-) : SdkResource(),
-BetaManagedAgentsGetSessionResource,
-BetaManagedAgentsSessionResource,
-BetaManagedAgentsUpdateSessionResource
+    @JsonProperty("mount_path") val mountPath: String? = null,
+) :
+    SdkResource(),
+    BetaManagedAgentsGetSessionResource,
+    BetaManagedAgentsSessionResource,
+    BetaManagedAgentsUpdateSessionResource
 
 enum class BetaManagedAgentsMemoryStoreResourceTypeEnum(@JsonValue val value: String) {
     MEMORY_STORE("memory_store");
@@ -178,19 +183,19 @@ enum class BetaManagedAgentsMemoryStoreResourceTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Access mode for an attached memory store.
- */
-class BetaManagedAgentsMountMode private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BetaManagedAgentsMountMode && value == other.value
+/** Access mode for an attached memory store. */
+class BetaManagedAgentsMountMode private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BetaManagedAgentsMountMode && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -199,41 +204,47 @@ class BetaManagedAgentsMountMode private constructor(
         @JvmField val READ_ONLY = BetaManagedAgentsMountMode("read_only")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BetaManagedAgentsMountMode(value)
+        @JvmStatic
+        fun fromValue(value: String) = BetaManagedAgentsMountMode(value)
     }
 }
 
-/**
- * The updated session resource.
- */
+/** The updated session resource. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaManagedAgentsUpdateSessionResource.Unknown::class
+    defaultImpl = BetaManagedAgentsUpdateSessionResource.Unknown::class,
 )
 @JsonSubTypes(
-    JsonSubTypes.Type(value = BetaManagedAgentsGitHubRepositoryResource::class, name = "github_repository"),
+    JsonSubTypes.Type(
+        value = BetaManagedAgentsGitHubRepositoryResource::class,
+        name = "github_repository",
+    ),
     JsonSubTypes.Type(value = BetaManagedAgentsFileResource::class, name = "file"),
-    JsonSubTypes.Type(value = BetaManagedAgentsMemoryStoreResource::class, name = "memory_store")
+    JsonSubTypes.Type(value = BetaManagedAgentsMemoryStoreResource::class, name = "memory_store"),
 )
 sealed interface BetaManagedAgentsUpdateSessionResource {
-    /** A [BetaManagedAgentsUpdateSessionResource] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaManagedAgentsUpdateSessionResource {
+    /**
+     * A [BetaManagedAgentsUpdateSessionResource] whose `type` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaManagedAgentsUpdateSessionResource {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-/**
- * Request parameters for updating a session resource.
- */
+/** Request parameters for updating a session resource. */
 data class BetaManagedAgentsUpdateSessionResourceParams(
     /**
-     * New authorization token for the resource. Currently only `github_repository` resources support token rotation.
+     * New authorization token for the resource. Currently only `github_repository` resources
+     * support token rotation.
      */
     @JsonProperty("authorization_token") val authorizationToken: String
 ) : SdkResource()

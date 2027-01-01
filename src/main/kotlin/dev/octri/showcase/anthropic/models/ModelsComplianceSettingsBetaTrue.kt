@@ -13,11 +13,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.anthropic.SdkResource
 
 data class BetaComplianceSettings(
-    /**
-     * Whether the Compliance API is enabled for this organization.
-     */
+    /** Whether the Compliance API is enabled for this organization. */
     val state: BetaComplianceSettingsState,
-    val type: BetaComplianceSettingsTypeEnum
+    val type: BetaComplianceSettingsTypeEnum,
 ) : SdkResource()
 
 enum class BetaComplianceSettingsTypeEnum(@JsonValue val value: String) {
@@ -28,36 +26,41 @@ enum class BetaComplianceSettingsTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Whether the Compliance API is enabled for this organization.
- */
+/** Whether the Compliance API is enabled for this organization. */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaComplianceSettingsState.Unknown::class
+    defaultImpl = BetaComplianceSettingsState.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaComplianceSettingsStateEnabled::class, name = "enabled"),
-    JsonSubTypes.Type(value = BetaComplianceSettingsStateDisabled::class, name = "disabled")
+    JsonSubTypes.Type(value = BetaComplianceSettingsStateDisabled::class, name = "disabled"),
 )
 sealed interface BetaComplianceSettingsState {
-    /** A [BetaComplianceSettingsState] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaComplianceSettingsState {
+    /**
+     * A [BetaComplianceSettingsState] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaComplianceSettingsState {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaComplianceSettingsStateDisabled(
     val type: BetaComplianceSettingsStateDisabledTypeEnum
 ) : SdkResource(), BetaComplianceSettingsState
@@ -70,12 +73,14 @@ enum class BetaComplianceSettingsStateDisabledTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaComplianceSettingsStateDisabledParams(
     val type: BetaComplianceSettingsStateDisabledParamsTypeEnum
 ) : SdkResource(), BetaComplianceSettingsUpdateParamsState
@@ -88,12 +93,14 @@ enum class BetaComplianceSettingsStateDisabledParamsTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaComplianceSettingsStateEnabled(
     val type: BetaComplianceSettingsStateEnabledTypeEnum
 ) : SdkResource(), BetaComplianceSettingsState
@@ -106,12 +113,14 @@ enum class BetaComplianceSettingsStateEnabledTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class BetaComplianceSettingsStateEnabledParams(
     val type: BetaComplianceSettingsStateEnabledParamsTypeEnum
 ) : SdkResource(), BetaComplianceSettingsUpdateParamsState
@@ -124,40 +133,46 @@ enum class BetaComplianceSettingsStateEnabledParamsTypeEnum(@JsonValue val value
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 data class BetaComplianceSettingsUpdateParams(
     /**
-     * Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response
-     * always returns the canonical object form.
+     * Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object
+     * form; the response always returns the canonical object form.
      */
     val state: BetaComplianceSettingsUpdateParamsState
 ) : SdkResource()
 
 /**
- * Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always
- * returns the canonical object form.
+ * Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form;
+ * the response always returns the canonical object form.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = BetaComplianceSettingsUpdateParamsState.Unknown::class
+    defaultImpl = BetaComplianceSettingsUpdateParamsState.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = BetaComplianceSettingsStateEnabledParams::class, name = "enabled"),
-    JsonSubTypes.Type(value = BetaComplianceSettingsStateDisabledParams::class, name = "disabled")
+    JsonSubTypes.Type(value = BetaComplianceSettingsStateDisabledParams::class, name = "disabled"),
 )
 sealed interface BetaComplianceSettingsUpdateParamsState {
-    /** A [BetaComplianceSettingsUpdateParamsState] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : BetaComplianceSettingsUpdateParamsState {
+    /**
+     * A [BetaComplianceSettingsUpdateParamsState] whose `type` names no branch this SDK knows, kept
+     * as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : BetaComplianceSettingsUpdateParamsState {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
